@@ -1,3 +1,30 @@
 # Assay
 
-Assay by chalkbadger. Setup in progress.
+Assay by [chalkbadger](https://github.com/chalkbadger) tests the claims agent security tools make about themselves, and publishes what held so anyone can rerun or challenge it.
+
+> **Alpha.** The terms and rules here will change as we learn from the first toolmakers. Changes are dated in [RULES.md](RULES.md).
+
+- **[Chalkboard](CHALKBOARD.md):** every current assay, with its open challenges and decisions.
+- **[Rules](RULES.md):** what an assay covers, how a claim is tested, how to show a badge, and how challenges work.
+
+## Terms
+
+**Assay.** A provisional, accepted claim about a target implementation: one claim, one release, one setup, backed by evidence anyone can rerun. It stands until a challenge is accepted or the target changes.
+
+**Target.** The implementation an assay is about: a tool, at a tagged release, in a stated setup.
+
+**Badge.** A small indicator of an assay, placed at the target, usually in its README. It links to the assay's page.
+
+**Assay page.** The assay's permanent record: what it covers and doesn't, the claim in the toolmaker's words and ours, the scenarios, where the control ends, how to rerun it, its history, and its challenges.
+
+**Assay ID.** A permanent ID, such as `ASSAY-2026-0001`. Search for it to find the assay's evidence, challenges and decisions, wherever they were posted.
+
+**Challenge.** Evidence that reruns, offered against an assay and filed under its ID. Every decision is recorded under the ID with its reasons:
+- **Accepted:** the assay changes. It's narrowed to what still holds, or withdrawn.
+- **Not accepted:** we explain why, with a run, for example because the case was already listed under "What it doesn't cover".
+
+**States.** An assay is **current** (it stands for the release tested), **out of date** (the target has a newer release we haven't assayed) or **withdrawn** (a challenge was accepted and nothing that held remains). A withdrawn assay stays visible with its reason.
+
+**Chalkboard.** The public list of every assay, with its open challenges and decisions.
+
+**chalkbadger.** Chalk, because every assay is provisional and can be challenged. A badger, because it makes badges.
