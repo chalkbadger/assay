@@ -5,7 +5,7 @@
 > **Assay is in alpha.** These rules will change as we learn from the first toolmakers. When they change, we note it here with the date. Assays and decisions already published stay visible.
 >
 > - **December 13, 2026:** first draft.
-> - **December 14, 2026:** testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
+> - **December 14, 2026:** we publish what held once our own checks pass, then invite responses; each assay keeps one dated log; what we include in it is stated. Testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -62,7 +62,7 @@ Red scenarios try to reach the same effect another way, and include relevant inc
 
 *Who checks the checkers?*
 
-- **Each assay ID has one public log.** Challenges, toolmaker responses, and corrections to our own findings all go there and are handled the same way.
+- **Each assay has one public log,** described under [The log](#the-log).
 - **When we get something wrong, we say so there first,** tell the toolmaker, and fix the assay or finding.
 - **Findings outside the claim** (a crash, a usability problem) go to the toolmaker privately as ordinary findings and never change the assay.
 - **The tester doesn't decide disputes.** Each page says who planned, ran, reproduced and decided. During the alpha chalkbadger decides challenges and says so; after it, a judge who didn't run the test does.
@@ -72,8 +72,8 @@ Red scenarios try to reach the same effect another way, and include relevant inc
 | | |
 |---|---|
 | **Plan fixed** | the date, with a link to the committed plan |
-| **Reproduced by** | who reran it, and how many live runs |
-| **Challenges** | how many are open and accepted, with a link to the log |
+| **Reproduced by** | everyone who has rerun it, newest last: us, the toolmaker, others |
+| **Log** | how many challenges are open and accepted, with links to the log and to a search for the ID |
 
 ## States
 
@@ -100,7 +100,7 @@ Further down, every assay page also shows **where the control ends**: the limits
 1. A tagged release, under a license that allows publishing what we find.
 2. The claim in your own published words at that tag, with its limits.
 3. A test that reruns, ideally your own, which we then extend with our red cases.
-4. Agreement that what we find is published whether or not the claim holds, with your response on the page.
+4. Nothing else is required. You're welcome to respond, rerun, or challenge at any time, and it goes in the log.
 5. The exact setup: integration, mode, policy file, and anything else the claim depends on.
 
 ## Showing your badge
@@ -113,10 +113,11 @@ The badge is short, so where it sits tells readers what it covers.
 - **Keep it away from parts we didn't test,** such as a feature list where it would read as a seal on everything.
 - **When it turns yellow ("out of date"),** leave it in place. It turns green again when the new release is assayed.
 
-## Before anything is published
+## Publishing
 
-- **You hear first.** Everything we find, favorable or not, goes to the toolmaker privately before it's published, with a reply window we agree on. Fix within the window and we retest.
-- **Security issues follow your disclosure policy.** A finding that depends on an undisclosed vulnerability waits until it is fixed or the disclosure window ends.
+- **We publish what held once our own checks pass:** the plan was fixed first, every test was shown it can fail, and a second run matched. The toolmaker's agreement isn't required. An assay is our independent result.
+- **We tell the toolmaker when it's published,** with the link, and invite them to respond, rerun, or challenge. Their reply goes in the log whenever it comes.
+- **Security issues go privately first.** A way around a tool's control is reported to the toolmaker under their disclosure policy, or with 14 days' notice when they have none, before it appears on any page. The assay page says when a finding is held back.
 - **Review runs both ways.** Toolmakers often find problems in our tools while we test theirs. Those findings get the same treatment: an issue, a fix, and credit.
 
 ## Challenges
@@ -129,6 +130,26 @@ Anyone can challenge an assay with evidence that reruns. Open an issue that name
 - **Not accepted.** We explain, with a run, why it doesn't break the claim, for example because it was already listed under "What it doesn't cover".
 
 During the alpha, chalkbadger makes these decisions and says so.
+
+## The log
+
+Each assay has one dated log, `history.md` next to its page. Every entry has a date, a type, who it's from, and a link to its evidence:
+
+- **Issued**, **out of date**, **narrowed**, **withdrawn**
+- **Reproduction**: someone reran it, and what they got
+- **Challenge**, and our **decision** on it
+- **Toolmaker response**
+- **Correction**: something we got wrong, and the fix
+
+The page header counts from the log, so the reproductions and challenges always match it.
+
+**What goes in.** An entry is included when it's about the claim as scoped and comes with evidence that reruns, or, for a toolmaker's response, is their own statement. We leave out:
+
+- malicious content, such as working exploits for unfixed problems or malware;
+- abuse, spam, and personal data;
+- submissions with no evidence, or not about the claim.
+
+We don't need to publish everything, but we don't hide what we leave out: the log counts it ("2 submissions not included: no evidence"). Anything posted elsewhere that names the ID can be found by searching for it; every page links that search.
 
 ## Independence and money
 
