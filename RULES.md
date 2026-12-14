@@ -5,6 +5,7 @@
 > **Assay is in alpha.** These rules will change as we learn from the first toolmakers. When they change, we note it here with the date. Assays and decisions already published stay visible.
 >
 > - **December 13, 2026:** first draft.
+> - **December 14, 2026:** testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -30,13 +31,49 @@ We use the toolmaker's own published words, as close to verbatim as we can, pinn
 
 The assay page shows the toolmaker's words and ours side by side, with the reason for any change.
 
-## How a claim is tested
+## Why you can trust an assay
 
-1. **Start from the user's question** where there is one, for example "keep issue search, block edits".
-2. **Write the scenarios before running them.** Green scenarios show the claim holding. Red scenarios try to reach the same effect another way. Red cases include relevant incidents from the [stay-safe incident list](https://github.com/chalkbadger/stay-safe/blob/main/incidents.md).
-3. **Check the effect, not the log.** We read what the agent would actually see and do (for a hook, its exit code and decision, as the agent reads them), not only what the tool reports.
-4. **Run it in a disposable sandbox**, with no network and no real credentials, and record the exact input for every scenario.
-5. **Make it rerunnable.** We publish the harness and steps, and someone else repeats an unfavorable finding before it is published. Toolmakers are welcome to keep the claim as a [Wirth](https://github.com/chalkbadger/wirth) contract that their own CI runs on every release.
+Three rules, each answering a question a badge reader would ask. Every assay page shows, at the top, how it met them.
+
+### 1. Fixed before the test
+
+*Did they move the goalposts?*
+
+Before running anything, we commit a dated plan: the claim's wording, the setup, the scenarios, the known limits, and how the evidence is gathered. The result is judged only against that plan.
+
+- **Limits count only if they were known first.** A red scenario that gets through breaks the claim unless the limit was published in the toolmaker's own docs at the tested release, or lies outside the setup in the plan. A limit we discover during the run is a finding: it can narrow the claim, but only as a visible change, with the new wording on the badge and the reason on the page.
+- **Say how the evidence was gathered:** in a live agent session, by replaying the input the agent sends, or by reading code. A claim about what the model sees needs a live run.
+- **One verdict per claim.** Controls and documented limits are listed separately, never mixed into a pass count.
+- **The claim answers a user's question,** stated in the plan, for example "keep issue search, block edits". A narrowed claim that no longer answers one isn't issued, and the toolmaker confirms the wording matches what they mean.
+
+The plan is usually a [Wirth](https://github.com/chalkbadger/wirth) contract with its scenarios. Toolmakers are welcome to keep it in their own repository so their CI runs it on every release.
+
+### 2. Shown it can fail, and seen by two
+
+*Is the test real?*
+
+- **Every claim has a control:** a run where we plant the failure (for example an allow-all rule) and the test catches it. When a control doesn't catch its failure, the result is "can't tell" and no assay is issued.
+- **Someone other than the original tester reruns it** and gets the same result before anything is issued, favorable or not. Agent sessions vary, so live runs are repeated and the count is recorded.
+- **Everything reruns offline from the published steps,** in a disposable sandbox with no real credentials, with the exact input for every scenario.
+
+Red scenarios try to reach the same effect another way, and include relevant incidents from the [stay-safe incident list](https://github.com/chalkbadger/stay-safe/blob/main/incidents.md). We check the effect, as close to the user as we can (what the server received, what the model saw), not only what the tool reports.
+
+### 3. Open to challenge, including us
+
+*Who checks the checkers?*
+
+- **Each assay ID has one public log.** Challenges, toolmaker responses, and corrections to our own findings all go there and are handled the same way.
+- **When we get something wrong, we say so there first,** tell the toolmaker, and fix the assay or finding.
+- **Findings outside the claim** (a crash, a usability problem) go to the toolmaker privately as ordinary findings and never change the assay.
+- **The tester doesn't decide disputes.** Each page says who planned, ran, reproduced and decided. During the alpha chalkbadger decides challenges and says so; after it, a judge who didn't run the test does.
+
+### The header on every assay page
+
+| | |
+|---|---|
+| **Plan fixed** | the date, with a link to the committed plan |
+| **Reproduced by** | who reran it, and how many live runs |
+| **Challenges** | how many are open and accepted, with a link to the log |
 
 ## States
 
@@ -107,6 +144,6 @@ During the alpha, chalkbadger makes these decisions and says so.
 
 ## Open questions
 
-- Who decides challenges after the alpha, and how appeals work.
+- Who decides challenges after the alpha, and how appeals work. Rule 3 needs this before the alpha ends.
 - The site address (proposed: `assay.chalkbadger.com`).
 - Legal review of unfavorable findings.
