@@ -1,0 +1,9 @@
+scratch/
+scratch-pytest-home/
+guard-pytest.log
+__pycache__/
+/results.jsonl
+/results.xml
+/mine/
+/venv/
+/prismor/
