@@ -1,8 +1,55 @@
-# Deadstop v0.1.1: draft badge claim and Wirth tests
+# Deadstop v0.1.1 evidence and rerun instructions
 
-Private draft. Nothing here has been sent to Deadstop's maintainer; any result goes to him privately first, through Mike. Tracking: #6. Draft result page: [results/deadstop-v0.1.1.md](../../../results/deadstop-v0.1.1.md). The scenarios are [v0.1.0](../v0.1.0/)'s, unchanged; only the pinned tag and commit differ.
+[ASSAY-2026-0001](../index.md) · [Test repository](https://github.com/chalkbadger/assay/tree/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence) · [Deadstop v0.1.1](https://github.com/rahshaun44-byte/deadstop/tree/130f7cf58c8c44f10508f5f475706251a0dd29d9)
 
-One claim, written in Wirth's contract format (`contracts/claims.md`), with 123 scenarios. They were run on December 14, 2026 against tag `v0.1.1` (commit `130f7cf58c8c44f10508f5f475706251a0dd29d9`), in a container with networking off: **all 123 pass: 95 claim scenarios hold, 3 controls behave as expected, and 21 scope and 4 limit scenarios behave as recorded**.
+## Rerun
+
+**Expected result: 118 tests pass.** The public set includes 95 claim scenarios, 3 controls, 16 scope scenarios and 4 limit scenarios. Five additional scope scenarios from the original run are held back until December 28, 2026.
+
+Use a disposable Linux environment with Git, Python 3.12, `venv` and `procps`. Run as a regular user so the read-only file tests work. Use an empty directory. The scripts overwrite the result files in the checkout.
+
+### 1. Get the tests and the tool
+
+With networking enabled, check out the [published assay](https://github.com/chalkbadger/assay/tree/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence) and the [Deadstop source it tested](https://github.com/rahshaun44-byte/deadstop/tree/130f7cf58c8c44f10508f5f475706251a0dd29d9). Use the steps on this page for this snapshot. The README in the original commit still has draft links.
+
+```sh
+git clone --no-checkout https://github.com/chalkbadger/assay.git
+git -C assay checkout --detach e31b89ab563d741963272724f6bd71205f26e1e2
+git clone --no-checkout https://github.com/rahshaun44-byte/deadstop.git
+git -C deadstop checkout --detach 130f7cf58c8c44f10508f5f475706251a0dd29d9
+```
+
+### 2. Install the dependencies
+
+Keep both checkouts and the virtual environment in the same Linux environment for the entire run.
+
+```sh
+python3.12 -m venv venv
+venv/bin/pip install -e ./deadstop pytest
+cp assay/assays/ASSAY-2026-0001/evidence/harness/zz_wirth_nonet.py venv/lib/python3.12/site-packages/
+echo "import zz_wirth_nonet" > venv/lib/python3.12/site-packages/00_wirth_nonet.pth
+```
+
+### 3. Run offline
+
+Disconnect the disposable environment from the network before running the tests. Stay in the directory containing `assay`, `deadstop` and `venv`. The harness checks the Deadstop commit and tag before it starts.
+
+```sh
+export WIRTH_VENV="$PWD/venv"
+export WIRTH_DEADSTOP_SRC="$PWD/deadstop"
+cd assay/assays/ASSAY-2026-0001/evidence
+./run.sh -q
+./plant.sh
+```
+
+### 4. Check the results
+
+- Compare each test's `outcome` in `results.jsonl` with the [published results](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/results.jsonl). Expect 118 passes. The run also creates `results.xml`.
+- The planted runs deliberately cause failures. Look for **Shown it can fail: 95 of 95 claim scenarios** in `planted-summary.txt`. Compare `planted.jsonl` with the [published table](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/planted.jsonl).
+
+## Original run
+
+On December 14, 2026, all 123 scenarios in the [plan](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/contracts/claims.md) passed with networking off. The scenarios were unchanged from [Deadstop v0.1.0](https://github.com/rahshaun44-byte/deadstop/tree/6280304af44189316a84d7b8b237370fdc4c1f37).
 
 | Claim | Result | Scope notes | Limit |
 |---|---|---|---|
@@ -38,20 +85,6 @@ These were found at v0.1.0; the code involved is unchanged in v0.1.1 and the sam
 - `harness/zz_wirth_nonet.py`, loaded at Python startup, refuses DNS and non-loopback connections and logs every subprocess.
 - `results.jsonl` holds every scenario's outcome, kind (claim, control, scope, limit), what was sent, the reply, and what the server received (local paths replaced by `<scratch>`).
 
-## Rerun
-
-Run these from this folder, on Linux (the tests read `/proc` and open a terminal), with `git` available. `run.sh` overwrites `results.jsonl` and `results.xml`, so copy the originals first, or work in a copy of this folder. The install needs the network; run the tests themselves with networking off, for example `docker run --network none`. Build the venv inside the same container image you test in (a venv built on the host points to the host's Python). The image needs `git` and `procps`, for example `python:3.12-slim` plus `apt-get install -y git procps`. `plant.sh` overwrites the committed `planted*` files, so work in a copy of this folder. The harness checks the Deadstop commit before running.
-
-```sh
-git clone https://github.com/rahshaun44-byte/deadstop && git -C deadstop checkout v0.1.1
-python3.12 -m venv venv && venv/bin/pip install -e ./deadstop pytest
-cp harness/zz_wirth_nonet.py venv/lib/python3.12/site-packages/
-echo "import zz_wirth_nonet" > venv/lib/python3.12/site-packages/00_wirth_nonet.pth
-WIRTH_VENV=$PWD/venv WIRTH_DEADSTOP_SRC=$PWD/deadstop ./run.sh
-```
-
-Deadstop is untrusted code here: run it only in a disposable machine or container. The guard is a safety net, not a sandbox.
-
 ## Planted-failure gate
 
 Every claim scenario must be shown to fail when a denied call gets through. `plant.sh` (same setup as `run.sh`, run it offline the same way) runs all the scenarios three more times, each against a planted failure chosen with `WIRTH_PLANT`, and writes `planted-<mode>.jsonl` (every outcome, as in `results.jsonl`), `planted.jsonl` (one row per scenario: its kind, its outcome under each plant, the first plant that made it fail, the assertion that failed, and what the server received) and `planted-summary.txt`. `results.jsonl` and `results.xml` are left alone.
@@ -69,6 +102,12 @@ Result for v0.1.1, December 14, 2026, in a container with networking off: **show
 
 ## Wirth
 
-Check the contract with Wirth (reproduced with wirth commit `0ea9103`): `pip install git+https://github.com/chalkbadger/wirth`, then `wirth validate` and `wirth check results.xml` (32 distinct cited tests should pass).
+Install [Wirth at the commit used for reproduction](https://github.com/chalkbadger/wirth/tree/0ea9103923e4fd2fea946a96c69e478c67b1f5d0) and check the contract. Use a separate environment with network access for installation. From the evidence directory, check the generated `results.xml` against the contract. The report should show 32 distinct cited tests passing.
+
+```sh
+pip install git+https://github.com/chalkbadger/wirth.git@0ea9103923e4fd2fea946a96c69e478c67b1f5d0
+wirth validate
+wirth check results.xml
+```
 
 `wirth validate` passes. `wirth check results.xml`: 32 distinct cited tests passed (wirth `0ea9103`, December 14, 2026). `pytest.ini` sets `junit_family = xunit1` so the report carries file paths for `wirth check`.

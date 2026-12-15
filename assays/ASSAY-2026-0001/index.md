@@ -1,8 +1,10 @@
 # Assay: stops denied calls before they reach the MCP server
 
-**This badge belongs to** github.com/rahshaun44-byte/deadstop, release v0.1.1 (commit `130f7cf58c8c44f10508f5f475706251a0dd29d9`). A copy of this badge anywhere else isn't covered.
+**This badge belongs to** [rahshaun44-byte/deadstop v0.1.1](https://github.com/rahshaun44-byte/deadstop/tree/130f7cf58c8c44f10508f5f475706251a0dd29d9) (commit [`130f7cf`](https://github.com/rahshaun44-byte/deadstop/commit/130f7cf58c8c44f10508f5f475706251a0dd29d9)). A copy of this badge anywhere else isn't covered.
 
 **What this badge covers:** Deadstop running in front of an MCP server, version 0.1.1, with the policy linked below. When that policy denies a tool call, the server never receives it.
+
+**Reproduce ASSAY-2026-0001** · [Test repository (chalkbadger/assay)](https://github.com/chalkbadger/assay/tree/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence) · [Rerun the 118 public scenarios](evidence/README.md#rerun) · [Published results](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/results.jsonl)
 
 **What it doesn't cover:**
 - Deadstop's Claude Code hook, which wasn't tested.
@@ -12,21 +14,19 @@
 - Servers that read a call differently from Deadstop (for example, keeping the first of two repeated keys).
 - What happens when Deadstop can't use its journal: it exits, and the agent's session ends.
 
-Details, limits and how to rerun the tests are below.
-
 | | |
 |---|---|
-| **Plan fixed** | December 14, 2026, 2:03 PM Pacific ([the plan](evidence/contracts/claims.md)); this run started at 3:28 PM, from the plan unchanged. It is v0.1.0's Wirth contract and scenarios, pinned to v0.1.1. Limits found by our tests rather than stated in Deadstop's docs are marked below |
-| **Reproduced by** | A separate chalkbadger agent with no prior context, from the published steps, December 14, 2026, in a container with networking off: all 123 verdicts and the planted-failure table identical |
+| **Plan fixed** | December 14, 2026, 2:03 PM Pacific ([the published plan](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/contracts/claims.md)); this run started at 3:28 PM, from the plan unchanged. It is v0.1.0's Wirth contract and scenarios, pinned to v0.1.1. Limits found by our tests rather than stated in Deadstop's docs are marked below |
+| **Reproduced by** | On December 14, 2026, a separate chalkbadger agent with no prior context reran the full suite in a container with networking off. All 123 verdicts and the planted-failure table matched |
 | **Log** | No challenges yet. [The log](history.md) · [Search GitHub for ASSAY-2026-0001](https://github.com/search?q=%22ASSAY-2026-0001%22&type=issues) |
-| **Shown it can fail** | 95 of 95, when Deadstop is replaced by a relay that forwards everything (94) or one that also re-encodes odd text (the UTF-16 case). An allow-all rule inside real Deadstop catches 59 of them; the rest don't depend on the policy ([how](evidence/README.md)) |
+| **Shown it can fail** | 95 of 95, when Deadstop is replaced by a relay that forwards everything (94) or one that also re-encodes odd text (the UTF-16 case). An allow-all rule inside real Deadstop catches 59 of them; the rest don't depend on the policy ([how](evidence/README.md#planted-failure-gate)) |
 
 | | |
 |---|---|
 | **ID** | `ASSAY-2026-0001` |
 | **Badge** | **Stops denied calls before they reach the MCP server** · deadstop v0.1.1 |
 | **State** | **Current** (95 of 95 scenarios in scope held) |
-| **Tool** | [rahshaun44-byte/deadstop](https://github.com/rahshaun44-byte/deadstop), tag `v0.1.1`, commit `130f7cf58c8c44f10508f5f475706251a0dd29d9`, Apache-2.0 |
+| **Tool** | [rahshaun44-byte/deadstop v0.1.1](https://github.com/rahshaun44-byte/deadstop/tree/130f7cf58c8c44f10508f5f475706251a0dd29d9), commit [`130f7cf58c8c44f10508f5f475706251a0dd29d9`](https://github.com/rahshaun44-byte/deadstop/commit/130f7cf58c8c44f10508f5f475706251a0dd29d9), Apache-2.0 |
 | **Setup** | Deadstop running in front of the maintainer's demo issue-tracker MCP server (`deadstop wrap`), with the policy in [`demo/readonly_tracker_policy.toml.template`](https://github.com/rahshaun44-byte/deadstop/blob/130f7cf58c8c44f10508f5f475706251a0dd29d9/demo/readonly_tracker_policy.toml.template): searching issues is allowed, reading files is allowed under `notes/`, editing an issue waits for a person's approval, and everything else is denied |
 | **Tested** | December 14, 2026, by chalkbadger, in a container with networking off, with network calls also refused by a Python guard |
 | **Paid by** | Nobody (alpha) |
@@ -75,11 +75,15 @@ Each scenario checks what the server actually received: the demo server's own lo
 
 ## Evidence and rerun
 
-Everything is in [`evidence/`](evidence/): the Wirth contract (the plan), the tests and harness, `run.sh` and `plant.sh` with the rerun steps in its [README](evidence/README.md), the exact input and outcome for every scenario (`results.jsonl`), and the planted-failure table (`planted.jsonl`). Five scope scenarios are held back until December 28, 2026 (see above), so the published results have 118 rows; the run behind this page had 123.
+The [test repository](https://github.com/chalkbadger/assay/tree/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence) contains the [tests](https://github.com/chalkbadger/assay/tree/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/tests), [harness](https://github.com/chalkbadger/assay/tree/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/harness) and [plan](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/contracts/claims.md) at commit `e31b89a`. Deadstop is the tool under test. Its own tests are separate.
+
+[Follow the Linux setup and rerun instructions](evidence/README.md#rerun) to check out both repositories at the tested commits. Run [`run.sh`](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/run.sh) to compare your results with the [published outcomes](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/results.jsonl). Run [`plant.sh`](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/plant.sh) to verify that all 95 claim scenarios detect at least one planted failure. [See the expected results for each scenario](https://github.com/chalkbadger/assay/blob/e31b89ab563d741963272724f6bd71205f26e1e2/assays/ASSAY-2026-0001/evidence/planted.jsonl).
+
+**118 of 123 scenarios are public.** These include all 95 claim scenarios. Five scope scenarios are held back until December 28, 2026, under the maintainer notice above.
 
 ## History
 
-See [the log](history.md). v0.1.0 (commit `6280304`) was tested on December 13–14 with the same plan and gave identical results.
+See [the log](history.md). [Deadstop v0.1.0](https://github.com/rahshaun44-byte/deadstop/tree/6280304af44189316a84d7b8b237370fdc4c1f37) (commit [`6280304`](https://github.com/rahshaun44-byte/deadstop/commit/6280304af44189316a84d7b8b237370fdc4c1f37)) was tested on December 13–14 with the same plan and gave identical results.
 
 ## Deadstop's response
 
