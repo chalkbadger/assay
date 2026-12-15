@@ -1,0 +1,6 @@
+scratch/
+scratch-pytest-home/
+guard-pytest.log
+__pycache__/
+scratch-plant-*.log
+planted-*.xml
