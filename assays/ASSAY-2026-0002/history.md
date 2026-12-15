@@ -12,5 +12,6 @@
 | 2026-12-15 | Setup change | chalkbadger | After the reproduction: each machine now uses Prismor's default home, with its own HOME and observe install, as a user's machine would. Scope and scenarios unchanged; rerun offline, all 5 verdicts and the planted-failure rows identical. [Dated in the plan](evidence/contracts/plan.md#changes-after-the-plan-was-fixed) |
 | 2026-12-15 | Held back | chalkbadger | One finding related to enrollment sent privately to the maintainer under their security policy |
 | 2026-12-15 | Issued | chalkbadger | Current |
+| 2026-12-15 | Toolmaker response | Prismor (Arnav Gupta) | The README and docs/disabling-prismor.md no longer say "regardless". Since v1.91.0 they state that an observe install on an unenrolled machine blocks nothing, with a table of what blocks on which install ([PR #1268](https://github.com/PrismorSec/prismor/pull/1268), after [issue #1252](https://github.com/PrismorSec/prismor/issues/1252)). Prismor's tests now check the hook's verdict. This assay still covers v1.90.0; the badge stays as issued |
 
 Submissions not included: none.
