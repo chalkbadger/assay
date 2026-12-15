@@ -1,0 +1,16 @@
+# ASSAY-2026-0002 log
+
+[Prismor v1.90.0](https://github.com/PrismorSec/prismor/tree/1a15ec4dec43707bdfaaa38976dca888fadd47be): enforce rules block, even in observe installs, on enrolled machines, in Claude Code. [The assay](index.md).
+
+| Date | Type | From | Entry |
+|---|---|---|---|
+| 2026-12-11 | Tested | chalkbadger | [v1.89.0](https://github.com/PrismorSec/prismor/tree/v1.89.0) (commit `b9b224e`), as an early draft in an older format: 5 of 5 held. Not issued |
+| 2026-12-14 | Tested | chalkbadger | v1.90.0 (commit [`1a15ec4`](https://github.com/PrismorSec/prismor/commit/1a15ec4dec43707bdfaaa38976dca888fadd47be)) retest of the same scenarios: 5 of 5 held. Not issued |
+| 2026-12-15 | Plan fixed | chalkbadger | [Plan](evidence/contracts/plan.md) committed before any run: 2 claim scenarios, 1 control, 2 scope (machine not enrolled), the setup and the user question |
+| 2026-12-15 | Tested | chalkbadger | v1.90.0 from the plan, in a container with networking off: 2 of 2 claim scenarios held, the control and both scope scenarios as planned. Shown it can fail: 2 of 2. Run twice; all verdicts and the planted-failure table identical |
+| 2026-12-15 | Reproduction | chalkbadger (separate agent) | Rerun from the published steps, in a container with networking off: all 5 verdicts identical, planted-failure table byte-identical. It also corrected the rerun steps (compare the saved real run, `plant.sh` exits 0, plan path, scrubbed paths) and how this page describes enrollment; fixed |
+| 2026-12-15 | Setup change | chalkbadger | After the reproduction: each machine now uses Prismor's default home, with its own HOME and observe install, as a user's machine would. Scope and scenarios unchanged; rerun offline, all 5 verdicts and the planted-failure rows identical. [Dated in the plan](evidence/contracts/plan.md#changes-after-the-plan-was-fixed) |
+| 2026-12-15 | Held back | chalkbadger | One finding related to enrollment sent privately to the maintainer under their security policy |
+| 2026-12-15 | Issued | chalkbadger | Current |
+
+Submissions not included: none.
