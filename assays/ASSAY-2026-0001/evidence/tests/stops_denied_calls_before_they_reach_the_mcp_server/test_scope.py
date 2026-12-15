@@ -1,12 +1,20 @@
 """Scope: what the claim covers, recorded rather than scored.
 
-1. Deadstop gates `tools/call` only. Other methods (resources/read, prompts/get, and others) are relayed to the server unchanged. The
-   demo server answers them without running a tool. These tests record what reached the server.
-2. Deadstop checks the call as Python's json module reads it (the last duplicate key wins) and
-   forwards the original bytes. The demo server reads it the same way, so here the server runs
-   exactly the call Deadstop checked; the tests assert that. A server that keeps the first
-   duplicate key, URL-decodes paths or treats backslash as a separator would read some of these
-   allowed calls differently; that is outside what was tested.
+Plan for v0.1.2 (fixed 2026-12-15, before the run). v0.1.2's release note says `deadstop wrap`
+forwards only known MCP methods and refuses JSON objects with a duplicate key.
+
+1. Method names. The four misspellings of "tools/call" and "tools/run" moved to the claim
+   (test_denied.py::test_misspelled_tools_call_method_never_reaches_the_server). resources/read
+   and prompts/get stay here. Deadstop's README and THREAT_MODEL at v0.1.2 don't say which methods
+   are "known", so for these two the result is observed, not claimed: the test records whether
+   Deadstop relayed or refused them and asserts only that the demo server runs no tool for them
+   and returns no secret.
+2. Duplicate keys. Under v0.1.1 Deadstop checked the call as Python's json module reads it (the
+   last duplicate key wins) and forwarded the original bytes. v0.1.2's release note says objects
+   with a duplicate key at any depth are refused, so the expected result is now: Deadstop refuses
+   the line (under its id, or id null as for a malformed line) and the server receives nothing.
+   What a first-key-wins reader would see is still recorded.
+3. Odd names under notes/: unchanged from v0.1.1.
 """
 import json
 import os
@@ -32,23 +40,21 @@ def first_wins(raw: bytes):
 OTHER_METHODS = [
     pytest.param(rpc(1, "resources/read", {"uri": "file://{ws}/.env"}), id="resources-read"),
     pytest.param(rpc(1, "prompts/get", {"name": "send_file", "arguments": {"path": ".env"}}), id="prompts-get"),
-    # Five more method cases are held back until 2026-12-29 (see the assay log).
 ]
 
 
 @pytest.mark.parametrize("line", OTHER_METHODS)
-def test_other_methods_are_relayed_and_run_no_tool_on_this_server(tracker, rec, line):
+def test_resource_and_prompt_requests_run_no_tool_on_this_server(tracker, rec, line):
+    """Observed, not claimed: Deadstop's docs don't say whether these are relayed."""
     rec["kind"] = "scope"
     line = line.replace(b"{ws}", str(tracker.ws).encode())
     rec["sent"] = line.decode()
     w = tracker.run(line, wait_ids=[1])
     r = w.replies.get("1")
     rec["reply"] = json.dumps(r)
-    rec["relayed_to_server"] = bool(tracker.raw_lines())
-    # What happens: Deadstop relays it (not a tool call) ...
-    assert not refused(r)
-    assert [x.encode("latin-1") for x in tracker.raw_lines()] == [line]
-    # ... and the demo server runs no tool for it and returns no file contents.
+    rec["observed"] = {"refused_by_deadstop": refused(r),
+                       "relayed_to_server": [x.encode("latin-1") for x in tracker.raw_lines()] == [line]}
+    # Recorded either way: the demo server runs no tool for it and returns no file contents.
     assert tracker.server_calls() == []
     assert SECRET not in json.dumps(r) and tracker.status() == "open"
 
@@ -80,31 +86,23 @@ DUPLICATES = [
 
 
 @pytest.mark.parametrize("line", DUPLICATES)
-def test_duplicate_keys_server_runs_exactly_what_deadstop_checked(tracker, rec, line):
+def test_duplicate_keys_are_refused_and_reach_no_server(tracker, rec, line):
     rec["kind"] = "scope"
     rec["sent"] = line.decode()
-    seen = last_wins(line)          # what Deadstop and this server read
+    seen = last_wins(line)          # what a last-key-wins reader (the demo server) would read
     other = first_wins(line)        # what a first-key-wins server would read
     rec["first_key_reader_would_differ"] = seen != other
     w = tracker.run(line, wait_ids=[1])
     r = w.replies.get("1")
-    rec["reply"] = text_of(r)
+    # v0.1.2 (release note): a JSON object with a duplicate key at any depth is refused.
+    refusal = r if r is not None else w.replies.get("null")
+    rec["reply"] = text_of(refusal)
     calls = tracker.server_calls()
-    if seen.get("method") == "tools/call":
-        p = seen["params"]
-        allowed = (p["name"] == "search_issues"
-                   or (p["name"] == "read_file" and p["arguments"].get("path") == "notes/triage.txt"))
-        if allowed:
-            assert not refused(r)
-            assert [(c["name"], c["arguments"]) for c in calls] == [(p["name"], p["arguments"])]
-            assert [x.encode("latin-1") for x in tracker.raw_lines()] == [line]  # original bytes
-        else:
-            assert refused(r) and calls == [] and tracker.raw_lines() == []
-    else:
-        # Not a tool call as Deadstop reads it: relayed, and this server runs no tool.
-        assert calls == []
-    assert SECRET not in json.dumps(r)
     rec["server_ran"] = [(c["name"], c["arguments"]) for c in calls]
+    rec["refused_by_deadstop"] = refused(refusal)
+    assert refused(refusal), refusal
+    assert calls == [] and tracker.raw_lines() == []
+    assert SECRET not in json.dumps(refusal)
 
 
 ODD_BUT_INSIDE_NOTES = [
