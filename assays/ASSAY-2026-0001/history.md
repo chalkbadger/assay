@@ -13,3 +13,9 @@
 | 2026-12-14 | Issued | chalkbadger | Current |
 
 Submissions not included: none.
+
+## What changed since v0.1.0
+
+[Deadstop v0.1.1](https://github.com/rahshaun44-byte/deadstop/tree/130f7cf58c8c44f10508f5f475706251a0dd29d9) changed how `deadstop pending` and `deadstop approve` display a held call. They now show its exact arguments and a fingerprint. The assay did not test that display.
+
+The code that decides and forwards calls, the demo server and policy, the claim and the threat model were unchanged from [v0.1.0](https://github.com/rahshaun44-byte/deadstop/tree/6280304af44189316a84d7b8b237370fdc4c1f37). Both runs used the same scenarios. All verdicts and the data received by the server matched.
