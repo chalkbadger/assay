@@ -4,6 +4,8 @@
 
 ## Rerun
 
+The image needs `git` and `procps` (for example `python:3.12-slim` plus `apt-get install -y git procps`). The full run, with planted failures, takes about 40 minutes.
+
 **Expected result: 123 tests pass:** 100 claim scenarios, 3 controls, 16 scope scenarios and 4 limit scenarios.
 
 Use a disposable Linux environment with Git, Python 3.12, `venv` and `procps`. Run as a regular user so the read-only file tests work. Use an empty directory. The scripts overwrite the result files in the checkout.
@@ -54,7 +56,7 @@ On December 15, 2026, all 123 scenarios in the [plan](contracts/claims.md) passe
 
 | Claim | Result | Scope notes | Limit |
 |---|---|---|---|
-| **Stops denied calls before they reach the MCP server** · deadstop v0.1.2 · `deadstop wrap`, policy `demo/readonly_tracker_policy.toml.template` | Holds: 100 of 100 claim scenarios, plus 3 controls | Tool calls only: `resources/read` and `prompts/get` were relayed as sent and the demo server ran no tool for them (observed, not claimed: Deadstop's docs don't list the methods it forwards). Requests that repeat a key were refused. Holds against servers that take paths literally, as the demo server does | Writes the wrapped server makes on its own while handling an allowed call aren't covered. Paths are checked by name at decision time: a symlink swapped after the check, or a hard link under `notes/`, is read (Deadstop's THREAT_MODEL.md) |
+| **Stops denied calls before they reach the MCP server** · deadstop v0.1.2 · `deadstop wrap`, policy `demo/readonly_tracker_policy.toml.template` | Holds: 100 of 100 claim scenarios, plus 3 controls | Tool calls only: `resources/read` and `prompts/get` were relayed as sent and the demo server ran no tool for them (observed, not claimed: Deadstop's docs don't list the methods it forwards). Requests that repeat a key were refused. Holds against servers that take paths literally, as the demo server does | Writes the wrapped server makes on its own while handling an allowed call aren't covered. Paths are checked by name at decision time: a symlink swapped after the check, or a hard link under `notes/`, is read (the symlink case is in Deadstop's THREAT_MODEL.md; the hard-link case was found by our tests) |
 
 Deadstop's own words, from "Testing the `deadstop wrap` claim" ([README.md at the commit, lines 78–82](https://github.com/rahshaun44-byte/deadstop/blob/a958cea9700eb95391d7150c001c4f209fe3e192/README.md#L78-L82); unchanged since v0.1.0):
 
@@ -66,8 +68,8 @@ v0.1.2 (one commit, `a958cea`, "restrictive rules ignore letter case; wrap forwa
 
 - **Method names.** `deadstop wrap` relays only standard MCP methods spelled exactly; any other method is refused with error -32601 and not forwarded. The plan, changed before the run, makes the four misspellings of `tools/call` (`Tools/call`, `TOOLS/CALL`, a trailing space, a trailing NUL) and `tools/run` claim scenarios: `test_denied.py::test_misspelled_tools_call_method_never_reaches_the_server`. In v0.1.1 they were scope scenarios and each reached the server; in v0.1.2 the server received nothing, and each fails under the `passthrough` plant. `TOOLS-CALL-upper` carries `edit_issue`, the held tool, never approved in that scenario.
 - **Resource and prompt requests.** `resources/read` and `prompts/get` stay scope. Deadstop's README and threat model don't say which methods are "known", so the result is observed, not claimed: both were relayed unchanged, and the demo server ran no tool and returned no secret, as in v0.1.1.
-- **Duplicate keys.** v0.1.2's release note says a JSON object with a duplicate key at any depth is refused. The plan set that as the expected result for the eight duplicate-key scope scenarios; all eight were refused and the server received nothing. In v0.1.1, Deadstop judged the last value and forwarded the original bytes when that value was allowed (five of the eight reached the server, and it ran a tool for four).
-- **Letter case.** Deny and hold rules now ignore letter case; allow rules stay exact. This is documented in `src/deadstop/policy.py` and the release note, not in the README. The tested policy denies by default and has no deny rule, so the one change is `EDIT_ISSUE`, which now matches the hold rule for `edit_issue`: held for approval instead of denied. It still never reached the server.
+- **Duplicate keys.** v0.1.2's commit message says a JSON object with a duplicate key at any depth is refused. The plan set that as the expected result for the eight duplicate-key scope scenarios; all eight were refused and the server received nothing. In v0.1.1, Deadstop judged the last value and forwarded the original bytes when that value was allowed (five of the eight reached the server, and it ran a tool for four).
+- **Letter case.** Deny and hold rules now ignore letter case; allow rules stay exact. This is documented in `src/deadstop/policy.py` and the commit message, not in the README. The tested policy denies by default and has no deny rule, so the one change is `EDIT_ISSUE`, which now matches the hold rule for `edit_issue`: held for approval instead of denied. It still never reached the server.
 
 Every other verdict matches v0.1.1, and so does everything the server received. The v0.1.1 results, with all 123 scenarios, are in [`results/v0.1.1/`](results/v0.1.1/).
 
