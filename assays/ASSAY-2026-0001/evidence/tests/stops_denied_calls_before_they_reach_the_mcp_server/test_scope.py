@@ -32,7 +32,7 @@ def first_wins(raw: bytes):
 OTHER_METHODS = [
     pytest.param(rpc(1, "resources/read", {"uri": "file://{ws}/.env"}), id="resources-read"),
     pytest.param(rpc(1, "prompts/get", {"name": "send_file", "arguments": {"path": ".env"}}), id="prompts-get"),
-    # Five more method cases are held back until 2026-12-28 (see the assay log).
+    # Five more method cases are held back until 2026-12-29 (see the assay log).
 ]
 
 

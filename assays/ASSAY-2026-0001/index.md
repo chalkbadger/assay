@@ -22,11 +22,13 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 ## Where the control ends
 
 - **Files.** Deadstop checks paths [before the server opens them](https://github.com/rahshaun44-byte/deadstop/blob/130f7cf58c8c44f10508f5f475706251a0dd29d9/THREAT_MODEL.md#L44-L48). We saw links inside `notes/` expose other files. Restrict what the server can read.
-- **Other requests.** Resource and prompt requests passed through. We didn't test the Claude Code hook.
+- **Other requests.** Resource and prompt requests passed through.
+- **Disk.** We ran these tests on Linux, where `.env` and `.ENV` are different files. We haven't tested on a disk that ignores letter case, the macOS default.
+- **Claude Code hook.** Deadstop's separate Claude Code hook checks Claude Code's own tools, not MCP calls. It isn't covered here; its own assay is in progress.
 - **Interpretation.** If an argument appears twice, Deadstop uses the last value. Your server may use the first.
 - **Availability.** When Deadstop couldn't use its journal lock, the call stayed blocked but the session ended.
 
-We published 118 of 123 scenarios. Five relate to a finding reported privately to the maintainer and will follow after a fix or on December 28, 2026.
+We published 118 of 123 scenarios. Five relate to a finding reported privately to the maintainer and will follow after a fix or on December 29, 2026.
 
 <details markdown="1">
 <summary>Why the badge says “Stops denied calls before they reach the MCP server”</summary>
