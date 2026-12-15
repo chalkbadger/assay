@@ -4,5 +4,5 @@
 : "${WIRTH_PRISMOR_SRC:?set WIRTH_PRISMOR_SRC to a checkout of PrismorSec/prismor at v1.91.0}"
 cd "$(dirname "$0")" && exec env -i PATH="$WIRTH_VENV/bin:/usr/bin:/bin" \
   WIRTH_VENV="$WIRTH_VENV" WIRTH_PRISMOR_SRC="$WIRTH_PRISMOR_SRC" \
-  WIRTH_EXPECT_VERSION="${WIRTH_EXPECT_VERSION:-1.90.0}" WIRTH_PLANT="${WIRTH_PLANT:-}" HOME="$PWD/scratch-pytest-home" WIRTH_GUARD=1 WIRTH_GUARD_LOG="$PWD/guard-pytest.log" \
+  WIRTH_EXPECT_VERSION="${WIRTH_EXPECT_VERSION:-1.91.0}" WIRTH_PLANT="${WIRTH_PLANT:-}" HOME="$PWD/scratch-pytest-home" WIRTH_GUARD=1 WIRTH_GUARD_LOG="$PWD/guard-pytest.log" \
   "$WIRTH_VENV/bin/python" -m pytest --junitxml=results.xml "$@"
