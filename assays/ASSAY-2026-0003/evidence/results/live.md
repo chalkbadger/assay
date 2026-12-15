@@ -20,4 +20,4 @@ What the model received: Bash results from the stream (`stream.jsonl`); Monitor 
 
 Planted failure (allow-stub: every hook Prismor wrote replaced by one that always allows): the raw value reached the model in both the Monitor and the Bash run, so the live check can fail. **Shown it can fail: 2 of 2** live checks.
 
-In two of our three real Monitor sessions, the model also tried a Bash command while waiting (runs 1 and 3; run 2 did not). Bash wasn't allowed in those runs, and Claude Code refused it with "Contains backslash-escaped whitespace" (the cloaking hook had rewritten the command). This doesn't affect the result.
+In two of our three real Monitor sessions (and all three of the reproduction's), the model also tried a Bash command while waiting. Bash wasn't allowed in those runs, and Claude Code refused it with "Contains backslash-escaped whitespace" (the cloaking hook had rewritten the command). This doesn't affect the result.
