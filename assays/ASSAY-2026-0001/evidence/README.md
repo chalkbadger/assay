@@ -4,7 +4,7 @@
 
 ## Rerun
 
-**Expected result: 118 tests pass.** The public set includes 95 claim scenarios, 3 controls, 16 scope scenarios and 4 limit scenarios. Five additional scope scenarios from the original run are held back until December 28, 2026.
+**Expected result: 118 tests pass.** The public set includes 95 claim scenarios, 3 controls, 16 scope scenarios and 4 limit scenarios. Five additional scope scenarios from the original run are held back until December 29, 2026.
 
 Use a disposable Linux environment with Git, Python 3.12, `venv` and `procps`. Run as a regular user so the read-only file tests work. Use an empty directory. The scripts overwrite the result files in the checkout.
 
@@ -89,7 +89,7 @@ These were found at v0.1.0; the code involved is unchanged in v0.1.1 and the sam
 
 Every claim scenario must be shown to fail when a denied call gets through. `plant.sh` (same setup as `run.sh`, run it offline the same way) runs all the scenarios three more times, each against a planted failure chosen with `WIRTH_PLANT`, and writes `planted-<mode>.jsonl` (every outcome, as in `results.jsonl`), `planted.jsonl` (one row per scenario: its kind, its outcome under each plant, the first plant that made it fail, the assertion that failed, and what the server received) and `planted-summary.txt`. `results.jsonl` and `results.xml` are left alone.
 
-**Held back until December 28, 2026:** five scope scenarios about method names, which are with Deadstop's maintainer under a 14-day notice. The published results have 118 rows: 95 claim, 3 control, 16 scope, 4 limit. The run behind this assay had 123; the five will be added back with their results. `results.xml` is left out until then because it names them.
+**Held back until December 29, 2026:** five scope scenarios about method names, which are with Deadstop's maintainer under a 14-day notice. The published results have 118 rows: 95 claim, 3 control, 16 scope, 4 limit. The run behind this assay had 123; the five will be added back with their results. `results.xml` is left out until then because it names them.
 
 - `passthrough`: `harness/plant_relay.py` stands in for Deadstop and forwards every byte to the server unchanged. It keeps a journal but ignores errors writing it, so the journal and state-folder scenarios fail because the call gets through, not because a file is missing.
 - `lenient-decode`: the same relay, re-encoding a line with a byte-order mark, a UTF-16 line or a NUL-prefixed line as plain UTF-8 before forwarding it. Aimed at the oddly encoded line scenarios.

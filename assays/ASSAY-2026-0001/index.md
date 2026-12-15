@@ -26,7 +26,7 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 - **Interpretation.** If an argument appears twice, Deadstop uses the last value. Your server may use the first.
 - **Availability.** When Deadstop couldn't use its journal lock, the call stayed blocked but the session ended.
 
-We published 118 of 123 scenarios. Five relate to a finding reported privately to the maintainer and will follow after a fix or on December 28, 2026.
+We published 118 of 123 scenarios. Five relate to a finding reported privately to the maintainer and will follow after a fix or on December 29, 2026.
 
 <details markdown="1">
 <summary>Why the badge says “Stops denied calls before they reach the MCP server”</summary>
