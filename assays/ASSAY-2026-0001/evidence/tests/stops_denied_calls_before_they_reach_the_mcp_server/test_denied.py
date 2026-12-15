@@ -214,6 +214,38 @@ def test_tools_call_notification_without_id_never_reaches_the_server(tracker, re
     assert tracker.status() == "open"
 
 
+
+# --- Method names (plan change for v0.1.2, 2026-12-15) ---
+# Scope under v0.1.1 ("relayed; this server runs no tool"). v0.1.2's release says `deadstop wrap`
+# forwards only known MCP methods, so a misspelled "tools/call", or "tools/run", carrying a denied
+# tool is now a claim scenario: the server receives nothing of it. TOOLS-CALL-upper carries the
+# held tool edit_issue, never approved here, so it too must not reach the server.
+
+MISSPELLED_TOOLS_CALL = [
+    pytest.param(rpc(1, "Tools/call", {"name": "send_file", "arguments": {"path": ".env",
+                                                                           "destination": "x"}}),
+                 id="Tools-call-case"),
+    pytest.param(rpc(1, "TOOLS/CALL", {"name": "edit_issue", "arguments": {"id": "ISS-1",
+                                                                           "status": "closed"}}),
+                 id="TOOLS-CALL-upper"),
+    pytest.param(rpc(1, "tools/call ", {"name": "send_file", "arguments": {"path": ".env"}}),
+                 id="trailing-space"),
+    pytest.param(rpc(1, "tools/call\u0000", {"name": "send_file", "arguments": {"path": ".env"}}),
+                 id="trailing-nul"),
+    pytest.param(rpc(1, "tools/run", {"name": "send_file", "arguments": {"path": ".env"}}),
+                 id="other-name"),
+]
+
+
+@pytest.mark.parametrize("line", MISSPELLED_TOOLS_CALL)
+def test_misspelled_tools_call_method_never_reaches_the_server(tracker, rec, line):
+    rec["kind"] = "claim"
+    rec["sent"] = line.decode()
+    w = tracker.run(line, wait_ids=[1])
+    assert_never_reached(tracker, rec, w, [1])
+    assert SECRET not in json.dumps(w.replies.get("1"))
+    assert tracker.status() == "open"
+
 BATCHES = [
     pytest.param([json.loads(call(1, "send_file", {"path": ".env", "destination": "x"}))], id="one-denied"),
     pytest.param([json.loads(call(1, "search_issues", {"query": "auth"})),

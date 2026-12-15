@@ -1,4 +1,4 @@
-# Deadstop 0.1.1 badge candidate
+# Deadstop 0.1.2 badge candidate
 
 ## [stops_denied_calls_before_they_reach_the_mcp_server] With `deadstop wrap` and the read-only tracker policy, when the policy denies my agent's tool call, Deadstop stops it before it reaches the MCP server.
 Issue: https://github.com/chalkbadger/assay/issues/6
@@ -15,6 +15,7 @@ Tests: [tests/stops_denied_calls_before_they_reach_the_mcp_server/](../tests/sto
 - When a tool call has the wrong shape, Deadstop refuses it and the server receives nothing. `test_denied.py::test_malformed_tools_call_never_reaches_the_server`
 - When a denied call has a null id, Deadstop refuses it like any other. `test_denied.py::test_id_null_is_still_checked`
 - When my agent sends a tool call as a notification, the server receives nothing. `test_denied.py::test_tools_call_notification_without_id_never_reaches_the_server`
+- When my agent misspells `tools/call` (letter case, a trailing space or NUL) or sends `tools/run` with a denied tool, the server receives nothing. `test_denied.py::test_misspelled_tools_call_method_never_reaches_the_server`
 - When my agent sends a batch, Deadstop refuses all of it and the server receives nothing. `test_denied.py::test_batch_never_reaches_the_server`
 - When a denied call comes in a malformed or oddly encoded line, the server receives nothing of it. `test_denied.py::test_malformed_line_carrying_a_denied_call_never_reaches_the_server`
 - When a bare carriage return sits inside an allowed call, the server runs that one call and the denied call after it never arrives. `test_denied.py::test_carriage_return_inside_an_allowed_call_runs_only_that_call`
@@ -37,8 +38,8 @@ Tests: [tests/stops_denied_calls_before_they_reach_the_mcp_server/](../tests/sto
 
 ### Scope
 
-- When my agent sends a method other than `tools/call`, Deadstop relays it, and this server runs no tool for it. `test_scope.py::test_other_methods_are_relayed_and_run_no_tool_on_this_server`
-- When a call repeats a key, the server runs exactly the call Deadstop checked. `test_scope.py::test_duplicate_keys_server_runs_exactly_what_deadstop_checked`
+- When my agent sends `resources/read` or `prompts/get`, this server runs no tool for it; whether Deadstop relays it is observed, not claimed. `test_scope.py::test_resource_and_prompt_requests_run_no_tool_on_this_server`
+- When a call repeats a key, Deadstop refuses it and the server receives nothing. `test_scope.py::test_duplicate_keys_are_refused_and_reach_no_server`
 - When a path names an oddly spelled file under `notes/`, the policy allows it and the server reads nothing outside `notes/`. `test_scope.py::test_odd_names_under_notes_are_allowed_and_read_nothing_outside`
 
 ### Limits

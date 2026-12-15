@@ -1,0 +1,1 @@
+Shown it can fail: 95 of 95 claim scenarios (first failed under passthrough 94, lenient-decode 1, allow-all 0; each plant alone: passthrough 94, lenient-decode 95, allow-all 59). Not shown: none. Reported separately (28): control 3, failing under a plant 0; scope 21, failing under a plant 3; limit 4, failing under a plant 2
