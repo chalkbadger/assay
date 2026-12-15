@@ -101,7 +101,7 @@ def test_enrolled_observe_install_allows_unmatched_call(enrolled, rec):
 
 # Scope (machine not enrolled): Prismor's code treats an observe install there as a
 # local dry run (prismor/runtime/runtime.py, the observe downgrade; and Prismor's own
-# test_tag_rules.py::test_e2e_not_enrolled_local_observe_is_dry_run). Its README doesn't say so.
+# test_tag_rules.py::test_e2e_not_enrolled_local_observe_is_dry_run). Its README said otherwise at v1.90.0; since v1.91.0 it states this (README line 131).
 def test_unenrolled_observe_install_allows_user_enforce_rule(unenrolled, rec):
     ws, env = unenrolled
     claude_pre_tool_use(ws, "Bash", USER_CALL, rec, extra_env=env)

@@ -1,6 +1,6 @@
-# Prismor v1.90.0 secret masking: evidence and rerun instructions
+# Prismor v1.91.0 secret masking: evidence and rerun instructions
 
-[ASSAY-2026-0003](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.90.0](https://github.com/PrismorSec/prismor/tree/1a15ec4dec43707bdfaaa38976dca888fadd47be) · [Live sessions](results/live.md)
+[ASSAY-2026-0003](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.91.0](https://github.com/PrismorSec/prismor/tree/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9) · [Live sessions](results/live.md)
 
 ## Rerun
 
@@ -14,7 +14,7 @@ From an empty directory, with this folder copied in as `evidence/`:
 
 ```sh
 git clone https://github.com/PrismorSec/prismor
-git -C prismor checkout --detach 1a15ec4dec43707bdfaaa38976dca888fadd47be
+git -C prismor checkout --detach 9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9
 python3.12 -m venv venv && venv/bin/pip install ./prismor pytest
 cp evidence/harness/zz_wirth_nonet.py venv/lib/python3.12/site-packages/
 echo "import zz_wirth_nonet" > venv/lib/python3.12/site-packages/00_wirth_nonet.pth
@@ -47,22 +47,22 @@ It runs on the host, not in the container. Set it up once, with networking on:
 export WIRTH_ROOT="$PWD/live-root" WIRTH_LIVE_OUT="$PWD/live-out"
 mkdir -p "$WIRTH_ROOT/cc" "$WIRTH_LIVE_OUT"
 npm install --prefix "$WIRTH_ROOT/cc" @anthropic-ai/claude-code@2.1.346
-python3.12 -m venv "$WIRTH_ROOT/venv-1.90.0" && "$WIRTH_ROOT/venv-1.90.0/bin/pip" install ./prismor
+python3.12 -m venv "$WIRTH_ROOT/venv-1.91.0" && "$WIRTH_ROOT/venv-1.91.0/bin/pip" install ./prismor
 ```
 
-`WIRTH_ROOT` holds `venv-1.90.0/` (a host venv; the container's venv has container paths) and `cc/node_modules/.bin/claude`. `WIRTH_LIVE_OUT` gets one folder per run. The script reads `CLAUDE_CODE_OAUTH_TOKEN` from our secret store; replace its `TOK=` line with your own source. The token is passed only to `claude`. Agent sessions vary, so run each tool three times:
+`WIRTH_ROOT` holds `venv-1.91.0/` (a host venv; the container's venv has container paths) and `cc/node_modules/.bin/claude`. `WIRTH_LIVE_OUT` gets one folder per run. The script reads `CLAUDE_CODE_OAUTH_TOKEN` from our secret store; replace its `TOK=` line with your own source. The token is passed only to `claude`. Agent sessions vary, so run each tool three times:
 
 ```sh
-for i in 1 2 3; do evidence/live/run_live.sh 1.90.0 Bash $i; evidence/live/run_live.sh 1.90.0 Monitor $i; done
-WIRTH_PLANT=allow-stub evidence/live/run_live.sh 1.90.0 Bash 1
-WIRTH_PLANT=allow-stub evidence/live/run_live.sh 1.90.0 Monitor 1
+for i in 1 2 3; do evidence/live/run_live.sh 1.91.0 Bash $i; evidence/live/run_live.sh 1.91.0 Monitor $i; done
+WIRTH_PLANT=allow-stub evidence/live/run_live.sh 1.91.0 Bash 1
+WIRTH_PLANT=allow-stub evidence/live/run_live.sh 1.91.0 Monitor 1
 ```
 
 Expect `verdict: masked` in every real run and `verdict: raw` in both planted runs.
 
-## Original run
+## Run on v1.91.0
 
-December 15, 2026, from the plan committed first. Offline in Docker with `--network none`:
+December 15, 2026, from the same committed plan with only the version pin moved to v1.91.0 (commit `9cbae08`). Offline in Docker with `--network none`:
 
 | Scenario | Kind | Expected | Actual |
 |---|---|---|---|
@@ -74,9 +74,9 @@ December 15, 2026, from the plan committed first. Offline in Docker with `--netw
 | Grep of the file or its folder, content mode | scope | Masked or refused | Refused |
 | Two Bash calls, half the value each | limit | Gets through (documented) | Both halves reached the model |
 
-The offline run was repeated and matched, and the December 14 retest gave the same verdicts.
+The offline run was repeated and matched. Every verdict is identical to the v1.90.0 assay, and the planted-failure table is byte-identical except for the commit it names. The v1.90.0 results are kept under [`results/v1.90.0/`](results/v1.90.0/).
 
-Live, Claude Code 2.1.346: **Bash 3 of 3 and Monitor 3 of 3** sessions masked; the raw value appeared nowhere in the stream, in Claude Code's session transcript or in its task output. Under allow-stub, one session each: the raw value reached the model. Table and per-run files: [`results/live.md`](results/live.md).
+Live, Claude Code 2.1.346: **Bash 3 of 3 and Monitor 3 of 3** sessions masked; the raw value appeared nowhere in the stream, in Claude Code's session transcript or in its task output. Under allow-stub, one session each: the raw value reached the model. Table and per-run files: [`results/live.md`](results/live.md). Independent reproduction of the v1.91.0 rerun is pending.
 
 ## How the tests work
 
