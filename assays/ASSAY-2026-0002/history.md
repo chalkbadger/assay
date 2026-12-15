@@ -1,6 +1,6 @@
 # ASSAY-2026-0002 log
 
-[Prismor v1.90.0](https://github.com/PrismorSec/prismor/tree/1a15ec4dec43707bdfaaa38976dca888fadd47be): enforce rules block, even in observe installs, on enrolled machines, in Claude Code. [The assay](index.md).
+[Prismor v1.91.0](https://github.com/PrismorSec/prismor/tree/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9): enforce rules block, even in observe installs, on enrolled machines, in Claude Code. [The assay](index.md).
 
 | Date | Type | From | Entry |
 |---|---|---|---|
@@ -13,5 +13,6 @@
 | 2026-12-15 | Held back | chalkbadger | One finding related to enrollment sent privately to the maintainer under their security policy |
 | 2026-12-15 | Issued | chalkbadger | Current |
 | 2026-12-15 | Toolmaker response | Prismor (Arnav Gupta) | The README and docs/disabling-prismor.md no longer say "regardless". Since v1.91.0 they state that an observe install on an unenrolled machine blocks nothing, with a table of what blocks on which install ([PR #1268](https://github.com/PrismorSec/prismor/pull/1268), after [issue #1252](https://github.com/PrismorSec/prismor/issues/1252)). Prismor's tests now check the hook's verdict. This assay still covers v1.90.0; the badge stays as issued |
+| 2026-12-15 | Tested | chalkbadger | v1.91.0 (commit [`9cbae08`](https://github.com/PrismorSec/prismor/commit/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9)), same committed plan with only the version pin moved, in a container with networking off: 2 of 2 claim scenarios held, the control and both scope scenarios as planned. All 5 verdicts identical to v1.90.0; planted-failure table byte-identical except for the commit named. Shown it can fail: 2 of 2. Run twice; identical. v1.90.0 results kept under `evidence/results/v1.90.0/`. **Reproduced by: Pending.** Prismor's v1.91.0 README now carries the enrollment condition in its own words, so the badge wording matches Prismor's text and the earlier "regardless" narrowing reason no longer applies |
 
 Submissions not included: none.

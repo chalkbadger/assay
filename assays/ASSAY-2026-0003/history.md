@@ -1,6 +1,6 @@
 # ASSAY-2026-0003 log
 
-[Prismor v1.90.0](https://github.com/PrismorSec/prismor/tree/1a15ec4dec43707bdfaaa38976dca888fadd47be): masks registered secrets in Bash and Monitor output, with cloaking installed, in Claude Code. [The assay](index.md).
+[Prismor v1.91.0](https://github.com/PrismorSec/prismor/tree/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9): masks registered secrets in Bash and Monitor output, with cloaking installed, in Claude Code. [The assay](index.md).
 
 | Date | Type | From | Entry |
 |---|---|---|---|
@@ -12,5 +12,6 @@
 | 2026-12-15 | Tested | chalkbadger | Live, Claude Code 2.1.346: Bash 3 of 3 and Monitor 3 of 3 sessions masked, all agree; with Prismor's hooks replaced by one that always allows, the raw value reached the model in both. Our live check was fixed to read Monitor events from Claude Code's session transcript, which its stream output doesn't carry; the same sessions were rechecked. Recorded in the plan |
 | 2026-12-15 | Reproduction | chalkbadger (separate agent, no prior context) | Rerun from the published steps: offline in a container with networking off, every verdict identical and the planted-failure table byte-identical; live, Bash 3 of 3 and Monitor 3 of 3 masked with Claude Code 2.1.346. It saw the model try a Bash `sleep` in one Monitor session of three, not every one as our live table said, and corrected the rerun steps, the limit citations and the plan path; fixed |
 | 2026-12-15 | Issued | chalkbadger | Current |
+| 2026-12-15 | Tested | chalkbadger | v1.91.0 (commit [`9cbae08`](https://github.com/PrismorSec/prismor/commit/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9)), same committed plan with only the version pin moved, in a container with networking off: 6 of 6 claim scenarios held; Read and Grep refused; the split across two commands got through, as Prismor's docs state. Live, Claude Code 2.1.346: Bash 3 of 3 and Monitor 3 of 3 masked, all agree; the live planted failure leaked the raw value in both. All offline verdicts identical to v1.90.0; planted-failure table byte-identical except for the commit named. Shown it can fail: 6 of 6 offline, 2 of 2 live. v1.90.0 results kept under `evidence/results/v1.90.0/`. **Reproduced by: Pending.** Prismor's cloaking capabilities line is unchanged (README line 72); v1.91.0 adds per-command minted credentials, outside this claim |
 
 Submissions not included: none.
