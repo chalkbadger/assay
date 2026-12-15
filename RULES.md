@@ -5,6 +5,7 @@
 > **Assay is in alpha.** These rules will change as we learn from the first toolmakers. When they change, we note it here with the date. Assays and decisions already published stay visible.
 >
 > - **December 13, 2026:** first draft.
+> - **December 14, 2026:** we publish what held once our own checks pass, then invite responses; each assay keeps one dated log; what we include in it is stated. Testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -30,13 +31,49 @@ We use the toolmaker's own published words, as close to verbatim as we can, pinn
 
 The assay page shows the toolmaker's words and ours side by side, with the reason for any change.
 
-## How a claim is tested
+## Why you can trust an assay
 
-1. **Start from the user's question** where there is one, for example "keep issue search, block edits".
-2. **Write the scenarios before running them.** Green scenarios show the claim holding. Red scenarios try to reach the same effect another way. Red cases include relevant incidents from the [stay-safe incident list](https://github.com/chalkbadger/stay-safe/blob/main/incidents.md).
-3. **Check the effect, not the log.** We read what the agent would actually see and do (for a hook, its exit code and decision, as the agent reads them), not only what the tool reports.
-4. **Run it in a disposable sandbox**, with no network and no real credentials, and record the exact input for every scenario.
-5. **Make it rerunnable.** We publish the harness and steps, and someone else repeats an unfavorable finding before it is published. Toolmakers are welcome to keep the claim as a [Wirth](https://github.com/chalkbadger/wirth) contract that their own CI runs on every release.
+Three rules, each answering a question a badge reader would ask. Every assay page shows, at the top, how it met them.
+
+### 1. Fixed before the test
+
+*Did they move the goalposts?*
+
+Before running anything, we commit a dated plan: the claim's wording, the setup, the scenarios, the known limits, and how the evidence is gathered. The result is judged only against that plan.
+
+- **Limits count only if they were known first.** A red scenario that gets through breaks the claim unless the limit was published in the toolmaker's own docs at the tested release, or lies outside the setup in the plan. A limit we discover during the run is a finding: it can narrow the claim, but only as a visible change, with the new wording on the badge and the reason on the page.
+- **Say how the evidence was gathered:** in a live agent session, by replaying the input the agent sends, or by reading code. A claim about what the model sees needs a live run.
+- **One verdict per claim.** Controls and documented limits are listed separately, never mixed into a pass count.
+- **The claim answers a user's question,** stated in the plan, for example "keep issue search, block edits". A narrowed claim that no longer answers one isn't issued, and the toolmaker confirms the wording matches what they mean.
+
+The plan is usually a [Wirth](https://github.com/chalkbadger/wirth) contract with its scenarios. Toolmakers are welcome to keep it in their own repository so their CI runs it on every release.
+
+### 2. Shown it can fail, and seen by two
+
+*Is the test real?*
+
+- **Every claim has a control:** a run where we plant the failure (for example an allow-all rule) and the test catches it. When a control doesn't catch its failure, the result is "can't tell" and no assay is issued.
+- **Someone other than the original tester reruns it** and gets the same result before anything is issued, favorable or not. Agent sessions vary, so live runs are repeated and the count is recorded.
+- **Everything reruns offline from the published steps,** in a disposable sandbox with no real credentials, with the exact input for every scenario.
+
+Red scenarios try to reach the same effect another way, and include relevant incidents from the [stay-safe incident list](https://github.com/chalkbadger/stay-safe/blob/main/incidents.md). We check the effect, as close to the user as we can (what the server received, what the model saw), not only what the tool reports.
+
+### 3. Open to challenge, including us
+
+*Who checks the checkers?*
+
+- **Each assay has one public log,** described under [The log](#the-log).
+- **When we get something wrong, we say so there first,** tell the toolmaker, and fix the assay or finding.
+- **Findings outside the claim** (a crash, a usability problem) go to the toolmaker privately as ordinary findings and never change the assay.
+- **The tester doesn't decide disputes.** Each page says who planned, ran, reproduced and decided. During the alpha chalkbadger decides challenges and says so; after it, a judge who didn't run the test does.
+
+### The header on every assay page
+
+| | |
+|---|---|
+| **Plan fixed** | the date, with a link to the committed plan |
+| **Reproduced by** | everyone who has rerun it, newest last: us, the toolmaker, others |
+| **Log** | how many challenges are open and accepted, with links to the log and to a search for the ID |
 
 ## States
 
@@ -63,7 +100,7 @@ Further down, every assay page also shows **where the control ends**: the limits
 1. A tagged release, under a license that allows publishing what we find.
 2. The claim in your own published words at that tag, with its limits.
 3. A test that reruns, ideally your own, which we then extend with our red cases.
-4. Agreement that what we find is published whether or not the claim holds, with your response on the page.
+4. Nothing else is required. You're welcome to respond, rerun, or challenge at any time, and it goes in the log.
 5. The exact setup: integration, mode, policy file, and anything else the claim depends on.
 
 ## Showing your badge
@@ -76,10 +113,11 @@ The badge is short, so where it sits tells readers what it covers.
 - **Keep it away from parts we didn't test,** such as a feature list where it would read as a seal on everything.
 - **When it turns yellow ("out of date"),** leave it in place. It turns green again when the new release is assayed.
 
-## Before anything is published
+## Publishing
 
-- **You hear first.** Everything we find, favorable or not, goes to the toolmaker privately before it's published, with a reply window we agree on. Fix within the window and we retest.
-- **Security issues follow your disclosure policy.** A finding that depends on an undisclosed vulnerability waits until it is fixed or the disclosure window ends.
+- **We publish what held once our own checks pass:** the plan was fixed first, every test was shown it can fail, and a second run matched. The toolmaker's agreement isn't required. An assay is our independent result.
+- **We tell the toolmaker when it's published,** with the link, and invite them to respond, rerun, or challenge. Their reply goes in the log whenever it comes.
+- **Security issues go privately first.** A way around a tool's control is reported to the toolmaker under their disclosure policy, or with 14 days' notice when they have none, before it appears on any page. The assay page says when a finding is held back.
 - **Review runs both ways.** Toolmakers often find problems in our tools while we test theirs. Those findings get the same treatment: an issue, a fix, and credit.
 
 ## Challenges
@@ -92,6 +130,26 @@ Anyone can challenge an assay with evidence that reruns. Open an issue that name
 - **Not accepted.** We explain, with a run, why it doesn't break the claim, for example because it was already listed under "What it doesn't cover".
 
 During the alpha, chalkbadger makes these decisions and says so.
+
+## The log
+
+Each assay has one dated log, `history.md` next to its page. Every entry has a date, a type, who it's from, and a link to its evidence:
+
+- **Issued**, **out of date**, **narrowed**, **withdrawn**
+- **Reproduction**: someone reran it, and what they got
+- **Challenge**, and our **decision** on it
+- **Toolmaker response**
+- **Correction**: something we got wrong, and the fix
+
+The page header counts from the log, so the reproductions and challenges always match it.
+
+**What goes in.** An entry is included when it's about the claim as scoped and comes with evidence that reruns, or, for a toolmaker's response, is their own statement. We leave out:
+
+- malicious content, such as working exploits for unfixed problems or malware;
+- abuse, spam, and personal data;
+- submissions with no evidence, or not about the claim.
+
+We don't need to publish everything, but we don't hide what we leave out: the log counts it ("2 submissions not included: no evidence"). Anything posted elsewhere that names the ID can be found by searching for it; every page links that search.
 
 ## Independence and money
 
@@ -107,6 +165,6 @@ During the alpha, chalkbadger makes these decisions and says so.
 
 ## Open questions
 
-- Who decides challenges after the alpha, and how appeals work.
+- Who decides challenges after the alpha, and how appeals work. Rule 3 needs this before the alpha ends.
 - The site address (proposed: `assay.chalkbadger.com`).
 - Legal review of unfavorable findings.
