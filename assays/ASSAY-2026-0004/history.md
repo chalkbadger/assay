@@ -10,6 +10,7 @@
 | 2026-12-16 | Tested | chalkbadger | [Offline replay](evidence/README.md#two-offline-runs) on Linux x86-64. All 64 scenarios met the plan, all 80 planted failures were detected and the setup check passed. [Results](evidence/summary.jsonl) |
 | 2026-12-16 | Reproduction | Separate chalkbadger agent | [All 145 case records](evidence/case-verdicts.tsv) agreed. Three concurrent controls returned different issue states in the order expected from the recorded operations. No verdict changed. |
 | 2026-12-16 | Issued | chalkbadger | [Current](index.md) for standalone v1.8.1 on one Streamable HTTP endpoint with strict JWT and the two tested tool rules. |
+| 2026-12-16 | Separate test | chalkbadger | A [separately planned, broader test](evidence/separate-test-2026-12-16/README.md) of the same claim on v1.8.1 found no denied call reaching the server: 82 of 82 claim scenarios in three runs, each shown to fail under a planted failure, and a separate agent reproduced it with the network cut. It also covered the legacy SSE transport, session reuse across routes and the two published advisories (GHSA-qm3r-hhvc-62cp, GHSA-mvgg-jvj2-4frq). Its plan was fixed separately on December 15. It doesn't change this assay's verdict or setup; widening the setup to SSE would be a visible extension. Its 4 MiB permitted request was refused by the 2 MiB body limit, as recorded above. |
 
 [Search for this ID](https://github.com/search?q=%22ASSAY-2026-0004%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0004%20challenge)
 
