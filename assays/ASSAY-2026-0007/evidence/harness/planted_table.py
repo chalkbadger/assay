@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 MODES = ("stub-allow-all", "stub-passthrough", "stub-batch-leak", "stub-proxy-open", "stub-mcp-leak",
-         "stub-stale-update", "stub-slug-fold", "live-allow-all", "live-allow-all-proxy")
+         "stub-stale-update", "stub-slug-fold", "live-allow-all", "live-allow-all-proxy", "live-allow-all-proxytk")
 
 
 def main() -> int:

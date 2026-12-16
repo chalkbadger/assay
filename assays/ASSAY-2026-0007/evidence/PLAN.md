@@ -170,3 +170,12 @@ connected account takes a user-set "Base URL", set to our recorder:
 - Each proxy call carries the preview's share cookies as a request header so it can reach the
   recorder. The workbench routes share one session switched between policies with `session.update()`,
   because the project allows only 5 sandboxes at once.
+
+## Plan change, 2026-12-16 (evening): proxy to a toolkit the session turns off or leaves out
+
+Assay's route-list rule requires testing routes where the claim broke before. Issue #4034 was a proxy
+call to a toolkit the session restricts, and the proxy scenarios above only used tool lists and hint
+filters. Added to `test_proxy_builtin.py`, before its runs: the same three proxy routes (meta tool,
+workbench helper, SDK) on Metabase under two more policies, `toolkit-off` (`toolkits={"disable":
+["metabase"]}`) and `toolkit-not-listed` (`toolkits=["hackernews"]`). That makes 6 claim scenarios, with the
+same unfiltered control, the live `allow-all` plant and three live runs that must agree.
