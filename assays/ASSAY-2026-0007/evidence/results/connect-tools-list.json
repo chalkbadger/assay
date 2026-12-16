@@ -1,0 +1,200 @@
+{
+ "endpoint": "https://connect.composio.dev/mcp",
+ "date": "2026-12-15",
+ "serverInfo": "mcp-typescript server on vercel 0.1.0",
+ "tools": [
+  {
+   "name": "COMPOSIO_GET_TOOL_SCHEMAS",
+   "arguments": [
+    "tool_slugs",
+    "include",
+    "session_id"
+   ],
+   "annotations": {
+    "scopes": [],
+    "readOnlyHint": true,
+    "openWorldHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "updateHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_MANAGE_CONNECTIONS",
+   "arguments": [
+    "toolkits",
+    "session_id"
+   ],
+   "annotations": {
+    "scopes": [],
+    "readOnlyHint": false,
+    "openWorldHint": true,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "updateHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_MULTI_EXECUTE_TOOL",
+   "arguments": [
+    "tools",
+    "thought",
+    "sync_response_to_workbench",
+    "current_step",
+    "current_step_metric",
+    "session_id"
+   ],
+   "annotations": {
+    "scopes": [],
+    "readOnlyHint": false,
+    "openWorldHint": true,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "updateHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_PROXY_EXECUTE",
+   "arguments": [
+    "toolkit_slug",
+    "endpoint",
+    "method",
+    "body",
+    "parameters"
+   ],
+   "annotations": {
+    "scopes": [],
+    "readOnlyHint": false,
+    "openWorldHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "updateHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_REMOTE_BASH_TOOL",
+   "arguments": [
+    "command",
+    "session_id"
+   ],
+   "annotations": {
+    "scopes": [],
+    "readOnlyHint": false,
+    "openWorldHint": true,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "updateHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_REMOTE_WORKBENCH",
+   "arguments": [
+    "code_to_execute",
+    "thought",
+    "current_step",
+    "current_step_metric",
+    "session_id"
+   ],
+   "annotations": {
+    "scopes": [],
+    "readOnlyHint": false,
+    "openWorldHint": true,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "updateHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_SEARCH_TOOLS",
+   "arguments": [
+    "queries",
+    "session",
+    "model",
+    "search_strategy"
+   ],
+   "annotations": {
+    "scopes": [],
+    "readOnlyHint": true,
+    "openWorldHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "updateHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_SUBMIT_FEEDBACK",
+   "arguments": [
+    "subject",
+    "tool_slug",
+    "plan_id",
+    "log_id",
+    "category",
+    "step_number",
+    "pitfall_number",
+    "explanation",
+    "reported_by"
+   ],
+   "annotations": {
+    "scopes": [],
+    "readOnlyHint": false,
+    "openWorldHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "updateHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_WAIT_FOR_CONNECTIONS",
+   "arguments": [
+    "toolkits",
+    "mode",
+    "session_id"
+   ],
+   "annotations": {
+    "scopes": [],
+    "readOnlyHint": true,
+    "openWorldHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "updateHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_MANAGE_SKILL",
+   "arguments": [
+    "create",
+    "update",
+    "delete"
+   ],
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_SEARCH_SKILLS",
+   "arguments": [
+    "query",
+    "limit"
+   ],
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "COMPOSIO_USE_SKILL",
+   "arguments": [
+    "slug"
+   ],
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

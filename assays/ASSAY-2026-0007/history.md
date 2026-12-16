@@ -1,0 +1,18 @@
+# ASSAY-2026-0007 log
+
+Composio's hosted backend, tested 2026-12-16, Python SDK `composio` 0.36.2 · [Restricted tools never reached the app](index.md)
+
+| Date | Type | From | Entry |
+| --- | --- | --- | --- |
+| 2026-12-15 | Plan fixed | chalkbadger | [Blocked tools under five policy shapes](evidence/PLAN.md), alone, in batches, over REST, the session's MCP address, the proxy and the sandbox, with our tracker as a Custom MCP toolkit behind a recorder. |
+| 2026-12-16 | Amendment | chalkbadger | [The recorder was reached through a shared preview address](evidence/PLAN.md#changes-after-the-plan-was-fixed-2026-12-16-before-the-counted-live-runs) that admits only requests with its cookies, so the toolkit used Composio's API-key option to carry them. Scenarios, policies and verdict rule unchanged. |
+| 2026-12-16 | Tested | chalkbadger | [Three live runs](evidence/README.md#results): 41 claim scenarios held in each. The proxy control on the Custom MCP toolkit failed, so its 6 proxy scenarios are can't tell. One earlier live attempt was discarded after HTTP 503s from the preview and [kept](evidence/results/planted-live-allow-all.discarded-attempt.jsonl). |
+| 2026-12-16 | Amendment | chalkbadger | [Proxy route added](evidence/PLAN.md#plan-change-2026-12-16-proxy-route-issue-4034-fixed-before-its-runs) before its runs: an agent can reach the proxy from every session's sandbox, so proxy calls to Composio's built-in Metabase toolkit, pointed at our recorder, joined the claim. |
+| 2026-12-16 | Tested | chalkbadger | [Three proxy runs](evidence/results/results-live-proxy-1.jsonl): all 9 filtered proxy calls refused and none arrived; with no filter all 3 routes reached the recorder. Shown it can fail: 56 of 56 claim scenarios. |
+| 2026-12-16 | Reproduction | Separate chalkbadger agent | [Offline and three live runs on a fresh computer](evidence/reproduction/README.md) from the written steps: every verdict identical to the original, and the same planted-failure result. |
+| 2026-12-16 | Tested | chalkbadger | The offline suite and its seven stand-in plants, rerun from this published copy, matched the published results row for row. |
+| 2026-12-16 | Issued | chalkbadger | [Current](index.md) for Composio's backend as of 2026-12-16 with the Python SDK 0.36.2, sessions with the tested policy shapes. Not tested yet: proxy calls to a toolkit the session turns off or leaves out, to a toolkit with no filter, the older sessionless proxy endpoint, and the proxy on a Custom MCP toolkit. |
+
+[Search for this ID](https://github.com/search?q=%22ASSAY-2026-0007%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0007%20challenge)
+
+Report security issues privately to mike@chalkbadger.com.
