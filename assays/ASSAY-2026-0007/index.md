@@ -83,6 +83,16 @@ The user question it answers: “Can my agent search issues but never edit them,
 
 </details>
 
+## Are you the maker?
+
+We'd welcome your review of these results: what we got wrong, what we missed, and what your users would most want tested next. [Open a review issue](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0007%20review) or email mike@chalkbadger.com. Accepted corrections go in the [log](history.md).
+
+You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
+
+```markdown
+[![Assay · restricted tools never reached the app · composio 0.36.2 · 2026-12-16](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+```
+
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0007%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 
 Please report security issues privately to mike@chalkbadger.com.

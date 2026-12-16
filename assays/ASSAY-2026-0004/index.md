@@ -39,6 +39,16 @@ The [maker’s authorization example](https://github.com/agentgateway/agentgatew
 
 chalkbadger planned, tested and issued this assay. No external sponsor was recorded. During the alpha, chalkbadger decides challenges.
 
+## Are you the maker?
+
+We'd welcome your review of these results: what we got wrong, what we missed, and what your users would most want tested next. [Open a review issue](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0004%20review) or email mike@chalkbadger.com. Accepted corrections go in the [log](history.md).
+
+You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
+
+```markdown
+[![Assay · stops denied calls · agentgateway v1.8.1](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0004.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0004/)
+```
+
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0004%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 
 Please report security issues privately to mike@chalkbadger.com.
