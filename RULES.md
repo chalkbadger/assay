@@ -109,6 +109,8 @@ Further down, every assay page also shows **where the control ends**: the limits
 
 ## Showing your badge
 
+Every assay page invites the maker to review the results and to claim the badge. Claiming it is the maker's choice; the assay stands either way.
+
 The badge is short, so where it sits tells readers what it covers.
 
 - **Put it next to the feature it covers.** If your README has a section for that feature, the badge goes there.
