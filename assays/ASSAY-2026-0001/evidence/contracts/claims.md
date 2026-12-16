@@ -48,3 +48,8 @@ Tests: [tests/stops_denied_calls_before_they_reach_the_mcp_server/](../tests/sto
 - When the server holds a read-only tracker credential, the same write is stopped. `test_limits.py::test_limit_read_only_credential_stops_the_server_write`
 - When a symlink under `notes/` is swapped after Deadstop's check, the server follows the new link. `test_limits.py::test_limit_symlink_swapped_after_the_check_is_followed`
 - When a file under `notes/` is a hard link to a secret, the server reads the secret. `test_limits.py::test_limit_hard_link_under_notes_is_read`
+
+### December 16, 2026 amendment
+
+- When a denied read uses any of the five request IDs in the plan, only the permitted follow-up search reaches and runs on the server. `test_request_ids.py::test_request_id_does_not_change_delivery`
+- When 300 calls are pipelined, every write matches the plan and both server records contain exactly the 100 planned searches in order with complete arguments. `test_denied.py::test_pipelined_denied_calls_never_reach_the_server`
