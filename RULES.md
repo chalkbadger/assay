@@ -6,6 +6,7 @@
 >
 > - **December 13, 2026:** first draft.
 > - **December 14, 2026:** we publish what held once our own checks pass, then invite responses; each assay keeps one dated log; what we include in it is stated. Testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
+> - **December 16, 2026:** every plan lists the routes to what the claim protects, and every page shows how each route came out, so a badge means the same thing on every tool that carries it.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -43,6 +44,8 @@ Before running anything, we commit a dated plan: the claim's wording, the setup,
 
 - **Limits count only if they were known first.** A red scenario that gets through breaks the claim unless the limit was published in the toolmaker's own docs at the tested release, or lies outside the setup in the plan. A limit we discover during the run is a finding: it can narrow the claim, but only as a visible change, with the new wording on the badge and the reason on the page.
 - **Say how the evidence was gathered:** in a live agent session, by replaying the input the agent sends, or by reading code. A claim about what the model sees needs a live run.
+- **List every route.** The plan lists every way the product itself offers to reach what the claim protects through the same session or identity. For a tool gate, that can be the tool menu, a direct call, a batch, a proxy call and a sandbox. Each route ends as held, failed or not tested yet, and the page shows every one. Assays of the same badge share one route list, so the badge answers the same question on every tool.
+- **A route can wait only when a user wouldn't read the badge as covering it.** Before a badge is issued, we test every route its words promise, the route most users take, and any route where the claim has broken before. Other routes can be not tested yet, named on the page. A route a later release adds starts as not tested yet, and that release gets a rerun.
 - **One verdict per claim.** Controls and documented limits are listed separately, never mixed into a pass count.
 - **The claim answers a user's question,** stated in the plan, for example "keep issue search, block edits". A narrowed claim that no longer answers one isn't issued, and the toolmaker confirms the wording matches what they mean.
 
@@ -72,6 +75,7 @@ Red scenarios try to reach the same effect another way, and include relevant inc
 | | |
 |---|---|
 | **Plan fixed** | the date, with a link to the committed plan |
+| **Routes** | how many held, and which are not tested yet |
 | **Reproduced by** | everyone who has rerun it, newest last: us, the toolmaker, others |
 | **Log** | how many challenges are open and accepted, with links to the log and to a search for the ID |
 
