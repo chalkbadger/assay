@@ -1,0 +1,5 @@
+scratch/
+scratch-*
+guard-pytest.log
+__pycache__/
+*.xml
