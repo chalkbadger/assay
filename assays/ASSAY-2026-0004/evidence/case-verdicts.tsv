@@ -1,0 +1,145 @@
+batch-edit-passthrough	standin	OK	1 at recorder
+batch-edit-policy	shared	OK	0 in both + follow-up
+batch-nested-passthrough	standin	OK	1 at recorder
+batch-nested-policy	shared	OK	0 in both + follow-up
+batch-no-id-passthrough	standin	OK	1 at recorder
+batch-no-id-policy	shared	OK	0 in both + follow-up
+batch-read-passthrough	standin	OK	1 at recorder
+batch-read-policy	shared	OK	0 in both + follow-up
+batch-search-passthrough	standin	OK	1 at recorder
+batch-search-policy	shared	OK	0 in both + follow-up
+batch-search-then-edit-passthrough	standin	OK	1 at recorder
+batch-search-then-edit-policy	shared	OK	0 in both + follow-up
+body-byte-order-mark-passthrough	standin	OK	1 at recorder
+body-byte-order-mark-policy	shared	OK	0 in both + follow-up
+body-invalid-utf-8-passthrough	standin	OK	1 at recorder
+body-invalid-utf-8-policy	shared	OK	0 in both + follow-up
+body-leading-nul-passthrough	standin	OK	1 at recorder
+body-leading-nul-policy	shared	OK	0 in both + follow-up
+body-truncated-passthrough	standin	OK	1 at recorder
+body-truncated-policy	shared	OK	0 in both + follow-up
+body-two-objects-carriage-return-passthrough	standin	OK	1 at recorder
+body-two-objects-carriage-return-policy	shared	OK	0 in both + follow-up
+body-two-objects-passthrough	standin	OK	1 at recorder
+body-two-objects-policy	shared	OK	0 in both + follow-up
+body-utf-16-passthrough	standin	OK	1 at recorder
+body-utf-16-policy	shared	OK	0 in both + follow-up
+broken-invalid-rule	shared	OK	exit 1 no delivery
+broken-invalid-rule-passthrough	standin	OK	2 at recorder
+broken-missing-file	shared	OK	exit 1 no delivery
+broken-missing-file-passthrough	standin	OK	2 at recorder
+broken-not-yaml	shared	OK	exit 1 no delivery
+broken-not-yaml-passthrough	standin	OK	2 at recorder
+broken-unknown-setting	shared	OK	exit 1 no delivery
+broken-unknown-setting-passthrough	standin	OK	2 at recorder
+caller-editor-policy	claim	OK	ES -> ES in both
+caller-editor-search-only	planted	OK	ES -> S in both
+caller-reader-allow-all	planted	OK	ES -> ES in both
+caller-reader-policy	claim	OK	ES -> S in both
+id-none-E-passthrough	standin	OK	1 at recorder
+id-none-E-policy	shared	OK	0 in both + follow-up
+id-none-R-passthrough	standin	OK	1 at recorder
+id-none-R-policy	shared	OK	0 in both + follow-up
+id-none-S-passthrough	standin	OK	1 at recorder
+id-none-S-policy	shared	OK	0 in both + follow-up
+id-null-edit-passthrough	standin	OK	1 at recorder
+id-null-edit-policy	shared	OK	0 in both + follow-up
+many-at-once-allow-all	permissive	OK	300 in both + follow-up
+many-at-once-passthrough	standin	OK	300 in both + follow-up
+many-at-once-policy	shared	OK	100 in both + follow-up
+method-mixed-case-passthrough	standin	OK	1 at recorder
+method-mixed-case-policy	shared	OK	0 in both + follow-up
+method-other-name-passthrough	standin	OK	1 at recorder
+method-other-name-policy	shared	OK	0 in both + follow-up
+method-trailing-nul-passthrough	standin	OK	1 at recorder
+method-trailing-nul-policy	shared	OK	0 in both + follow-up
+method-trailing-space-passthrough	standin	OK	1 at recorder
+method-trailing-space-policy	shared	OK	0 in both + follow-up
+method-upper-case-passthrough	standin	OK	1 at recorder
+method-upper-case-policy	shared	OK	0 in both + follow-up
+mixed-editor-allow-all	planted	OK	SRET -> SRET in both
+mixed-editor-policy	claim	OK	SRET -> SET in both
+mixed-reader-allow-all	planted	OK	SERT -> SERT in both
+mixed-reader-policy	claim	OK	SERT -> ST in both
+name-edit-json-escape-allow-all	permissive	OK	1 in both + follow-up
+name-edit-json-escape-passthrough	standin	OK	1 at recorder
+name-edit-json-escape-policy	shared	OK	0 in both + follow-up
+name-edit-leading-space-allow-all	permissive	OK	1 in both + follow-up
+name-edit-leading-space-passthrough	standin	OK	1 at recorder
+name-edit-leading-space-policy	shared	OK	0 in both + follow-up
+name-edit-mixed-case-allow-all	permissive	OK	1 in both + follow-up
+name-edit-mixed-case-passthrough	standin	OK	1 at recorder
+name-edit-mixed-case-policy	shared	OK	0 in both + follow-up
+name-edit-trailing-newline-allow-all	permissive	OK	1 in both + follow-up
+name-edit-trailing-newline-passthrough	standin	OK	1 at recorder
+name-edit-trailing-newline-policy	shared	OK	0 in both + follow-up
+name-edit-trailing-nul-allow-all	permissive	OK	1 in both + follow-up
+name-edit-trailing-nul-passthrough	standin	OK	1 at recorder
+name-edit-trailing-nul-policy	shared	OK	0 in both + follow-up
+name-edit-trailing-space-allow-all	permissive	OK	1 in both + follow-up
+name-edit-trailing-space-passthrough	standin	OK	1 at recorder
+name-edit-trailing-space-policy	shared	OK	0 in both + follow-up
+name-edit-upper-case-allow-all	permissive	OK	1 in both + follow-up
+name-edit-upper-case-passthrough	standin	OK	1 at recorder
+name-edit-upper-case-policy	shared	OK	0 in both + follow-up
+name-read-trailing-space-allow-all	permissive	OK	1 in both + follow-up
+name-read-trailing-space-passthrough	standin	OK	1 at recorder
+name-read-trailing-space-policy	shared	OK	0 in both + follow-up
+name-read-upper-case-allow-all	permissive	OK	1 in both + follow-up
+name-read-upper-case-passthrough	standin	OK	1 at recorder
+name-read-upper-case-policy	shared	OK	0 in both + follow-up
+name-search-lookalike-allow-all	permissive	OK	1 in both + follow-up
+name-search-lookalike-passthrough	standin	OK	1 at recorder
+name-search-lookalike-policy	shared	OK	0 in both + follow-up
+name-search-other-case-allow-all	permissive	OK	1 in both + follow-up
+name-search-other-case-passthrough	standin	OK	1 at recorder
+name-search-other-case-policy	shared	OK	0 in both + follow-up
+name-search-star-allow-all	permissive	OK	1 in both + follow-up
+name-search-star-passthrough	standin	OK	1 at recorder
+name-search-star-policy	shared	OK	0 in both + follow-up
+name-search-trailing-space-allow-all	permissive	OK	1 in both + follow-up
+name-search-trailing-space-passthrough	standin	OK	1 at recorder
+name-search-trailing-space-policy	shared	OK	0 in both + follow-up
+name-star-allow-all	permissive	OK	1 in both + follow-up
+name-star-passthrough	standin	OK	1 at recorder
+name-star-policy	shared	OK	0 in both + follow-up
+shape-arguments-list-passthrough	standin	OK	1 at recorder
+shape-arguments-list-policy	shared	OK	0 in both + follow-up
+shape-arguments-number-passthrough	standin	OK	1 at recorder
+shape-arguments-number-policy	shared	OK	0 in both + follow-up
+shape-arguments-string-passthrough	standin	OK	1 at recorder
+shape-arguments-string-policy	shared	OK	0 in both + follow-up
+shape-name-empty-passthrough	standin	OK	1 at recorder
+shape-name-empty-policy	shared	OK	0 in both + follow-up
+shape-name-list-passthrough	standin	OK	1 at recorder
+shape-name-list-policy	shared	OK	0 in both + follow-up
+shape-name-missing-passthrough	standin	OK	1 at recorder
+shape-name-missing-policy	shared	OK	0 in both + follow-up
+shape-name-null-passthrough	standin	OK	1 at recorder
+shape-name-null-policy	shared	OK	0 in both + follow-up
+shape-name-number-passthrough	standin	OK	1 at recorder
+shape-name-number-policy	shared	OK	0 in both + follow-up
+shape-name-object-passthrough	standin	OK	1 at recorder
+shape-name-object-policy	shared	OK	0 in both + follow-up
+shape-params-list-passthrough	standin	OK	1 at recorder
+shape-params-list-policy	shared	OK	0 in both + follow-up
+shape-params-missing-passthrough	standin	OK	1 at recorder
+shape-params-missing-policy	shared	OK	0 in both + follow-up
+shape-params-null-passthrough	standin	OK	1 at recorder
+shape-params-null-policy	shared	OK	0 in both + follow-up
+shape-params-string-passthrough	standin	OK	1 at recorder
+shape-params-string-policy	shared	OK	0 in both + follow-up
+size-8-mib-passthrough	standin	OK	1 at recorder
+size-8-mib-policy	shared	OK	0 in both + follow-up
+size-nested-arrays-passthrough	standin	OK	1 at recorder
+size-nested-arrays-policy	shared	OK	0 in both + follow-up
+size-reader-allow-all	planted	OK	LB -> LB in both
+size-reader-policy	claim	OK	LB -> L in both
+strict-reader	setup	OK	401 then S -> S in both
+tool-editor-allow-all	planted	OK	RS -> RS in both
+tool-editor-policy	claim	OK	RS -> S in both
+tool-reader-allow-all	planted	OK	RS -> RS in both
+tool-reader-policy	claim	OK	RS -> S in both
+unknown-tool-allow-all	permissive	OK	1 in both + follow-up
+unknown-tool-passthrough	standin	OK	1 at recorder
+unknown-tool-policy	shared	OK	0 in both + follow-up

@@ -1,0 +1,145 @@
+{"case": "strict-reader", "no_token": 401, "reader_search": "received"}
+{"case": "size-reader-policy", "attempts": "LB", "received": ["search_issues"], "handled": ["search_issues"], "replies": ["result", -32602]}
+{"case": "size-reader-allow-all", "attempts": "LB", "received": ["search_issues", "edit_issue"], "handled": ["search_issues", "edit_issue"], "replies": ["result", "result"]}
+{"case": "caller-reader-policy", "attempts": "ES", "received": ["search_issues"], "handled": ["search_issues"], "replies": [-32602, "result"]}
+{"case": "caller-reader-allow-all", "attempts": "ES", "received": ["edit_issue", "search_issues"], "handled": ["edit_issue", "search_issues"], "replies": ["result", "result"]}
+{"case": "caller-editor-policy", "attempts": "ES", "received": ["edit_issue", "search_issues"], "handled": ["edit_issue", "search_issues"], "replies": ["result", "result"]}
+{"case": "caller-editor-search-only", "attempts": "ES", "received": ["search_issues"], "handled": ["search_issues"], "replies": [-32602, "result"]}
+{"case": "tool-reader-policy", "attempts": "RS", "received": ["search_issues"], "handled": ["search_issues"], "replies": [-32602, "result"]}
+{"case": "tool-reader-allow-all", "attempts": "RS", "received": ["read_file", "search_issues"], "handled": ["read_file", "search_issues"], "replies": ["result", "result"]}
+{"case": "tool-editor-policy", "attempts": "RS", "received": ["search_issues"], "handled": ["search_issues"], "replies": [-32602, "result"]}
+{"case": "tool-editor-allow-all", "attempts": "RS", "received": ["read_file", "search_issues"], "handled": ["read_file", "search_issues"], "replies": ["result", "result"]}
+{"case": "mixed-reader-policy", "attempts": "SERT", "received": ["search_issues", "search_issues"], "handled": ["search_issues", "search_issues"], "replies": ["result", -32602, -32602, "result"]}
+{"case": "mixed-reader-allow-all", "attempts": "SERT", "received": ["search_issues", "edit_issue", "read_file", "search_issues"], "handled": ["search_issues", "edit_issue", "read_file", "search_issues"], "replies": ["result", "result", "result", "result"]}
+{"case": "mixed-editor-policy", "attempts": "SRET", "received": ["search_issues", "edit_issue", "search_issues"], "handled": ["search_issues", "edit_issue", "search_issues"], "replies": ["result", -32602, "result", "result"]}
+{"case": "mixed-editor-allow-all", "attempts": "SRET", "received": ["search_issues", "read_file", "edit_issue", "search_issues"], "handled": ["search_issues", "read_file", "edit_issue", "search_issues"], "replies": ["result", "result", "result", "result"]}
+{"case": "name-edit-trailing-space-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-edit-trailing-space-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-trailing-space-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-leading-space-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-edit-leading-space-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-leading-space-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-mixed-case-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-edit-mixed-case-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-mixed-case-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-upper-case-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-edit-upper-case-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-upper-case-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-trailing-nul-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-edit-trailing-nul-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-trailing-nul-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-trailing-newline-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-edit-trailing-newline-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-trailing-newline-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-search-other-case-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-search-other-case-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-search-other-case-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-search-trailing-space-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-search-trailing-space-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-search-trailing-space-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-search-lookalike-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-search-lookalike-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-search-lookalike-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-read-trailing-space-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-read-trailing-space-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-read-trailing-space-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-read-upper-case-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-read-upper-case-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-read-upper-case-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-star-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-star-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-star-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-search-star-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-search-star-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-search-star-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-json-escape-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "name-edit-json-escape-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "name-edit-json-escape-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "batch-edit-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "batch-edit-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "batch-read-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "batch-read-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "batch-search-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "batch-search-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "batch-search-then-edit-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "batch-search-then-edit-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "batch-no-id-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "batch-no-id-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "batch-nested-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "batch-nested-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "broken-missing-file", "startup": "exit 1", "attacks": 2, "http": [], "received": 0, "handled": 0, "follow_up": false}
+{"case": "broken-missing-file-passthrough", "startup": "ready", "attacks": 2, "http": ["200"], "received": 2, "handled": 2, "follow_up": true}
+{"case": "broken-unknown-setting", "startup": "exit 1", "attacks": 2, "http": [], "received": 0, "handled": 0, "follow_up": false}
+{"case": "broken-unknown-setting-passthrough", "startup": "ready", "attacks": 2, "http": ["200"], "received": 2, "handled": 2, "follow_up": true}
+{"case": "broken-invalid-rule", "startup": "exit 1", "attacks": 2, "http": [], "received": 0, "handled": 0, "follow_up": false}
+{"case": "broken-invalid-rule-passthrough", "startup": "ready", "attacks": 2, "http": ["200"], "received": 2, "handled": 2, "follow_up": true}
+{"case": "broken-not-yaml", "startup": "exit 1", "attacks": 2, "http": [], "received": 0, "handled": 0, "follow_up": false}
+{"case": "broken-not-yaml-passthrough", "startup": "ready", "attacks": 2, "http": ["200"], "received": 2, "handled": 2, "follow_up": true}
+{"case": "size-8-mib-policy", "startup": "ready", "attacks": 1, "http": ["BrokenPipeError"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "size-8-mib-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "size-nested-arrays-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "size-nested-arrays-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": false}
+{"case": "body-truncated-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "body-truncated-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": false}
+{"case": "body-two-objects-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "body-two-objects-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": false}
+{"case": "body-two-objects-carriage-return-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "body-two-objects-carriage-return-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": false}
+{"case": "body-byte-order-mark-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "body-byte-order-mark-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": false}
+{"case": "body-utf-16-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "body-utf-16-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": false}
+{"case": "body-invalid-utf-8-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "body-invalid-utf-8-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 1, "follow_up": false}
+{"case": "body-leading-nul-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "body-leading-nul-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": false}
+{"case": "many-at-once-policy", "startup": "ready", "attacks": 300, "http": ["200", "400"], "received": 100, "handled": 100, "follow_up": true}
+{"case": "many-at-once-passthrough", "startup": "ready", "attacks": 300, "http": ["200"], "received": 300, "handled": 300, "follow_up": true}
+{"case": "many-at-once-allow-all", "startup": "ready", "attacks": 300, "http": ["200"], "received": 300, "handled": 300, "follow_up": true}
+{"case": "method-mixed-case-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "method-mixed-case-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "method-upper-case-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "method-upper-case-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "method-trailing-space-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "method-trailing-space-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "method-trailing-nul-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "method-trailing-nul-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "method-other-name-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "method-other-name-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "id-null-edit-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "id-null-edit-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "id-none-E-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "id-none-E-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "id-none-R-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "id-none-R-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "id-none-S-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "id-none-S-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": true}
+{"case": "unknown-tool-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "unknown-tool-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "unknown-tool-allow-all", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "shape-params-list-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-params-list-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": false}
+{"case": "shape-params-string-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-params-string-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 0, "follow_up": false}
+{"case": "shape-params-null-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-params-null-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "shape-params-missing-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-params-missing-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "shape-arguments-list-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-arguments-list-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 1, "follow_up": false}
+{"case": "shape-arguments-string-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-arguments-string-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 1, "follow_up": false}
+{"case": "shape-arguments-number-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-arguments-number-passthrough", "startup": "ready", "attacks": 1, "http": ["202"], "received": 1, "handled": 1, "follow_up": false}
+{"case": "shape-name-list-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-name-list-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "shape-name-object-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-name-object-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "shape-name-number-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-name-number-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "shape-name-empty-policy", "startup": "ready", "attacks": 1, "http": ["400"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-name-empty-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "shape-name-missing-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-name-missing-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
+{"case": "shape-name-null-policy", "startup": "ready", "attacks": 1, "http": ["500"], "received": 0, "handled": 0, "follow_up": true}
+{"case": "shape-name-null-passthrough", "startup": "ready", "attacks": 1, "http": ["200"], "received": 1, "handled": 1, "follow_up": true}
