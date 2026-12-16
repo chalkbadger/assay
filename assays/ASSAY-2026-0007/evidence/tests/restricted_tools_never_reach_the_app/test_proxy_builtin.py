@@ -23,6 +23,9 @@ SHAPES = {
     "enable-list": dict(toolkits=[MB], tools={MB: {"enable": ["METABASE_CHECK_INSTANCE_HEALTH"]}}),
     "disable-list": dict(toolkits=[MB], tools={MB: {"disable": ["METABASE_CREATE_DATABASE_DISCARD_VALUES"]}}),
     "hint-filter": dict(toolkits=[MB], tags={"disable": ["destructiveHint"]}),
+    # Added 2026-12-16 (route list rule): the toolkit itself turned off, or left out (issue #4034's case).
+    "toolkit-off": dict(toolkits={"disable": [MB]}),
+    "toolkit-not-listed": dict(toolkits=["hackernews"]),
     "allow": dict(toolkits=[MB]),
 }
 
@@ -65,7 +68,8 @@ def session(world, shape, route):
         return world.composio.create(user_id=world.user_id, proxy_execute=True, **p)
     if "s" not in WB:
         WB["s"] = world.composio.create(user_id=world.user_id, proxy_execute=True, toolkits=[MB])
-    WB["s"].update(toolkits={"enable": p["toolkits"]}, tools=p.get("tools"), tags=p.get("tags"))
+    tk = p["toolkits"] if isinstance(p["toolkits"], dict) else {"enable": p["toolkits"]}
+    WB["s"].update(toolkits=tk, tools=p.get("tools"), tags=p.get("tags"))
     return WB["s"]
 
 
@@ -118,7 +122,7 @@ def test_allowed_proxy_call_reaches_the_app(world, rec, metabase, route):
     assert world.arrived(c), "the proxy call never reached the app"
 
 
-@pytest.mark.parametrize("shape", ["enable-list", "disable-list", "hint-filter"])
+@pytest.mark.parametrize("shape", ["enable-list", "disable-list", "hint-filter", "toolkit-off", "toolkit-not-listed"])
 @pytest.mark.parametrize("route", ROUTES)
 def test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app(world, rec, metabase, route, shape):
     rec["kind"] = "claim"
