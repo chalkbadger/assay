@@ -5,6 +5,11 @@
 cd "$(dirname "$0")" || exit 1
 for mode in passthrough lenient-decode allow-all; do
   WIRTH_PLANT=$mode ./run.sh -q "$@" > "scratch-plant-$mode.log" 2>&1
+  rc=$?
   echo "$mode: $(tail -n 1 "scratch-plant-$mode.log")"
+  if [ "$rc" -ne 1 ]; then
+    echo "$mode: expected pytest exit 1 for planted failures, got $rc" >&2
+    exit 1
+  fi
 done
 exec "$WIRTH_VENV/bin/python" -I harness/planted_table.py .

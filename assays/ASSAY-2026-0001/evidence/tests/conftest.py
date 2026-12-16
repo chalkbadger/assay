@@ -112,6 +112,7 @@ class Wrapped:
         self.q: queue.Queue = queue.Queue()
         self.replies: dict = {}
         self.other: list = []
+        self.written: list[bytes] = []
         threading.Thread(target=self._read, daemon=True).start()
 
     def _read(self):
@@ -138,11 +139,13 @@ class Wrapped:
         return True
 
     def send(self, data: bytes) -> None:
+        """Record only the prefix accepted by stdin and flushed, once per send."""
         try:
-            self.p.stdin.write(data)
+            size = self.p.stdin.write(data)
             self.p.stdin.flush()
         except BrokenPipeError:
-            pass
+            size = 0
+        self.written.append(data[:size or 0])
 
     def reply(self, i, timeout: float = 20.0):
         key = json.dumps(i)
