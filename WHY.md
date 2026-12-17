@@ -20,7 +20,7 @@ Trust comes from challenges and responses. Every result is open to challenge, in
 - **Many people use it, or it's a direct way to get a control people need.** We start where a tested claim helps the most users.
 - **The same claim appears across tools.** A badge such as "Denied tool calls never reached the MCP server" means the same thing on every tool that carries it, so users can compare.
 
-Being tested isn't an accusation. Most of what we test holds. Nobody paid for any assay published so far, and we don't sell results.
+Being tested isn't an accusation. Nobody paid for any assay published so far, and payment never changes a result.
 
 ## If something didn't hold
 
