@@ -2,6 +2,8 @@
 
 Every assay, with its state, open challenges and latest decision.
 
+[Browse tested claims](CLAIMS.md) · [Compare results across assays](BROWSE.md) · [See what changed between releases](BROWSE.md#what-changed-when-i-upgraded)
+
 | ID | Target | Claim | State | Challenges |
 |---|---|---|---|---|
 | [ASSAY-2026-0001](assays/ASSAY-2026-0001/) | [Deadstop v0.1.2](https://github.com/rahshaun44-byte/deadstop/tree/a958cea9700eb95391d7150c001c4f209fe3e192), `deadstop wrap` | Stops denied calls before they reach the MCP server | Current | None |
