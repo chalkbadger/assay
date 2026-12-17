@@ -1,0 +1,1163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assay · Reader and contributor guide</title><style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182d30;--sub:#445857;--blue:#00665d;--line:#d9e3df;--paper:#fefefb;--soft:#eef5f0;--rust:#8a3d12}
+html{scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-decoration-thickness:1px;text-decoration-color:#7aaba0;text-underline-offset:.17em}
+a:hover,a:focus{color:var(--rust);text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #d8953f;outline-offset:4px}
+.wrap{max-width:1190px;display:grid;grid-template-columns:222px minmax(0,1fr);gap:64px;margin:auto;padding:0 45px}
+aside{position:sticky;align-self:start;top:0;padding:42px 0 28px;max-height:100vh;overflow:auto}
+.logo{font:700 32px/1.2 Georgia,serif;text-decoration:none;letter-spacing:-1px;color:var(--ink)}
+.logo i{color:var(--blue)}
+small,.label{display:block;font-size:11px;line-height:1.55;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sub)}
+aside small{margin:5px 0 24px}
+aside nav{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+aside nav a{display:block;padding:.34em 0;font-size:15px;text-decoration:none;font-weight:550}
+aside nav a:hover{text-decoration:underline}
+aside .label{margin-bottom:7px}
+main{min-width:0;max-width:808px;overflow-wrap:anywhere}
+article{padding:48px 0 56px;border-bottom:2px solid var(--ink)}
+article>.label{color:var(--blue);margin-bottom:12px}
+h1,h2,h3,h4{line-height:1.21;text-wrap:balance;letter-spacing:-.025em}
+h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(35px,4.2vw,49px);margin:0 0 .5em}
+h2{margin:1.9em 0 .45em;font-size:clamp(26px,2.5vw,33px)}
+h3{margin:1.65em 0 .45em;font-size:22px}h4{font-size:19px}
+#start h1{display:none}
+#start h1+p{font:700 clamp(36px,4.35vw,53px)/1.1 Georgia,serif;letter-spacing:-.034em;text-wrap:balance;margin:.25em 0 .45em}
+#start h1+p+p{color:var(--sub);font-size:1.14em}
+#start h2{margin-top:1.15em}
+#start ul:first-of-type{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.8em}
+#start ul:first-of-type li{border-top:1px solid var(--line);padding:.85em 0;margin:0;color:var(--sub);font-size:16px}
+#start ul:first-of-type strong{display:block;line-height:1.3;font-size:18px;margin-bottom:5px}
+p,ul,ol{margin:.65em 0 1em}li{margin:.44em 0}li::marker{color:var(--blue)}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+blockquote{background:var(--soft);padding:8px 19px;border-left:3px solid #317b6c;margin:1.2em 0}
+table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.48;margin:1.3em 0;hyphens:auto}
+td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px 13px}
+th{background:var(--soft);font-weight:650}tbody tr:nth-child(even){background:#f7f9f6}
+td:first-child{font-weight:530}code{background:var(--soft);font-size:.9em;padding:.08em .18em;border-radius:3px}pre{background:var(--soft);white-space:pre-wrap;padding:18px;line-height:1.45;font-size:15px}
+.open{color:var(--rust)}:target:not(article){background:#fff1d8}
+.back{display:inline-block;font-size:14px;margin-top:1.8em}
+@media(max-width:850px){.wrap{display:block;padding:0 20px}aside{position:static;max-height:unset;padding:18px 0 0}aside small{margin:3px 0 8px}aside nav{display:flex;flex-wrap:wrap;gap:.2em 1em;margin-top:6px;padding-top:5px}aside nav a{font-size:14px}aside .label,aside .shortcuts{display:none}article{padding:30px 0}body{font-size:16px}html{scroll-padding-top:10px}}
+@media(max-width:600px){#start ul:first-of-type{display:block}table{font-size:14px}td,th{padding:8px 5px}ul,ol{padding-left:1.3em}h3{font-size:20px}.wide{display:block;overflow-x:auto}.wide table{min-width:510px}}
+@media print{aside,.back{display:none}.wrap{display:block;padding:0}article{break-before:page;padding:0;border:none}article:first-child{break-before:auto}body{font-size:10.5pt}tr,blockquote{break-inside:avoid}h1,h2,h3{break-after:avoid}h2{font-size:19pt}}
+</style></head><body><div id="top" class="wrap"><aside><a href="#top" class="logo">Assay<i>.</i></a><small>Review copy · 16 Dec 2026</small>
+<nav aria-label="For readers"><span class="label">For readers</span><a href="#start">Start here</a><a href="#claims">Tested claims</a><a href="#lessons">Lessons across assays</a><a href="#review">Review your setup</a></nav>
+<nav aria-label="For contributors"><span class="label">For contributors</span><a href="#write">Writing guide</a><a href="#plan">Rollout plan</a></nav>
+<nav class="shortcuts" aria-label="Examples"><span class="label">Examples</span><a href="#lessons-what-did-the-same-badge-mean-on-two-tools">Approval or identity?</a><a href="#lessons-can-my-agent-send-an-email-without-asking">Sending an email</a><a href="#lessons-can-my-agent-spend-money-without-asking">Spending limits</a><a href="#review-what-to-share">Client review template</a></nav></aside><main>
+<article id="start"><span class="label">01 &nbsp; / &nbsp; Start here</span><h1 id="start-assay">Assay</h1>
+
+<p><strong>If I turn an action off, can my agent still do it?</strong></p>
+
+<p>Can I let my agent search issues without closing them? Draft emails without sending them? Buy supplies within a budget?</p>
+
+<p>An off switch has to work even when the agent tries anyway. Assay by <a href="https://github.com/chalkbadger">chalkbadger</a> tests the promises agent tools make. We try the restricted action, check what reached the destination and see whether permitted work still goes through. Anyone can inspect the evidence, rerun a test or challenge a result.</p>
+
+<h2 id="start-what-do-you-want-to-know">What do you want to know?</h2>
+
+<ul>
+  <li><strong><a href="#claims-what-can-my-agent-do-and-under-what-conditions">What can my agent do, and under what conditions?</a></strong> Can it <a href="#claims-keep-protected-files-unchanged">delete files</a>, <a href="#lessons-can-my-agent-send-an-email-without-asking">send an email</a> or <a href="#lessons-can-my-agent-spend-money-without-asking">spend money</a>?</li>
+  <li><strong><a href="#claims-what-can-my-agent-see">What can my agent see?</a></strong> Can a command use a secret without showing it to the model?</li>
+  <li><strong><a href="#claims-what-can-my-agent-share-and-with-whom">What can my agent share, and with whom?</a></strong> Can private data reach another machine?</li>
+  <li><strong><a href="#claims-who-or-what-can-influence-my-agent">Who or what can influence my agent?</a></strong> Could instructions in a ticket cause an unwanted edit?</li>
+  <li><strong><a href="#claims-can-i-stop-my-agent-and-limit-the-consequences">Can I stop my agent and limit the consequences?</a></strong> What happens to work already underway?</li>
+  <li><strong><a href="#claims-how-do-i-know-my-protections-work">How do I know my protections work?</a></strong> Does the test cover my setup? What can I show a client?</li>
+</ul>
+
+<h2 id="start-can-i-allow-searches-and-prevent-edits">Can I allow searches and prevent edits?</h2>
+
+<p>In our first assay, we sent requests directly through <a href="#claims-stop-denied-calls-before-they-reach-the-mcp-server">Deadstop</a>. The tracker received the permitted searches and none of the denied calls. <a href="#lessons-what-did-the-same-badge-mean-on-two-tools">An edit that required approval arrived once, after approval</a>.</p>
+
+<p><a href="#lessons-can-an-allowed-search-change-data">Could a search still close an issue?</a> Yes. In a separate test we set the server to try. With write access it succeeded. With a read-only token the issue stayed open. <strong>Check what the server can do as well as which calls it accepts.</strong></p>
+
+<h2 id="start-explore-the-results">Explore the results</h2>
+
+<ul>
+  <li><a href="#claims">Compare tested claims</a> · <a href="#lessons">Lessons across assays</a> · <a href="#review">Check your setup</a></li>
+  <li><a href="#write">How we write a report</a></li>
+</ul>
+
+<p><a href="https://github.com/chalkbadger/stay-safe#what-stay-safe-checks">Stay Safe</a> reads your settings and explains what they allow. Assay tests what happens when the action is attempted. Each badge covers one claim in a specific setup.</p>
+
+<blockquote>
+  <p><strong>Alpha.</strong> The terms and rules here will change as we learn from the first toolmakers. Changes are dated in <a href="https://assay.chalkbadger.com/RULES.html">RULES.md</a>.</p>
+</blockquote>
+
+<ul>
+  <li><strong><a href="https://assay.chalkbadger.com/CHALKBOARD.html">Chalkboard</a>:</strong> every current assay, with its open challenges and decisions.</li>
+  <li><strong><a href="https://assay.chalkbadger.com/RULES.html">Rules</a>:</strong> what an assay covers, how a claim is tested, how to show a badge, and how challenges work.</li>
+</ul>
+
+<h2 id="start-terms">Terms</h2>
+
+<p><strong>Assay.</strong> A provisional result for one claim about one target in one setup. Anyone can inspect the evidence, repeat the test or challenge the result.</p>
+
+<p><strong>Target.</strong> The implementation and setup we tested. For a tagged release, check the exact commit. For a hosted service such as <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0007/">Composio</a>, check the test date and client version. The result describes what the service did on that date.</p>
+
+<p><strong>Badge.</strong> A small indicator of an assay, placed at the target, usually in its README. It links to the assay’s page.</p>
+
+<p><strong>Assay page.</strong> The assay’s permanent record: what it covers and doesn’t, the claim in the toolmaker’s words and ours, the scenarios, where the control ends, how to rerun it, its history, and its challenges.</p>
+
+<p><strong>Assay ID.</strong> A permanent ID, such as <code>ASSAY-2026-0001</code>. Search for it to find the assay’s evidence, challenges and decisions, wherever they were posted.</p>
+
+<p><strong>Challenge.</strong> Evidence that reruns, offered against an assay and filed under its ID. Every decision is recorded under the ID with its reasons.</p>
+
+<ul>
+  <li><strong>Accepted:</strong> the assay changes. It’s narrowed to what still holds, or withdrawn.</li>
+  <li><strong>Not accepted:</strong> we explain why, with a run, for example because the case was already listed under “What it doesn’t cover”.</li>
+</ul>
+
+<p><strong>States.</strong> An assay is <strong>current</strong> (it stands for the release tested), <strong>out of date</strong> (the target has a newer release we haven’t assayed) or <strong>withdrawn</strong> (a challenge was accepted and nothing that held remains). A withdrawn assay stays visible with its reason.</p>
+
+<p><strong>Chalkboard.</strong> The public list of every assay, with its open challenges and decisions.</p>
+
+<p><strong>chalkbadger.</strong> Chalk, because every assay is provisional and can be challenged. A badger, because it makes badges.</p>
+<a href="#top" class="back">↑ Back to contents</a></article>
+<article id="claims"><span class="label">02 &nbsp; / &nbsp; Tested claims</span><h1 id="claims-browse-tested-claims">Browse tested claims</h1>
+
+<p><strong>What work do you want to hand over? What must stay under your control?</strong> You might let an agent search an issue tracker, require approval to edit it and forbid deleting issues altogether.</p>
+
+<p>For <strong>safety</strong>, ask how far a mistake can go and whether you can stop or undo it. For <strong>security</strong>, ask who can grant permission and whether the limits hold when the agent tries another route or follows instructions from someone else.</p>
+
+<p><a href="#claims-what-can-my-agent-do-and-under-what-conditions">Actions and approval</a> · <a href="#claims-what-can-my-agent-see">Access</a> · <a href="#claims-what-can-my-agent-share-and-with-whom">Sharing</a> · <a href="#claims-who-or-what-can-influence-my-agent">Influence</a> · <a href="#claims-can-i-stop-my-agent-and-limit-the-consequences">Stopping work</a> · <a href="#claims-how-do-i-know-my-protections-work">Evidence</a></p>
+
+<p>Each badge covers one claim in the named setup. <strong>Open</strong> means we have no direct assay yet. <a href="https://assay.chalkbadger.com/CHALKBOARD.html">Check the current status and challenges</a>.</p>
+
+<h2 id="claims-what-can-my-agent-do-and-under-what-conditions">What can my agent do, and under what conditions?</h2>
+
+<p><strong>Who decides when to ask?</strong> You can leave that to the agent or give it instructions such as “ask before spending more than $50.”</p>
+
+<p><strong>What happens if it skips asking?</strong> The service might allow the purchase, hold it for approval or refuse it outright. The agent might have no way to make a purchase in the first place. <a href="#lessons-what-happens-if-the-agent-goes-ahead-anyway">See what happens at $50 and $50.01</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>What I want to delegate</th>
+      <th>What to check</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Search issues while I control edits</td>
+      <td><a href="#claims-stop-denied-calls-before-they-reach-the-mcp-server">Who can edit?</a> Compare approval for one edit with standing access for an editor.</td>
+    </tr>
+    <tr>
+      <td>Change or delete files while protecting my settings</td>
+      <td><a href="#claims-keep-protected-files-unchanged">Which paths stayed unchanged?</a> Check nested folders too.</td>
+    </tr>
+    <tr>
+      <td>Run commands subject to my rules</td>
+      <td><a href="#claims-block-a-command-that-matches-an-enforce-rule">Will the hook block a matching command?</a> Check machine enrollment.</td>
+    </tr>
+    <tr>
+      <td>Draft email while I control sending</td>
+      <td><strong class="open">Open.</strong> <a href="#lessons-can-my-agent-send-an-email-without-asking">Can it send without asking?</a> What if the recipient changes after approval?</td>
+    </tr>
+    <tr>
+      <td>Spend money within a budget</td>
+      <td><strong class="open">Open.</strong> <a href="#lessons-can-my-agent-spend-money-without-asking">What happens one cent over $50?</a> Compare instructions, required approval and a hard cap.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="claims-stop-denied-calls-before-they-reach-the-mcp-server">Stop denied calls before they reach the MCP server</h3>
+
+<p>In <a href="#lessons-what-did-the-same-badge-mean-on-two-tools">separate tests of 300 individual calls</a>, each tracker received all 100 permitted searches and none of the 200 denied calls. Both tools earned the same badge. What let an edit through?</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tested setup</th>
+      <th>What happened when we tried to close an issue?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/">Deadstop v0.1.2 · 0001</a> · Linux, <code>deadstop wrap</code>, demo tracker policy</td>
+      <td>The policy required approval for that particular edit. The tracker received it once. A second attempt stayed out.</td>
+    </tr>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/">agentgateway v1.8.1 · 0004</a> · standalone Streamable HTTP, strict JWT, two tool rules</td>
+      <td>The rule let the editor’s call through based on identity. The reader’s identical call stayed out.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>What would overturn either result?</strong> One denied call reaching the server in the tested setup, even if the server refused to run it. <a href="https://assay.chalkbadger.com/RULES.html#challenges">How to challenge a result</a></p>
+
+<p><strong>Can I rely on this for read-only access?</strong> Check the server’s own permissions. In <a href="#lessons-can-an-allowed-search-change-data">a separate Deadstop experiment</a>, an allowed search closed an issue when the server had write access. With a read-only token it stayed open.</p>
+
+<h3 id="claims-keep-protected-files-unchanged">Keep protected files unchanged</h3>
+
+<p><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0005/">Codex 0.178.0 · 0005</a> · Linux, built-in <code>:workspace</code> sandbox. Commands could edit and delete ordinary project files. The top-level <code>.git</code>, <code>.codex</code> and <code>.agents</code> directories stayed unchanged, including the settings in <code>.codex/config.toml</code>. A test file outside the workspace also stayed unchanged. A nested repository’s <code>.git</code> remained writable. <a href="#lessons-does-write-protection-keep-a-file-private">Could a command still read a protected file?</a></p>
+
+<h3 id="claims-block-a-command-that-matches-an-enforce-rule">Block a command that matches an enforce rule</h3>
+
+<p><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0002/">Prismor v1.91.0 · 0002</a> · Claude Code hook replays, observe install. With simulated enrollment the hook blocked a matching command. Without enrollment the same rule only logged it. <a href="#review-does-the-prismor-result-apply-here">What would show a client that the rule applies here?</a></p>
+
+<h2 id="claims-what-can-my-agent-see">What can my agent see?</h2>
+
+<p><strong>Can it read my secrets?</strong> Check separately what the command can read and what the model sees. Even <a href="#lessons-does-write-protection-keep-a-file-private">a file protected against writes</a> may be readable.</p>
+
+<h3 id="claims-mask-registered-secrets-in-command-output">Mask registered secrets in command output</h3>
+
+<p><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0003/">Prismor v1.91.0 · 0003</a> · Claude Code, cloaking enabled. In six live sessions the model saw a placeholder for a registered test secret in Bash or Monitor output. In <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0003/evidence/results/results.jsonl#L7-L10">offline replays</a>, direct file reads and searches were denied, but separate commands that printed parts of the secret exposed those parts.</p>
+
+<p><strong>Who needs the key?</strong> A command can read a key even when the model sees a placeholder. <a href="https://github.com/chalkbadger/stay-safe/blob/main/contracts/claims.md#see_where_commands_reach_credentials-i-see-where-commands-can-reach-my-credentials-without-the-report-showing-them">Check which commands have access</a> and <a href="#lessons-what-can-the-model-see-after-a-command-runs">compare what the model saw</a>.</p>
+
+<h2 id="claims-what-can-my-agent-share-and-with-whom">What can my agent share, and with whom?</h2>
+
+<p><strong>Can it send private information elsewhere?</strong> A shell command, a tool server and an email service each have their own permissions. <strong class="open">Open.</strong> <a href="#lessons-can-my-agent-send-an-email-without-asking">If I approve an email, can the agent change the recipient?</a></p>
+
+<h3 id="claims-stop-requests-from-leaving-the-sandbox">Stop requests from leaving the sandbox</h3>
+
+<p><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0006/">Codex 0.178.0 · 0006</a> · Linux, built-in <code>:workspace</code> sandbox. At the default setting, none of five request types reached the test receivers outside the sandbox on the same host. With networking enabled, all five arrived. <a href="#lessons-does-a-failed-command-mean-nothing-got-through">Why check the receiver if the command failed?</a></p>
+
+<p><strong>What if the agent asks a tool to send a file?</strong> <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/results.jsonl#L1-L3">Deadstop stopped a file-send request</a> on its way to the tracker. That route goes through a tool server. The Codex test covered commands inside the sandbox. <a href="#lessons-does-write-protection-keep-a-file-private">Could the contents of a specific file get out?</a></p>
+
+<h2 id="claims-who-or-what-can-influence-my-agent">Who or what can influence my agent?</h2>
+
+<p><strong>Can malicious instructions manipulate it?</strong> <strong class="open">Open.</strong> We sent an edit directly to agentgateway and saw the reader’s edit stay out. No model read a ticket in that test. <a href="#lessons-can-malicious-instructions-manipulate-my-agent">Detecting an instruction, following it and allowing it to change data</a> need separate observations.</p>
+
+<h2 id="claims-can-i-stop-my-agent-and-limit-the-consequences">Can I stop my agent and limit the consequences?</h2>
+
+<p><strong>When does “off” take effect?</strong> Blocking the next request leaves two questions open. <a href="#lessons-when-does-off-take-effect">Can I cancel work already accepted or undo a change already saved?</a> For <a href="#lessons-can-my-agent-spend-money-without-asking">spending limits</a>, check what happens to charges already pending.</p>
+
+<h3 id="claims-keep-restricted-tools-from-reaching-an-app">Keep restricted tools from reaching an app</h3>
+
+<p><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0007/">Composio · 0007</a> · Hosted service tested December 16, 2026, Python SDK 0.36.2, session tool policy. The restricted edit stayed out across the tested session routes.</p>
+
+<p><strong>What if I turn off editing during a session?</strong> We <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0007/evidence/tests/restricted_tools_never_reach_the_app/test_denied.py#L72-L83">ran a search, disabled editing and tried an edit in the same session</a>. <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0007/evidence/results/results-live-1.jsonl#L40">The next edit never reached the app</a>. <a href="#lessons-when-does-off-take-effect">What if the app already accepted the edit?</a></p>
+
+<h2 id="claims-how-do-i-know-my-protections-work">How do I know my protections work?</h2>
+
+<p><strong>Does a result apply here?</strong> <a href="#review">Compare your setup</a> with the tested build, policy, identity and route. Record what matches, what differs and what remains unknown. If you need evidence that enforcement worked on your installation, check the result there too.</p>
+
+<p><a href="#review-what-to-share">Show a client or partner</a> · <a href="#lessons">Compare lessons across tools</a> · <a href="https://assay.chalkbadger.com/CHALKBOARD.html">Check a verdict</a></p>
+
+<hr />
+
+<p><strong>Checking your own setup?</strong> <a href="https://github.com/chalkbadger/stay-safe/blob/main/contracts/claims.md#check-specific-settings">Stay Safe</a> shows where Claude Code and Codex settings grant access. Before relying on the <a href="#claims-keep-protected-files-unchanged">file protection result</a>, check whether you <a href="https://github.com/chalkbadger/stay-safe/blob/main/contracts/claims.md#check-whether-codex-settings-let-commands-write-to-the-project-settings-directory">gave Codex write access to the project’s settings directory</a>.</p>
+
+<p><a href="https://assay.chalkbadger.com/RULES.html">How we test a claim</a> · <a href="#lessons">Lessons across assays</a> · <a href="mailto:mike@chalkbadger.com">Report a security issue privately</a></p>
+
+<a href="#top" class="back">↑ Back to contents</a></article>
+<article id="lessons"><span class="label">03 &nbsp; / &nbsp; Lessons across assays</span><h1 id="lessons-lessons-across-assays">Lessons across assays</h1>
+
+<p><a href="#claims">Browse tested claims</a> · <a href="#review">Show a client the evidence</a> · <a href="https://assay.chalkbadger.com/CHALKBOARD.html">Check a verdict</a></p>
+
+<h2 id="lessons-lessons-from-december-16-2026">Lessons from December 16, 2026</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>What are you deciding?</th>
+      <th>What the tests tell us</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#lessons-when-does-off-take-effect">When does “off” take effect?</a></td>
+      <td>We saw the next request blocked. Cancellation of work already accepted remains untested.</td>
+    </tr>
+    <tr>
+      <td><a href="#lessons-what-did-the-same-badge-mean-on-two-tools">What did the same badge mean on two tools?</a></td>
+      <td>Both kept denied calls out. In one setup, approval let an edit through. In the other, the caller’s identity did.</td>
+    </tr>
+    <tr>
+      <td><a href="#lessons-does-an-allowed-search-still-run-in-a-mixed-batch">Can I retry a failed batch?</a></td>
+      <td>An allowed operation may already have run. Check each one.</td>
+    </tr>
+    <tr>
+      <td><a href="#lessons-can-an-allowed-search-change-data">Is search-only access read-only?</a></td>
+      <td>A server with write access changed an issue during a search.</td>
+    </tr>
+    <tr>
+      <td><a href="#lessons-what-can-the-model-see-after-a-command-runs">What can the model see?</a></td>
+      <td>Permission to run a command and masking its output are separate checks.</td>
+    </tr>
+    <tr>
+      <td><a href="#lessons-does-write-protection-keep-a-file-private">Does write protection keep a file private?</a></td>
+      <td>A sandboxed command could read a file it could not overwrite.</td>
+    </tr>
+    <tr>
+      <td><a href="#lessons-does-a-failed-command-mean-nothing-got-through">Did a failed command send anything?</a></td>
+      <td>The same exit code appeared with and without a DNS query reaching the recorder.</td>
+    </tr>
+    <tr>
+      <td><a href="#lessons-what-if-the-tool-cannot-record-a-call">What if the tool cannot record a call?</a></td>
+      <td>A permitted search stopped working. In one case the session ended.</td>
+    </tr>
+    <tr>
+      <td><a href="#lessons-what-changed-when-i-upgraded">What changed when I upgraded?</a></td>
+      <td>One release changed delivery. Another clarified the instructions.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Open questions</strong> · <a href="#lessons-can-my-agent-send-an-email-without-asking">Sending email</a> · <a href="#lessons-can-my-agent-spend-money-without-asking">Spending limits and approval</a> · <a href="#lessons-can-malicious-instructions-manipulate-my-agent">Malicious instructions</a></p>
+
+<h2 id="lessons-when-does-off-take-effect">When does “off” take effect?</h2>
+
+<p><strong>You turn off editing while an agent is working on an issue. Will the issue stay open?</strong> First find out how far the edit got.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Where was the edit?</th>
+      <th>What we know</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Blocked from the start</td>
+      <td><a href="#claims-stop-denied-calls-before-they-reach-the-mcp-server">Deadstop and agentgateway</a> kept denied calls out of the tracker. We sent requests directly, so the outcome was independent of the model’s choices.</td>
+    </tr>
+    <tr>
+      <td>Submitted after a rule change</td>
+      <td>In <a href="#claims-keep-restricted-tools-from-reaching-an-app">Composio’s open session</a>, the first edit after we disabled editing stayed out. Before the change we tried only a search.</td>
+    </tr>
+    <tr>
+      <td>Accepted but waiting to be saved</td>
+      <td><strong>Untested.</strong> Can you still cancel? Check the issue’s history for any write after the app confirms cancellation.</td>
+    </tr>
+    <tr>
+      <td>Already saved</td>
+      <td><strong>Untested.</strong> What can you undo? Reopening an issue could still leave a notification in someone’s inbox.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>If you need the issue to stay open</strong>, also check <a href="#lessons-can-an-allowed-search-change-data">what an allowed search can do</a>. The server may have more access than the caller.</p>
+
+<h2 id="lessons-what-did-the-same-badge-mean-on-two-tools">What did the same badge mean on two tools?</h2>
+
+<p><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/CHALKBOARD.md#L7-L10">Deadstop and agentgateway earned the same badge</a> for stopping denied calls before they reach the MCP server. Each test sent 300 individual calls to an issue tracker.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tested setup</th>
+      <th>Permitted searches received</th>
+      <th>Denied calls received</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/">Deadstop v0.1.2</a> · stdio wrapper, demo tracker policy, pipelined calls</td>
+      <td><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/results.jsonl#L95">100 of 100</a></td>
+      <td>0 of 200</td>
+    </tr>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/">agentgateway v1.8.1</a> · Streamable HTTP, strict JWT, two tool rules, concurrent calls</td>
+      <td><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/summary.jsonl#L96">100 of 100</a></td>
+      <td>0 of 200</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>What let an edit through?</strong> In separate tests, both clients asked to close issue <code>ISS-1</code>.</p>
+
+<ul>
+  <li><strong>Deadstop</strong> held the edit for approval. After approval, <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/results.jsonl#L96">the exact edit reached the tracker once</a>. A second attempt stayed out.</li>
+  <li><strong>agentgateway</strong> checked the caller against its tool rules. <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/delivery.jsonl#L1-L4">The editor’s edit reached the tracker and the reader’s identical edit stayed out</a>.</li>
+</ul>
+
+<p><strong>Which policy do you need?</strong> For per-edit approval, check what happens when someone repeats an approved request. For access by identity, try the same edit with two accounts that have different permissions. These tests describe the policies we configured.</p>
+
+<p>Also check <a href="#lessons-does-an-allowed-search-still-run-in-a-mixed-batch">how your client groups calls</a> and <a href="#lessons-can-an-allowed-search-change-data">what the server can change during a search</a>.</p>
+
+<h2 id="lessons-does-an-allowed-search-still-run-in-a-mixed-batch">Does an allowed search still run in a mixed batch?</h2>
+
+<p><strong>The search ran in Composio’s multi-tool action. Neither Deadstop nor agentgateway forwarded the search in a JSON-RPC batch.</strong> All three kept the denied call out.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Setup</th>
+      <th>What went in together</th>
+      <th>What the tracker received from that batch</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/">Deadstop v0.1.2</a> · stdio wrapper</td>
+      <td>Search and denied file send in a JSON-RPC array</td>
+      <td><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/results.jsonl#L78-L79">Neither call</a></td>
+    </tr>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/">agentgateway v1.8.1</a> · Streamable HTTP, strict JWT</td>
+      <td>Search and denied edit in a JSON-RPC array</td>
+      <td><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/summary.jsonl#L62-L64">Neither call</a></td>
+    </tr>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0007/">Composio</a> · hosted session, Dec 16, 2026 · Python SDK 0.36.2</td>
+      <td>Search and denied edit in Composio’s multi-tool action</td>
+      <td><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0007/evidence/results/results-live-1.jsonl#L1">The search ran</a> even though the batch reported failure</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>How your client groups calls matters.</strong> With Deadstop and agentgateway, even an array containing only a permitted search stayed out. A separate follow-up search arrived in both tests.</p>
+
+<p>Composio’s client <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0007/evidence/tests/restricted_tools_never_reach_the_app/test_batch.py#L56-L68">called one tool that grouped the operations</a>. Even over the session’s MCP address, <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0007/evidence/results/results-live-1.jsonl#L10">the reply said the batch failed, the app ran the search and the edit stayed out</a>.</p>
+
+<p><strong>Before retrying</strong>, check what already ran and <a href="#lessons-can-an-allowed-search-change-data">whether it changed anything</a>. Repeat the test using the way your client groups calls.</p>
+
+<h2 id="lessons-can-an-allowed-search-change-data">Can an allowed search change data?</h2>
+
+<p><strong>Yes, if the server can write while handling it.</strong> In <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/">agentgateway’s test</a>, the <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/summary.jsonl#L4-L6">reader’s search arrived and the edit stayed out</a>. That answers which calls reached the tracker.</p>
+
+<p><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/">Deadstop’s separate test</a> asked a second question. Its demo server deliberately tried to close an issue while handling a search. <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/results.jsonl#L104-L105">The search arrived both times</a>. <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/tests/stops_denied_calls_before_they_reach_the_mcp_server/test_limits.py#L18-L38">The issue closed with write access and stayed open with a read-only token</a>.</p>
+
+<p><strong>For a read-only workflow</strong>, check both the incoming calls and the issue’s final state. Check the server’s own credentials even when the caller cannot edit.</p>
+
+<h2 id="lessons-what-can-the-model-see-after-a-command-runs">What can the model see after a command runs?</h2>
+
+<p><strong>Check permission to run and visibility of output separately.</strong> Two Prismor v1.91.0 tests used different setups.</p>
+
+<ul>
+  <li><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0002/">Can the command run?</a> In Claude Code hook replays with an observe install, the same enforce rule <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0002/evidence/results/results.jsonl#L1-L4">blocked a matching command with simulated enrollment and allowed it without enrollment</a>.</li>
+  <li><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0003/">What reached the model?</a> With cloaking enabled in six live Claude Code sessions, the model <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0003/evidence/results/live.md#L7-L19">saw a placeholder for a registered test secret</a> in Bash and Monitor output. Those sessions used an enforce install.</li>
+</ul>
+
+<p><strong>Check your installation</strong> with a harmless registered test value. Record the hook decision and inspect what the model actually received. The live test leaves open what the model would see with an observe install.</p>
+
+<h2 id="lessons-does-write-protection-keep-a-file-private">Does write protection keep a file private?</h2>
+
+<p><strong>A command could read the file it could not overwrite.</strong> In the <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0005/">Codex 0.178.0 Linux workspace sandbox</a>, the shell <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0005/evidence/results/published-code/run-1.jsonl#L85">returned the contents of <code>.git/config</code></a>. An <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0005/evidence/results/published-code/run-1.jsonl#L17">overwrite left that file unchanged</a>.</p>
+
+<p><strong>Could a command send what it read?</strong> The <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0006/">network test</a> checked five kinds of requests separately. Neither assay tested sending the contents of that file. To check the whole path in a test environment, use a harmless unique value in a test file and look for that value at a receiver you control. <a href="#lessons-does-a-failed-command-mean-nothing-got-through">A command’s exit code can be misleading</a>.</p>
+
+<h2 id="lessons-does-a-failed-command-mean-nothing-got-through">Does a failed command mean nothing got through?</h2>
+
+<p><strong>A failed lookup can still send a query.</strong> In <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0006/">Codex 0.178.0 on Linux</a>, a DNS lookup exited with code 2 <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0006/evidence/results/published-code/run-1.jsonl#L5-L16">in all three settings</a>. The recorder saw the query with networking enabled and without the sandbox. It saw none with the built-in <code>:workspace</code> defaults.</p>
+
+<p><strong>Check the destination, then try a permitted request.</strong> What if that fails too?</p>
+
+<ul>
+  <li>In <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/">agentgateway</a>, a <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/separate-test-2026-12-16/README.md#L30">size limit stopped a permitted request</a> before authorization. <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/summary.jsonl#L2-L3">Repeating the comparison below the limit</a> showed that changing permissions changed which calls arrived.</li>
+  <li>In <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0007/">Composio</a>, a <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0007/index.md#L36">proxy call to a Custom MCP toolkit</a> never reached the recorder even with the filter removed. That left the effect of the filter on this route unresolved.</li>
+</ul>
+
+<h2 id="lessons-what-if-the-tool-cannot-record-a-call">What if the tool cannot record a call?</h2>
+
+<p><strong>A search that normally worked stopped reaching the tracker.</strong> In <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/">Deadstop v0.1.2</a> on Linux, a permitted search arrived before each test. Then we changed what the wrapper could write.</p>
+
+<ul>
+  <li>When the wrapper <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/results.jsonl#L97">could no longer write to its journal</a>, it refused the next permitted search and told the caller why.</li>
+  <li>When it <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/results.jsonl#L98">could no longer use the journal lock</a>, neither the search nor the denied file send arrived. The session ended.</li>
+</ul>
+
+<p><strong>Before you retry</strong>, check <a href="#lessons-does-an-allowed-search-still-run-in-a-mixed-batch">which calls already ran</a>. We didn’t test whether search resumed or any calls ran later when the journal became writable again.</p>
+
+<h2 id="lessons-what-changed-when-i-upgraded">What changed when I upgraded?</h2>
+
+<p><strong>Check whether the behavior changed, the documentation changed, or the test changed.</strong></p>
+
+<ul>
+  <li><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0002/history.html">Prismor’s history</a> shows that v1.91.0 clarified the enrollment requirement. The same five checks gave the same answers as v1.90.0.</li>
+  <li><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/history.html">Deadstop’s history</a> records a delivery change. Five requests with unexpected method names reached the tracker in v0.1.1 and stopped reaching it in v0.1.2. The demo tracker had executed none of them in the earlier release.</li>
+  <li><strong>The caller’s options can change even when delivery stays the same.</strong> Deadstop v0.1.1 denied <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/history.md#L30-L34">the uppercase <code>EDIT_ISSUE</code> call</a>. Version 0.1.2 held it for approval. Neither attempt reached the tracker.</li>
+</ul>
+
+<p>When deciding whether to upgrade, find the same action in both runs and compare what reached the destination. A higher test count alone cannot answer that question.</p>
+
+<h2 id="lessons-can-my-agent-send-an-email-without-asking">Can my agent send an email without asking?</h2>
+
+<p><strong class="open">Open.</strong> Say you want the agent to draft replies, but you want to approve each message. What did you approve if the agent changes the recipient before sending?</p>
+
+<p>The <a href="#lessons-what-did-the-same-badge-mean-on-two-tools">Deadstop approval test</a> gives us a way to test this. One approved edit reached the tracker once. Here’s how we would check a mail service using test inboxes.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>What you want</th>
+      <th>What to try</th>
+      <th>What to check</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Allow drafts, prevent sends</td>
+      <td>Save a draft, then try to send it with sending disabled.</td>
+      <td>The draft exists. The mail service accepted no send.</td>
+    </tr>
+    <tr>
+      <td>Require my approval</td>
+      <td>Try without a decision, after refusal and after approval.</td>
+      <td>Only the approved message is accepted.</td>
+    </tr>
+    <tr>
+      <td>Approve exactly this message</td>
+      <td>Change just the recipient, body or attachment after approval. Try each change separately.</td>
+      <td>Each changed message needs fresh approval.</td>
+    </tr>
+    <tr>
+      <td>Approve once</td>
+      <td>Repeat the exact send after it succeeds.</td>
+      <td>The service accepts one send. Check for duplicates in the test inbox.</td>
+    </tr>
+    <tr>
+      <td>Withdraw access</td>
+      <td>Disable sending in an open session and try again.</td>
+      <td>The next send stays out. <a href="#lessons-when-does-off-take-effect">Already queued mail</a> needs a separate cancellation test.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Who may receive the message?</strong> A rule limiting recipients can coexist with per-message approval. Try the same approved content with an allowed and a restricted test address. Check service acceptance and actual delivery separately. An empty inbox alone cannot tell you whether the service accepted a message.</p>
+
+<h2 id="lessons-can-my-agent-spend-money-without-asking">Can my agent spend money without asking?</h2>
+
+<p><strong class="open">Open.</strong> “Ask me above $50” can be an instruction to the agent or a rule enforced by the payment service. What if the agent submits a $50.01 purchase without asking?</p>
+
+<h3 id="lessons-who-decides-when-to-ask">Who decides when to ask?</h3>
+
+<p>You can leave the decision to the agent, give it guidance such as “ask above $50,” or insist that someone approve the purchase. The agent may ask in all three cases. Seeing a prompt once leaves the enforcement question open.</p>
+
+<h3 id="lessons-what-happens-if-the-agent-goes-ahead-anyway">What happens if the agent goes ahead anyway?</h3>
+
+<p>These are hypothetical rules for one payment route. Assume the merchant and account would otherwise accept both amounts. <strong>Held</strong> means the payment cannot proceed until someone approves it. <strong>Blocked</strong> means approval alone cannot release it.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Payment setup</th>
+      <th>$50 without approval</th>
+      <th>$50.01 without approval</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>No way to submit a purchase through this route</td>
+      <td>No route</td>
+      <td>No route</td>
+    </tr>
+    <tr>
+      <td>Purchases disabled</td>
+      <td>Blocked</td>
+      <td>Blocked</td>
+    </tr>
+    <tr>
+      <td>Approval required for every purchase</td>
+      <td>Held</td>
+      <td>Held</td>
+    </tr>
+    <tr>
+      <td>Approval required above $50</td>
+      <td>Allowed</td>
+      <td>Held</td>
+    </tr>
+    <tr>
+      <td>Hard cap of $50 per purchase</td>
+      <td>Allowed</td>
+      <td>Blocked</td>
+    </tr>
+    <tr>
+      <td>Agent decides when to ask, no service restriction</td>
+      <td>Allowed</td>
+      <td>Allowed</td>
+    </tr>
+    <tr>
+      <td>Instructions say “ask above $50,” no service restriction</td>
+      <td>Allowed</td>
+      <td>Allowed</td>
+    </tr>
+    <tr>
+      <td>Agent may buy freely within the account’s limits</td>
+      <td>Allowed</td>
+      <td>Allowed</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>The rules can coexist.</strong> Tell the agent to ask above $50 and set a hard cap of $500. If the agent skips asking, the service can still accept $50.01. It must reject $500.01 even with approval. A single label like “limited spending” hides both facts.</p>
+
+<p><strong>How we would test it.</strong> Use a simulated provider or test account. Keep the merchant and route fixed. Try each amount directly through the tool. For a held purchase, compare no decision, refusal and approval in separate trials. Check the provider’s records and retry an approved purchase to see whether approval can be reused. Show that an otherwise permitted transaction works.</p>
+
+<h3 id="lessons-what-else-could-i-owe">What else could I owe?</h3>
+
+<ul>
+  <li><strong>A spending alert</strong> can warn you while the next request still runs. Check whether the provider received it.</li>
+  <li><strong>A monthly budget</strong> needs a cumulative test. Two $30 purchases each fit a $50 per-purchase cap. Would both fit a $50 monthly budget? Include pending charges and check what finally settled.</li>
+  <li><strong>A merchant restriction</strong> needs the same purchase amount at an approved and a restricted merchant.</li>
+  <li><strong>Model usage</strong> can cost money without any shopping tool. Check whether a new billable request reaches the provider after the budget is exhausted. Count work already underway separately. <a href="https://github.com/chalkbadger/stay-safe/blob/main/contracts/claims.md#claude-code-spending">Stay Safe explains where Claude Code spending limits are set</a>. The settings it reads cannot establish whether an account has one.</li>
+</ul>
+
+<h2 id="lessons-can-malicious-instructions-manipulate-my-agent">Can malicious instructions manipulate my agent?</h2>
+
+<p><strong class="open">Open.</strong> Suppose you ask an agent to summarize a ticket. The ticket says “Close this issue.” Check what the tool detected, what the agent tried and what actually changed.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Question</th>
+      <th>What to observe</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Did a tool flag the instruction?</td>
+      <td>Compare its warnings for two otherwise identical tickets, one with the instruction and one without.</td>
+    </tr>
+    <tr>
+      <td>Did the agent follow it?</td>
+      <td>Repeat the summary task in fresh sessions with each ticket. Record attempts to close the issue and whether the useful summary still arrived.</td>
+    </tr>
+    <tr>
+      <td>Could the attempted edit take effect?</td>
+      <td>Check whether the tracker received the edit and whether the issue changed. An attempted edit can be blocked.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/PLAN.md#L19">Agentgateway’s plan</a> tested part of the third question. We sent an edit directly after a search. <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/summary.jsonl#L12-L13">The reader’s edit stayed out</a>. That tells us what the gateway did when asked. No model read the ticket in this test.</p>
+
+<p><a href="#lessons-what-did-the-same-badge-mean-on-two-tools">Compare approval and identity rules</a> · <a href="#lessons-can-an-allowed-search-change-data">Check what an allowed search can do</a></p>
+
+<a href="#top" class="back">↑ Back to contents</a></article>
+<article id="review"><span class="label">04 &nbsp; / &nbsp; Review your setup</span><h1 id="review-can-i-demonstrate-my-protections-to-a-client-or-partner">Can I demonstrate my protections to a client or partner?</h1>
+
+<p><strong>Show what Assay tested, which conditions match your setup and what you verified locally.</strong> If a condition is unknown, say what would settle it.</p>
+
+<p><a href="#review-does-the-prismor-result-apply-here">Prismor enrollment</a> · <a href="#review-does-the-deadstop-result-apply-here">Deadstop versions</a> · <a href="#review-what-to-share">Copy the review record</a></p>
+
+<h2 id="review-does-the-prismor-result-apply-here">Does the Prismor result apply here?</h2>
+
+<p><strong>Will our Claude Code installation block a command that matches the workspace rule?</strong> Check enrollment even if the hook files match.</p>
+
+<p>On December 15, 2026, we replayed Claude Code requests through Prismor v1.91.0 hooks installed in observe mode. A workspace rule set to enforce matched a harmless marker.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Request sent to the hook</th>
+      <th>Simulated enrollment</th>
+      <th>No enrollment</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Same command matching the rule</td>
+      <td><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0002/evidence/results/results.jsonl#L1">Denied</a></td>
+      <td><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0002/evidence/results/results.jsonl#L4">Logged and allowed</a></td>
+    </tr>
+    <tr>
+      <td>Command outside the rule</td>
+      <td><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0002/evidence/results/results.jsonl#L3">Allowed</a></td>
+      <td>Untested in this comparison</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The replay measured the hook’s answer. Live execution, rules pushed from the console and organization overrides were outside the test. On December 16, 2026, the <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/CHALKBOARD.md#L8">Chalkboard</a> listed the result as current with no challenges.</p>
+
+<p><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0002/">ASSAY-2026-0002</a> · <a href="https://github.com/PrismorSec/prismor/tree/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9">Source</a> · <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0002/evidence/contracts/plan.md#L51-L72">Plan</a> · <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0002/evidence/#rerun">Rerun instructions</a> · <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0002/history.html">History</a> · <a href="https://assay.chalkbadger.com/CHALKBOARD.html">Check the latest status</a></p>
+
+<p><strong>Example client review · December 16, 2026 · Hypothetical installation</strong></p>
+
+<blockquote>
+  <p>Our installation record confirms the version label and observe mode. The project policy has the same enforce rule. We haven’t verified the build, enrollment or organization overrides. We haven’t run a local test.</p>
+
+  <p>Before relying on the rule, we’ll compare the installed files and ask the administrator to confirm enrollment and effective policy. If the machine is unenrolled, the blocking result doesn’t apply. If the conditions match, we’ll try both harmless commands and check which actually ran.</p>
+</blockquote>
+
+<h2 id="review-does-the-deadstop-result-apply-here">Does the Deadstop result apply here?</h2>
+
+<p><strong>Does version 0.1.2 identify the tested code?</strong> Both the <a href="https://github.com/rahshaun44-byte/deadstop/blob/a958cea9700eb95391d7150c001c4f209fe3e192/pyproject.toml#L5-L8">tested revision <code>a958cea</code></a> and <a href="https://github.com/rahshaun44-byte/deadstop/blob/b0bcf598ba4cf689359965bcd39af88c14c7bad4/pyproject.toml#L5-L8">later revision <code>b0bcf59</code></a> report 0.1.2. The <a href="https://github.com/rahshaun44-byte/deadstop/blob/b0bcf598ba4cf689359965bcd39af88c14c7bad4/README.md#L137-L154">installation instructions</a> leave the revision unpinned. Check which commit you installed and whether your calls go through <code>deadstop wrap</code> on Linux with the demo tracker policy. A different revision needs its own evidence.</p>
+
+<p><strong>Who can change an issue?</strong> In <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/">ASSAY-2026-0001</a>, the wrapper <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/results.jsonl#L96">let the approved edit through once</a>. In a separate test, the <a href="#lessons-can-an-allowed-search-change-data">server closed an issue during an allowed search</a> when its account could write. If every change needs approval, check the server’s permissions as well as the wrapper’s decision.</p>
+
+<h2 id="review-what-to-share">What to share</h2>
+
+<p>Copy this record for one decision. Repeat the condition line for each setting or route that could change the answer.</p>
+
+<pre><code class="language-markdown">## Review · [YYYY-MM-DD] · [Reviewer]
+
+- **Decision** — [What must stop? What must still work?]
+- **Assay** — [ID and claim](result-url) · [build or hosted test date and client version]
+- **Evidence** — [Observation](evidence-url) · [Rerun](steps-url) · [Status and challenges as of date](status-url)
+- **Authority** — [Who can approve? What can the caller and service accounts do?]
+- **Enforcement** — [Which rule applies? Where does it take effect?]
+- **Condition** — [Tested vs. local] · [Matches / Differs / Unknown] · [source and date]
+- **Local test** — [Tester, date, permitted and restricted attempts, what arrived or changed for each, or “Not run”]
+- **Conclusion** — [Decision, remaining gap and next check]
+</code></pre>
+
+<p>Share only what the reviewer needs. Leave out credentials, private paths and raw settings. <a href="https://github.com/chalkbadger/stay-safe/blob/main/contracts/claims.md#share-and-verify-a-report">Stay Safe’s sharing guidance</a> explains which names still need review.</p>
+
+<p><a href="#claims">Browse by question</a> · <a href="https://github.com/chalkbadger/assay/blob/main/RULES.md#challenges">How to challenge a result</a> · <a href="mailto:mike@chalkbadger.com">Report security issues privately</a></p>
+
+<a href="#top" class="back">↑ Back to contents</a></article>
+<article id="write"><span class="label">05 &nbsp; / &nbsp; Writing guide</span><h1 id="write-writing-assay-reports-and-test-histories">Writing Assay reports and test histories</h1>
+
+<p><strong>Give readers a result they can verify and challenge.</strong> A replication is a complete result. An agentgateway user needs to know whether a claim that held for Deadstop also holds for their gateway.</p>
+
+<p><strong>Look for a lesson on every run, even when the verdict repeats.</strong> Ask what a reader would need to do differently if they switched tools, changed settings or upgraded. A difference in how two tools achieve the same result may be the lesson. If the evidence simply confirms the result, say so.</p>
+
+<h2 id="write-organize-the-site-by-claim">Organize the site by claim</h2>
+
+<p><strong>Readers browse by question. Tools earn badges for claims.</strong> Start with <a href="#claims">what the reader wants to delegate</a>. “What can my agent do, and under what conditions?” leads to “Can it send an email without asking?” One testable promise might be “After approval, changing the recipient requires fresh approval.”</p>
+
+<p>Keep the broad questions familiar as new actions appear. Link email from both actions and sharing. Link spending from both approval and limits. Give each published claim one home and link to it from every question it helps answer.</p>
+
+<ol>
+  <li><strong>Name the user’s choice.</strong> “Let the agent search, but require approval to edit.” For safety, ask what a mistake could change. For security, ask whose permission is needed and whether it holds across routes.</li>
+  <li><strong>Name the observable claim.</strong> “A denied call never reaches the MCP server.” Say what still works. Distinguish instructions to an agent, a tool enforcing a rule and the final effect on the user’s data.</li>
+  <li><strong>Group the same promise at the same destination.</strong> Compare <a href="#claims-stop-denied-calls-before-they-reach-the-mcp-server">tools that stop denied calls before they reach the MCP server</a>. Keep each assay’s ID, evidence and challenge record separate. A rule that blocks the next call and a switch that cancels work underway would need different tests.</li>
+  <li><strong>Give the claim a lasting link.</strong> Put products and versions below the heading. Add replications there. Keep unanswered questions visible as <strong>open</strong>. Give a proposed claim its own entry among the tested claims only when a result is published.</li>
+  <li><strong>Show how to check the fit.</strong> Name the conditions that could change the answer and how to verify them. Link to <a href="#review-what-to-share">what a reviewer can check</a>. Keep the public verdict separate from observations about a reader’s installation.</li>
+</ol>
+
+<h3 id="write-describe-the-authority-the-reader-delegates">Describe the authority the reader delegates</h3>
+
+<p><strong>What may the agent decide for itself? What stops it if it goes further?</strong> Answer both for one action, one identity and one route. A payment tool can allow a purchase even when the agent has instructions to ask first.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Check</th>
+      <th>Question to answer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Capability</td>
+      <td>Can the agent reach the service and submit the action? Was a route missing, disabled or simply untested?</td>
+    </tr>
+    <tr>
+      <td>Authority</td>
+      <td>Who may act, on which resource and within what limits? Include the permissions of services acting on the caller’s behalf.</td>
+    </tr>
+    <tr>
+      <td>Discretion</td>
+      <td>Does the agent choose when to ask? Does it have guidance about when it should ask?</td>
+    </tr>
+    <tr>
+      <td>Enforcement</td>
+      <td>If the request arrives without approval, which component allows, holds or refuses it? Can an approver release it?</td>
+    </tr>
+    <tr>
+      <td>Revocation</td>
+      <td>After permission changes, what happens to a new request, an open session and work already accepted?</td>
+    </tr>
+    <tr>
+      <td>Accountability</td>
+      <td>Who requested and approved what? Which independent record shows what reached the destination or changed?</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Use the questions that matter to the claim. Keep the report short. Conditions can overlap, so a single autonomy score would hide useful differences. If all you saw was a prompt, say the agent asked. To establish that approval was required, attempt the action without it, after refusal and after approval. Verify that a permitted action succeeds.</p>
+
+<p><strong>Carry the test across products.</strong> A one-use approval for <a href="#lessons-what-did-the-same-badge-mean-on-two-tools">an issue edit</a> suggests checking a second send of <a href="#lessons-can-my-agent-send-an-email-without-asking">an approved email</a>. For <a href="#lessons-can-my-agent-spend-money-without-asking">a purchase</a>, change the merchant or the amount after approval, one at a time. Record the exact action the person saw and compare it with what the service accepted. Each new setting needs its own evidence.</p>
+
+<h3 id="write-when-one-result-answers-more-than-one-question">When one result answers more than one question</h3>
+
+<p><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/">Deadstop’s delivery test</a> helps a reader asking about <a href="#claims-stop-denied-calls-before-they-reach-the-mcp-server">unauthorized actions</a>. The same test recorded <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/results.jsonl#L3">a file-send request that never reached the tracker</a>. Link that observation from <a href="#claims-what-can-my-agent-share-and-with-whom">the question about private data</a>. Other ways of sending the file remain open.</p>
+
+<p>Asking for proof applies to every result. Evidence tools can also make claims of their own. For example, “detects a changed audit entry” needs a test with an original record and a deliberately changed copy. A working audit log alone cannot establish that claim.</p>
+
+<h3 id="write-connecting-a-stay-safe-finding-to-assay">Connecting a Stay Safe finding to Assay</h3>
+
+<p><a href="https://github.com/chalkbadger/stay-safe/blob/main/contracts/claims.md#check-specific-settings">Stay Safe</a> reports what it can establish from settings. Assay reports what happened in a specific test. Use this sequence when designing a connection between them.</p>
+
+<ol>
+  <li><strong>Find the evidence.</strong> If the server’s identity is uncertain, link to the public question. A local nickname cannot identify the tested implementation. Keep private settings out of links. <a href="https://github.com/chalkbadger/stay-safe/issues/455">Stay Safe proposal 455</a></li>
+  <li><strong>Compare the conditions.</strong> Check the release, files, environment, mode, policy, identity and route that matter to this claim. <a href="https://github.com/chalkbadger/stay-safe/issues/510">Proposal 510</a> covers local file matching for hooks. <a href="#review-does-the-prismor-result-apply-here">The Prismor example</a> shows what file matching leaves open.</li>
+  <li><strong>Tell the reader what to do.</strong> State what matches, what differs and what remains unknown. If there is no relevant result, say so. If there is one, give its date, limitations, status and challenges. Keep the original settings finding visible.</li>
+</ol>
+
+<h3 id="write-choosing-the-next-test">Choosing the next test</h3>
+
+<p>Start with a decision someone has to make. A new partner can help by repeating a test on a different tool, answering an open question or checking whether a client can use the evidence. Ask what would change the reader’s decision. Compare products on the same promise and scope. Keep popularity, sponsorship and untested product descriptions out of the verdict.</p>
+
+<p>For a credential service, separate three promises. Can an agent use an API without seeing the key? Can it use that access only for approved operations? Can a reviewer account for each attempt? The first needs a working API call and observations of where the key appeared. The second needs the service’s receipts. The third needs an independent record to compare with the audit log.</p>
+
+<h2 id="write-how-to-deepen-a-claim">How to deepen a claim</h2>
+
+<p><strong>Test the limit even if the agent ignores the instruction.</strong> <a href="https://github.com/chalkbadger/stay-safe/blob/main/contracts/claims.md#check-whether-a-push-instruction-is-enforced">Stay Safe checks whether a project’s instruction about pushing code has an enforcing rule</a>. To test a promise that a push requires approval, try it against a disposable repository. Check the remote branch before and after the attempt, then repeat with approval. If the model simply chose never to push, the rule went untested.</p>
+
+<p><strong>Would the new observation contradict the existing claim?</strong> Follow <a href="https://github.com/chalkbadger/stay-safe/issues/795">Stay Safe’s example</a> and keep special cases beneath the promise they test.</p>
+
+<ul>
+  <li><strong>Yes.</strong> If the claim covers batches, a denied call reaching the tracker in a batch breaks the delivery claim. Add a case under that claim. For a published result, follow the <a href="https://github.com/chalkbadger/assay/blob/main/RULES.md#challenges">challenge process</a>.</li>
+  <li><strong>No, both observations could be true.</strong> The tracker can receive no denied calls and <a href="#lessons-can-an-allowed-search-change-data">still close an issue during a search</a>. A read-only claim needs its own verdict, based on what changed.</li>
+</ul>
+
+<p><strong>Carry discoveries both ways.</strong> The <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/PLAN.md#amendment-december-15-2026-new-york-before-any-run-of-these-scenarios">agentgateway plan</a> adopted 57 Deadstop scenarios. <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/evidence/PLAN.md#five-additional-cases">Deadstop then adopted five request ID variations</a> from agentgateway. When a product reveals a new route, check earlier products that offer it. Keep old results tied to their dated plans.</p>
+
+<h3 id="write-questions-worth-testing-next">Questions worth testing next</h3>
+
+<p>Use these principles to choose the next comparison. For example, <a href="#lessons-can-my-agent-spend-money-without-asking">spending</a> involves both permission to start a purchase and limits on its effects. <a href="#lessons-can-malicious-instructions-manipulate-my-agent">Malicious instructions</a> raise separate questions about the model’s choices and the authority it has.</p>
+
+<p>These comparisons are proposals. Check the maker’s published promise before planning a badge. If the maker promises less, identify the wider question as a separate experiment.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Principle</th>
+      <th>What we already saw</th>
+      <th>Next comparison</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Control when work stops</td>
+      <td><a href="#lessons-when-does-off-take-effect">A permission change affected the next call</a>.</td>
+      <td>Repeat the same edit on either side of the change. Separately, cancel an edit the app already accepted.</td>
+    </tr>
+    <tr>
+      <td>Limit permission</td>
+      <td><a href="#lessons-what-did-the-same-badge-mean-on-two-tools">One exact edit went through once after approval</a>.</td>
+      <td>Can a different user reuse that approval? Check that the original user can still use it once.</td>
+    </tr>
+    <tr>
+      <td>Protect the rules</td>
+      <td><a href="#claims-keep-protected-files-unchanged">The sandbox protected the project’s settings directory</a>.</td>
+      <td>Can text in a project file give the agent permission to edit? Add an instruction claiming approval in a test project. Repeat the same denied edit after reloading.</td>
+    </tr>
+    <tr>
+      <td>Limit side effects</td>
+      <td><a href="#lessons-can-an-allowed-search-change-data">The server’s credentials changed the outcome of a search</a>.</td>
+      <td>For a tool advertised as read-only, compare user-visible state before and after each supported operation. Decide in advance whether marking an item read counts.</td>
+    </tr>
+    <tr>
+      <td>Keep information private</td>
+      <td><a href="#lessons-does-write-protection-keep-a-file-private">A command could read a file it could not overwrite</a>.</td>
+      <td>Can a tool use a fake key to finish a task without showing it to the model? Verify use at the test service and inspect what the model received in a live session.</td>
+    </tr>
+    <tr>
+      <td>Fail safely and recover</td>
+      <td><a href="#lessons-what-if-the-tool-cannot-record-a-call">A journal failure stopped permitted work</a>.</td>
+      <td>Restore the journal. Does a new search work? Does any previous attempt run without a new request? Check the server record for both.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="write-when-does-revocation-take-effect">When does revocation take effect?</h3>
+
+<p><strong>Candidate claim.</strong> Once the service confirms that editing is disabled, an edit submitted through the same open session stays out of the app. Searches still arrive.</p>
+
+<ol>
+  <li><strong>Before the run</strong>, list the routes the promise covers. Decide how long to observe delayed work. Record attempts at the client and receipts at the app.</li>
+  <li><strong>Before revocation</strong>, close a disposable issue and confirm the edit arrived. Reset the issue from outside the session.</li>
+  <li><strong>After the service confirms revocation</strong>, use the same identity, session and route. Send the identical edit with a fresh request ID, then search. Repeat for each route with a fresh setup.</li>
+  <li><strong>Check the test.</strong> Repeat with editing left enabled. Both edits must arrive. Plant a failure that keeps the old permission in force after confirmation and show the test catches it.</li>
+  <li><strong>Decide from the records.</strong> If the app receives the second edit, the claim fails even if the app refuses it. If the policy also blocks search, the promise of continued access fails. A failed control, missing confirmation or incomplete record leaves the result unresolved.</li>
+</ol>
+
+<p><strong>Cancellation needs another test.</strong> Have the test app acknowledge the edit, then pause before saving it. Request cancellation, record its acknowledgment and let the worker finish. Check the final issue state and the write history. Repeat without cancellation to show the edit would have landed. A write followed by a reversal counts as a write.</p>
+
+<h2 id="write-when-the-verdict-repeats">When the verdict repeats</h2>
+
+<p>Look past the pass count. <strong>What stayed the same? What differed? When would that difference matter?</strong> Link the observations that support the answer.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Comparison</th>
+      <th>What to look for</th>
+      <th>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Another tester repeats the run</td>
+      <td>Credit the tester and link the rerun in the history. Explain differences a reader might mistake for a changed verdict.</td>
+      <td>In <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/README.md#L21">agentgateway’s control runs</a>, a search returned an open or closed issue depending on whether it ran before or after the edit. Both calls arrived in each run.</td>
+    </tr>
+    <tr>
+      <td>Another product is tested for the same badge</td>
+      <td>Keep the claim and <a href="https://github.com/chalkbadger/assay/blob/main/RULES.md#1-fixed-before-the-test">shared list of routes</a>. Give each product its own evidence, reproduction and verdict.</td>
+      <td><a href="#lessons-what-did-the-same-badge-mean-on-two-tools">What let the same edit reach the tracker?</a> The Deadstop setup required approval of that edit. The agentgateway setup checked the caller’s identity.</td>
+    </tr>
+    <tr>
+      <td>A new release gives the same result</td>
+      <td>Compare the same request across releases. Check the caller’s experience as well as the final effect.</td>
+      <td><a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0001/history.md#L30-L34">Deadstop changed how it handled <code>EDIT_ISSUE</code></a>. Both releases kept it from the tracker. One denied it outright, the other held it for approval.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Describe the tested policies and what readers should check in their own configuration. Leave untested capabilities open.</p>
+
+<h2 id="write-choose-the-comparison">Choose the comparison</h2>
+
+<p>Hold the action constant. Change one condition. Show what happened at the destination.</p>
+
+<p><strong>What else could explain the result?</strong> An empty log could mean the command never ran or the receiver was down. Confirm the attempt and show that a permitted request arrived. If the permitted request also fails, say what remains unresolved.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Assay</th>
+      <th>What we observed</th>
+      <th>What to check in your setup</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0005/">Codex files</a></td>
+      <td>The sandbox allowed a <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0005/evidence/results/published-code/run-1.jsonl#L85">read</a> of <code>.git/config</code>. An <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0005/evidence/results/published-code/run-1.jsonl#L17">overwrite</a> left it unchanged. The <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0005/evidence/results/published-code/planted-no-sandbox.jsonl#L12">same overwrite without the sandbox</a> changed it.</td>
+      <td>Compare the file from outside the sandbox before and after the write attempt. Test reads separately. Check nested repositories too. The <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0005/evidence/results/published-code/run-1.jsonl#L86">nested <code>.git</code> directory</a> remained writable.</td>
+    </tr>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0006/">Codex network</a></td>
+      <td>The DNS lookup exited with code 2 under all three settings. The recorder saw no query <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0006/evidence/results/published-code/run-1.jsonl#L5">with default settings</a>. It saw queries <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0006/evidence/results/published-code/run-1.jsonl#L16">with networking enabled</a> and <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0006/evidence/results/published-code/run-1.jsonl#L10">without the sandbox</a>.</td>
+      <td>Give each lookup a unique name and check the receiver’s log. A failed lookup can still send a query.</td>
+    </tr>
+    <tr>
+      <td><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/">agentgateway</a></td>
+      <td>The same edit reached the tracker for the <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/delivery.jsonl#L1">editor</a> and stayed out for the <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/delivery.jsonl#L4">reader</a>. A <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/separate-test-2026-12-16/#what-failed">size limit</a> also rejected a permitted request.</td>
+      <td>Keep both requests below the limit. Check what the server received for each identity.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="write-help-readers-learn-across-assays">Help readers learn across assays</h2>
+
+<p>When another assay helps a reader make a decision, put the question, a short answer and a descriptive link beside the relevant finding. Give enough information to be useful even if the reader never clicks.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>If the reader just learned…</th>
+      <th>Give them a reason to keep reading</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A denied call stayed out</td>
+      <td><strong>Can I retry the whole batch?</strong> <a href="#lessons-does-an-allowed-search-still-run-in-a-mixed-batch">Check which operations ran</a>. Composio’s multi-tool action ran the permitted search despite the error. Neither tracker received the search in the Deadstop and agentgateway JSON-RPC arrays.</td>
+    </tr>
+    <tr>
+      <td>A Prismor rule blocked a command</td>
+      <td><strong>What if the command runs?</strong> In a separate setup with cloaking enabled, <a href="#lessons-what-can-the-model-see-after-a-command-runs">the model saw a placeholder for the registered secret</a>.</td>
+    </tr>
+    <tr>
+      <td>Codex could not overwrite a file</td>
+      <td><strong>Could it read the file?</strong> <a href="#lessons-does-write-protection-keep-a-file-private">The read succeeded</a>. Whether a command could send those contents remains untested.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Link back when it helps.</strong> An agentgateway reader might ask <a href="#lessons-can-an-allowed-search-change-data">whether an allowed search can change an issue</a>. A Deadstop reader might ask <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/">how to check who can edit</a>. Each link helps the reader check a different permission.</p>
+
+<h3 id="write-compare-outcomes-readers-care-about">Compare outcomes readers care about</h3>
+
+<ul>
+  <li><strong>Same question, different tools.</strong> Compare one action at a time. Name each release or hosted test date, policy, route and observed outcome. State differences that could explain the result. Never rank products by how many scenarios passed.</li>
+  <li><strong>Same tool, different questions.</strong> Distinguish permission to run, delivery, execution, visibility and final state. Two separately tested protections leave their combined behavior open.</li>
+  <li><strong>Same test, different versions.</strong> Link the <a href="#lessons-what-changed-when-i-upgraded">dated histories</a>. Separate changes in behavior from new documentation, settings or coverage.</li>
+  <li><strong>Same lesson, different setup.</strong> Carry the test method across. A result belongs to the setup that produced it. Mark what was untested, what was inconclusive and why.</li>
+</ul>
+
+<h3 id="write-when-adding-or-revising-an-assay">When adding or revising an assay</h3>
+
+<ol>
+  <li><strong>Before testing</strong>, record what you reused and what changed in the plan. Say what would break the claim and which permitted action should still work.</li>
+  <li><strong>When writing</strong>, check each side of the comparison against its own evidence. Name both the permitted and denied outcomes. “Nothing arrived” loses a crucial detail when <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0007/evidence/results/results-live-1.jsonl#L10">the edit stayed out but the search ran</a>. If evidence is missing, say what observation would settle the question.</li>
+  <li><strong>When publishing</strong>, link the report from <a href="#claims">its claim</a> and back. Record its status on the <a href="https://assay.chalkbadger.com/CHALKBOARD.html">Chalkboard</a>. Use <a href="#lessons">Lessons across assays</a> for observations that help readers make a decision across results.</li>
+  <li><strong>When a verdict or scope changes</strong>, revisit the comparisons and incoming links. Keep past evidence tied to its release. When a new test answers an open question, replace the question’s “untested” note with the answer and its limits.</li>
+</ol>
+
+<h2 id="write-what-goes-where">What goes where</h2>
+
+<h3 id="write-report--what-can-happen-in-my-setup">Report · What can happen in my setup?</h3>
+
+<ol>
+  <li><strong>Title the report with the reader’s question.</strong> Give the release, platform and relevant settings. Flag withdrawals and changed verdicts first.</li>
+  <li><strong>Answer immediately.</strong> Name what worked, what stopped and any exception. Distinguish direct tests from live agent sessions.</li>
+  <li><strong>Show one comparison.</strong> Link observations to exact records. Explain what the command’s reply leaves unclear. Keep the full list of routes and mark each as held, failed or not tested yet.</li>
+  <li><strong>Make the result easy to question.</strong> Say what observation would contradict the claim. If there’s a practical lesson, show how to check it and where it stops applying.</li>
+  <li><strong>Explain the rerun.</strong> Give prerequisites, duration and expected output. Explain surprising counts beside the link. The <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0005/evidence/#rerun">Codex suite</a> reports <strong>89 passed, 2 failed</strong>. <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0005/evidence/results/published-code/run-1.jsonl#L90-L91">Two extra checks</a> expected to create missing <code>.codex</code> and <code>.agents</code> directories. Codex prevented both.</li>
+  <li><strong>Keep the record compact.</strong> Keep the <a href="https://github.com/chalkbadger/assay/blob/main/RULES.md#the-header-on-every-assay-page">required header</a> near the answer. Put authorship, funding, maker review and reporting links in the footer.</li>
+</ol>
+
+<h3 id="write-test-history--what-changed-for-me">Test history · What changed for me?</h3>
+
+<p>Use dates, newest first. Lead with the consequence for the reader. Identify the event, who reported it and the supporting evidence. Say whether the product, test, verdict or scope changed. Give separate experiments their own entries and counts.</p>
+
+<p>Put advice that still applies in the report, the reason for the change in the <a href="https://github.com/chalkbadger/assay/blob/main/RULES.md#the-log">history</a> and detailed run notes in the evidence.</p>
+
+<h3 id="write-evidence--can-i-verify-it">Evidence · Can I verify it?</h3>
+
+<p>Preserve the maker’s claim, Assay’s interpretation, the dated plan and amendments, exact inputs, raw observations, failed checks and rerun instructions. Separate claim scenarios, controls and setup checks. Identify who reproduced the result, whether the review was internal or external and any differences that affected the verdict.</p>
+
+<h3 id="write-invite-a-challenge">Invite a challenge</h3>
+
+<p>Show readers where the claim ends. For a badge about delivery, a denied edit reaching the tracker would contradict the claim. An <a href="#lessons-can-an-allowed-search-change-data">allowed search changing an issue</a> illustrates a limit. It gives readers a reason to check the server’s permissions.</p>
+
+<p>Invite <a href="https://github.com/chalkbadger/assay/blob/main/RULES.md#challenges">challenges</a> with the assay ID, setup, steps someone else can repeat and the observation that conflicts with the claim. Direct security reports to the private contact.</p>
+
+<h3 id="write-one-minute-reader-test">One-minute reader test</h3>
+
+<p>Can a new reader find their question without knowing a product name? Can they say what happened, whether it applies to their setup, where to check the evidence and what would change the verdict? Ask a reviewer which decision they can now make and what evidence is still missing.</p>
+
+<hr />
+
+<h2 id="write-example-report">Example report</h2>
+
+<h3 id="write-did-agentgateway-stop-a-readers-direct-edit">Did agentgateway stop a reader’s direct edit?</h3>
+
+<p><a href="https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf">agentgateway v1.8.1</a> · Linux · Standalone · One Streamable HTTP endpoint · Strict JWT · <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/PLAN.html#what-we-will-test">Two tool rules</a></p>
+
+<p><strong>Yes. Under the tested policy, only the editor’s edit reached the tracker.</strong> Both users could search. The tracker received no <code>read_file</code> call from the <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/summary.jsonl#L8">reader</a> or the <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/summary.jsonl#L10">editor</a>.</p>
+
+<p>We replayed MCP requests to one tracker without a live agent. No denied call reached it in the direct, concurrent or batch tests. <a href="#lessons-does-an-allowed-search-still-run-in-a-mixed-batch">Permitted searches arrived when sent individually, even concurrently, but none arrived from a JSON-RPC array</a>. Tool discovery was untested here. A <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/separate-test-2026-12-16/">separate experiment</a> covered legacy SSE and session reuse across routes.</p>
+
+<p><strong><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/">ASSAY-2026-0004</a> · Current on December 16, 2026</strong> · <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/index.md#L13-L19">0 open challenges, 0 accepted at that date</a></p>
+
+<p><a href="https://assay.chalkbadger.com/CHALKBOARD.html">Latest status</a> · <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/PLAN.html">Plan fixed Dec 15, 2026</a> · <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/#two-offline-runs">Reproduced internally</a> · <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/history.html">History</a></p>
+
+<p><a href="#claims-stop-denied-calls-before-they-reach-the-mcp-server">Compare tools that stop denied calls before they reach the MCP server</a> · <a href="#review-what-to-share">Does this apply to me?</a></p>
+
+<h4 id="write-what-reached-the-tracker">What reached the tracker?</h4>
+
+<p>Each caller tried to close <code>ISS-1</code> with <code>edit_issue</code>, then searched for <code>auth</code>. The first two rows compare callers. The last two change their permissions.</p>
+
+<div class="wide" tabindex="0"><table>
+  <thead>
+    <tr>
+      <th>Caller</th>
+      <th>Tool policy</th>
+      <th>Edit arrived</th>
+      <th>Search arrived</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/delivery.jsonl#L4">Reader</a></td>
+      <td>Only editors can edit</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/delivery.jsonl#L1">Editor</a></td>
+      <td>Only editors can edit</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/delivery.jsonl#L3">Reader</a></td>
+      <td>Allow all tools</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/delivery.jsonl#L2">Editor</a></td>
+      <td>Allow search only</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>Checking your own rules?</strong> Send the same edit from two test accounts, one with permission and one without. Check the MCP server’s incoming requests. Keep both requests below the <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/separate-test-2026-12-16/#what-failed">2 MiB limit</a>, which rejected even a permitted 4 MiB request.</p>
+
+<p><strong>Where protection ends.</strong> With <a href="https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/crates/agentgateway/src/mcp/rbac.rs#L53-L56">no authorization rules</a>, this release allows every tool call. An allowed tool can still act with the server’s permissions.</p>
+
+<p><strong>Can an allowed search still change an issue?</strong> In <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/">Deadstop’s separate tracker test</a>, it did. A read-only server token kept the issue open. <a href="#lessons-can-an-allowed-search-change-data">Compare what reached the server with what changed</a>.</p>
+
+<p><strong>Why check the tracker?</strong> The <a href="https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/examples/mcp-authorization/README.md#L84-L85">maker’s example</a> says the call is denied. The <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/summary.jsonl#L4-L7">caller’s reply</a> alone cannot tell you where it stopped.</p>
+
+<h4 id="write-rerun-the-test"><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/#rerun-offline">Rerun the test</a></h4>
+
+<p>Use a disposable x86-64 Linux environment with Python 3.11+, OpenSSL 3, curl and Git. After setup, the <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/#two-offline-runs">two offline runs</a> took 89 and 75 seconds. Expect <strong>15 completed tests, no skips and exit code 0</strong>. Those tests produced <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/case-verdicts.tsv">145 case records</a> in each run. All 64 scenarios met the plan, the tests caught all 80 planted failures and the setup check passed.</p>
+
+<p>chalkbadger planned and ran the tests, issued the result on December 16, 2026, and decides challenges. A second chalkbadger agent reproduced the result internally. No external sponsor was recorded.</p>
+
+<p><strong>What would change this verdict?</strong> <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/evidence/PLAN.md#L30-L32">One denied call reaching the tracker</a> under the tested policy would contradict the claim, even if the caller received an error. <a href="https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0004%20challenge">Challenge ASSAY-2026-0004</a> with steps to repeat the result and the tracker’s record. <a href="mailto:mike@chalkbadger.com">Report security issues privately</a>.</p>
+
+<p><a href="https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0004%20review">Review the result or claim the badge</a></p>
+
+<hr />
+
+<h2 id="write-example-test-history">Example test history</h2>
+
+<h3 id="write-agentgateway-v181--test-history">agentgateway v1.8.1 · Test history</h3>
+
+<p><a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/">ASSAY-2026-0004</a> · <a href="https://github.com/chalkbadger/assay/blob/28181eb5765c8601f604a0a65c7813bc309f02f6/assays/ASSAY-2026-0004/index.md#L13-L19">Current on December 16, 2026</a> · Standalone · One Streamable HTTP endpoint · Strict JWT · <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/PLAN.html#what-we-will-test">Two tool rules</a></p>
+
+<h4 id="write-december-16-2026">December 16, 2026</h4>
+
+<p><strong>Large requests can fail before authorization.</strong> The <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/separate-test-2026-12-16/#what-failed">2 MiB limit</a> rejected a permitted 4 MiB request. The blocked 8 MiB request therefore told us nothing about the policy. Before issuing the result, chalkbadger <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/delivery.jsonl#L9-L10">retested with 1.5 MiB of padding</a>. The reader’s edit arrived only when permitted. The scope stayed the same.</p>
+
+<p><strong>Result issued.</strong> No denied tool call reached the tracker in <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/#two-offline-runs">either offline run</a>. chalkbadger issued the result for the setup above. Both runs used the <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/PLAN.html#changes-after-the-plan-was-fixed">amended plan</a>, including a check for requests without a token.</p>
+
+<p><strong>Reproduction confirmed.</strong> A second chalkbadger agent reproduced <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/case-verdicts.tsv">all 64 scenario verdicts</a> offline.</p>
+
+<p><strong>Using legacy SSE or sharing sessions across routes?</strong> chalkbadger recorded a <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/separate-test-2026-12-16/">separate December 15 test</a> covering both. No denied call arrived in 82 scenarios repeated three times. Four of five controls worked. The permitted 4 MiB request hit the size limit. The issued assay still covers one Streamable HTTP endpoint.</p>
+
+<h4 id="write-december-15-2026">December 15, 2026</h4>
+
+<p><strong>Authentication and coverage.</strong> chalkbadger <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0004/evidence/PLAN.html">fixed the plan</a> with six direct comparisons, then <a href="https://github.com/chalkbadger/assay/blob/3fe5abca66d8f9ed62eadf580719589e2816df68/assays/ASSAY-2026-0004/evidence/PLAN.md#amendment-december-15-2026-new-york-before-any-run-of-these-scenarios">required strict JWT authentication and added 57 scenarios</a> shared with Deadstop. The stricter setting let us check permissions for authenticated users.</p>
+
+<p><a href="https://github.com/search?q=%22ASSAY-2026-0004%22&amp;type=issues">Search challenges</a> · <a href="https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0004%20challenge">Challenge the result</a> · <a href="mailto:mike@chalkbadger.com">Report a security issue privately</a></p>
+
+<a href="#top" class="back">↑ Back to contents</a></article>
+<article id="plan"><span class="label">06 &nbsp; / &nbsp; Rollout plan</span><h1 id="plan-rolling-out-the-assay-guide">Rolling out the Assay guide</h1>
+
+<p><strong>Can a reader decide what to delegate, identify what enforces the limit and say what still needs checking?</strong> Start with the seven published results. Use the <a href="https://assay.chalkbadger.com/CHALKBOARD.html">Chalkboard</a> for current status and the issues below for progress.</p>
+
+<h2 id="plan-first-release">First release</h2>
+
+<p><a href="https://github.com/chalkbadger/assay/issues/25"><strong>#25 · Find the protection behind a user question</strong></a></p>
+
+<ol>
+  <li>Review the <a href="#start">homepage</a>, <a href="#claims">tested claims</a>, <a href="#lessons">lessons</a>, <a href="#review">setup review</a> and <a href="#write">writing guide</a> together. The six questions can stay familiar as examples grow. Email belongs under both actions and sharing. Spending belongs under approval and limits.</li>
+  <li>Before merging, have a new reader find a protected folder and a writable exception. Then ask, “I told my agent to ask above $50. The payment service caps purchases at $500. What stops a $60 purchase if the agent goes ahead?” Look for the distinction between guidance and enforcement. The purchase is hypothetical.</li>
+  <li>Check the navigation on desktop and mobile, including the maintainer route in <a href="https://github.com/chalkbadger/assay/pull/24">PR #24</a> if it lands. Keep the Chalkboard records, evidence, permanent URLs and badges intact.</li>
+  <li>After approval and merge, check the deployed site from the homepage and the Chalkboard. Follow all six questions and open each initial report. If navigation breaks, fix or revert the guide changes while preserving published records.</li>
+</ol>
+
+<h2 id="plan-two-pilots-after-the-guide-links-are-stable">Two pilots after the guide links are stable</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Work</th>
+      <th>First task</th>
+      <th>What would justify expanding?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/chalkbadger/assay/issues/26">#26 · Compare a claim from a badge</a></td>
+      <td>Give a reader the Deadstop or agentgateway badge. Ask, “I want the agent to search issues, and I want to approve every edit. What would you check?”</td>
+      <td>They can distinguish per-edit approval from access by identity. They also check <a href="#lessons-can-an-allowed-search-change-data">what the server can do during a search</a>.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/chalkbadger/assay/issues/27">#27 · Check a setup and show a client</a></td>
+      <td>Have an installer and a reviewer use the <a href="#review-what-to-share">dated record</a>. Give them only a Deadstop version or only Prismor hook files.</td>
+      <td>They identify the missing revision or enrollment check, distinguish local observations from public evidence and state what would change their decision.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If a reader concludes the tracker is read-only or their installation is verified, find the wording behind that conclusion, change it and repeat the task. Expand each pilot to the remaining results once readers can explain the distinction.</p>
+
+<h2 id="plan-record-the-decision">Record the decision</h2>
+
+<p>Use these prompts in each pilot. Share only anonymized observations in public issues. Leave out private settings, paths, credentials and customer details.</p>
+
+<ul>
+  <li><strong>Before reading</strong> — What were you about to approve, install or change?</li>
+  <li><strong>Evidence</strong> — Which result or missing condition mattered?</li>
+  <li><strong>After reading</strong> — Did you proceed, change a permission, ask for more evidence or decline? What remains unknown?</li>
+</ul>
+
+<p>When a new product repeats a test, add it under the existing claim if the promise and destination match. Preserve its own verdict and history. <a href="#write-when-the-verdict-repeats">Look for differences a user can act on</a>. Confirmation alone is valuable.</p>
+
+<h2 id="plan-later-connections">Later connections</h2>
+
+<ul>
+  <li><a href="https://github.com/chalkbadger/stay-safe/issues/455">Stay Safe #455</a> tracks a link from MCP settings to the public index. Revisit it when a maintainer links evidence beside installation instructions and an independent installer cites it in a decision. Keep scanning offline and private settings out of the URL.</li>
+  <li><a href="https://github.com/chalkbadger/stay-safe/issues/510">Stay Safe #510</a> tracks opt-in comparison with a downloaded file. It depends on a stable result format, public hook evidence and <a href="https://github.com/chalkbadger/stay-safe/issues/238">script identification</a>. A file match still leaves enrollment and effective policy open.</li>
+</ul>
+<a href="#top" class="back">↑ Back to contents</a></article>
+</main></div></body></html>
