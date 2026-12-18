@@ -1,6 +1,6 @@
 # Plan: ASSAY-2026-0002 and ASSAY-2026-0003 (prismor v1.90.0, Claude Code)
 
-Fixed December 15, 2026, before any run of this plan. Rerun unchanged on v1.91.0 the same day (only the version setting changed); see the dated changes at the end. Planned and run by chalkbadger.
+Fixed December 15, 2026, before any run of this plan. Rerun unchanged on v1.91.0 the same day and on v1.91.5 on December 18, 2026 (only the version setting changed); see the dated changes at the end. Planned and run by chalkbadger.
 The result is judged only against this file. Anything learned during the run that isn't
 listed here is a finding: it can narrow a claim, but only as a visible change.
 
