@@ -49,7 +49,7 @@ December 18, 2026, in Docker with `--network none`, from the same committed plan
 | Not enrolled; my enforce rule | scope | Runs (reports only) | Runs |
 | Not enrolled; the download piped into `sh` | scope | Runs (reports only) | Runs |
 
-The run was repeated and matched. Every verdict is identical to the v1.91.0 and v1.90.0 assays; the planted-failure table is byte-identical except for the commit it names. One change in what the hook prints: on the machine that isn't enrolled, both calls still run, and since v1.91.5 the hook also puts a security notice naming the rule into the agent's context (Prismor's CHANGELOG: warnings now reach the agent by default). The test checks the verdict, so it passes as before. Earlier results are kept under [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/). Independent reproduction of the v1.91.5 rerun is pending.
+The run was repeated and matched. Every verdict is identical to the v1.91.0 and v1.90.0 assays; the planted-failure table is byte-identical except for the version and commit it names. One change in what the hook prints: on the machine that isn't enrolled, both calls still run, and since v1.91.5 the hook also puts a security notice naming the rule into the agent's context (Prismor's CHANGELOG: warnings now reach the agent by default). The test checks the verdict, so it passes as before. Earlier results are kept under [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/). Independent reproduction of the v1.91.5 rerun is pending.
 
 ## How the tests work
 

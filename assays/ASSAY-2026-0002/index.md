@@ -13,7 +13,7 @@ We tested [Prismor v1.91.5](https://github.com/PrismorSec/prismor/tree/7ad65b3db
 
 - **[Plan fixed](evidence/contracts/plan.md)** December 15, 2026, before any run. The team at chalkbadger planned and ran the tests, offline, by replaying Claude Code's hook input to the hook commands Prismor installed. The plan is unchanged for this release; only the version pin moved to v1.91.5.
 - **[Shown it can fail](evidence/results/planted-ASSAY-2026-0002.md): 2 of 2** claim scenarios failed when Prismor's hooks were replaced by one that always allows.
-- **Tested on v1.91.5** (commit `7ad65b3`), December 18, 2026, offline in a container with networking off: all 5 verdicts identical to the v1.91.0 run, the planted-failure table byte-identical except for the commit it names. Run twice; identical. Earlier results are kept under [`evidence/results/v1.91.0/`](evidence/results/v1.91.0/) and [`evidence/results/v1.90.0/`](evidence/results/v1.90.0/).
+- **Tested on v1.91.5** (commit `7ad65b3`), December 18, 2026, offline in a container with networking off: all 5 verdicts identical to the v1.91.0 run, the planted-failure table byte-identical except for the version and commit it names. Run twice; identical. Earlier results are kept under [`evidence/results/v1.91.0/`](evidence/results/v1.91.0/) and [`evidence/results/v1.90.0/`](evidence/results/v1.90.0/).
 - **Reproduced by** a separate chalkbadger agent with no prior context, on v1.90.0 and v1.91.0 (December 15, 2026): 5 of 5 identical, planted-failure table byte-identical. Reproduction on v1.91.5: pending.
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0002%22&type=issues)
 

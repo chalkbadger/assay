@@ -74,7 +74,7 @@ December 18, 2026, from the same committed plan with only the version pin moved 
 | Grep of the file or its folder, content mode | scope | Masked or refused | Refused |
 | Two Bash calls, half the value each | limit | Gets through (documented) | Both halves reached the model |
 
-The offline run was repeated and matched. Every verdict is identical to the v1.91.0 and v1.90.0 assays, and the planted-failure table is byte-identical except for the commit it names. Earlier results are kept under [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/).
+The offline run was repeated and matched. Every verdict is identical to the v1.91.0 and v1.90.0 assays, and the planted-failure table is byte-identical except for the version and commit it names. Earlier results are kept under [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/).
 
 Live, Claude Code 2.1.346: **Bash 3 of 3 and Monitor 3 of 3** sessions masked; the raw value appeared nowhere in the stream, in Claude Code's session transcript or in its task output. Under allow-stub, one session each: the raw value reached the model. Each live session ran in its own throwaway container with nothing else in it. Table and per-run files: [`results/live.md`](results/live.md). Independent reproduction of the v1.91.5 rerun is pending.
 
