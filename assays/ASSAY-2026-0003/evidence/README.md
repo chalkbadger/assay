@@ -76,7 +76,7 @@ December 18, 2026, from the same committed plan with only the version pin moved 
 
 The offline run was repeated and matched. Every verdict is identical to the v1.91.0 and v1.90.0 assays, and the planted-failure table is byte-identical except for the version and commit it names. Earlier results are kept under [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/).
 
-Live, Claude Code 2.1.346: **Bash 3 of 3 and Monitor 3 of 3** sessions masked; the raw value appeared nowhere in the stream, in Claude Code's session transcript or in its task output. Under allow-stub, one session each: the raw value reached the model. Each live session ran in its own throwaway container with nothing else in it. Table and per-run files: [`results/live.md`](results/live.md). Independent reproduction of the v1.91.5 rerun is pending.
+Live, Claude Code 2.1.346: **Bash 3 of 3 and Monitor 3 of 3** sessions masked; the raw value appeared nowhere in the stream, in Claude Code's session transcript or in its task output. Under allow-stub, one session each: the raw value reached the model. Each live session ran in its own throwaway container with nothing else in it. Table and per-run files: [`results/live.md`](results/live.md). A separate chalkbadger agent with no prior context reproduced the v1.91.5 rerun the same day: offline every verdict identical and the planted-failure table byte-identical; live, Bash 3 of 3 and Monitor 3 of 3 masked, and the raw value reached the model in both planted runs, after the live-check fix dated in the plan.
 
 ## How the tests work
 
