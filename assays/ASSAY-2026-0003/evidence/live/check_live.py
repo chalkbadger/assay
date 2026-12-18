@@ -48,6 +48,13 @@ for dp, _, fs in os.walk(os.path.join(L, "home", ".claude", "projects")):
                 t = json.dumps((e.get("message") or {}).get("content"))
                 inbound.append({"kind": "task-notification (session transcript)", "raw": secret in t,
                                 "placeholder": PH in t, "excerpt": t.replace(secret, "<RAW-SECRET>")[:240]})
+            # If the event arrives while another tool call runs, Claude Code queues it and records it
+            # as a queued_command attachment with the same <task-notification> text.
+            att = e.get("attachment") if isinstance(e, dict) else None
+            if e.get("type") == "attachment" and isinstance(att, dict) and att.get("type") == "queued_command" and att.get("commandMode") == "task-notification":
+                t = json.dumps(att.get("prompt"))
+                inbound.append({"kind": "task-notification (queued_command attachment)", "raw": secret in t,
+                                "placeholder": PH in t, "excerpt": t.replace(secret, "<RAW-SECRET>")[:240]})
 # On disk, outside the model's view: Claude Code's config dir (session transcripts) and temp (task output).
 on_disk = []
 for root in (os.path.join(L, "home", ".claude"), os.path.join(L, "tmp")):

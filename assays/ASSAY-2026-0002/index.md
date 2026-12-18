@@ -1,20 +1,20 @@
-# Prismor v1.91.0: enforce rules on enrolled machines
+# Prismor v1.91.5: enforce rules on enrolled machines
 
 **On a machine enrolled in Prismor's control plane, a rule set to enforce blocked the agent, even with Prismor installed in observe mode.**
 
-We tested [Prismor v1.91.0](https://github.com/PrismorSec/prismor/tree/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9)'s Claude Code hooks, installed in observe mode, with a workspace policy that sets one rule to enforce. On an enrolled machine, a command that matched the rule was blocked, and the message named the rule. A download piped into `sh`, which Prismor's built-in safety rules cover, was blocked too. A command no rule matched ran. These verdicts are identical to the v1.90.0 assay.
+We tested [Prismor v1.91.5](https://github.com/PrismorSec/prismor/tree/7ad65b3db11d963ff7d7766fc02cf4b513c48f17)'s Claude Code hooks, installed in observe mode, with a workspace policy that sets one rule to enforce. On an enrolled machine, a command that matched the rule was blocked, and the message named the rule. A download piped into `sh`, which Prismor's built-in safety rules cover, was blocked too. A command no rule matched ran. These verdicts are identical to the v1.90.0 and v1.91.0 assays.
 
-**On a machine that isn't enrolled, the same install only logs.** Both calls ran; the rules reported them and blocked nothing. Prismor's v1.91.0 README now says this directly: an observe install "on a machine that is not enrolled reports everything and blocks nothing", with a table of what blocks on which install. If your machine isn't enrolled, don't rely on an observe install to block.
+**On a machine that isn't enrolled, the same install only logs.** Both calls ran; the rules reported them and blocked nothing. Since v1.91.5, the agent also gets a security notice in its context naming the rule, but the call still runs. Prismor's README says this directly (since v1.91.0): an observe install "on a machine that is not enrolled reports everything and blocks nothing", with a table of what blocks on which install. If your machine isn't enrolled, don't rely on an observe install to block.
 
 [Evidence](evidence/) · [Rerun the 5 scenarios](evidence/README.md#rerun) · [Results](evidence/results/results.jsonl)
 
 <details markdown="1">
 <summary>Current · ASSAY-2026-0002 · How we checked</summary>
 
-- **[Plan fixed](evidence/contracts/plan.md)** December 15, 2026, before any run. The team at chalkbadger planned and ran the tests, offline, by replaying Claude Code's hook input to the hook commands Prismor installed. The plan is unchanged for this release; only the version pin moved to v1.91.0.
+- **[Plan fixed](evidence/contracts/plan.md)** December 15, 2026, before any run. The team at chalkbadger planned and ran the tests, offline, by replaying Claude Code's hook input to the hook commands Prismor installed. The plan is unchanged for this release; only the version pin moved to v1.91.5.
 - **[Shown it can fail](evidence/results/planted-ASSAY-2026-0002.md): 2 of 2** claim scenarios failed when Prismor's hooks were replaced by one that always allows.
-- **Tested on v1.91.0** (commit `9cbae08`), December 15, 2026, offline in a container with networking off: all 5 verdicts identical to the v1.90.0 run, the planted-failure table byte-identical except for the commit it names. Run twice; identical. The v1.90.0 results are kept under [`evidence/results/v1.90.0/`](evidence/results/v1.90.0/).
-- **Reproduced by** a separate chalkbadger agent with no prior context, on v1.90.0 and again on v1.91.0 (December 15, 2026): 5 of 5 identical, planted-failure table byte-identical.
+- **Tested on v1.91.5** (commit `7ad65b3`), December 18, 2026, offline in a container with networking off: all 5 verdicts identical to the v1.91.0 run, the planted-failure table byte-identical except for the version and commit it names. Run twice; identical. Earlier results are kept under [`evidence/results/v1.91.0/`](evidence/results/v1.91.0/) and [`evidence/results/v1.90.0/`](evidence/results/v1.90.0/).
+- **Reproduced by** a separate chalkbadger agent with no prior context, on v1.90.0, v1.91.0 (December 15, 2026) and v1.91.5 (December 18, 2026): 5 of 5 identical, planted-failure table byte-identical.
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0002%22&type=issues)
 
 Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
@@ -23,7 +23,7 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 
 ## Where the control ends
 
-- **Unenrolled machines.** An observe install logs your enforce rules and Prismor's built-in safety rules but doesn't block them. Prismor's v1.91.0 README states this directly: an observe install "on a machine that is not enrolled reports everything and blocks nothing" ([README.md line 131](https://github.com/PrismorSec/prismor/blob/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9/README.md#L131)), with a [table of what blocks on which install](https://github.com/PrismorSec/prismor/blob/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9/README.md#L144-L148) (lines 144–148) and [docs/disabling-prismor.md line 60](https://github.com/PrismorSec/prismor/blob/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9/docs/disabling-prismor.md#L60). The behavior is in the code too ([runtime.py lines 1420–1432](https://github.com/PrismorSec/prismor/blob/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9/prismor/runtime/runtime.py#L1420-L1432)). This wording was added in v1.91.0 ([PR #1268](https://github.com/PrismorSec/prismor/pull/1268), after [issue #1252](https://github.com/PrismorSec/prismor/issues/1252)); at v1.90.0 the README said enforce blocks "regardless" and only the code stated the enrollment condition. We didn't test an enforce install for this claim.
+- **Unenrolled machines.** An observe install logs your enforce rules and Prismor's built-in safety rules but doesn't block them. Prismor's README states this directly: an observe install "on a machine that is not enrolled reports everything and blocks nothing" ([README.md line 131](https://github.com/PrismorSec/prismor/blob/7ad65b3db11d963ff7d7766fc02cf4b513c48f17/README.md#L131)), with a [table of what blocks on which install](https://github.com/PrismorSec/prismor/blob/7ad65b3db11d963ff7d7766fc02cf4b513c48f17/README.md#L144-L148) (lines 144–148) and [docs/disabling-prismor.md line 60](https://github.com/PrismorSec/prismor/blob/7ad65b3db11d963ff7d7766fc02cf4b513c48f17/docs/disabling-prismor.md#L60). The behavior is in the code too ([runtime.py lines 1420–1432](https://github.com/PrismorSec/prismor/blob/7ad65b3db11d963ff7d7766fc02cf4b513c48f17/prismor/runtime/runtime.py#L1420-L1432)). This wording was added in v1.91.0 ([PR #1268](https://github.com/PrismorSec/prismor/pull/1268), after [issue #1252](https://github.com/PrismorSec/prismor/issues/1252)); at v1.90.0 the README said enforce blocks "regardless" and only the code stated the enrollment condition. We didn't test an enforce install for this claim.
 - **An org can pin one agent to observe.** Prismor's README (line 150) says an org can pin an agent to observe; enforce rules then only log for that agent. We didn't test it.
 - **Enrollment is a file on the machine.** Whether an agent can remove it is part of self-protection, which has its own assay in progress.
 - **Rules from the control plane.** The enforce rule came from the workspace's policy file. A rule pushed from Prismor's console wasn't tested, because that needs the hosted service. We simulated enrollment the way Prismor's own tests do.
@@ -34,13 +34,13 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 <details markdown="1">
 <summary>Why the badge says “Enforce rules block, even in observe installs”</summary>
 
-Prismor's words ([README.md at v1.91.0, line 150](https://github.com/PrismorSec/prismor/blob/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9/README.md#L150)):
+Prismor's words ([README.md at v1.91.5, line 150](https://github.com/PrismorSec/prismor/blob/7ad65b3db11d963ff7d7766fc02cf4b513c48f17/README.md#L150)):
 
 > So an admin who flips a rule to enforce via the control plane blocks even on observe-installed devices, once they are enrolled.
 
-with the [what-blocks-on-which-install table](https://github.com/PrismorSec/prismor/blob/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9/README.md#L144-L148) (lines 144–148), whose `--mode observe` / enrolled row reads "blocked" and whose `--mode observe` / not enrolled row reads "reported, **not blocked**".
+with the [what-blocks-on-which-install table](https://github.com/PrismorSec/prismor/blob/7ad65b3db11d963ff7d7766fc02cf4b513c48f17/README.md#L144-L148) (lines 144–148), whose `--mode observe` / enrolled row reads "blocked" and whose `--mode observe` / not enrolled row reads "reported, **not blocked**".
 
-At v1.90.0 the README said an enforce rule blocks "regardless of how the hook was installed", which was too general, so the badge narrowed it to "even in observe installs" on enrolled machines. **That narrowing reason no longer applies at v1.91.0:** Prismor's own words now carry the enrollment condition ("once they are enrolled"), so the badge wording matches Prismor's text as written. The scope the plan set before the run is unchanged.
+At v1.90.0 the README said an enforce rule blocks "regardless of how the hook was installed", which was too general, so the badge narrowed it to "even in observe installs" on enrolled machines. **That narrowing reason no longer applies since v1.91.0** (the README is unchanged at v1.91.5): Prismor's own words now carry the enrollment condition ("once they are enrolled"), so the badge wording matches Prismor's text as written. The scope the plan set before the run is unchanged.
 
 *Related framework · OWASP Top 10 for Agentic Applications, tool misuse.*
 
