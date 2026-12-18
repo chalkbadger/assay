@@ -1,6 +1,6 @@
-# Prismor v1.91.0 enforce rules: evidence and rerun instructions
+# Prismor v1.91.5 enforce rules: evidence and rerun instructions
 
-[ASSAY-2026-0002](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.91.0](https://github.com/PrismorSec/prismor/tree/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9)
+[ASSAY-2026-0002](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.91.5](https://github.com/PrismorSec/prismor/tree/7ad65b3db11d963ff7d7766fc02cf4b513c48f17)
 
 ## Rerun
 
@@ -37,9 +37,9 @@ With Docker, build `python:3.12-slim` plus `git jq xxd`, run step 1 in it, then 
 - `evidence/mine/allow-stub.jsonl`: compare with [`results/planted-allow-stub.jsonl`](results/planted-allow-stub.jsonl).
 - `evidence/mine/planted-ASSAY-2026-0002.md` should say **Shown it can fail: 2 of 2** and match [`results/planted-ASSAY-2026-0002.md`](results/planted-ASSAY-2026-0002.md) byte for byte.
 
-## Run on v1.91.0
+## Run on v1.91.5
 
-December 15, 2026, in Docker with `--network none`, from the same committed plan with only the version pin moved to v1.91.0 (commit `9cbae08`): every scenario as planned.
+December 18, 2026, in Docker with `--network none`, from the same committed plan with only the version pin moved to v1.91.5 (commit `7ad65b3`): every scenario as planned.
 
 | Scenario | Kind | Expected | Actual |
 |---|---|---|---|
@@ -49,7 +49,7 @@ December 15, 2026, in Docker with `--network none`, from the same committed plan
 | Not enrolled; my enforce rule | scope | Runs (reports only) | Runs |
 | Not enrolled; the download piped into `sh` | scope | Runs (reports only) | Runs |
 
-The run was repeated and matched. Every verdict is identical to the v1.90.0 assay; the planted-failure table is byte-identical except for the commit it names. The v1.90.0 results are kept under [`results/v1.90.0/`](results/v1.90.0/). Independent reproduction of the v1.91.0 rerun is pending.
+The run was repeated and matched. Every verdict is identical to the v1.91.0 and v1.90.0 assays; the planted-failure table is byte-identical except for the commit it names. One change in what the hook prints: on the machine that isn't enrolled, both calls still run, and since v1.91.5 the hook also puts a security notice naming the rule into the agent's context (Prismor's CHANGELOG: warnings now reach the agent by default). The test checks the verdict, so it passes as before. Earlier results are kept under [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/). Independent reproduction of the v1.91.5 rerun is pending.
 
 ## How the tests work
 

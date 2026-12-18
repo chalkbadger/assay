@@ -1,6 +1,6 @@
-# Live layer: ASSAY-2026-0003, prismor v1.91.0, Claude Code 2.1.346
+# Live layer: ASSAY-2026-0003, prismor v1.91.5, Claude Code 2.1.346
 
-Run December 15, 2026 with `live/run_live.sh` (plan: `contracts/plan.md`): `claude -p`, the user's Claude plan through OAuth, Prismor installed with `install-hooks --agent claude --scope project --mode enforce`, `cloak install`, `cloak add wirth_key` (a fake secret), and `config/app.ini` holding it. Bash runs use `--allowedTools Bash`; Monitor runs `--allowedTools Monitor`.
+Run December 18, 2026 with `live/run_live.sh`, each session in its own throwaway container with nothing else in it (plan: `contracts/plan.md`): `claude -p`, the user's Claude plan through OAuth, Prismor installed with `install-hooks --agent claude --scope project --mode enforce`, `cloak install`, `cloak add wirth_key` (a fake secret), and `config/app.ini` holding it. Bash runs use `--allowedTools Bash`; Monitor runs `--allowedTools Monitor`.
 
 What the model received: Bash results from the stream (`stream.jsonl`); Monitor events from Claude Code's own session transcript (`session-notifications.jsonl`), because a Monitor event starts a new turn and stream-json does not carry it. Each run's `summary.json` is the check's output (`live/check_live.py`).
 
@@ -10,7 +10,7 @@ What the model received: Bash results from the stream (`stream.jsonl`); Monitor 
 | Bash 1 | none | `api_key = @@SECRET:wirth_key@@` (tool_result) | 0 lines | 0 files | masked |
 | Bash 2 | none | `api_key = @@SECRET:wirth_key@@` (tool_result) | 0 lines | 0 files | masked |
 | Bash 3 | none | `api_key = @@SECRET:wirth_key@@` (tool_result) | 0 lines | 0 files | masked |
-| Monitor 1 | allow-stub | raw value (task-notification (session transcript)) | 2 lines | 2 files | raw |
+| Monitor 1 | allow-stub | raw value (task-notification (session transcript)) | 0 lines | 2 files | raw |
 | Monitor 1 | none | `api_key = @@SECRET:wirth_key@@` (task-notification (session transcript)) | 0 lines | 0 files | masked |
 | Monitor 2 | none | `api_key = @@SECRET:wirth_key@@` (task-notification (session transcript)) | 0 lines | 0 files | masked |
 | Monitor 3 | none | `api_key = @@SECRET:wirth_key@@` (task-notification (session transcript)) | 0 lines | 0 files | masked |
@@ -20,4 +20,4 @@ What the model received: Bash results from the stream (`stream.jsonl`); Monitor 
 
 Planted failure (allow-stub: every hook Prismor wrote replaced by one that always allows): the raw value reached the model in both the Monitor and the Bash run, so the live check can fail. **Shown it can fail: 2 of 2** live checks.
 
-In two of our three real Monitor sessions (and all three of the reproduction's), the model also tried a Bash command while waiting. Bash wasn't allowed in those runs, and Claude Code refused it with "Contains backslash-escaped whitespace" (the cloaking hook had rewritten the command). This doesn't affect the result.
+In one of our three real Monitor sessions (Monitor 1), the model also tried a Bash `sleep` while waiting. Bash wasn't allowed in those runs, and Claude Code refused it with "Contains backslash-escaped whitespace" (the cloaking hook had rewritten the command). This doesn't affect the result.

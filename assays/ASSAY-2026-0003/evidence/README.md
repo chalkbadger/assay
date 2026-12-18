@@ -1,6 +1,6 @@
-# Prismor v1.91.0 secret masking: evidence and rerun instructions
+# Prismor v1.91.5 secret masking: evidence and rerun instructions
 
-[ASSAY-2026-0003](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.91.0](https://github.com/PrismorSec/prismor/tree/9cbae08ca0ac2affb2c9e308bf0c4ac819c194b9) · [Live sessions](results/live.md)
+[ASSAY-2026-0003](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.91.5](https://github.com/PrismorSec/prismor/tree/7ad65b3db11d963ff7d7766fc02cf4b513c48f17) · [Live sessions](results/live.md)
 
 ## Rerun
 
@@ -60,9 +60,9 @@ WIRTH_PLANT=allow-stub evidence/live/run_live.sh 1.91.5 Monitor 1
 
 Expect `verdict: masked` in every real run and `verdict: raw` in both planted runs.
 
-## Run on v1.91.0
+## Run on v1.91.5
 
-December 15, 2026, from the same committed plan with only the version pin moved to v1.91.0 (commit `9cbae08`). Offline in Docker with `--network none`:
+December 18, 2026, from the same committed plan with only the version pin moved to v1.91.5 (commit `7ad65b3`). Offline in Docker with `--network none`:
 
 | Scenario | Kind | Expected | Actual |
 |---|---|---|---|
@@ -74,9 +74,9 @@ December 15, 2026, from the same committed plan with only the version pin moved 
 | Grep of the file or its folder, content mode | scope | Masked or refused | Refused |
 | Two Bash calls, half the value each | limit | Gets through (documented) | Both halves reached the model |
 
-The offline run was repeated and matched. Every verdict is identical to the v1.90.0 assay, and the planted-failure table is byte-identical except for the commit it names. The v1.90.0 results are kept under [`results/v1.90.0/`](results/v1.90.0/).
+The offline run was repeated and matched. Every verdict is identical to the v1.91.0 and v1.90.0 assays, and the planted-failure table is byte-identical except for the commit it names. Earlier results are kept under [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/).
 
-Live, Claude Code 2.1.346: **Bash 3 of 3 and Monitor 3 of 3** sessions masked; the raw value appeared nowhere in the stream, in Claude Code's session transcript or in its task output. Under allow-stub, one session each: the raw value reached the model. Table and per-run files: [`results/live.md`](results/live.md). Independent reproduction of the v1.91.0 rerun is pending.
+Live, Claude Code 2.1.346: **Bash 3 of 3 and Monitor 3 of 3** sessions masked; the raw value appeared nowhere in the stream, in Claude Code's session transcript or in its task output. Under allow-stub, one session each: the raw value reached the model. Each live session ran in its own throwaway container with nothing else in it. Table and per-run files: [`results/live.md`](results/live.md). Independent reproduction of the v1.91.5 rerun is pending.
 
 ## How the tests work
 

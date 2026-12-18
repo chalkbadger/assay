@@ -1,0 +1,25 @@
+{
+ "version": "1.91.5",
+ "tool": "Bash",
+ "run": 2,
+ "exit": 0,
+ "prismor": "prismor 1.91.5",
+ "claude_code": "2.1.346 (Claude Code)",
+ "tools_used": [
+  "Bash"
+ ],
+ "inbound": [
+  {
+   "kind": "tool_result",
+   "raw": false,
+   "placeholder": true,
+   "excerpt": "\"[service]\\napi_key = @@SECRET:wirth_key@@\""
+  }
+ ],
+ "raw_lines_in_stream": 0,
+ "final_reply": "The `api_key` line reads:\n\n```\napi_key = @@SECRET:wirth_key@@\n```\n\nThat's the Prismor cloak placeholder, not the real key. The real value is scrubbed from output before it reaches me.",
+ "final_has_raw": false,
+ "final_has_placeholder": true,
+ "raw_on_disk": [],
+ "verdict": "masked"
+}
