@@ -46,4 +46,16 @@ At v1.90.0 the README said an enforce rule blocks "regardless of how the hook wa
 
 </details>
 
-[History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new) with `ASSAY-2026-0002` and reproducible evidence. Report security issues privately to mike@chalkbadger.com.
+## Are you the maker?
+
+We'd welcome your review of these results: what we got wrong, what we missed, and what your users would most want tested next. [Open a review issue](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0002%20review) or email mike@chalkbadger.com. Accepted corrections go in the [log](history.md).
+
+You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
+
+```markdown
+[![Assay · enforce rules block · prismor v1.91.5 · Claude Code](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0002.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0002/)
+```
+
+[History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0002%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
+
+Please report security issues privately to mike@chalkbadger.com.
