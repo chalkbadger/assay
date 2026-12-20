@@ -133,3 +133,6 @@ Recorded after the plan was fixed. None of them changes the claim's wording or w
 
 11. **Git background maintenance off in the fixture.** In one offline reproduction run, git 2.56's automatic maintenance left `objects/maintenance.lock` in the "before" snapshot, so `.git-replace-folder` failed falsely while the sandbox refused every write. The fixture now runs git with `maintenance.auto=false` and `gc.auto=0`. This can only remove false failures; no expectation changed. The README now gives the AppArmor commands and the full list of tools the run needs.
 
+## Rerun on rust-v0.179.0 (2026-12-20)
+
+12. **Version pin.** Codex rust-v0.179.0 (released 2026-12-17; tag commit `def35dcf1e9d26e96d542cbe87d9db15d088cb6b`; asset `codex-x86_64-unknown-linux-musl.tar.gz`, SHA-256 `8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74`). The harness's version check moved from `codex-cli 0.178.0` to `codex-cli 0.179.0`, before any run. No scenario, expectation or verdict rule changed. OpenAI's wording for the protected paths, rechecked 2026-12-20, still says `.git` is protected "whether it appears as a directory or file" and `.agents` and `.codex` "when it exists as a directory" (it now lists `.aws` as well).
