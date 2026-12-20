@@ -1,4 +1,4 @@
-# ASSAY-2026-0001 · Deadstop v0.1.2 tests
+# ASSAY-2026-0001 · Deadstop v0.1.3 tests
 
 [Assay](../../../index.md) · [Plan](../../PLAN.md) · [Rerun the tests](../../README.md#rerun) · [Compare the runs](../../comparison.tsv)
 
