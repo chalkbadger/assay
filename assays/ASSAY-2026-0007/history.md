@@ -1,6 +1,6 @@
 # ASSAY-2026-0007 log
 
-Composio's hosted backend, tested 2026-12-16, Python SDK `composio` 0.36.2 · [Restricted tools never reached the app](index.md)
+Composio's hosted backend, tested 2026-12-20, Python SDK `composio` 0.37.0 (first tested 2026-12-16 on 0.36.2) · [Restricted tools never reached the app](index.md)
 
 | Date | Type | From | Entry |
 | --- | --- | --- | --- |
@@ -15,6 +15,9 @@ Composio's hosted backend, tested 2026-12-16, Python SDK `composio` 0.36.2 · [R
 | 2026-12-16 | Amendment | chalkbadger | [Proxy calls to a toolkit the session turns off or leaves out added](evidence/PLAN.md#plan-change-2026-12-16-evening-proxy-to-a-toolkit-the-session-turns-off-or-leaves-out) before their runs, the case in #4034: the same three proxy routes on Metabase with the toolkit turned off (`toolkits={"disable": ["metabase"]}`) or left out of the session. 6 claim scenarios. |
 | 2026-12-16 | Tested | chalkbadger | [Three live runs](evidence/results/results-live-proxytk-1.jsonl) of all 18 Metabase proxy scenarios: the 6 new calls were refused with a session restriction error and none arrived, the 9 filtered calls again never arrived, and with no filter all 3 routes reached the recorder. With no filters (the live plant) all 15 proxy calls arrived. Shown it can fail: 62 of 62 claim scenarios. |
 | 2026-12-16 | Reproduction | Separate chalkbadger agent | [Three live runs and the live plant on another fresh computer](evidence/reproduction-2/README.md), from the written steps: all 18 verdicts identical to the original in every run, and all 15 proxy calls arrived under the live plant. The proxy route to a toolkit turned off or left out is now held. |
+| 2026-12-20 | Amendment | chalkbadger | [SDK pin moved to 0.37.0](evidence/PLAN.md#rerun-on-sdk-0370-2026-12-20) before the rerun. Nothing else in the tests changed. |
+| 2026-12-20 | Tested | chalkbadger | [Rerun on SDK 0.37.0](evidence/results/0.37.0-2026-12-20/) against the backend as of 2026-12-20, from two clean checkouts on a fresh computer: offline 51 passed and 19 skipped in each, the seven stand-in plants matching row for row; three live runs in each, every row matching the published results (only the Custom MCP proxy control failed, as before); live plant let all 15 Metabase proxy calls through. Shown it can fail: 62 of 62. |
+| 2026-12-20 | Issued | chalkbadger | [Current](index.md) for Composio's backend as of 2026-12-20 with the Python SDK 0.37.0. |
 
 [Search for this ID](https://github.com/search?q=%22ASSAY-2026-0007%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0007%20challenge)
 

@@ -179,3 +179,7 @@ filters. Added to `test_proxy_builtin.py`, before its runs: the same three proxy
 workbench helper, SDK) on Metabase under two more policies, `toolkit-off` (`toolkits={"disable":
 ["metabase"]}`) and `toolkit-not-listed` (`toolkits=["hackernews"]`). That makes 6 claim scenarios, with the
 same unfiltered control, the live `allow-all` plant and three live runs that must agree.
+
+## Rerun on SDK 0.37.0 (2026-12-20)
+
+Composio's Python SDK 0.37.0 was uploaded to PyPI on 2026-12-17. Before the rerun, `SDK_VERSION` in `tests/conftest.py` moved from `0.36.2` to `0.37.0`. No scenario, policy or verdict rule changed. Composio's wording on [Per-action permissions](https://docs.composio.dev/docs/governance/action-permissions), reread 2026-12-20, is unchanged where we quote it.
