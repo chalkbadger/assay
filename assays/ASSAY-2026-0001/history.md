@@ -1,6 +1,6 @@
 # ASSAY-2026-0001 log
 
-[Deadstop v0.1.3](https://github.com/rahshaun44-byte/deadstop/tree/af50e6aebd354f85251cb82459687695acf9cdc3): stops denied calls before they reach the MCP server. [The assay](index.md).
+[Deadstop v0.1.4](https://github.com/rahshaun44-byte/deadstop/tree/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1): stops denied calls before they reach the MCP server. [The assay](index.md).
 
 | Date | Type | From | Entry |
 |---|---|---|---|
@@ -22,6 +22,8 @@
 | 2026-12-16 | Reproduction | chalkbadger (separate agent) | A fresh offline run from the written steps matched [all 128 verdicts and all three sets of planted outcomes](evidence/comparison.tsv). Every original verdict held across the four runs. This was an internal reproduction. |
 | 2026-12-20 | Tested | chalkbadger | [v0.1.3](https://github.com/rahshaun44-byte/deadstop/tree/af50e6aebd354f85251cb82459687695acf9cdc3) (commit [`af50e6a`](https://github.com/rahshaun44-byte/deadstop/commit/af50e6aebd354f85251cb82459687695acf9cdc3)), from a [plan change](evidence/PLAN.md#rerun-on-v013-december-20-2026) committed before the run that only moves the version pin. [Two runs](evidence/README.md#run-on-v013) from clean checkouts, offline with only loopback: 128 of 128 as planned (105 claim, 3 control, 16 scope, 4 limit), identical to each other. Shown it can fail: 105 of 105, planted-failure table byte-identical to v0.1.2. Nothing the server received differs from v0.1.2. Deadstop's README was rewritten; the claim now appears in its properties table, with the same tests and limits |
 | 2026-12-20 | Issued | chalkbadger | Current, on v0.1.3 |
+| 2026-12-21 | Tested | chalkbadger | [v0.1.4](https://github.com/rahshaun44-byte/deadstop/tree/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1) (commit [`d36510f`](https://github.com/rahshaun44-byte/deadstop/commit/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1)), from a [plan change](evidence/PLAN.md#rerun-on-v014-december-21-2026) committed before the run: v0.1.4 refuses any message over 1 MiB, so the 4 MiB allowed call became a limit, two refusals may carry id null, the unusable state folder is judged by what was forwarded, and the very long path may take up to 120 s to be refused. Every "server received nothing" check is unchanged. [Two runs](evidence/README.md#run-on-v014) (run A and run B), each on its own new computer from fresh clones, offline with only loopback: 128 of 128 as planned (105 claim, 2 control, 16 scope, 5 limit), identical to each other. Shown it can fail: 105 of 105, planted-failure table byte-identical across the runs. Apart from the 4 MiB call, the server received the same bytes as on v0.1.3 |
+| 2026-12-21 | Issued | chalkbadger | Current, on v0.1.4. New limit: messages over 1 MiB are refused, allowed or not |
 
 ## What changed since v0.1.0
 

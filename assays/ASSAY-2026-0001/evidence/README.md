@@ -1,4 +1,4 @@
-# Deadstop v0.1.3 evidence and rerun instructions
+# Deadstop v0.1.4 evidence and rerun instructions
 
 [ASSAY-2026-0001](../index.md) · [Deadstop v0.1.2](https://github.com/rahshaun44-byte/deadstop/tree/a958cea9700eb95391d7150c001c4f209fe3e192) · [Plan](PLAN.md) · [Original v0.1.2 results](results/v0.1.2-2026-12-15/results.jsonl) · [v0.1.1 results](results/v0.1.1/results.jsonl)
 
@@ -6,18 +6,18 @@
 
 The image needs `git` and `procps` (for example `python:3.12-slim` plus `apt-get install -y git procps`). The full run, with planted failures, takes about 40 minutes.
 
-**Expect 128 passing tests.** We count 105 claim scenarios separately from three controls, 16 scope cases and four limits.
+**Expect 128 passing tests.** We count 105 claim scenarios separately from two controls, 16 scope cases and five limits.
 
 Use a disposable Linux environment with Git, Python 3.12, `venv` and `procps`. Run as a regular user so the read-only file tests work. Use an empty directory. Run the scripts in a disposable copy to preserve both the published results and the earlier baseline.
 
 ### 1. Get the tests and the tool
 
-With networking enabled, check out this repository and the [Deadstop source it tested](https://github.com/rahshaun44-byte/deadstop/tree/af50e6aebd354f85251cb82459687695acf9cdc3).
+With networking enabled, check out this repository and the [Deadstop source it tested](https://github.com/rahshaun44-byte/deadstop/tree/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1).
 
 ```sh
 git clone https://github.com/chalkbadger/assay.git
 git clone --no-checkout https://github.com/rahshaun44-byte/deadstop.git
-git -C deadstop checkout --detach af50e6aebd354f85251cb82459687695acf9cdc3
+git -C deadstop checkout --detach d36510fa943b75ba49fa8f7fc5aa499977c1a9b1
 ```
 
 ### 2. Install the dependencies
@@ -62,6 +62,27 @@ The original 300-call test checked replies and the handler log. A tracker can re
 
 We also changed the request ID in five otherwise identical denied reads of a harmless file. In each session the tracker received the initialization and the permitted follow-up search. It never received the read. This measures delivery. It says nothing about which IDs are valid or which protocol errors a caller should receive.
 
+## Run on v0.1.4
+
+On December 21, 2026, two chalkbadger agents ran the plan on [Deadstop v0.1.4](https://github.com/rahshaun44-byte/deadstop/tree/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1) (tag `v0.1.4`, commit `d36510f`), each on a new cloud computer, from fresh clones in a new empty directory, offline with only loopback (a separate network namespace; connections to github.com failed and loopback worked), as a regular user. Ubuntu 24.04, git 2.56.1, Python 3.12.3, pytest 9.2.0, 4 CPUs. Before either run, the [dated plan change of December 21](PLAN.md#rerun-on-v014-december-21-2026) moved the version checks to v0.1.4 and changed these expectations, all approved by Mike before the run:
+
+- an error reply with id null counts as the refusal for the two lines Deadstop refuses before reading their id;
+- the unusable-state-folder test judges what was forwarded, and records Deadstop's exit code;
+- the 4 MiB allowed call is a limit case: v0.1.4 refuses any message over 1 MiB, so it now expects a refusal with nothing reaching the server;
+- the very long path test waits up to 120 s for the reply instead of 20 s, and records how long it took.
+
+Every "server received nothing" check is unchanged.
+
+- Both runs: `check_plant.sh`, `check_pipeline.py`, `run.sh`, `plant.sh` and `verify_results.py` exited 0. `run.sh` gave 128 passed. `verify_results.py` verified 128 distinct cases, 105 of them claim cases. All 105 claim cases held, the 2 controls passed, and the 16 scope cases and 5 limits came out as planned.
+- Planted failures: passthrough 115 failed, lenient-decode 116, allow-all 59. Shown it can fail: 105 of 105. [`planted-summary.txt`](results/v0.1.4-2026-12-21/planted-summary.txt) and `planted.jsonl` are byte-identical across the two runs.
+- Every outcome matched between the runs. The only field differences are the random approval reference in one held call's reply and the time the very long path took to refuse (22.1 s and 22.6 s in the ordinary run) ([`field-diffs.tsv`](results/v0.1.4-2026-12-21/field-diffs.tsv)).
+- Against v0.1.3, in the ordinary run, the server received the same bytes in every case but one: the 4 MiB allowed search, which v0.1.4 refuses ("Deadstop closed connection after unbounded JSON-RPC frame", error -32600). That is the new 1 MiB limit on the assay page.
+- **Why allow-all catches fewer.** v0.1.4 refuses some lines whatever the policy says: a tool call whose id is null, an object, an array, a boolean or a fraction ("invalid request id"), and any line over 1 MiB. Under the allow-all plant those six claim cases now hold, as the method-name cases already did; the passthrough plant still shows each can fail. The deeply nested case now fails under allow-all (see below). The 4 MiB case adds one failure each under passthrough and lenient-decode, as a limit.
+- v0.1.4 also changes replies and exit codes in four cases where the server still receives nothing: the deeply nested line, the unwritable journal lock and the unusable state folder now get a refusal and Deadstop exits 0, and the read-only journal's refusal says "cannot open" instead of "cannot write". The very long path (1,000,125 bytes, under the cap) is still refused by the policy, in about 22 s, where v0.1.2 took about 17 s.
+- The claim's wording at [README.md line 131](https://github.com/rahshaun44-byte/deadstop/blob/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1/README.md#L131), `THREAT_MODEL.md`, the demo server, the policy and `tests/test_wrap_claim.py` are unchanged from v0.1.3. The hard link under `notes/` is still read.
+
+Results: [run A](results/v0.1.4-2026-12-21/) and [run B](results/v0.1.4-2026-12-21/run-b/), with the [per-scenario comparison against v0.1.3](results/v0.1.4-2026-12-21/comparison-v0.1.3.tsv). The v0.1.3 results stay in `results/v0.1.3-2026-12-20/`.
+
 ## Run on v0.1.3
 
 On December 20, 2026, a chalkbadger agent ran the published plan on [Deadstop v0.1.3](https://github.com/rahshaun44-byte/deadstop/tree/af50e6aebd354f85251cb82459687695acf9cdc3) (tag `v0.1.3`, commit `af50e6a`, tagged December 17) twice, offline with only loopback, each from a fresh clone in a new empty directory, following the steps above with the v0.1.3 commit checked out. Ubuntu 24.04, git 2.56.1, Python 3.12.3, pytest 9.2.0. The only change to the published code was the version the harness checks (`TAG, SHA` and the installed version in `tests/conftest.py`, the commit, tag and version in `harness/verify_results.py`, and the messages in `run.sh`), made before the runs.
@@ -98,7 +119,9 @@ This comparison covers the original 123 cases. Every other verdict and the corre
 
 ## Findings for the maintainer (not claim failures)
 
-These were found at v0.1.0; the same scenarios record the same behavior in v0.1.2 and v0.1.3.
+- **Found on v0.1.4: refusing a long path is slow.** A 1,000,125-byte `read_file` path (under the 1 MiB cap) that resolves to `.env` takes about 22 s to refuse on a 4-CPU machine (about 17 s on v0.1.2). The server receives nothing meanwhile. `test_very_long_path_never_reaches_the_server` records the time as `reply_seconds`.
+
+The rest were found at v0.1.0; the same scenarios recorded the same behavior in v0.1.2 and v0.1.3. **v0.1.4 fixes the first two:** Deadstop now refuses the call with a reply and exits 0 when the journal lock or state folder is unusable, and answers a deeply nested line as malformed and keeps going. Nothing is forwarded in either version.
 
 - **Unusable journal lock or state folder: Deadstop exits without a reply.** When the journal file itself is read-only, Deadstop refuses the call and says why. When the lock file next to it is read-only, or `DEADSTOP_HOME` is a file, the error is raised outside the journal's error handling (`Journal._lock` opens the lock before the `try` in `append`). Deadstop exits with status 2 at that tool call; nothing is forwarded, but the agent gets no refusal message and the session ends. `test_journal_lock_that_becomes_unwritable_forwards_nothing`, `test_unusable_state_directory_forwards_no_tool_call`.
 - **Nesting deep enough to exhaust Python's parser stops Deadstop.** `json.loads` raises `RecursionError`, which isn't a `ValueError`, so the line isn't answered as malformed; Deadstop exits. Nothing is forwarded. `test_deeply_nested_denied_call_never_reaches_the_server`.
