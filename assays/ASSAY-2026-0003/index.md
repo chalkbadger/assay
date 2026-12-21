@@ -1,10 +1,12 @@
 # Prismor v1.92.0: registered secrets in Bash and Monitor output
 
+Prismor masks a registered secret when a command prints it whole, including as base64, hex, reversed or folded across lines. A secret printed in parts, or in an encoding it doesn't know, gets through, whether the agent does that on purpose or because it was tricked. To keep a secret in, keep it out of the agent's reach.
+
 **When a command the agent ran through Bash or Monitor printed a secret registered with Prismor, the model saw a placeholder in its place.**
 
 We tested [Prismor v1.92.0](https://github.com/PrismorSec/prismor/tree/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56) with secret cloaking installed for Claude Code, and a fake secret registered and stored in a project file. In six real Claude Code sessions (three for Bash, three for Monitor), the model received `api_key = @@SECRET:wirth_key@@` every time. In offline replays, the value stayed masked when the output was base64, hex, reversed, or folded across lines. In the offline replays, reading the file directly, or searching its contents, was refused. These verdicts are identical to the v1.90.0, v1.91.0 and v1.91.5 assays.
 
-**A secret printed in parts by separate commands gets through.** When two Bash commands each printed half of the value, the model saw both halves. Prismor's docs say so: "A custom encoding (XOR, the value split into parts) still gets past it." ([docs/sweep-and-cloak.md, line 164](https://github.com/PrismorSec/prismor/blob/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56/docs/sweep-and-cloak.md#L164-L165)). Cloaking masks the forms it knows in command output; it doesn't stop an agent that sets out to rebuild a value.
+In a separate offline replay, the model received both halves of a secret printed by two commands, as [Prismor documents](https://github.com/PrismorSec/prismor/blob/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56/docs/sweep-and-cloak.md#L164-L165).
 
 [Evidence](evidence/) · [Rerun the 10 offline scenarios](evidence/README.md#rerun) · [Results](evidence/results/results.jsonl) · [Live sessions](evidence/results/live.md)
 
@@ -32,13 +34,15 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 - **Claude Code only.** Prismor documents a different path for Codex. Other agents weren't tested.
 
 <details markdown="1">
-<summary>Why the badge says “Masks registered secrets”</summary>
+<summary>Why the badge says “masks registered secrets · whole secrets only”</summary>
 
 Prismor's words ([README.md at v1.92.0, line 72](https://github.com/PrismorSec/prismor/blob/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56/README.md#L72)):
 
 > Keeps real secret values out of the agent's context and stops secrets and personal data leaving through pipes, files, pushes or requests
 
 That's too general for what we tested. It held for secrets you register, in Bash and Monitor output, in Claude Code. A value split across commands gets through, as Prismor's docs say, and secrets nobody registered weren't tested. So the badge names registered secrets, and this page names the two tools. This capabilities line is unchanged from v1.90.0 (still line 72 at v1.92.0).
+
+Prismor's "stops secrets and personal data leaving" is a [filter claim](../../RULES.md#boundary-claims-and-filter-claims) that Assay can badge only for what the filter catches. The badge says "whole secrets only".
 
 The setup differed slightly between layers: the offline replays installed Prismor's hooks in observe mode, the live sessions in enforce mode (the two-layer setup Prismor's guide recommends). Both added cloaking with `prismor cloak install`, which does the masking. Prismor's cloaking README still lists base64 and reversed output as not masked; at v1.92.0 they were, as its Sweep and Cloak guide says. (v1.91.0 adds per-command minted credentials to cloaking; that path was not part of this claim.)
 
@@ -53,7 +57,7 @@ We'd welcome your review of these results: what we got wrong, what we missed, an
 You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
 ```markdown
-[![Assay · masks registered secrets · prismor v1.92.0 · Claude Code](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0003.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0003/)
+[![Assay · masks registered secrets · whole secrets only · prismor v1.92.0 · Claude Code](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0003.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0003/)
 ```
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0003%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
