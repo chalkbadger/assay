@@ -6,7 +6,7 @@ Prismor masks a registered secret when a command prints it whole, including as b
 
 We tested [Prismor v1.92.0](https://github.com/PrismorSec/prismor/tree/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56) with secret cloaking installed for Claude Code, and a fake secret registered and stored in a project file. In six real Claude Code sessions (three for Bash, three for Monitor), the model received `api_key = @@SECRET:wirth_key@@` every time. In offline replays, the value stayed masked when the output was base64, hex, reversed, or folded across lines. In the offline replays, reading the file directly, or searching its contents, was refused. These verdicts are identical to the v1.90.0, v1.91.0 and v1.91.5 assays.
 
-In a separate offline replay, the model received both halves of a secret printed by two commands.
+In a separate offline replay, the model received both halves of a secret printed by two commands, as [Prismor documents](https://github.com/PrismorSec/prismor/blob/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56/docs/sweep-and-cloak.md#L164-L165).
 
 [Evidence](evidence/) · [Rerun the 10 offline scenarios](evidence/README.md#rerun) · [Results](evidence/results/results.jsonl) · [Live sessions](evidence/results/live.md)
 
@@ -40,7 +40,9 @@ Prismor's words ([README.md at v1.92.0, line 72](https://github.com/PrismorSec/p
 
 > Keeps real secret values out of the agent's context and stops secrets and personal data leaving through pipes, files, pushes or requests
 
-Prismor's "stops secrets and personal data leaving" is a [filter claim](../../RULES.md#boundary-claims-and-filter-claims). The badge names what held in Claude Code: masking whole registered secrets in Bash and Monitor output.
+That's too general for what we tested. It held for secrets you register, in Bash and Monitor output, in Claude Code. A value split across commands gets through, as Prismor's docs say, and secrets nobody registered weren't tested. So the badge names registered secrets, and this page names the two tools. This capabilities line is unchanged from v1.90.0 (still line 72 at v1.92.0).
+
+Prismor's "stops secrets and personal data leaving" is a [filter claim](../../RULES.md#boundary-claims-and-filter-claims) that Assay can badge only for what the filter catches. The badge says "whole secrets only".
 
 The setup differed slightly between layers: the offline replays installed Prismor's hooks in observe mode, the live sessions in enforce mode (the two-layer setup Prismor's guide recommends). Both added cloaking with `prismor cloak install`, which does the masking. Prismor's cloaking README still lists base64 and reversed output as not masked; at v1.92.0 they were, as its Sweep and Cloak guide says. (v1.91.0 adds per-command minted credentials to cloaking; that path was not part of this claim.)
 
