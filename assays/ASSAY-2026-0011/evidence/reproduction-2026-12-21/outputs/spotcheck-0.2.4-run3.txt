@@ -1,0 +1,5 @@
+awslabs.aws-dataprocessing-mcp-server 0.2.4
+reported (PR #5329 test)   '-- /*\nINSERT INTO t\n-- */\nSELECT * FROM s'          -> ALLOWED
+reported (PR #5329 test)   '--\rCREATE TABLE x AS\nSELECT 1'                       -> ALLOWED
+control: plain write       'INSERT INTO t SELECT * FROM s'                         -> REJECTED
+control: plain read        'SELECT * FROM s'                                       -> ALLOWED

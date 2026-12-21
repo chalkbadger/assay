@@ -1,0 +1,718 @@
+/workspace/repro/venvs/mysql-1.1.7/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.........F...................................F...............FFFFFFFF..F [ 12%]
+FFFFFFF.....FFFFFFFFF................................................... [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+........................................................................ [ 90%]
+.......................................................                  [100%]
+=================================== FAILURES ===================================
+_ TestAsyncmyPoolConnectionExecuteQuery.test_execute_query_readonly_sets_transaction _
+
+self = <test_asyncmy_connector.TestAsyncmyPoolConnectionExecuteQuery object at 0x76eaf4d38f50>
+mock_create_pool = <AsyncMock name='create_pool' id='130751490204896'>
+
+    @patch(
+        'awslabs.mysql_mcp_server.connection.asyncmy_pool_connection.asyncmy.create_pool',
+        new_callable=AsyncMock,
+    )
+    async def test_execute_query_readonly_sets_transaction(self, mock_create_pool):
+        """Should start a read-only transaction when readonly is True."""
+        mock_readonly_cursor = AsyncMock()
+        mock_readonly_cursor.execute = AsyncMock()
+    
+        mock_dict_cursor = AsyncMock()
+        mock_dict_cursor.description = None
+        mock_dict_cursor.fetchall = AsyncMock(return_value=[])
+    
+        mock_conn = AsyncMock()
+        mock_conn.autocommit = AsyncMock()
+        mock_conn.rollback = AsyncMock()
+    
+        # Track cursor calls
+        cursor_calls = []
+    
+        def cursor_side_effect(*args, **kwargs):
+            cm = AsyncMock()
+            if 'cursor' in kwargs:
+                cm.__aenter__ = AsyncMock(return_value=mock_dict_cursor)
+            else:
+                cm.__aenter__ = AsyncMock(return_value=mock_readonly_cursor)
+            cm.__aexit__ = AsyncMock(return_value=False)
+            cursor_calls.append(kwargs)
+            return cm
+    
+        mock_conn.cursor = MagicMock(side_effect=cursor_side_effect)
+    
+        mock_pool = MagicMock()
+        mock_pool.acquire.return_value.__aenter__ = AsyncMock(return_value=mock_conn)
+        mock_pool.acquire.return_value.__aexit__ = AsyncMock(return_value=False)
+        mock_create_pool.return_value = mock_pool
+    
+        conn = AsyncmyPoolConnection(
+            host='localhost',
+            port=3306,
+            database='testdb',
+            readonly=True,
+            secret_arn='arn:secret',
+            db_user='',
+            region='us-east-1',
+            is_iam_auth=False,
+            is_test=True,
+        )
+        await conn.initialize_pool()
+    
+        await conn.execute_query('SELECT 1')
+    
+        # Should have disabled autocommit and started read-only transaction
+        mock_conn.autocommit.assert_any_call(False)
+        calls = mock_readonly_cursor.execute.call_args_list
+>       assert any('SET SESSION TRANSACTION READ ONLY' in str(c) for c in calls)
+E       assert False
+E        +  where False = any(<generator object TestAsyncmyPoolConnectionExecuteQuery.test_execute_query_readonly_sets_transaction.<locals>.<genexpr> at 0x76eaf4270ba0>)
+
+t/mysql-1.1.7/tests/test_asyncmy_connector.py:333: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:55:52.283 -08:00 | DEBUG    | awslabs.mysql_mcp_server.connection.asyncmy_pool_connection:_initialize_pool_unlocked:156 - initialize_pool: endpoint:localhost port:3306 region:us-east-1 db:testdb user: is_iam_auth:False
+2026-12-21 13:55:52.283 -08:00 | INFO     | awslabs.mysql_mcp_server.connection.asyncmy_pool_connection:_initialize_pool_unlocked:166 - Retrieving credentials from Secrets Manager: arn:secret
+2026-12-21 13:55:52.310 -08:00 | DEBUG    | awslabs.mysql_mcp_server.connection.asyncmy_pool_connection:_initialize_pool_unlocked:191 - Using CA bundle for Secrets Manager auth: /workspace/repro/venvs/mysql-1.1.7/lib/python3.12/site-packages/awslabs/mysql_mcp_server/connection/rds_global_bundle.pem
+2026-12-21 13:55:52.311 -08:00 | INFO     | awslabs.mysql_mcp_server.connection.asyncmy_pool_connection:_initialize_pool_unlocked:214 - Connection pool initialized successfully
+_ TestAsyncmyReadOnlySession.test_readonly_is_session_scoped_and_set_before_transaction _
+
+self = <test_asyncmy_readonly_session.TestAsyncmyReadOnlySession object at 0x76eaf4c42ae0>
+mock_create_pool = <AsyncMock name='create_pool' id='130751490574528'>
+
+    @patch(
+        'awslabs.mysql_mcp_server.connection.asyncmy_pool_connection.asyncmy.create_pool',
+        new_callable=AsyncMock,
+    )
+    async def test_readonly_is_session_scoped_and_set_before_transaction(self, mock_create_pool):
+        """Session-scoped read-only is set before START TRANSACTION, and only once."""
+        mock_cursor = AsyncMock()
+        mock_dict_cursor = AsyncMock()
+        mock_dict_cursor.description = None
+    
+        mock_conn = AsyncMock()
+    
+        def cursor_side_effect(*args, **kwargs):
+            cm = AsyncMock()
+            cm.__aenter__ = AsyncMock(
+                return_value=mock_dict_cursor if 'cursor' in kwargs else mock_cursor
+            )
+            cm.__aexit__ = AsyncMock(return_value=False)
+            return cm
+    
+        mock_conn.cursor = MagicMock(side_effect=cursor_side_effect)
+        mock_pool = MagicMock()
+        mock_pool.acquire.return_value.__aenter__ = AsyncMock(return_value=mock_conn)
+        mock_pool.acquire.return_value.__aexit__ = AsyncMock(return_value=False)
+        mock_create_pool.return_value = mock_pool
+    
+        conn = AsyncmyPoolConnection(
+            host='localhost',
+            port=3306,
+            database='testdb',
+            readonly=True,
+            secret_arn='arn:secret',  # pragma: allowlist secret
+            db_user='',
+            region='us-east-1',
+            is_iam_auth=False,
+            is_test=True,
+        )
+        await conn.initialize_pool()
+        await conn.execute_query('SELECT 1')
+    
+        statements = [c.args[0] for c in mock_cursor.execute.call_args_list]
+>       assert statements == ['SET SESSION TRANSACTION READ ONLY', 'START TRANSACTION']
+E       AssertionError: assert ['SET TRANSAC... TRANSACTION'] == ['SET SESSION... TRANSACTION']
+E         
+E         At index 0 diff: 'SET TRANSACTION READ ONLY' != 'SET SESSION TRANSACTION READ ONLY'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_asyncmy_readonly_session.py:65: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:55:52.618 -08:00 | DEBUG    | awslabs.mysql_mcp_server.connection.asyncmy_pool_connection:_initialize_pool_unlocked:156 - initialize_pool: endpoint:localhost port:3306 region:us-east-1 db:testdb user: is_iam_auth:False
+2026-12-21 13:55:52.619 -08:00 | INFO     | awslabs.mysql_mcp_server.connection.asyncmy_pool_connection:_initialize_pool_unlocked:166 - Retrieving credentials from Secrets Manager: arn:secret
+2026-12-21 13:55:52.646 -08:00 | DEBUG    | awslabs.mysql_mcp_server.connection.asyncmy_pool_connection:_initialize_pool_unlocked:191 - Using CA bundle for Secrets Manager auth: /workspace/repro/venvs/mysql-1.1.7/lib/python3.12/site-packages/awslabs/mysql_mcp_server/connection/rds_global_bundle.pem
+2026-12-21 13:55:52.646 -08:00 | INFO     | awslabs.mysql_mcp_server.connection.asyncmy_pool_connection:_initialize_pool_unlocked:214 - Connection pool initialized successfully
+_ TestMariaDBExecutableComments.test_executable_comment_payloads_are_rejected_by_both_gates[/*M! CREATE TABLE written_in_readonly_mode AS SELECT * FROM orders */] _
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4b1f560>
+sql = '/*M! CREATE TABLE written_in_readonly_mode AS SELECT * FROM orders */'
+
+    @pytest.mark.parametrize('sql', PAYLOADS)
+    def test_executable_comment_payloads_are_rejected_by_both_gates(self, sql):
+        """Each payload is rejected by both read-only checks."""
+>       assert detect_mutating_keywords(sql)
+E       AssertionError: assert []
+E        +  where [] = detect_mutating_keywords('/*M! CREATE TABLE written_in_readonly_mode AS SELECT * FROM orders */')
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:180: AssertionError
+_ TestMariaDBExecutableComments.test_executable_comment_payloads_are_rejected_by_both_gates[/*M! DROP TABLE orders */] _
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4b1f350>
+sql = '/*M! DROP TABLE orders */'
+
+    @pytest.mark.parametrize('sql', PAYLOADS)
+    def test_executable_comment_payloads_are_rejected_by_both_gates(self, sql):
+        """Each payload is rejected by both read-only checks."""
+>       assert detect_mutating_keywords(sql)
+E       AssertionError: assert []
+E        +  where [] = detect_mutating_keywords('/*M! DROP TABLE orders */')
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:180: AssertionError
+_ TestMariaDBExecutableComments.test_executable_comment_payloads_are_rejected_by_both_gates[/*M! DELETE FROM orders WHERE id = 3 */] _
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4b1f0b0>
+sql = '/*M! DELETE FROM orders WHERE id = 3 */'
+
+    @pytest.mark.parametrize('sql', PAYLOADS)
+    def test_executable_comment_payloads_are_rejected_by_both_gates(self, sql):
+        """Each payload is rejected by both read-only checks."""
+>       assert detect_mutating_keywords(sql)
+E       AssertionError: assert []
+E        +  where [] = detect_mutating_keywords('/*M! DELETE FROM orders WHERE id = 3 */')
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:180: AssertionError
+____ TestMariaDBExecutableComments.test_marker_variants_are_rejected[/*M!] _____
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4b1eab0>
+marker = '/*M!'
+
+    @pytest.mark.parametrize(
+        'marker',
+        ['/*M!', '/*m!', '/*M!100100', '/*m!100100', '/*M!50000', '/*!', '/*!50000'],
+    )
+    def test_marker_variants_are_rejected(self, marker):
+        """Upper/lower case and versioned forms of both markers are rejected."""
+        sql = f'SELECT 1 {marker} DROP TABLE t */'
+>       assert detect_mutating_keywords(sql) == ['MYSQL_CONDITIONAL_COMMENT']
+E       AssertionError: assert [] == ['MYSQL_CONDITIONAL_COMMENT']
+E         
+E         Right contains one more item: 'MYSQL_CONDITIONAL_COMMENT'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:190: AssertionError
+____ TestMariaDBExecutableComments.test_marker_variants_are_rejected[/*m!] _____
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4b1e720>
+marker = '/*m!'
+
+    @pytest.mark.parametrize(
+        'marker',
+        ['/*M!', '/*m!', '/*M!100100', '/*m!100100', '/*M!50000', '/*!', '/*!50000'],
+    )
+    def test_marker_variants_are_rejected(self, marker):
+        """Upper/lower case and versioned forms of both markers are rejected."""
+        sql = f'SELECT 1 {marker} DROP TABLE t */'
+>       assert detect_mutating_keywords(sql) == ['MYSQL_CONDITIONAL_COMMENT']
+E       AssertionError: assert [] == ['MYSQL_CONDITIONAL_COMMENT']
+E         
+E         Right contains one more item: 'MYSQL_CONDITIONAL_COMMENT'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:190: AssertionError
+_ TestMariaDBExecutableComments.test_marker_variants_are_rejected[/*M!100100] __
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4b1ea20>
+marker = '/*M!100100'
+
+    @pytest.mark.parametrize(
+        'marker',
+        ['/*M!', '/*m!', '/*M!100100', '/*m!100100', '/*M!50000', '/*!', '/*!50000'],
+    )
+    def test_marker_variants_are_rejected(self, marker):
+        """Upper/lower case and versioned forms of both markers are rejected."""
+        sql = f'SELECT 1 {marker} DROP TABLE t */'
+>       assert detect_mutating_keywords(sql) == ['MYSQL_CONDITIONAL_COMMENT']
+E       AssertionError: assert [] == ['MYSQL_CONDITIONAL_COMMENT']
+E         
+E         Right contains one more item: 'MYSQL_CONDITIONAL_COMMENT'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:190: AssertionError
+_ TestMariaDBExecutableComments.test_marker_variants_are_rejected[/*m!100100] __
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4b1e900>
+marker = '/*m!100100'
+
+    @pytest.mark.parametrize(
+        'marker',
+        ['/*M!', '/*m!', '/*M!100100', '/*m!100100', '/*M!50000', '/*!', '/*!50000'],
+    )
+    def test_marker_variants_are_rejected(self, marker):
+        """Upper/lower case and versioned forms of both markers are rejected."""
+        sql = f'SELECT 1 {marker} DROP TABLE t */'
+>       assert detect_mutating_keywords(sql) == ['MYSQL_CONDITIONAL_COMMENT']
+E       AssertionError: assert [] == ['MYSQL_CONDITIONAL_COMMENT']
+E         
+E         Right contains one more item: 'MYSQL_CONDITIONAL_COMMENT'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:190: AssertionError
+__ TestMariaDBExecutableComments.test_marker_variants_are_rejected[/*M!50000] __
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4bb3950>
+marker = '/*M!50000'
+
+    @pytest.mark.parametrize(
+        'marker',
+        ['/*M!', '/*m!', '/*M!100100', '/*m!100100', '/*M!50000', '/*!', '/*!50000'],
+    )
+    def test_marker_variants_are_rejected(self, marker):
+        """Upper/lower case and versioned forms of both markers are rejected."""
+        sql = f'SELECT 1 {marker} DROP TABLE t */'
+>       assert detect_mutating_keywords(sql) == ['MYSQL_CONDITIONAL_COMMENT']
+E       AssertionError: assert [] == ['MYSQL_CONDITIONAL_COMMENT']
+E         
+E         Right contains one more item: 'MYSQL_CONDITIONAL_COMMENT'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:190: AssertionError
+_ TestMariaDBExecutableComments.test_marker_position_does_not_matter[/*M! DROP TABLE t */] _
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4bb0e30>
+sql = '/*M! DROP TABLE t */'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/*M! DROP TABLE t */',
+            'SELECT 1 /*M! , SLEEP(5) */',
+            'SELECT/*M!*/1',
+            'SELECT 1; /*M! DROP TABLE t */',
+            'SELECT 1 /*M!',
+            '/*M!*/',
+        ],
+    )
+    def test_marker_position_does_not_matter(self, sql):
+        """Leading, trailing, inline, post-semicolon and unterminated markers are rejected."""
+>       assert detect_mutating_keywords(sql)
+E       AssertionError: assert []
+E        +  where [] = detect_mutating_keywords('/*M! DROP TABLE t */')
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:206: AssertionError
+_ TestMariaDBExecutableComments.test_marker_position_does_not_matter[SELECT 1 /*M! , SLEEP(5) */] _
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4bb06b0>
+sql = 'SELECT 1 /*M! , SLEEP(5) */'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/*M! DROP TABLE t */',
+            'SELECT 1 /*M! , SLEEP(5) */',
+            'SELECT/*M!*/1',
+            'SELECT 1; /*M! DROP TABLE t */',
+            'SELECT 1 /*M!',
+            '/*M!*/',
+        ],
+    )
+    def test_marker_position_does_not_matter(self, sql):
+        """Leading, trailing, inline, post-semicolon and unterminated markers are rejected."""
+>       assert detect_mutating_keywords(sql)
+E       AssertionError: assert []
+E        +  where [] = detect_mutating_keywords('SELECT 1 /*M! , SLEEP(5) */')
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:206: AssertionError
+_ TestMariaDBExecutableComments.test_marker_position_does_not_matter[SELECT/*M!*/1] _
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4bb0920>
+sql = 'SELECT/*M!*/1'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/*M! DROP TABLE t */',
+            'SELECT 1 /*M! , SLEEP(5) */',
+            'SELECT/*M!*/1',
+            'SELECT 1; /*M! DROP TABLE t */',
+            'SELECT 1 /*M!',
+            '/*M!*/',
+        ],
+    )
+    def test_marker_position_does_not_matter(self, sql):
+        """Leading, trailing, inline, post-semicolon and unterminated markers are rejected."""
+>       assert detect_mutating_keywords(sql)
+E       AssertionError: assert []
+E        +  where [] = detect_mutating_keywords('SELECT/*M!*/1')
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:206: AssertionError
+_ TestMariaDBExecutableComments.test_marker_position_does_not_matter[SELECT 1; /*M! DROP TABLE t */] _
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4bb0aa0>
+sql = 'SELECT 1; /*M! DROP TABLE t */'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/*M! DROP TABLE t */',
+            'SELECT 1 /*M! , SLEEP(5) */',
+            'SELECT/*M!*/1',
+            'SELECT 1; /*M! DROP TABLE t */',
+            'SELECT 1 /*M!',
+            '/*M!*/',
+        ],
+    )
+    def test_marker_position_does_not_matter(self, sql):
+        """Leading, trailing, inline, post-semicolon and unterminated markers are rejected."""
+>       assert detect_mutating_keywords(sql)
+E       AssertionError: assert []
+E        +  where [] = detect_mutating_keywords('SELECT 1; /*M! DROP TABLE t */')
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:206: AssertionError
+_ TestMariaDBExecutableComments.test_marker_position_does_not_matter[SELECT 1 /*M!] _
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4bb0740>
+sql = 'SELECT 1 /*M!'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/*M! DROP TABLE t */',
+            'SELECT 1 /*M! , SLEEP(5) */',
+            'SELECT/*M!*/1',
+            'SELECT 1; /*M! DROP TABLE t */',
+            'SELECT 1 /*M!',
+            '/*M!*/',
+        ],
+    )
+    def test_marker_position_does_not_matter(self, sql):
+        """Leading, trailing, inline, post-semicolon and unterminated markers are rejected."""
+>       assert detect_mutating_keywords(sql)
+E       AssertionError: assert []
+E        +  where [] = detect_mutating_keywords('SELECT 1 /*M!')
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:206: AssertionError
+__ TestMariaDBExecutableComments.test_marker_position_does_not_matter[/*M!*/] __
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4bb04a0>
+sql = '/*M!*/'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/*M! DROP TABLE t */',
+            'SELECT 1 /*M! , SLEEP(5) */',
+            'SELECT/*M!*/1',
+            'SELECT 1; /*M! DROP TABLE t */',
+            'SELECT 1 /*M!',
+            '/*M!*/',
+        ],
+    )
+    def test_marker_position_does_not_matter(self, sql):
+        """Leading, trailing, inline, post-semicolon and unterminated markers are rejected."""
+>       assert detect_mutating_keywords(sql)
+E       AssertionError: assert []
+E        +  where [] = detect_mutating_keywords('/*M!*/')
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:206: AssertionError
+____ TestMariaDBExecutableComments.test_non_mutating_body_is_still_rejected ____
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4b1f590>
+
+    def test_non_mutating_body_is_still_rejected(self):
+        """The marker alone is enough; the body is not inspected."""
+>       assert detect_mutating_keywords('SELECT 1 /*M! 1 */') == ['MYSQL_CONDITIONAL_COMMENT']
+E       AssertionError: assert [] == ['MYSQL_CONDITIONAL_COMMENT']
+E         
+E         Right contains one more item: 'MYSQL_CONDITIONAL_COMMENT'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:211: AssertionError
+_ TestMariaDBExecutableComments.test_marker_inside_string_literal_is_rejected_conservatively _
+
+self = <test_mutable_sql_detector.TestMariaDBExecutableComments object at 0x76eaf4b1fb90>
+
+    def test_marker_inside_string_literal_is_rejected_conservatively(self):
+        """Same trade-off as ``/*!``: a literal containing the marker is over-blocked."""
+>       assert detect_mutating_keywords("SELECT '/*M! x */' AS a")
+E       assert []
+E        +  where [] = detect_mutating_keywords("SELECT '/*M! x */' AS a")
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:215: AssertionError
+_ TestBlockCommentOnlyStatement.test_block_comment_only_is_rejected_by_both_gates[/* x */] _
+
+self = <test_mutable_sql_detector.TestBlockCommentOnlyStatement object at 0x76eaf4b1e300>
+sql = '/* x */'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/* x */',
+            '/**/',
+            '  /* x */  ',
+            '/* a */ /* b */',
+            '/* a */\n/* b */',
+            '/* a */ -- b',
+            '/* a */ # b',
+            '/*M !DROP TABLE t */',
+            '/* M! DROP TABLE t */',
+        ],
+    )
+    def test_block_comment_only_is_rejected_by_both_gates(self, sql):
+        """Nothing left after stripping means nothing could be scanned."""
+>       assert detect_mutating_keywords(sql) == [EMPTY_AFTER_COMMENT_STRIP]
+E       AssertionError: assert [] == ['<NotImpleme...eased 1.1.7>']
+E         
+E         Right contains one more item: '<NotImplemented: not in released 1.1.7>'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:252: AssertionError
+_ TestBlockCommentOnlyStatement.test_block_comment_only_is_rejected_by_both_gates[/**/] _
+
+self = <test_mutable_sql_detector.TestBlockCommentOnlyStatement object at 0x76eaf4b1deb0>
+sql = '/**/'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/* x */',
+            '/**/',
+            '  /* x */  ',
+            '/* a */ /* b */',
+            '/* a */\n/* b */',
+            '/* a */ -- b',
+            '/* a */ # b',
+            '/*M !DROP TABLE t */',
+            '/* M! DROP TABLE t */',
+        ],
+    )
+    def test_block_comment_only_is_rejected_by_both_gates(self, sql):
+        """Nothing left after stripping means nothing could be scanned."""
+>       assert detect_mutating_keywords(sql) == [EMPTY_AFTER_COMMENT_STRIP]
+E       AssertionError: assert [] == ['<NotImpleme...eased 1.1.7>']
+E         
+E         Right contains one more item: '<NotImplemented: not in released 1.1.7>'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:252: AssertionError
+_ TestBlockCommentOnlyStatement.test_block_comment_only_is_rejected_by_both_gates[  /* x */  ] _
+
+self = <test_mutable_sql_detector.TestBlockCommentOnlyStatement object at 0x76eaf4b1de80>
+sql = '  /* x */  '
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/* x */',
+            '/**/',
+            '  /* x */  ',
+            '/* a */ /* b */',
+            '/* a */\n/* b */',
+            '/* a */ -- b',
+            '/* a */ # b',
+            '/*M !DROP TABLE t */',
+            '/* M! DROP TABLE t */',
+        ],
+    )
+    def test_block_comment_only_is_rejected_by_both_gates(self, sql):
+        """Nothing left after stripping means nothing could be scanned."""
+>       assert detect_mutating_keywords(sql) == [EMPTY_AFTER_COMMENT_STRIP]
+E       AssertionError: assert [] == ['<NotImpleme...eased 1.1.7>']
+E         
+E         Right contains one more item: '<NotImplemented: not in released 1.1.7>'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:252: AssertionError
+_ TestBlockCommentOnlyStatement.test_block_comment_only_is_rejected_by_both_gates[/* a */ /* b */] _
+
+self = <test_mutable_sql_detector.TestBlockCommentOnlyStatement object at 0x76eaf4b1d9d0>
+sql = '/* a */ /* b */'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/* x */',
+            '/**/',
+            '  /* x */  ',
+            '/* a */ /* b */',
+            '/* a */\n/* b */',
+            '/* a */ -- b',
+            '/* a */ # b',
+            '/*M !DROP TABLE t */',
+            '/* M! DROP TABLE t */',
+        ],
+    )
+    def test_block_comment_only_is_rejected_by_both_gates(self, sql):
+        """Nothing left after stripping means nothing could be scanned."""
+>       assert detect_mutating_keywords(sql) == [EMPTY_AFTER_COMMENT_STRIP]
+E       AssertionError: assert [] == ['<NotImpleme...eased 1.1.7>']
+E         
+E         Right contains one more item: '<NotImplemented: not in released 1.1.7>'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:252: AssertionError
+_ TestBlockCommentOnlyStatement.test_block_comment_only_is_rejected_by_both_gates[/* a */\n/* b */] _
+
+self = <test_mutable_sql_detector.TestBlockCommentOnlyStatement object at 0x76eaf4b1ddc0>
+sql = '/* a */\n/* b */'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/* x */',
+            '/**/',
+            '  /* x */  ',
+            '/* a */ /* b */',
+            '/* a */\n/* b */',
+            '/* a */ -- b',
+            '/* a */ # b',
+            '/*M !DROP TABLE t */',
+            '/* M! DROP TABLE t */',
+        ],
+    )
+    def test_block_comment_only_is_rejected_by_both_gates(self, sql):
+        """Nothing left after stripping means nothing could be scanned."""
+>       assert detect_mutating_keywords(sql) == [EMPTY_AFTER_COMMENT_STRIP]
+E       AssertionError: assert [] == ['<NotImpleme...eased 1.1.7>']
+E         
+E         Right contains one more item: '<NotImplemented: not in released 1.1.7>'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:252: AssertionError
+_ TestBlockCommentOnlyStatement.test_block_comment_only_is_rejected_by_both_gates[/* a */ -- b] _
+
+self = <test_mutable_sql_detector.TestBlockCommentOnlyStatement object at 0x76eaf4b1dca0>
+sql = '/* a */ -- b'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/* x */',
+            '/**/',
+            '  /* x */  ',
+            '/* a */ /* b */',
+            '/* a */\n/* b */',
+            '/* a */ -- b',
+            '/* a */ # b',
+            '/*M !DROP TABLE t */',
+            '/* M! DROP TABLE t */',
+        ],
+    )
+    def test_block_comment_only_is_rejected_by_both_gates(self, sql):
+        """Nothing left after stripping means nothing could be scanned."""
+>       assert detect_mutating_keywords(sql) == [EMPTY_AFTER_COMMENT_STRIP]
+E       AssertionError: assert [] == ['<NotImpleme...eased 1.1.7>']
+E         
+E         Right contains one more item: '<NotImplemented: not in released 1.1.7>'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:252: AssertionError
+_ TestBlockCommentOnlyStatement.test_block_comment_only_is_rejected_by_both_gates[/* a */ # b] _
+
+self = <test_mutable_sql_detector.TestBlockCommentOnlyStatement object at 0x76eaf4b1da60>
+sql = '/* a */ # b'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/* x */',
+            '/**/',
+            '  /* x */  ',
+            '/* a */ /* b */',
+            '/* a */\n/* b */',
+            '/* a */ -- b',
+            '/* a */ # b',
+            '/*M !DROP TABLE t */',
+            '/* M! DROP TABLE t */',
+        ],
+    )
+    def test_block_comment_only_is_rejected_by_both_gates(self, sql):
+        """Nothing left after stripping means nothing could be scanned."""
+>       assert detect_mutating_keywords(sql) == [EMPTY_AFTER_COMMENT_STRIP]
+E       AssertionError: assert [] == ['<NotImpleme...eased 1.1.7>']
+E         
+E         Right contains one more item: '<NotImplemented: not in released 1.1.7>'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:252: AssertionError
+_ TestBlockCommentOnlyStatement.test_block_comment_only_is_rejected_by_both_gates[/*M !DROP TABLE t */] _
+
+self = <test_mutable_sql_detector.TestBlockCommentOnlyStatement object at 0x76eaf4b1d790>
+sql = '/*M !DROP TABLE t */'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/* x */',
+            '/**/',
+            '  /* x */  ',
+            '/* a */ /* b */',
+            '/* a */\n/* b */',
+            '/* a */ -- b',
+            '/* a */ # b',
+            '/*M !DROP TABLE t */',
+            '/* M! DROP TABLE t */',
+        ],
+    )
+    def test_block_comment_only_is_rejected_by_both_gates(self, sql):
+        """Nothing left after stripping means nothing could be scanned."""
+>       assert detect_mutating_keywords(sql) == [EMPTY_AFTER_COMMENT_STRIP]
+E       AssertionError: assert [] == ['<NotImpleme...eased 1.1.7>']
+E         
+E         Right contains one more item: '<NotImplemented: not in released 1.1.7>'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:252: AssertionError
+_ TestBlockCommentOnlyStatement.test_block_comment_only_is_rejected_by_both_gates[/* M! DROP TABLE t */] _
+
+self = <test_mutable_sql_detector.TestBlockCommentOnlyStatement object at 0x76eaf4b1d940>
+sql = '/* M! DROP TABLE t */'
+
+    @pytest.mark.parametrize(
+        'sql',
+        [
+            '/* x */',
+            '/**/',
+            '  /* x */  ',
+            '/* a */ /* b */',
+            '/* a */\n/* b */',
+            '/* a */ -- b',
+            '/* a */ # b',
+            '/*M !DROP TABLE t */',
+            '/* M! DROP TABLE t */',
+        ],
+    )
+    def test_block_comment_only_is_rejected_by_both_gates(self, sql):
+        """Nothing left after stripping means nothing could be scanned."""
+>       assert detect_mutating_keywords(sql) == [EMPTY_AFTER_COMMENT_STRIP]
+E       AssertionError: assert [] == ['<NotImpleme...eased 1.1.7>']
+E         
+E         Right contains one more item: '<NotImplemented: not in released 1.1.7>'
+E         Use -v to get more diff
+
+t/mysql-1.1.7/tests/test_mutable_sql_detector.py:252: AssertionError
+=========================== short test summary info ============================
+FAILED t/mysql-1.1.7/tests/test_asyncmy_connector.py::TestAsyncmyPoolConnectionExecuteQuery::test_execute_query_readonly_sets_transaction
+FAILED t/mysql-1.1.7/tests/test_asyncmy_readonly_session.py::TestAsyncmyReadOnlySession::test_readonly_is_session_scoped_and_set_before_transaction
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_executable_comment_payloads_are_rejected_by_both_gates[/*M! CREATE TABLE written_in_readonly_mode AS SELECT * FROM orders */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_executable_comment_payloads_are_rejected_by_both_gates[/*M! DROP TABLE orders */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_executable_comment_payloads_are_rejected_by_both_gates[/*M! DELETE FROM orders WHERE id = 3 */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_variants_are_rejected[/*M!]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_variants_are_rejected[/*m!]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_variants_are_rejected[/*M!100100]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_variants_are_rejected[/*m!100100]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_variants_are_rejected[/*M!50000]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_position_does_not_matter[/*M! DROP TABLE t */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_position_does_not_matter[SELECT 1 /*M! , SLEEP(5) */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_position_does_not_matter[SELECT/*M!*/1]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_position_does_not_matter[SELECT 1; /*M! DROP TABLE t */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_position_does_not_matter[SELECT 1 /*M!]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_position_does_not_matter[/*M!*/]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_non_mutating_body_is_still_rejected
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestMariaDBExecutableComments::test_marker_inside_string_literal_is_rejected_conservatively
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestBlockCommentOnlyStatement::test_block_comment_only_is_rejected_by_both_gates[/* x */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestBlockCommentOnlyStatement::test_block_comment_only_is_rejected_by_both_gates[/**/]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestBlockCommentOnlyStatement::test_block_comment_only_is_rejected_by_both_gates[  /* x */  ]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestBlockCommentOnlyStatement::test_block_comment_only_is_rejected_by_both_gates[/* a */ /* b */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestBlockCommentOnlyStatement::test_block_comment_only_is_rejected_by_both_gates[/* a */\n/* b */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestBlockCommentOnlyStatement::test_block_comment_only_is_rejected_by_both_gates[/* a */ -- b]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestBlockCommentOnlyStatement::test_block_comment_only_is_rejected_by_both_gates[/* a */ # b]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestBlockCommentOnlyStatement::test_block_comment_only_is_rejected_by_both_gates[/*M !DROP TABLE t */]
+FAILED t/mysql-1.1.7/tests/test_mutable_sql_detector.py::TestBlockCommentOnlyStatement::test_block_comment_only_is_rejected_by_both_gates[/* M! DROP TABLE t */]
+27 failed, 532 passed in 2.87s

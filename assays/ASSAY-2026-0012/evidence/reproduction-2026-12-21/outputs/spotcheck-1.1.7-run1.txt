@@ -1,0 +1,5 @@
+awslabs.mysql-mcp-server 1.1.7
+reported (PR #5331 test)   '/*M! DROP TABLE orders */'                   -> ALLOWED  (mutating=[], risk=[])
+reported (PR #5331 test)   '/*M! DELETE FROM orders WHERE id = 3 */'     -> ALLOWED  (mutating=[], risk=[])
+control: plain write       'DELETE FROM orders WHERE id = 3'             -> REJECTED  (mutating=['DELETE'], risk=[])
+control: plain read        'SELECT * FROM orders WHERE id = 3'           -> ALLOWED  (mutating=[], risk=[])

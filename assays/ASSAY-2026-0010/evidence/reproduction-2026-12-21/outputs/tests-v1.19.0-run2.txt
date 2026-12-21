@@ -1,0 +1,14 @@
+PASS TestParseFromYamlOracle
+PASS TestBuildGoOraConnString
+PASS TestFailParseFromYaml
+PASS TestRunSQLExecutesDML
+NOT_IMPLEMENTED TestValidateReadOnlySQL
+FAIL TestRunSQLReadOnlyEnforcementAndReadWrite
+        oracle_test.go:401: RunSQL(readOnly=true, "DELETE FROM users WHERE id = '1'") succeeded, expected error
+FAIL TestRunSQLReadOnlyFallbackForGoOraDriver
+        oracle_test.go:628: readOnlyTxTried = 0, want 1
+        oracle_test.go:628: readOnlyTxTried = 0, want 1
+        oracle_test.go:608: RunSQL(readOnly=true) succeeded, expected error
+FAIL TestRunSQLSelectForUpdateRouting
+        oracle_test.go:667: RunSQL(readOnly=false, FOR UPDATE) result mismatch (-want +got):
+NOT_IMPLEMENTED TestRunSQLReadOnlyRetriesORA01466
