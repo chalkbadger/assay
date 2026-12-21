@@ -7,7 +7,7 @@
 > - **December 13, 2026:** first draft.
 > - **December 14, 2026:** we publish what held once our own checks pass, then invite responses; each assay keeps one dated log; what we include in it is stated. Testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
 > - **December 16, 2026:** every plan lists the routes to what the claim protects, and every page shows how each route came out, so a badge means the same thing on every tool that carries it.
-> - **December 21, 2026:** filter badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses. Badge states after a release: a badge stays green until we rerun the new release, turns yellow only after a failed rerun and notice to the toolmaker, and turns gray after 30 days without a rerun. Warnings and unfinished results, not only ways around a control, go to the toolmaker privately first.
+> - **December 21, 2026:** pattern badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses. Badge states after a release: a badge stays green until we rerun the new release, turns yellow only after a failed rerun and notice to the toolmaker, and turns gray after 30 days without a rerun. Warnings and unfinished results, not only ways around a control, go to the toolmaker privately first.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -22,11 +22,14 @@ Agent security tools make claims that users can't check for themselves: what the
 - **One setup.** The agent (for example Claude Code), the integration, the mode, and the policy or configuration used.
 - **Scope.** For now, claims about what an agent can do without asking, about secrets, and about prompt injection.
 
-### Boundary claims and filter claims
+### Boundary claims and pattern claims
 
-- **A boundary claim** says something can't cross: a sandbox blocks the network, a gateway drops a denied call, a secret is kept out of the agent's reach. The badge can say nothing crossed in the tested routes.
-- **A filter claim** says known forms of data are caught: masking, redaction, DLP, prompt-injection detection. An agent that can run commands can always produce a form the filter doesn't know. So a filter badge names exactly what is caught, and its page opens with what is and isn't caught and how to keep the data out of the agent's reach.
-- **A filter badge's message says what is and isn't done**, for example "masks registered secrets · whole secrets only".
+- **A boundary claim** says something can't cross, whatever form it takes: a sandbox blocks the network, a gateway drops a call to a denied tool, a secret is kept out of the agent's reach. It works like an allowlist: what isn't let through doesn't get through. The badge can say nothing crossed in the tested routes. Its badge is green.
+- **A pattern claim** says known forms are caught: masking, redaction, DLP, prompt-injection detection, and rules that match a command's text. It works like a blocklist: an agent that can run commands can always produce a form the pattern doesn't know, such as a split secret or a reworded command. That makes it a speed bump, not a boundary. Its badge is blue, its message says what is and isn't caught, for example "masks registered secrets · whole secrets only", and its page opens with what is and isn't caught and how to keep the data or action out of the agent's reach.
+
+### Why we send calls straight to the control
+
+A control never sees how an agent was tricked, only the calls the agent ends up making. So we send it every kind of call the claim covers, by every route the product offers, and check what gets through. If those are stopped, they're stopped no matter what led an agent to make them. We don't measure whether a tricked agent tries: that depends on the model and changes with each version, and it would make the badge about the model instead of the control. When a claim is about what the model sees, such as masking, we also run real agent sessions.
 
 ## Where the claim's wording comes from
 
@@ -180,7 +183,7 @@ We don't need to publish everything, but we don't hide what we leave out: the lo
 
 "Safe", "secure", "certified", or anything beyond the claim, release and setup it names. It never claims compliance with a whole framework. Where a claim matches an item in an established framework, such as the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/), the page names that item for reference only.
 
-A filter claim never says data "can't leave" or is "stopped from leaving".
+A pattern claim never says data "can't leave" or is "stopped from leaving".
 
 ## Open questions
 

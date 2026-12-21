@@ -1,5 +1,7 @@
 # Prismor v1.92.0: registered secrets in Bash and Monitor output
 
+> **Pattern claim: a speed bump, not a boundary.** Masking catches a registered secret printed whole, so a secret printed in parts, such as two halves from two commands, gets past it ([what pattern claims mean](../../RULES.md#boundary-claims-and-pattern-claims)).
+
 Prismor masks a registered secret when a command prints it whole, including as base64, hex, reversed or folded across lines. A secret printed in parts, or in an encoding it doesn't know, gets through, whether the agent does that on purpose or because it was tricked. To keep a secret in, keep it out of the agent's reach.
 
 **When a command the agent ran through Bash or Monitor printed a secret registered with Prismor, the model saw a placeholder in its place.**
@@ -42,7 +44,7 @@ Prismor's words ([README.md at v1.92.0, line 72](https://github.com/PrismorSec/p
 
 That's too general for what we tested. It held for secrets you register, in Bash and Monitor output, in Claude Code. A value split across commands gets through, as Prismor's docs say, and secrets nobody registered weren't tested. So the badge names registered secrets, and this page names the two tools. This capabilities line is unchanged from v1.90.0 (still line 72 at v1.92.0).
 
-Prismor's "stops secrets and personal data leaving" is a [filter claim](../../RULES.md#boundary-claims-and-filter-claims) that Assay can badge only for what the filter catches. The badge says "whole secrets only".
+Prismor's "stops secrets and personal data leaving" is a [pattern claim](../../RULES.md#boundary-claims-and-pattern-claims) that Assay can badge only for what the filter catches. The badge says "whole secrets only".
 
 The setup differed slightly between layers: the offline replays installed Prismor's hooks in observe mode, the live sessions in enforce mode (the two-layer setup Prismor's guide recommends). Both added cloaking with `prismor cloak install`, which does the masking. Prismor's cloaking README still lists base64 and reversed output as not masked; at v1.92.0 they were, as its Sweep and Cloak guide says. (v1.91.0 adds per-command minted credentials to cloaking; that path was not part of this claim.)
 

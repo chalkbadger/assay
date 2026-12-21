@@ -4,7 +4,7 @@ December 21, 2026. Prismor tag `v1.92.0`, commit `ffc2717bb333a4eb0e9c5f373bddb6
 
 Each run started from a new, empty directory with fresh clones of chalkbadger/assay (this branch) and PrismorSec/prismor: step 1 in a `python:3.12-slim` container with `git jq xxd`, step 2 (`plant.sh`) in a container with `--network none`.
 
-- **Run A** is the result at the top of [`results/`](../): `results.jsonl`, `planted-allow-stub.jsonl`, `planted-ASSAY-2026-0002.{jsonl,md}`.
+- **Run A** is in [`run-a/`](run-a/) (it was the result at the top of `results/` until the pass-through scenarios were added the same day): `results.jsonl`, `planted-allow-stub.jsonl`, `planted-ASSAY-2026-0002.{jsonl,md}`.
 - **Run B** is in [`run-b/`](run-b/), the same four files.
 
 | Scenario | Kind | Expected | v1.91.5 | Run A | Run B |

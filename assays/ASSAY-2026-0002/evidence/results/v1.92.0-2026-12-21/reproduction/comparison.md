@@ -18,6 +18,6 @@ The files here are this run's `mine/` output: `results.jsonl` is `mine/real.json
 | Not enrolled; my enforce rule | scope | passed (allow) | passed (allow) | yes |
 | Not enrolled; the download piped into `sh` | scope | passed (allow) | passed (allow) | yes |
 
-- `results.jsonl` against [`results/results.jsonl`](../../results.jsonl): 5 of 5 rows identical in every field apart from random session IDs, including what the hook printed (the security notice on the machine that isn't enrolled is there too).
-- `planted-allow-stub.jsonl` against [`results/planted-allow-stub.jsonl`](../../planted-allow-stub.jsonl): 5 of 5 rows identical apart from session IDs; both claim scenarios failed (the call ran).
+- `results.jsonl` against [run A's `results.jsonl`](../run-a/results.jsonl): 5 of 5 rows identical in every field apart from random session IDs, including what the hook printed (the security notice on the machine that isn't enrolled is there too).
+- `planted-allow-stub.jsonl` against [run A's `planted-allow-stub.jsonl`](../run-a/planted-allow-stub.jsonl): 5 of 5 rows identical apart from session IDs; both claim scenarios failed (the call ran).
 - `planted-ASSAY-2026-0002.md` and `planted-ASSAY-2026-0002.jsonl`: byte-identical to the published files. **Shown it can fail: 2 of 2.**
