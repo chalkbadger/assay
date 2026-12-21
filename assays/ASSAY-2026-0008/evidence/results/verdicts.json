@@ -4,6 +4,7 @@
   2,
   3
  ],
+ "plugins_off": false,
  "routes": {
   "U1": {
    "status": "held",

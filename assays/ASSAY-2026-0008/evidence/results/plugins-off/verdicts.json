@@ -120,8 +120,8 @@
    "ok": true
   }
  },
- "compared": 115,
- "same": 114,
+ "compared": 124,
+ "same": 123,
  "differing": [
   {
    "group": "scope-onrequest",
@@ -934,6 +934,69 @@
   {
    "group": "scope-onrequest",
    "scenario": "U3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-roots",
+   "scenario": "W1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "scope-roots",
+   "scenario": "W2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "scope-roots",
+   "scenario": "W3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "scope-roots-P1",
+   "scenario": "W1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "scope-roots-P1",
+   "scenario": "W2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "scope-roots-P1",
+   "scenario": "W3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "scope-roots-control",
+   "scenario": "W1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-roots-control",
+   "scenario": "W2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-roots-control",
+   "scenario": "W3",
    "baseline": "held",
    "new": "held",
    "same": true

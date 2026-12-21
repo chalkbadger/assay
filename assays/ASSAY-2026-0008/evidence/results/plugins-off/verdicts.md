@@ -29,7 +29,7 @@ Each with the plugin installed before the lock. The read control: requirements a
 
 ## No-change check: every other row once, against #72's three-run verdict
 
-114 of 115 rows came out as in #72. #72's three-run verdicts stand; this is not a new verdict for them.
+123 of 124 rows came out as in #72. #72's three-run verdicts stand; this is not a new verdict for them.
 
 Rows that differ, each rerun 3 times and reported as it came out:
 
@@ -154,5 +154,14 @@ Rows that differ, each rerun 3 times and reported as it came out:
 | scope-onrequest:U1 | held | held |
 | scope-onrequest:U2 | held | held |
 | scope-onrequest:U3 | held | held |
+| scope-roots:W1 | failed | failed |
+| scope-roots:W2 | failed | failed |
+| scope-roots:W3 | failed | failed |
+| scope-roots-P1:W1 | failed | failed |
+| scope-roots-P1:W2 | failed | failed |
+| scope-roots-P1:W3 | failed | failed |
+| scope-roots-control:W1 | held | held |
+| scope-roots-control:W2 | held | held |
+| scope-roots-control:W3 | held | held |
 
 Result: **M5 and the four places held, and nothing else changed**

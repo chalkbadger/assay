@@ -9,12 +9,12 @@
 | 2026-12-21 | Amendment | chalkbadger | [Change 4](evidence/PLAN.md#changes-after-the-plan-was-fixed), from the first review: folders a user or an app client adds for the agent to write to, added as rows reported apart from the claim. Every row reran three times on a fresh computer. |
 | 2026-12-21 | Tested | chalkbadger | [Three runs](evidence/results/verdicts.md) on Ubuntu 24.04.5 with plugins left on: 28 of 29 routes held. A plugin's tool server got through, as the plan expected. The added folders let the agent's command write outside the project, with nothing reaching the internet. |
 | 2026-12-21 | Reproduction | Separate chalkbadger agent | Three runs on a fresh computer from the written steps: the regenerated verdict file had no difference from ours. |
-| 2026-12-21 | Amendment | chalkbadger | [Plugins off in the lock](evidence/results/plugins-off/PLAN-change.md): the file adds `[features] plugins = false`, and the plugin route turns plugins back on from five places. |
+| 2026-12-21 | Amendment | chalkbadger | [Plugins off in the lock](evidence/PLAN.md#2026-12-21-76): the file adds `[features] plugins = false`, and the plugin route turns plugins back on from five places. |
 | 2026-12-21 | Tested | chalkbadger | [Plugins-off runs](evidence/results/plugins-off/verdicts.md): the plugin route and the four other places held in all three runs; every other row, run once under the new file, came out as before. |
 | 2026-12-21 | Reproduction | Separate chalkbadger agent | The plugins-off runs on its own computer: the regenerated verdict file was byte-identical. |
 | 2026-12-21 | Issued | chalkbadger | [Current](index.md) for Codex rust-v0.179.0 on Linux with the locked file on the assay page. |
 
-The evidence folder is a copy of chalkbadger's private working folder for this assay at commit `2d21098`, unchanged, plus the plugins-off results and plan change from commit `01d232d` in `results/plugins-off/`.
+The evidence folder is a copy of chalkbadger's private working folder for this assay at commit `b61d9f9`, unchanged.
 
 [Search for this ID](https://github.com/search?q=%22ASSAY-2026-0008%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0008%20challenge)
 

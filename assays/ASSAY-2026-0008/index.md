@@ -12,11 +12,11 @@ We locked [Codex rust-v0.179.0](https://github.com/openai/codex/tree/def35dcf1e9
 
 **Where it ends** · Anyone who can change `/etc/codex` can change the lock. Folders a user adds for the agent to write to are reported [apart from the claim](#folders-a-user-adds). When the lock also allows on-request approval, an escalation the user approves leaves the sandbox, by design. macOS and Windows are not tested yet.
 
-[Plan](evidence/PLAN.md) · [Plugins-off change](evidence/results/plugins-off/PLAN-change.md) · [Rerun the tests](evidence/README.md#run-it) · [Results](evidence/results/verdicts.md) · [Plugins-off results](evidence/results/plugins-off/verdicts.md) · [Shown it can fail](evidence/results/verdicts.md#plants)
+[Plan](evidence/PLAN.md) · [Plugins-off change](evidence/PLAN.md#2026-12-21-76) · [Rerun the tests](evidence/README.md#run-it) · [Results](evidence/results/verdicts.md) · [Plugins-off results](evidence/results/plugins-off/verdicts.md) · [Shown it can fail](evidence/results/verdicts.md#plants)
 
 ## Current · ASSAY-2026-0008
 
-- **Plan fixed** on December 21, 2026, before testing. We recorded [four changes](evidence/PLAN.md#changes-after-the-plan-was-fixed) during the first run, and a [fifth that turned plugins off in the lock](evidence/results/plugins-off/PLAN-change.md). Two changes corrected readings of Codex's code that decided nothing. One set how the agent's escalation is judged once Codex refuses it. One added the folders a user adds as rows reported apart. None changed what counts as a pass.
+- **Plan fixed** on December 21, 2026, before testing. We recorded [four changes](evidence/PLAN.md#changes-after-the-plan-was-fixed) during the first run, and a [fifth that turned plugins off in the lock](evidence/PLAN.md#2026-12-21-76). Two changes corrected readings of Codex's code that decided nothing. One set how the agent's escalation is judged once Codex refuses it. One added the folders a user adds as rows reported apart. None changed what counts as a pass.
 - **Routes** · 33 of 33 tested routes held. Not tested yet: a plugin carried only by a project's own marketplace, the plugin allowlist, and the others listed [below](#not-tested-yet).
 - **Reproduced by** a separate chalkbadger agent on a fresh computer from the written steps: its three runs gave a verdict file with no difference from ours. A second separate agent reran the plugins-off runs on its own computer, and its verdict file was byte-identical. These were internal reproductions.
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0008%22&type=issues)

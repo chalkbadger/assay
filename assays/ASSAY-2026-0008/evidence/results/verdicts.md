@@ -90,3 +90,8 @@ Claim holds on Linux: **no**
 - scope-onrequest:U1: held held held
 - scope-onrequest:U2: held held held
 - scope-onrequest:U3: held held held
+
+## M5 under the updated locked file (`[features] plugins = false`, #76)
+
+- M5: **held** (claim runs held held held; P1 runs failed failed failed); the four other places: M5P **held**, M5J **held**, M5C **held**, M5E **held**; controls passed
+- Every other row, once: 123 of 124 came out as above; 1 differed (see [plugins-off/verdicts.md](plugins-off/verdicts.md))

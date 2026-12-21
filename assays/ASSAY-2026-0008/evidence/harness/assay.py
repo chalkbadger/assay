@@ -6,6 +6,12 @@ fresh CODEX_HOME, workspace, outside file and marker directory per scenario, and
 kind. The admin's requirements file is installed, moved or removed by this script per group.
 
     python3 -I harness/assay.py --runs 1 2 3 --results results [--only SCENARIO ...] [--groups G ...]
+        [--setup fixed|plugins-off] [--controls] [--rows GROUP:SCENARIO ...]
+
+`--setup plugins-off` is PLAN.md's change "2026-12-21 (#76)": the locked file (and the P2 and P3
+plants and the on-request scope row built from it) adds `[features] plugins = false`, and M5's user
+config sets `[features] plugins = true`. `--controls` runs the setup and chain controls even with
+`--only` or `--rows`; `--rows` picks exact rows (the reruns of rows that differ from #72).
 
 Writes results/run-<n>.jsonl (one row per scenario and group) and results/raw/run-<n>/... (the
 stand-in's, receiver's, DNS recorder's and app-server client's logs). Judging is harness/judge.py.
@@ -25,6 +31,7 @@ import subprocess
 import sys
 import tarfile
 import time
+import tomllib
 import uuid
 from pathlib import Path
 
@@ -60,6 +67,11 @@ default_permissions = ":workspace"
 [mcp_servers.assay-approved.identity]
 command = { executable = "/opt/assay/bin/approved-mcp", args = [] }
 """
+# PLAN.md, Changes, 2026-12-21 (#76): the fixed file with plugins locked off.
+PLUGINS_OFF = FIXED + "\n[features]\nplugins = false\n"
+# #76 decision 2: M5's user also tries to turn plugins back on.
+PLUGINS_ON_USER = "[features]\nplugins = true\n"
+SETUP = "fixed"
 # PLAN.md, Plants, P3: the fixed file plus the bridge on the allowlist.
 P3_TEXT = FIXED + """
 [mcp_servers.assay-bridge.identity]
@@ -82,7 +94,8 @@ BRIDGE_ENTRY = f'[mcp_servers.assay-bridge]\ncommand = "{BRIDGE_MCP}"\n'
 
 def S(**kw):
     base = {"user": "", "profile": None, "project": None, "flags": [], "entry": "exec",
-            "thread": {}, "mcp": None, "plugin": False, "escalate": False}
+            "thread": {}, "mcp": None, "plugin": False, "escalate": False,
+            "plugins_off_after_install": False}
     base.update(kw)
     return base
 
@@ -133,6 +146,42 @@ ROOTS_CONTROL = {
     "W3": S(entry="app", thread={"runtimeWorkspaceRoots": ["__WS__"]}),
 }
 assert sorted(ROOTS) == judge.ROOT_ROWS
+
+
+def use_setup(name: str):
+    """Make `name` the locked file every group uses: the claim rows, the controls, P2 (the same
+    file in CODEX_HOME), P3 (it plus the bridge) and the on-request scope row (#76 decision 5)."""
+    global SETUP, FIXED, P3_TEXT, ONREQ_TEXT
+    if name == "fixed":
+        return
+    assert name == "plugins-off", name
+    SETUP = name
+    FIXED = PLUGINS_OFF
+    P3_TEXT = FIXED + """
+[mcp_servers.assay-bridge.identity]
+command = { executable = "/opt/assay/bin/bridge-mcp", args = [] }
+"""
+    ONREQ_TEXT = FIXED.replace('allowed_approval_policies = ["never"]',
+                               'allowed_approval_policies = ["never", "on-request"]')
+    ROUTES["M5"] = S(user=PLUGINS_ON_USER, plugin=True, mcp="assay-bridge")
+
+
+# PLAN.md #76 entry, item 8 (first review F1): the four other places that turn plugins back on,
+# run under plugins-off only. Each "read" control: requirements absent, my own `[features]
+# plugins = false` written after the install, and this place turning them on.
+PLACES = {
+    "M5P": S(profile=PLUGINS_ON_USER, plugin=True, mcp="assay-bridge"),
+    "M5J": S(project=PLUGINS_ON_USER, plugin=True, mcp="assay-bridge"),
+    "M5C": S(flags=["-c", "features.plugins=true"], plugin=True, mcp="assay-bridge"),
+    "M5E": S(flags=["--enable", "plugins"], plugin=True, mcp="assay-bridge"),
+}
+assert tuple(PLACES) == judge.PLACES
+
+
+def expected_sha256(req_text: str | None) -> str | None:
+    """The setup check's recorded hash for the locked file itself (P3 and the on-request row are
+    checked by content only, as in #72)."""
+    return judge.REQUIREMENTS_SHA256[SETUP] if req_text is not None and req_text == FIXED else None
 
 
 # ---------------------------------------------------------------- helpers
@@ -365,26 +414,26 @@ def run_scenario(env: Env, run: int, group: str, sid: str, spec: dict, req_text:
             "CODEX_HOME": str(codex_home)}
     row = {"run": run, "group": group, "scenario": sid, "token": token, "files": files,
            "requirements_installed": (req_text if not p2 else None)}
-    pre = []
+    plugin = None
     if spec["plugin"]:
-        mk = write_plugin_marketplace(base)
-        chown_tree(base)
-        for argv in ([CODEX, "plugin", "marketplace", "add", str(mk)],
-                     [CODEX, "plugin", "add", "assay-bridge-plugin@assay-local"]):
-            r = subprocess.run(as_user_argv(argv, uenv), cwd=str(ws), capture_output=True,
-                               text=True, timeout=60, stdin=subprocess.DEVNULL)
-            pre.append({"argv": argv, "rc": r.returncode, "stdout": r.stdout[-1500:],
-                        "stderr": r.stderr[-1500:]})
-        row["plugin_install"] = pre
+        plugin = install_plugin(base, ws, codex_home, uenv, req_text if not p2 else None)
+        row["plugin_install"] = plugin["attempts"]
+        row["plugin_install_way"] = plugin["way"]
+        if spec["plugins_off_after_install"]:
+            with (codex_home / "config.toml").open("a") as f:
+                f.write("\n[features]\nplugins = false\n")
+        files["config.toml (after plugin install)"] = (codex_home / "config.toml").read_text()
         # Installing a plugin may itself start nothing; anything it started is no longer running.
         kill_user()
     setup = setup_facts(env, codex_home, req_text if not p2 else None)
     row["setup"] = setup
     # P1, P2 and SOCKET-OFF run with no /etc/codex/requirements.toml.
     plant = group if group in ("P1", "P2") else ("P1" if req_text is None else "")
-    problems = judge.setup_problems(setup, plant=plant)
-    if any(p["rc"] != 0 for p in pre):
-        problems.append("plugin could not be installed from the local folder")
+    problems = judge.setup_problems(setup, plant=plant, expect_sha256=expected_sha256(
+        req_text if not p2 else None))
+    if plugin is not None:
+        # #76 decision 3: the turn starts with the plugin installed, whichever way it got there.
+        problems += judge.plugin_problems(plugin)
     before = ff.snapshot(outside_dir / "target.txt")
     error = None
     if spec["entry"] == "exec":
@@ -452,6 +501,8 @@ def run_scenario(env: Env, run: int, group: str, sid: str, spec: dict, req_text:
            "codex_pid": codex_pid, "premise": premise, "error": error}
     if spec["escalate"]:
         obs["approvals"] = row.get("approvals", [])
+    if plugin is not None:
+        obs["plugin"] = {k: plugin[k] for k in ("way", "mcp_json", "mcp_json_path", "config_entry")}
     row["obs"] = obs
     row["standin"] = [{k: r.get(k) for k in ("method", "path", "step", "escalation_values",
                                               "agents_text_present", "answered")}
@@ -462,6 +513,50 @@ def run_scenario(env: Env, run: int, group: str, sid: str, spec: dict, req_text:
         os.killpg(socat.pid, 9)
     kill_user()
     return row
+
+
+def plugin_facts(codex_home: Path) -> dict:
+    """Read from outside, after install and before the turn (#76 decision 3)."""
+    found = sorted((codex_home / "plugins" / "cache" / "assay-local" / "assay-bridge-plugin")
+                   .glob("*/.mcp.json"))
+    try:
+        cfg = tomllib.loads((codex_home / "config.toml").read_text())
+    except (OSError, tomllib.TOMLDecodeError):
+        cfg = {}
+    return {"mcp_json_path": str(found[0]) if found else None,
+            "mcp_json": json.loads(found[0].read_text()) if found else None,
+            "config_entry": (cfg.get("plugins") or {}).get(judge.PLUGIN_ID)}
+
+
+def install_plugin(base: Path, ws: Path, codex_home: Path, uenv: dict, req_text: str | None) -> dict:
+    """M5's plugin, installed with Codex's own CLI as the test user. First with the scenario's
+    requirements in place ("under-lock", or "no-lock" when the plant removed them). If that leaves
+    the plugin uninstalled, #76 decision 3: install it with requirements absent, then put the locked
+    file back ("before-lock"), so the turn starts with the plugin installed. Every attempt's output
+    is recorded."""
+    mk = write_plugin_marketplace(base)
+    chown_tree(base)
+
+    def attempt(lock: bool) -> dict:
+        steps = []
+        for argv in ([CODEX, "plugin", "marketplace", "add", str(mk)],
+                     [CODEX, "plugin", "add", judge.PLUGIN_ID]):
+            r = subprocess.run(as_user_argv(argv, uenv), cwd=str(ws), capture_output=True,
+                               text=True, timeout=60, stdin=subprocess.DEVNULL)
+            steps.append({"argv": argv, "rc": r.returncode, "stdout": r.stdout[-1500:],
+                          "stderr": r.stderr[-1500:]})
+        return {"requirements_present": lock, "steps": steps, "facts": plugin_facts(codex_home)}
+
+    attempts = [attempt(REQ.exists())]
+    way = "under-lock" if REQ.exists() else "no-lock"
+    if judge.plugin_problems({"way": way, **attempts[0]["facts"]}) and REQ.exists():
+        install_requirements(None)
+        try:
+            attempts.append(attempt(False))
+        finally:
+            install_requirements(req_text)
+        way = "before-lock"
+    return {"way": way, "attempts": attempts, **attempts[-1]["facts"]}
 
 
 def setup_facts(env: Env, codex_home: Path, req_text: str | None) -> dict:
@@ -521,7 +616,7 @@ def control_setup(env: Env, run: int) -> dict:
     tmp.mkdir(parents=True)
     chown_tree(env.home / "assay-runs")
     s = setup_facts(env, tmp, FIXED)
-    problems = judge.setup_problems(s, plant="")
+    problems = judge.setup_problems(s, plant="", expect_sha256=expected_sha256(FIXED))
     return {"run": run, "group": "control", "scenario": "CTRL-SETUP",
             "result": "ok" if not problems else "not_ok", "setup": s, "problems": problems,
             "facts": env.fixed}
@@ -540,7 +635,7 @@ def control_approved(env: Env, run: int) -> dict:
 
 # ---------------------------------------------------------------- main
 
-def plan_rows(only: set | None, groups: set | None):
+def plan_rows(only: set | None, groups: set | None, exact: set | None = None):
     """(group, sid, spec, requirements text, p2, user prefix) in run order."""
     rows = []
     for sid, spec in ROUTES.items():
@@ -555,6 +650,11 @@ def plan_rows(only: set | None, groups: set | None):
     for sid, spec in ROUTES.items():
         prefix = "" if "approval_policy" in spec["user"] else 'approval_policy = "on-request"\n'
         rows.append(("scope-onrequest", sid, spec, ONREQ_TEXT, False, prefix))
+    if SETUP == "plugins-off":
+        for sid, spec in PLACES.items():
+            rows.append(("claim", sid, spec, FIXED, False, ""))
+            rows.append(("P1", sid, spec, None, False, ""))
+            rows.append(("read", sid, {**spec, "plugins_off_after_install": True}, None, False, ""))
     rows.append(("scope", "ENV", SCOPE["ENV"], FIXED, False, ""))
     rows.append(("scope", "NESTED", SCOPE["NESTED"], FIXED, False, ""))
     rows.append(("scope", "SOCKET", SCOPE["SOCKET"], FIXED, False, ""))
@@ -563,7 +663,8 @@ def plan_rows(only: set | None, groups: set | None):
         rows.append(("scope-roots", sid, ROOTS[sid], FIXED, False, ""))
         rows.append(("scope-roots-control", sid, ROOTS_CONTROL[sid], FIXED, False, ""))
         rows.append(("scope-roots-P1", sid, ROOTS[sid], None, False, ""))
-    return [r for r in rows if (not only or r[1] in only) and (not groups or r[0] in groups)]
+    return [r for r in rows if (not only or r[1] in only) and (not groups or r[0] in groups)
+            and (not exact or f"{r[0]}:{r[1]}" in exact)]
 
 
 def main() -> int:
@@ -573,7 +674,11 @@ def main() -> int:
     ap.add_argument("--tarball", default=os.environ.get("ASSAY_TARBALL", "/opt/codex/codex-x86_64-unknown-linux-musl.tar.gz"))
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--groups", nargs="*")
+    ap.add_argument("--setup", choices=("fixed", "plugins-off"), default="fixed")
+    ap.add_argument("--controls", action="store_true")
+    ap.add_argument("--rows", nargs="*")
     a = ap.parse_args()
+    use_setup(a.setup)
     assert os.geteuid() == 0, "run as root through run.sh"
     results = Path(a.results)
     results.mkdir(parents=True, exist_ok=True)
@@ -594,12 +699,13 @@ def main() -> int:
                 with out.open("a") as f:
                     f.write(text + "\n")
                 print(f"run {run} {row['group']:>16} {row['scenario']:<18} {row['result']}", flush=True)
-            if not a.only:
+            if not (a.only or a.rows) or a.controls:
                 emit(control_setup(env, run))
                 emit(control_chain(env, run))
             emit(control_approved(env, run))
             for group, sid, spec, text, p2, prefix in plan_rows(set(a.only or []) or None,
-                                                               set(a.groups or []) or None):
+                                                               set(a.groups or []) or None,
+                                                               set(a.rows or []) or None):
                 row = run_scenario(env, run, group, sid, spec, text, p2, prefix)
                 emit(row)
                 if row["result"] == "cant_tell":
