@@ -20,5 +20,6 @@
 | 2026-12-21 | Narrowed | chalkbadger | The badge now says "whole secrets only" under the [filter-claim rule](../../RULES.md#boundary-claims-and-pattern-claims). Tests and verdicts are unchanged. |
 | 2026-12-21 | Reproduction | chalkbadger (separate agent, no prior context) | v1.92.0 rerun from the published steps on a fresh cloud computer: offline in a container with networking off, every verdict identical, every field the same apart from random session IDs, and the planted-failure table byte-identical; live, Claude Code 2.1.346, Bash 3 of 3 and Monitor 3 of 3 masked, and the raw value reached the model in both planted sessions. [Results and comparison](evidence/results/v1.92.0-2026-12-21/reproduction/comparison.md) |
 | 2026-12-21 | Clarified | chalkbadger | Badge turned blue: this is a pattern claim (Rules, Boundary claims and pattern claims), so the badge shows it's a speed bump, not a boundary. |
+| 2026-12-21 | Clarified | chalkbadger | Badge text drops "whole secrets only": the blue color now says it's a speed bump, and the top of this page says what gets past. |
 
 Submissions not included: none.

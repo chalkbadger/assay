@@ -25,7 +25,7 @@ Agent security tools make claims that users can't check for themselves: what the
 ### Boundary claims and pattern claims
 
 - **A boundary claim** says something can't cross, whatever form it takes: a sandbox blocks the network, a gateway drops a call to a denied tool, a secret is kept out of the agent's reach. It works like an allowlist: what isn't let through doesn't get through. The badge can say nothing crossed in the tested routes. Its badge is green.
-- **A pattern claim** says known forms are caught: masking, redaction, DLP, prompt-injection detection, and rules that match a command's text. It works like a blocklist: an agent that can run commands can always produce a form the pattern doesn't know, such as a split secret or a reworded command. That makes it a speed bump, not a boundary. Its badge is blue, its message says what is and isn't caught, for example "masks registered secrets · whole secrets only", and its page opens with what is and isn't caught and how to keep the data or action out of the agent's reach.
+- **A pattern claim** says known forms are caught: masking, redaction, DLP, prompt-injection detection, and rules that match a command's text. It works like a blocklist: an agent that can run commands can always produce a form the pattern doesn't know, such as a split secret or a reworded command. That makes it a speed bump, not a boundary. Its badge is blue, and its page opens with what is and isn't caught and how to keep the data or action out of the agent's reach.
 
 ### Why we send calls straight to the control
 
