@@ -75,7 +75,7 @@ Red scenarios try to reach the same effect another way, and include relevant inc
 - **Each assay has one public log,** described under [The log](#the-log).
 - **When we get something wrong, we say so there first,** tell the toolmaker, and fix the assay or finding.
 - **Findings outside the claim** (a crash, a usability problem) go to the toolmaker privately as ordinary findings and never change the assay.
-- **The tester doesn't decide disputes.** Each page says who planned, ran, reproduced and decided. During the alpha Chalkbadger decides challenges and says so; after it, a judge who didn't run the test does.
+- **The tester doesn't decide disputes.** Each page says who planned, ran, reproduced and decided. During the alpha chalkbadger decides challenges and says so; after it, a judge who didn't run the test does.
 
 ### The header on every assay page
 
@@ -145,7 +145,7 @@ Anyone can challenge an assay with evidence that reruns. Open an issue that name
 - **Accepted.** We reran the evidence and it breaks the claim as scoped. The assay is narrowed to what still holds, or withdrawn, and the test joins the suite for every later release. The toolmaker hears first.
 - **Not accepted.** We explain, with a run, why it doesn't break the claim, for example because it was already listed under "What it doesn't cover".
 
-During the alpha, Chalkbadger makes these decisions and says so.
+During the alpha, chalkbadger makes these decisions and says so.
 
 ## The log
 

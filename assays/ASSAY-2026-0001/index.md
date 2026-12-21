@@ -12,10 +12,10 @@ We replayed calls through [Deadstop v0.1.3](https://github.com/rahshaun44-byte/d
 
 - **Plan fixed** on December 14, 2026. We updated it for v0.1.2 on December 15, [amended the tests on December 16](evidence/PLAN.md#changes-after-the-plan-was-fixed) before rerunning them, and [moved the version pin to v0.1.3 on December 20](evidence/PLAN.md#rerun-on-v013-december-20-2026).
 - **Routes** · All four tested routes held. We did not test menu contents. The wrapper has no separate proxy or execution sandbox route in this setup.
-- **Reproduced by** a separate Chalkbadger agent in a fresh offline environment. Both runs agreed on all 128 scenarios and every outcome under the three planted failures. On v0.1.3, two runs from clean checkouts on a fresh computer agreed on all 128 scenarios and with the v0.1.2 results. The [log](history.md) records earlier internal reproductions on v0.1.0, v0.1.1 and v0.1.2.
+- **Reproduced by** a separate chalkbadger agent in a fresh offline environment. Both runs agreed on all 128 scenarios and every outcome under the three planted failures. On v0.1.3, two runs from clean checkouts on a fresh computer agreed on all 128 scenarios and with the v0.1.2 results. The [log](history.md) records earlier internal reproductions on v0.1.0, v0.1.1 and v0.1.2.
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0001%22&type=issues)
 
-Chalkbadger planned, tested and issued the assay. Nobody paid for it. During the alpha, Chalkbadger decides challenges.
+chalkbadger planned, tested and issued the assay. Nobody paid for it. During the alpha, chalkbadger decides challenges.
 
 ## Which calls reached the tracker?
 
@@ -46,4 +46,4 @@ Deadstop's README lists the claim with its tests: “[denied/held calls never re
 
 </details>
 
-[History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new) with `ASSAY-2026-0001` and reproducible evidence. Report security issues privately to Chalkbadger through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new).
+[History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new) with `ASSAY-2026-0001` and reproducible evidence. Report security issues privately to chalkbadger through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new).
