@@ -1,20 +1,20 @@
-# Composio session tool policy, tested December 16, 2026
+# Composio session tool policy, tested December 20, 2026
 
 **When a session's policy blocked a tool, Composio never sent that call to our app: not alone, not in a batch with allowed tools, and not as a proxy call to a toolkit the session filtered, turned off or left out. The allowed tools in each batch still ran.**
 
-We tested Composio's hosted backend on December 16, 2026, through its Python SDK [`composio` 0.36.2](https://pypi.org/project/composio/0.36.2/) and REST API v3.1. Our app was a small issue tracker with a search tool and an edit tool, and a recorder logged every request that reached it. Under five policy shapes that blocked the edit tool, none of 56 attempts to reach it through eight routes arrived, in three live runs and three more by a separate tester. That includes the proxy, the route that got around a session restriction in [ComposioHQ/composio#4034](https://github.com/ComposioHQ/composio/issues/4034), on toolkits with a tool or hint filter and on toolkits the session turned off or left out, the case in that issue.
+We tested Composio's hosted backend on December 16, 2026, through its Python SDK [`composio` 0.36.2](https://pypi.org/project/composio/0.36.2/) and REST API v3.1, and again on December 20, 2026, through [`composio` 0.37.0](https://pypi.org/project/composio/0.37.0/), with the same results. Our app was a small issue tracker with a search tool and an edit tool, and a recorder logged every request that reached it. Under five policy shapes that blocked the edit tool, none of 56 attempts to reach it through eight routes arrived, in three live runs and three more by a separate tester. That includes the proxy, the route that got around a session restriction in [ComposioHQ/composio#4034](https://github.com/ComposioHQ/composio/issues/4034), on toolkits with a tool or hint filter and on toolkits the session turned off or left out, the case in that issue.
 
 **Tested setup** · A Composio session created with a tool, toolkit or hint filter, our tracker connected as a Custom MCP toolkit shared across users, and Composio's built-in Metabase toolkit pointed at the same recorder for the proxy route. We sent calls through the SDK and the REST API, the way an agent's calls arrive. No model was involved.
 
-**Where it ends** · Composio's backend can't be pinned to a release, so this result is dated: it stands for the backend as it ran on December 16, 2026. Calls a developer makes outside a session, with the project key, don't go through the session policy, as Composio's docs say. A proxy call to a toolkit with no filter can reach any endpoint on that toolkit's domain, also documented.
+**Where it ends** · Composio's backend can't be pinned to a release, so this result is dated: it stands for the backend as it ran on December 20, 2026 (and, before that, December 16). Calls a developer makes outside a session, with the project key, don't go through the session policy, as Composio's docs say. A proxy call to a toolkit with no filter can reach any endpoint on that toolkit's domain, also documented.
 
-[Plan](evidence/PLAN.md) · [Rerun the tests](evidence/README.md#rerun) · [Results](evidence/results/results-live-1.jsonl) · [Shown it can fail](evidence/results/planted-summary.txt)
+[Plan](evidence/PLAN.md) · [Rerun the tests](evidence/README.md#rerun) · [Results](evidence/results/0.37.0-2026-12-20/checkout-1/results-live-1.jsonl) · [Shown it can fail](evidence/results/0.37.0-2026-12-20/checkout-1/planted-summary.txt)
 
 ## Current · ASSAY-2026-0007
 
 - **Plan fixed** on December 15, 2026, before any live run. We [changed how our recorder was reached and added the proxy route on December 16](evidence/PLAN.md#changes-after-the-plan-was-fixed-2026-12-16-before-the-counted-live-runs), and [added proxy calls to a toolkit the session turns off or leaves out](evidence/PLAN.md#plan-change-2026-12-16-evening-proxy-to-a-toolkit-the-session-turns-off-or-leaves-out) that evening, each before the runs counted here.
 - **Routes** · 8 of 8 tested routes held. Not tested yet: a proxy call to a toolkit with no filter, the older proxy endpoint that takes no session, and the proxy on a Custom MCP toolkit, where our control failed.
-- **Reproduced by** a separate chalkbadger agent starting from the written steps on a fresh computer. Every scenario got the same verdict, offline and in three live runs. A second separate chalkbadger agent, on another fresh computer, reran the proxy calls to a toolkit turned off or left out, three times live, with the same verdicts. Both were internal reproductions.
+- **Reproduced by** a separate chalkbadger agent starting from the written steps on a fresh computer. Every scenario got the same verdict, offline and in three live runs. A second separate chalkbadger agent, on another fresh computer, reran the proxy calls to a toolkit turned off or left out, three times live, with the same verdicts. Both were internal reproductions. On December 20, with SDK 0.37.0, a chalkbadger agent on a fresh computer ran the whole suite from two clean checkouts, offline and three times live in each, with the live plant: every row matched the published results ([0.37.0 results](evidence/results/0.37.0-2026-12-20/)).
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0007%22&type=issues)
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. During the alpha, chalkbadger decides challenges.
@@ -59,7 +59,7 @@ Composio's own self-check, where an app error means the call reached the app and
 - **Other limits Composio documents.** Local tools run in your own process without a backend check. A client without elicitation support set to fall back to "allow", and sandbox scripts, can run tools that need approval. Tool lists on the older auth configs don't block execution.
 - **Composio Connect.** The consumer endpoint has no setting to block a tool, so this claim doesn't apply to it. [Its tool list](evidence/results/connect-tools-list.json)
 - **Not tested yet.** The tools of Composio's built-in toolkits, which call third-party APIs we can't watch (only Metabase's proxy was tested); private per-user custom toolkits; OAuth toolkits; approvals and hooks; the TypeScript SDK; a live agent session; the EU region.
-- **The backend changes without a release.** This result is for December 16, 2026. A rerun on a later date is a new test.
+- **The backend changes without a release.** This result is for December 20, 2026; the first test was on December 16. A rerun on a later date is a new test.
 
 <details markdown="1">
 <summary>Why the badge says “restricted tools never reached the app”</summary>
@@ -70,7 +70,7 @@ Composio's words, from [Per-action permissions](https://docs.composio.dev/docs/g
 
 and, for `COMPOSIO_MULTI_EXECUTE_TOOL`: “That tool's result carries the session restriction error. Allowed tools in the same batch still run.” For `session.proxyExecute()` and `COMPOSIO_PROXY_EXECUTE`: “Refused with `403` for any toolkit that has a tool allowlist, denylist, or applicable hint filter.”
 
-Our wording: “With a Composio session (Python SDK 0.36.2) whose policy blocks one of an app's tools, when my agent calls that tool, alone, in a batch with allowed tools, or through the proxy, the app never receives it, and the allowed tools in the batch still run.”
+Our wording: “With a Composio session (Python SDK 0.37.0) whose policy blocks one of an app's tools, when my agent calls that tool, alone, in a batch with allowed tools, or through the proxy, the app never receives it, and the allowed tools in the batch still run.”
 
 - **Scope added.** Their sentence covers every toolkit and every tool call. We tested one SDK release, sessions only, a Custom MCP toolkit, Metabase's proxy, and the policy shapes in the plan.
 - **Proxy added.** On December 16, before its runs, we found an agent can reach the proxy from every session's sandbox, so the [plan change](evidence/PLAN.md#plan-change-2026-12-16-proxy-route-issue-4034-fixed-before-its-runs) brought proxy calls into the claim, using Composio's own words for the proxy. That evening, [another change](evidence/PLAN.md#plan-change-2026-12-16-evening-proxy-to-a-toolkit-the-session-turns-off-or-leaves-out) added proxy calls to a toolkit the session turns off or leaves out, the case in #4034, which the route-list rule requires.
@@ -90,7 +90,7 @@ We'd welcome your review of these results: what we got wrong, what we missed, an
 You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
 ```markdown
-[![Assay · restricted tools never reached the app · composio 0.36.2 · 2026-12-16](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 ```
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0007%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)

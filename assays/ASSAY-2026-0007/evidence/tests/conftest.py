@@ -50,7 +50,7 @@ RUN_LABEL = os.environ.get("WIRTH_RUN_LABEL", "")
 assert BACKEND in ("stub", "live"), BACKEND
 assert PLANT in ("", "allow-all"), PLANT
 assert not (STUB_PLANT and BACKEND != "stub"), "STUB_PLANT needs the stub backend"
-SDK_VERSION = "0.36.2"
+SDK_VERSION = "0.37.0"
 SETTLE = 4.0 if BACKEND == "live" else 0.3   # wait for late deliveries after each restricted call
 
 if PLANT:

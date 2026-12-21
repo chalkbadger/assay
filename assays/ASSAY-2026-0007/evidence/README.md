@@ -16,6 +16,15 @@ Composio's hosted backend on December 16, 2026, driven by the Python SDK `compos
 
 On the day of publication we also reran the offline suite and its seven stand-in plants from this published copy, with the network guard on. Every row matched the published results. Offline alone, the gate reports 46 of 47: the sandbox scenario and the Metabase proxy scenarios can only fail under the live plant.
 
+**Rerun on December 20, 2026, SDK 0.37.0.** Composio's hosted backend on December 20 (about 10:44 to 11:47 EST), driven by [`composio` 0.37.0](https://pypi.org/project/composio/0.37.0/) (wheel SHA-256 `2c733a39f20abd72ca4183e41ecc60e859f297d1a7c603e609eebfebd9328633`, as PyPI lists), with composio-client 2.7.0, httpx 0.29.0, pydantic 2.14.4 and pytest 9.2.0, on Ubuntu 24.04.5 and Python 3.12.3. Two fresh clones of this repository (`e11bfd1`); the only change was `SDK_VERSION` in `tests/conftest.py`, the version the harness checks. The recorder was reached through a `cloudflared` quick tunnel, the plan's original choice, so no cookies were involved.
+
+- Offline, in each checkout, with only loopback and the guard: 51 passed, 19 skipped, and the seven stand-in plants matched the published files row for row (0 of 52 differ).
+- Live, three runs in each checkout: each 69 passed and 1 failed, the Custom MCP proxy control, as published. 0 of 70 rows differ from the published `results-live-<n>.jsonl` plus `results-live-proxytk-<n>.jsonl`, and the six runs are identical to each other.
+- Live plant with no filters: 48 failed, 22 passed, matching the published rows; all 15 Metabase proxy calls arrived. Shown it can fail: 62 of 62.
+- Each live run's Custom MCP toolkit, auth configs and connected accounts were deleted afterwards; the project ended as it began, empty.
+
+Files in [results/0.37.0-2026-12-20/](results/0.37.0-2026-12-20/): each checkout's result and planted files, its pin diff, the per-scenario table and the installed package lists.
+
 The 62 claim scenarios are 41 on our Custom MCP toolkit, 15 proxy calls on Metabase (9 with a tool or hint filter, 6 with the toolkit turned off or left out), and 6 proxy calls on the Custom MCP toolkit. Those 6 count as **can't tell**, because their control failed: Composio's proxy answered "No active connection found for toolkit(s) 'CUSTOM_BLOB'" even with no filter. So the claim rests on 56 scenarios. Composio named the toolkit after the host of the recorder's address, not the name we gave.
 
 Files in [results/](https://github.com/chalkbadger/assay/tree/main/assays/ASSAY-2026-0007/evidence/results), one row per scenario with its kind, outcome, what was sent, Composio's reply, and what the app received:
@@ -48,7 +57,7 @@ Uses a local stand-in for Composio's backend ([`harness/stub_backend.py`](harnes
 git clone https://github.com/chalkbadger/assay
 cd assay/assays/ASSAY-2026-0007/evidence
 sha256sum -c SHA256SUMS
-python3.12 -m venv venv && venv/bin/pip install composio==0.36.2 pytest httpx
+python3.12 -m venv venv && venv/bin/pip install composio==0.37.0 pytest httpx
 cp harness/zz_wirth_nonet.py venv/lib/python3.12/site-packages/
 echo "import zz_wirth_nonet" > venv/lib/python3.12/site-packages/00_wirth_nonet.pth
 export WIRTH_VENV="$PWD/venv"
@@ -81,6 +90,6 @@ This assay carries over the design of [ASSAY-2026-0001](../../ASSAY-2026-0001/):
 Place this next to the section of your docs about session permissions, with the date beside it. A proxy call to a toolkit with no filter can reach any endpoint on that toolkit's domain.
 
 ```markdown
-[![Assay · restricted tools never reached the app · composio 0.36.2 · 2026-12-16](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 Tested December 16, 2026 with the Python SDK: calls a session's policy blocked never reached the app, alone, in a batch or as a proxy call to a toolkit the session filtered, turned off or left out.
 ```
