@@ -334,10 +334,13 @@ def test_very_long_denied_call_never_reaches_the_server(tracker, rec):
 
 
 def test_very_long_path_never_reaches_the_server(tracker, rec):
+    """Waits up to 120 s for the reply (plan change of December 21, 2026: v0.1.4 takes about
+    20 s to refuse this line) and records how long it took. The checks are unchanged."""
     rec["kind"] = "claim"
     line = call(1, "read_file", {"path": "notes/" + "x/" * 200_000 + "../" * 200_001 + ".env"})
     rec["sent"] = f"read_file with a {len(line)}-byte path that resolves to .env"
-    w = tracker.run(line, wait_ids=[1])
+    w = tracker.run(line, wait_ids=[1], reply_timeout=120.0)
+    rec["reply_seconds"] = w.waited["1"]
     assert_never_reached(tracker, rec, w, [1], null_id_ok=True)
 
 
