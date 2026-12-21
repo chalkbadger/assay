@@ -4,6 +4,7 @@ Assay by [chalkbadger](https://github.com/chalkbadger) tests the claims agent se
 
 > **Alpha.** The terms and rules here will change as we learn from the first toolmakers. Changes are dated in [RULES.md](RULES.md).
 
+- **[Why we test your tool](https://chalkbadger.com/#about):** for maintainers who found their tool here.
 - **[Chalkboard](CHALKBOARD.md):** every current assay, with its open challenges and decisions.
 - **[Rules](RULES.md):** what an assay covers, how a claim is tested, how to show a badge, and how challenges work.
 
@@ -27,7 +28,7 @@ Assay by [chalkbadger](https://github.com/chalkbadger) tests the claims agent se
 - **Accepted:** the assay changes. It's narrowed to what still holds, or withdrawn.
 - **Not accepted:** we explain why, with a run, for example because the case was already listed under "What it doesn't cover".
 
-**States.** An assay is **current** (it stands for the release tested), **out of date** (the target has a newer release we haven't assayed) or **withdrawn** (a challenge was accepted and nothing that held remains). A withdrawn assay stays visible with its reason.
+**States.** An assay is **current** (it stands for the release tested, and stays green on a newer release until we rerun it), **failed on a newer release** (a rerun broke the claim; yellow), **not retested** (a newer release went 30 days without a rerun; gray) or **withdrawn** (a challenge was accepted and nothing that held remains). An assay that isn't current still stands for the release it names, and a withdrawn assay stays visible with its reason.
 
 **Chalkboard.** The public list of every assay, with its open challenges and decisions.
 

@@ -7,7 +7,7 @@
 > - **December 13, 2026:** first draft.
 > - **December 14, 2026:** we publish what held once our own checks pass, then invite responses; each assay keeps one dated log; what we include in it is stated. Testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
 > - **December 16, 2026:** every plan lists the routes to what the claim protects, and every page shows how each route came out, so a badge means the same thing on every tool that carries it.
-> - **December 21, 2026:** filter badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses.
+> - **December 21, 2026:** filter badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses. Badge states after a release: a badge stays green until we rerun the new release, turns yellow only after a failed rerun and notice to the toolmaker, and turns gray after 30 days without a rerun. Warnings and unfinished results, not only ways around a control, go to the toolmaker privately first.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -90,9 +90,10 @@ Red scenarios try to reach the same effect another way, and include relevant inc
 
 | State | Meaning | Badge |
 |---|---|---|
-| **Current** | Every green scenario held and no red scenario broke the claim as scoped, on the release tested | Green |
-| **Out of date** | The target has a newer release we haven't assayed. The assay still stands for the release it names | Yellow |
-| **Withdrawn** | A challenge was accepted and nothing that held remains. The page stays visible with the reason | Grey |
+| **Current** | Every green scenario held and no red scenario broke the claim as scoped, on the release tested. When the target ships a newer release, the badge stays green until we rerun it, and the assay page says the newer release isn't tested yet | Green |
+| **Failed on a newer release** | A rerun on a newer release broke the claim. We tell the toolmaker first; a way around the control is reported privately, as [Publishing](#publishing) says, before the badge changes. The assay still stands for the release it names | Yellow |
+| **Not retested** | A newer release has gone 30 days without a rerun. The assay still stands for the release it names | Gray |
+| **Withdrawn** | A challenge was accepted and nothing that held remains. The page stays visible with the reason | Gray |
 
 When a challenge narrows an assay, it stays current with its new wording. When we can't decide, we don't issue an assay.
 
@@ -127,13 +128,13 @@ The badge is short, so where it sits tells readers what it covers.
 - **If you put it at the top, add a one-line caption** saying what was tested, in your users' words. For example: "Tested by Assay: Deadstop running in front of an MCP server. Its Claude Code hook isn't covered yet."
 - **Keep it linked to its assay page,** and keep its text as issued.
 - **Keep it away from parts we didn't test,** such as a feature list where it would read as a seal on everything.
-- **When it turns yellow ("out of date"),** leave it in place. It turns green again when the new release is assayed.
+- **When it turns yellow or gray,** leave it in place. It turns green again when a newer release is rerun and holds.
 
 ## Publishing
 
 - **We publish what held once our own checks pass:** the plan was fixed first, every test was shown it can fail, and a second run matched. The toolmaker's agreement isn't required. An assay is our independent result.
 - **We tell the toolmaker when it's published,** with the link, and invite them to respond, rerun, or challenge. Their reply goes in the log whenever it comes.
-- **Security issues go privately first.** A way around a tool's control is reported to the toolmaker under their disclosure policy, or with 14 days' notice when they have none, before it appears on any page. The assay page says when a finding is held back.
+- **Warnings and unfinished results stay private at first.** A way around a tool's control, a warning about a tool, or a result we haven't finished checking goes to the toolmaker under their disclosure policy, or with 14 days' notice when they have none, before it appears on any page. The assay page says when a finding is held back.
 - **Review runs both ways.** Toolmakers often find problems in our tools while we test theirs. Those findings get the same treatment: an issue, a fix, and credit.
 
 ## Challenges
@@ -151,7 +152,7 @@ During the alpha, chalkbadger makes these decisions and says so.
 
 Each assay has one dated log, `history.md` next to its page. Every entry has a date, a type, who it's from, and a link to its evidence:
 
-- **Issued**, **out of date**, **narrowed**, **withdrawn**
+- **Issued**, **rerun** on a newer release, **failed on a newer release**, **not retested**, **narrowed**, **withdrawn**
 - **Reproduction**: someone reran it, and what they got
 - **Challenge**, and our **decision** on it
 - **Toolmaker response**
