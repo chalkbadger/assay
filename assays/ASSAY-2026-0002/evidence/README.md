@@ -1,6 +1,6 @@
-# Prismor v1.91.5 enforce rules: evidence and rerun instructions
+# Prismor v1.92.0 enforce rules: evidence and rerun instructions
 
-[ASSAY-2026-0002](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.91.5](https://github.com/PrismorSec/prismor/tree/7ad65b3db11d963ff7d7766fc02cf4b513c48f17)
+[ASSAY-2026-0002](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.92.0](https://github.com/PrismorSec/prismor/tree/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56)
 
 ## Rerun
 
@@ -14,7 +14,7 @@ From an empty directory, with this folder copied in as `evidence/`:
 
 ```sh
 git clone https://github.com/PrismorSec/prismor
-git -C prismor checkout --detach 7ad65b3db11d963ff7d7766fc02cf4b513c48f17
+git -C prismor checkout --detach ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56
 python3.12 -m venv venv && venv/bin/pip install ./prismor pytest
 cp evidence/harness/zz_wirth_nonet.py venv/lib/python3.12/site-packages/
 echo "import zz_wirth_nonet" > venv/lib/python3.12/site-packages/00_wirth_nonet.pth
