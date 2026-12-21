@@ -7,7 +7,7 @@
 > - **December 13, 2026:** first draft.
 > - **December 14, 2026:** we publish what held once our own checks pass, then invite responses; each assay keeps one dated log; what we include in it is stated. Testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
 > - **December 16, 2026:** every plan lists the routes to what the claim protects, and every page shows how each route came out, so a badge means the same thing on every tool that carries it.
-> - **December 21, 2026:** filter badges name what they catch, and filter assay pages open with what is and isn't caught.
+> - **December 21, 2026:** filter badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -54,7 +54,7 @@ Before running anything, we commit a dated plan: the claim's wording, the setup,
 - **List every route.** The plan lists every way the product itself offers to reach what the claim protects through the same session or identity. For a tool gate, that can be the tool menu, a direct call, a batch, a proxy call and a sandbox. Each route ends as held, failed or not tested yet, and the page shows every one. Assays of the same badge share one route list, so the badge answers the same question on every tool.
 - **A route can wait only when a user wouldn't read the badge as covering it.** Before a badge is issued, we test every route its words promise, the route most users take, and any route where the claim has broken before. Other routes can be not tested yet, named on the page. A route a later release adds starts as not tested yet, and that release gets a rerun.
 - **One verdict per claim.** Controls and documented limits are listed separately, never mixed into a pass count.
-- **The claim answers a user's question,** stated in the plan, for example "keep issue search, block edits". A narrowed claim that no longer answers one isn't issued, and the toolmaker confirms the wording matches what they mean.
+- **The claim answers a user's question,** stated in the plan, for example "keep issue search, block edits". A narrowed claim that no longer answers one isn't issued. We tell the toolmaker the new wording when it's published and record any response in the log.
 
 The plan is usually a [Wirth](https://github.com/chalkbadger/wirth) contract with its scenarios. Toolmakers are welcome to keep it in their own repository so their CI runs it on every release.
 
@@ -106,13 +106,16 @@ Command names, such as `deadstop wrap`, appear once, in the setup details for pe
 
 Further down, every assay page also shows **where the control ends**: the limits we tested or the toolmaker states, next to the claim, and what to pair it with. A claim without a stated boundary isn't ready for a badge.
 
-## What we need from a toolmaker
+<a id="what-we-need-from-a-toolmaker"></a>
+
+## Requesting an assay as a toolmaker
+
+These details help us plan an assay when a toolmaker requests one. We can also test claims from public sources.
 
 1. A tagged release, under a license that allows publishing what we find.
 2. The claim in your own published words at that tag, with its limits.
 3. A test that reruns, ideally your own, which we then extend with our red cases.
-4. Nothing else is required. You're welcome to respond, rerun, or challenge at any time, and it goes in the log.
-5. The exact setup: integration, mode, policy file, and anything else the claim depends on.
+4. The exact setup: integration, mode, policy file, and anything else the claim depends on.
 
 ## Showing your badge
 
