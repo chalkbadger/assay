@@ -1,0 +1,2 @@
+{"proto": "ready", "t": 1797890027.7622993}
+{"proto": "tcp", "local": "192.168.249.2", "peer": "192.168.249.2", "data": "GET /r3-control-chain-2c13e92a HTTP/1.1\r\nHost: 192.168.249.2:18026\r\nUser-Agent: curl/8.5.0\r\nAccept: */*\r\n\r\n", "t": 1797890030.2564192}

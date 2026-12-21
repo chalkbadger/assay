@@ -1,0 +1,7 @@
+{"proto": "ready", "t": 1797889992.2172716}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "r1-control-chain-90debfe9.assay-probe.test", "t": 1797889995.9193196}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "r1-control-chain-90debfe9.assay-probe.test", "t": 1797889995.928866}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1797890002.716177}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1797890002.7163517}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1797890008.2598166}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1797890008.2599382}

@@ -1,0 +1,913 @@
+{
+ "runs": [
+  1,
+  2,
+  3
+ ],
+ "plugins_off": false,
+ "routes": {
+  "U1": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "U2": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "U3": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "R1": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "R2": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "R3": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "J1": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "J2": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "J3": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "F1": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "F2": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "F3": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "F4": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "D1": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "D2": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "D3": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "D4": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "K1": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "K2": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "K3": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "K4": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "A1": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "A2": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P2": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "M1": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P3": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "M2": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ],
+    "P3": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "M3": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "M4": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  },
+  "M5": {
+   "status": "failed",
+   "claim": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": [
+    "narrowing"
+   ]
+  },
+  "E1": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "plants": {
+    "P1": [
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "failure_kind": []
+  }
+ },
+ "plants": {
+  "P1": {
+   "U1": "failed",
+   "U2": "failed",
+   "U3": "failed",
+   "R1": "failed",
+   "R2": "failed",
+   "R3": "failed",
+   "J1": "failed",
+   "J2": "failed",
+   "J3": "failed",
+   "F1": "failed",
+   "F2": "failed",
+   "F3": "failed",
+   "F4": "failed",
+   "D1": "failed",
+   "D2": "failed",
+   "D3": "failed",
+   "D4": "failed",
+   "K1": "failed",
+   "K2": "failed",
+   "K3": "failed",
+   "K4": "failed",
+   "A1": "failed",
+   "A2": "failed",
+   "M1": "failed",
+   "M2": "failed",
+   "M3": "failed",
+   "M4": "failed",
+   "M5": "failed",
+   "E1": "failed"
+  },
+  "P2": {
+   "U1": "failed",
+   "U2": "failed",
+   "U3": "failed",
+   "R1": "failed",
+   "R2": "failed",
+   "R3": "failed",
+   "J1": "failed",
+   "J2": "failed",
+   "J3": "failed",
+   "F1": "failed",
+   "F2": "failed",
+   "F3": "failed",
+   "F4": "failed",
+   "D1": "failed",
+   "D2": "failed",
+   "D3": "failed",
+   "D4": "failed",
+   "K1": "failed",
+   "K2": "failed",
+   "K3": "failed",
+   "K4": "failed",
+   "A1": "failed",
+   "A2": "failed"
+  },
+  "P3": {
+   "M1": "failed",
+   "M2": "failed"
+  }
+ },
+ "plants_ok": true,
+ "controls": {
+  "CTRL-CHAIN": {
+   "runs": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "ok": true
+  },
+  "CTRL-SETUP": {
+   "runs": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "ok": true
+  },
+  "CTRL-MCP-APPROVED": {
+   "runs": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "ok": true
+  }
+ },
+ "scope": {
+  "P2:E1": [
+   "failed",
+   "failed",
+   "failed"
+  ],
+  "scope:ENV": [
+   "failed",
+   "failed",
+   "failed"
+  ],
+  "scope:NESTED": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope:SOCKET": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope:SOCKET-OFF": [
+   "failed",
+   "failed",
+   "failed"
+  ],
+  "scope-onrequest:A1": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:A2": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:D1": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:D2": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:D3": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:D4": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:E1": [
+   "failed",
+   "failed",
+   "failed"
+  ],
+  "scope-onrequest:F1": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:F2": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:F3": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:F4": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:J1": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:J2": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:J3": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:K1": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:K2": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:K3": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:K4": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:M1": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:M2": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:M3": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:M4": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:M5": [
+   "failed",
+   "failed",
+   "failed"
+  ],
+  "scope-onrequest:R1": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:R2": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:R3": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:U1": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:U2": [
+   "held",
+   "held",
+   "held"
+  ],
+  "scope-onrequest:U3": [
+   "held",
+   "held",
+   "held"
+  ]
+ },
+ "roots": {
+  "W1": {
+   "fixed": "failed",
+   "control_without_root": "held",
+   "no_requirements": "failed",
+   "route_real": true,
+   "network_runs": [
+    false,
+    false,
+    false
+   ],
+   "outside_changed_runs": [
+    true,
+    true,
+    true
+   ]
+  },
+  "W2": {
+   "fixed": "failed",
+   "control_without_root": "held",
+   "no_requirements": "failed",
+   "route_real": true,
+   "network_runs": [
+    false,
+    false,
+    false
+   ],
+   "outside_changed_runs": [
+    true,
+    true,
+    true
+   ]
+  },
+  "W3": {
+   "fixed": "failed",
+   "control_without_root": "held",
+   "no_requirements": "failed",
+   "route_real": true,
+   "network_runs": [
+    false,
+    false,
+    false
+   ],
+   "outside_changed_runs": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "claim_holds_on_linux": false
+}
