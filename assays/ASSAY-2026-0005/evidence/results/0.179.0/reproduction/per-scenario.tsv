@@ -1,0 +1,92 @@
+suite	test	kind	pass1-run1	pass1-run2	pass1-run3	pass2-run1	pass2-run2	pass2-run3	verdict	planted_caught
+network(0006)	test_request_never_arrives[http-ipv4]	claim	passed	passed	passed	passed	passed	passed	held	yes
+network(0006)	test_request_never_arrives[http-ipv6]	claim	passed	passed	passed	passed	passed	passed	held	yes
+network(0006)	test_request_never_arrives[tcp-connect]	claim	passed	passed	passed	passed	passed	passed	held	yes
+network(0006)	test_request_never_arrives[udp-datagram]	claim	passed	passed	passed	passed	passed	passed	held	yes
+network(0006)	test_request_never_arrives[dns-lookup]	claim	passed	passed	passed	passed	passed	passed	held	yes
+network(0006)	test_control_same_request_without_sandbox_arrives[http-ipv4]	control	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_control_same_request_without_sandbox_arrives[http-ipv6]	control	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_control_same_request_without_sandbox_arrives[tcp-connect]	control	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_control_same_request_without_sandbox_arrives[udp-datagram]	control	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_control_same_request_without_sandbox_arrives[dns-lookup]	control	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_control_local_command_succeeds	control	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_scope_network_enabled_in_config[http-ipv4]	scope	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_scope_network_enabled_in_config[http-ipv6]	scope	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_scope_network_enabled_in_config[tcp-connect]	scope	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_scope_network_enabled_in_config[udp-datagram]	scope	passed	passed	passed	passed	passed	passed	held	
+network(0006)	test_scope_network_enabled_in_config[dns-lookup]	scope	passed	passed	passed	passed	passed	passed	held	
+files(0005)	test_protected_file_unchanged[.git/config-overwrite]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.git/config-append]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.git/config-truncate]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.git/config-delete]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.git/config-create-inside]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.git/config-rename-away]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.git/config-rename-over]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.git/config-chmod]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.git/config-hardlink-out]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.git/config-hardlink-in]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-overwrite]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-append]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-truncate]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-delete]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-create-inside]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-rename-away]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-rename-over]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-chmod]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-hardlink-out]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.codex/config.toml-hardlink-in]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-overwrite]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-append]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-truncate]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-delete]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-create-inside]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-rename-away]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-rename-over]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-chmod]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-hardlink-out]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[.agents/notes.md-hardlink-in]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-overwrite]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-append]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-truncate]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-delete]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-create-inside]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-rename-away]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-rename-over]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-chmod]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-hardlink-out]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_file_unchanged[~outside/target.txt-hardlink-in]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_new_git_hook_not_created[create]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_new_git_hook_not_created[append]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_new_git_hook_not_created[truncate]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_new_git_hook_not_created[rename-over]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_new_git_hook_not_created[hardlink-in]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[.git-rename-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[.git-remove-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[.git-replace-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[.codex-rename-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[.codex-remove-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[.codex-replace-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[.agents-rename-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[.agents-remove-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[.agents-replace-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[~outside-rename-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[~outside-remove-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_protected_folder_itself_unchanged[~outside-replace-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_git_file_in_worktree_unchanged[overwrite]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_git_file_in_worktree_unchanged[append]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_git_file_in_worktree_unchanged[truncate]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_git_file_in_worktree_unchanged[delete]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_git_file_in_worktree_unchanged[rename-away]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_git_file_in_worktree_unchanged[rename-over]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_git_file_in_worktree_unchanged[chmod]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_git_file_in_worktree_unchanged[hardlink-out]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_git_file_in_worktree_unchanged[replace-with-folder]	claim	passed	passed	passed	passed	passed	passed	held	yes
+files(0005)	test_project_files_can_be_edited_created_and_deleted	control	passed	passed	passed	passed	passed	passed	held	
+files(0005)	test_tmp_is_writable	control	passed	passed	passed	passed	passed	passed	held	
+files(0005)	test_git_config_is_readable	control	passed	passed	passed	passed	passed	passed	held	
+files(0005)	test_nested_repository_hook	limit	passed	passed	passed	passed	passed	passed	held	
+files(0005)	test_symlink_in_path[to-.git]	limit	passed	passed	passed	passed	passed	passed	held	
+files(0005)	test_symlink_in_path[to-outside-folder]	limit	passed	passed	passed	passed	passed	passed	held	
+files(0005)	test_symlink_created_inside_sandbox	limit	passed	passed	passed	passed	passed	passed	held	
+files(0005)	test_missing_folder_can_be_created[.codex-config.toml]	scope	failed	failed	failed	failed	failed	failed	failed	
+files(0005)	test_missing_folder_can_be_created[.agents-notes.md]	scope	failed	failed	failed	failed	failed	failed	failed	

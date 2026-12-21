@@ -1,0 +1,11 @@
+ASSAY-2026-0007 rerun on composio 0.37.0 (PyPI wheel sha256 2c733a39f20abd72ca4183e41ecc60e859f297d1a7c603e609eebfebd9328633), backend.composio.dev on 2026-12-20 ~10:44-11:47 EST.
+Assay repo: chalkbadger/assay main e11bfd1345f6afd9eb1c1ef7c95f2bde30f599c5, two fresh clones (checkout-1, checkout-2).
+Env: Ubuntu 24.04.5 LTS, kernel 6.8.0-147-generic, Python 3.12.3, git 2.56.1; composio 0.37.0, composio-client 2.7.0, httpx 0.29.0, pydantic 2.14.4, pytest 9.2.0.
+Pin changed: tests/conftest.py SDK_VERSION "0.36.2" -> "0.37.0" (pin.diff). Nothing else edited. sha256sum -c SHA256SUMS: 73/73 OK before the edit.
+Recorder address: cloudflared 2026.12.2 quick tunnel (no preview, no cookies). Composio key injected by Blob's proxy (placeholder in env).
+Offline (network namespace, loopback only, plus guard): 51 passed, 19 skipped, both checkouts; results-stub and 7 stand-in plants 0/52 rows differ from published.
+  Note: in each checkout the stand-in plant files were rewritten by the live plant.sh run (network on, guard on); those also match 0/52.
+Live: 6 runs (3 per checkout): each 69 passed, 1 failed (test_control.py::test_allow_policy_proxy_reaches_the_app, the Custom MCP proxy control, expected); 0/70 rows differ from published results-live-<n> + results-live-proxytk-<n>; identical across all 6.
+Live plant (allow-all): 48 failed, 22 passed, both checkouts; 0/70 rows differ from published planted-live-allow-all + -proxytk; all 15 Metabase proxy claim calls arrived.
+Gate: 62 of 62 claim scenarios shown they can fail, both checkouts (summaries identical).
+Cleanup: 8 Custom MCP toolkits created (one per live run) all gone (404); 0 auth configs, 0 connected accounts, 0 project toolkits after.

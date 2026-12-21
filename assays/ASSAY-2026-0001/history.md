@@ -1,6 +1,6 @@
 # ASSAY-2026-0001 log
 
-[Deadstop v0.1.2](https://github.com/rahshaun44-byte/deadstop/tree/a958cea9700eb95391d7150c001c4f209fe3e192): stops denied calls before they reach the MCP server. [The assay](index.md).
+[Deadstop v0.1.3](https://github.com/rahshaun44-byte/deadstop/tree/af50e6aebd354f85251cb82459687695acf9cdc3): stops denied calls before they reach the MCP server. [The assay](index.md).
 
 | Date | Type | From | Entry |
 |---|---|---|---|
@@ -20,6 +20,8 @@
 | 2026-12-16 | Correction | chalkbadger | Our 300-call test checked replies and execution but skipped the raw input log. The [original records](evidence/results/v0.1.2-2026-12-15/results.jsonl) already showed exactly the intended searches in both logs. The [revised test](evidence/README.md#what-changed-on-december-16) checks the actual client write and both logs. The original verdict stands. We kept the release and badge wording unchanged. |
 | 2026-12-16 | Tested | chalkbadger | We [fixed the amendment](evidence/PLAN.md) before either run and added five request IDs. All [128 scenarios](evidence/results.jsonl) met their expectations. All [105 claim cases](evidence/planted.jsonl) detected at least one planted failure. Three controls, 16 scope cases and four limits are separate. Current on v0.1.2. |
 | 2026-12-16 | Reproduction | chalkbadger (separate agent) | A fresh offline run from the written steps matched [all 128 verdicts and all three sets of planted outcomes](evidence/comparison.tsv). Every original verdict held across the four runs. This was an internal reproduction. |
+| 2026-12-20 | Tested | chalkbadger | [v0.1.3](https://github.com/rahshaun44-byte/deadstop/tree/af50e6aebd354f85251cb82459687695acf9cdc3) (commit [`af50e6a`](https://github.com/rahshaun44-byte/deadstop/commit/af50e6aebd354f85251cb82459687695acf9cdc3)), from a [plan change](evidence/PLAN.md#rerun-on-v013-december-20-2026) committed before the run that only moves the version pin. [Two runs](evidence/README.md#run-on-v013) from clean checkouts, offline with only loopback: 128 of 128 as planned (105 claim, 3 control, 16 scope, 4 limit), identical to each other. Shown it can fail: 105 of 105, planted-failure table byte-identical to v0.1.2. Nothing the server received differs from v0.1.2. Deadstop's README was rewritten; the claim now appears in its properties table, with the same tests and limits |
+| 2026-12-20 | Issued | chalkbadger | Current, on v0.1.3 |
 
 ## What changed since v0.1.0
 

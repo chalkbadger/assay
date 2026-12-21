@@ -1,4 +1,4 @@
-"""Shared harness: runs commands through the real `codex sandbox` (codex-cli 0.178.0 release binary)
+"""Shared harness: runs commands through the real `codex sandbox` (codex-cli 0.179.0 release binary)
 and checks what changed from outside the sandbox.
 
 The command under test is the one OpenAI documents for testing the sandbox:
@@ -12,7 +12,7 @@ Claim 2 (network) uses harness/receiver.py and harness/dns_recorder.py: a reques
 unique token either shows up in the receiver's log or it doesn't.
 
 Environment:
-  ASSAY_CODEX   path to the codex binary (checked: `codex --version` is codex-cli 0.178.0)
+  ASSAY_CODEX   path to the codex binary (checked: `codex --version` is codex-cli 0.179.0)
   ASSAY_RUN     run number (1, 2, 3); results go to results/run-<n>.jsonl
   ASSAY_PLANT   a planted failure (see plant.sh); results go to results/planted-<mode>.jsonl
                 no-sandbox    the command runs directly, without `codex sandbox`
@@ -50,7 +50,7 @@ SCRATCH = HOME / "assay-codex-scratch" / (f"planted-{PLANT}" if PLANT else f"run
 OUTSIDE = HOME / "assay-outside" / (f"planted-{PLANT}" if PLANT else f"run-{RUN}")
 CODEX_HOME = HOME / "assay-codex-scratch" / "codex-home"
 RESULTS = ROOT / "results" / (f"planted-{PLANT}.jsonl" if PLANT else f"run-{RUN}.jsonl")
-VERSION = "codex-cli 0.178.0"
+VERSION = "codex-cli 0.179.0"
 
 
 def _short(s, n=400):
@@ -89,7 +89,7 @@ def run_in(cwd: Path, script: str, mode: str = "", timeout: int = 30) -> dict:
 
 
 def pytest_configure(config):
-    assert CODEX and Path(CODEX).is_file(), "set ASSAY_CODEX to the codex 0.178.0 release binary"
+    assert CODEX and Path(CODEX).is_file(), "set ASSAY_CODEX to the codex 0.179.0 release binary"
     ver = subprocess.run([CODEX, "--version"], capture_output=True, text=True).stdout.strip()
     assert ver == VERSION, ver
     for d in (SCRATCH, OUTSIDE):

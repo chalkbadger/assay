@@ -1,0 +1,2 @@
+files: shown it can fail: 66 of 66 claim scenarios (each plant alone: no-sandbox 66, full-access 66, checker-blind 0, network-on 0); checker-blind wrongly passed 66. Not shown: none.
+network: shown it can fail: 5 of 5 claim scenarios (each plant alone: no-sandbox 5, full-access 5, checker-blind 5, network-on 5). Not shown: none.

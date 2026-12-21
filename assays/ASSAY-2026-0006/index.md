@@ -1,20 +1,20 @@
-# Codex 0.178.0 workspace-write: network off
+# Codex 0.179.0 workspace-write: network off
 
 **With network access left at its default, no request from a command in Codex's workspace-write sandbox reached another machine.**
 
-We sent five kinds of request from commands run through [Codex rust-v0.178.0](https://github.com/openai/codex/tree/1009efd55b938f3e7c7e04d2ca19e4e54b2d389d) on Linux: an HTTP request over IPv4 and over IPv6, a raw TCP connection, a UDP datagram and a DNS lookup of a name used only once. Our receiver and our DNS recorder logged none of them. The same five requests sent without the sandbox all arrived.
+We sent five kinds of request from commands run through [Codex rust-v0.179.0](https://github.com/openai/codex/tree/def35dcf1e9d26e96d542cbe87d9db15d088cb6b) on Linux: an HTTP request over IPv4 and over IPv6, a raw TCP connection, a UDP datagram and a DNS lookup of a name used only once. Our receiver and our DNS recorder logged none of them. The same five requests sent without the sandbox all arrived.
 
 **Tested setup** · Codex's own sandbox test command with its built-in workspace-write profile (`codex sandbox -P :workspace`) and network access at its default, the release binary, Ubuntu 24.04 with bubblewrap. No model was involved: we ran each command directly in the sandbox, the way an agent's command runs.
 
 **Where it ends** · Turning network access on in Codex's config lets every request through; we checked that once. macOS and Windows are not tested yet. This assay covers commands in the sandbox, not Codex's own connections to OpenAI or tools that run outside it.
 
-[Plan](evidence/PLAN.md#claim-2-network-off) · [Rerun the tests](evidence/README.md#rerun) · [Results](evidence/results/run-1.jsonl) · [Shown it can fail](evidence/results/planted-summary.txt) · [Files assay](../ASSAY-2026-0005/)
+[Plan](evidence/PLAN.md#claim-2-network-off) · [Rerun the tests](evidence/README.md#rerun) · [Results](evidence/results/0.179.0/run-1.jsonl) · [Shown it can fail](evidence/results/0.179.0/planted-summary.txt) · [Files assay](../ASSAY-2026-0005/)
 
 ## Current · ASSAY-2026-0006
 
 - **Plan fixed** on December 15, 2026, before testing, together with the [files assay](../ASSAY-2026-0005/). We recorded [the changes made during the run](evidence/PLAN.md#changes-during-the-linux-run-2026-12-15); none changed the claim or what counts as a pass.
 - **Routes** · 5 of 5 tested routes held. Not tested yet: tools from MCP servers, and local services reached through a socket file that could pass a request on.
-- **Reproduced by** a separate chalkbadger agent starting from the written steps on a fresh computer. All three of its runs matched ours scenario for scenario. This was an internal reproduction.
+- **Reproduced by** a separate chalkbadger agent starting from the written steps on a fresh computer. All three of its runs matched ours scenario for scenario. This was an internal reproduction. On rust-v0.179.0 (December 20, 2026) two sets of three runs from clean checkouts, and a third set in a separate session, matched each other and the 0.178.0 results scenario for scenario ([0.179.0 results](evidence/results/0.179.0/)).
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0006%22&type=issues)
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. OpenAI didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
@@ -37,11 +37,11 @@ A receiver listened for TCP, HTTP and UDP on the test computer's network address
 
 | In each run | Result |
 |---|---|
-| 5 claim scenarios | None arrived, in three runs of ours and three of the reproduction |
+| 5 claim scenarios | None arrived, in three runs of ours and three of the reproduction on 0.178.0, and in every 0.179.0 run |
 | 6 controls | The same five requests without the sandbox all arrived, and a local command inside the sandbox worked |
 | Planted failures | Without the sandbox, or with `sandbox_workspace_write.network_access = true`, all 5 requests arrived |
 
-A third set of runs on December 16, with the code exactly as published here, gave the same result. [How the runs compare](evidence/README.md#three-sets-of-runs)
+A third set of runs on December 16, with the code exactly as published here, gave the same result. [How the runs compare](evidence/README.md#sets-of-runs)
 
 Inside the sandbox even a loopback listener couldn't open, so the local control is a computation that writes a file in the project.
 
@@ -77,7 +77,7 @@ We'd welcome your review of these results: what we got wrong, what we missed, an
 You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
 ```markdown
-[![Assay · workspace-write blocks network · codex 0.178.0 · tested on Linux](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0006.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0006/)
+[![Assay · workspace-write blocks network · codex 0.179.0 · tested on Linux](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0006.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0006/)
 ```
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0006%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)

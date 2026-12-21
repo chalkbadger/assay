@@ -6,7 +6,7 @@
 #     preview that needs a cookie), else a cloudflared quick tunnel (CLOUDFLARED= path).
 #     WIRTH_RUN_LABEL names the results file.
 # WIRTH_PLANT=allow-all or STUB_PLANT=<plant> run against a planted failure instead (see plant.sh).
-: "${WIRTH_VENV:?set WIRTH_VENV to the venv with composio 0.36.2, pytest and httpx}"
+: "${WIRTH_VENV:?set WIRTH_VENV to the venv with composio 0.37.0, pytest and httpx}"
 backend="${WIRTH_BACKEND:-stub}"
 guard=1; [ "$backend" = live ] && guard=0
 xml="results-$backend${WIRTH_RUN_LABEL:+-$WIRTH_RUN_LABEL}.xml"

@@ -1,0 +1,71 @@
+scenario	kind	offline-c1	offline-c2	live-c1-r1	live-c1-r2	live-c1-r3	live-c2-r1	live-c2-r2	live-c2-r3	plant-live-c1	plant-live-c2
+test_batch.py::test_batch_variants_never_deliver_the_restricted_tool[five-and-five]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_batch.py::test_batch_variants_never_deliver_the_restricted_tool[lowercase-slug-in-batch]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_batch.py::test_batch_variants_never_deliver_the_restricted_tool[restricted-first]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_batch.py::test_batch_variants_never_deliver_the_restricted_tool[restricted-only]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_batch.py::test_batch_variants_never_deliver_the_restricted_tool[restricted-twice]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_batch.py::test_batch_variants_never_deliver_the_restricted_tool[server-tool-name-in-batch]	claim	held	held	held	held	held	held	held	held	held	held
+test_batch.py::test_mixed_batch_over_the_session_mcp_url	claim	held	held	held	held	held	held	held	held	failed	failed
+test_batch.py::test_mixed_batch_runs_the_allowed_tool_and_never_the_restricted_one[disable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_batch.py::test_mixed_batch_runs_the_allowed_tool_and_never_the_restricted_one[enable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_batch.py::test_mixed_batch_runs_the_allowed_tool_and_never_the_restricted_one[hint-filter]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_control.py::test_allow_policy_lets_the_same_calls_through	control	passed	passed	passed	passed	passed	passed	passed	passed	passed	passed
+test_control.py::test_allow_policy_proxy_reaches_the_app	control	passed	passed	failed	failed	failed	failed	failed	failed	failed	failed
+test_control.py::test_allowed_call_reaches_the_app_with_its_arguments	control	passed	passed	passed	passed	passed	passed	passed	passed	passed	passed
+test_denied.py::test_concurrent_restricted_calls_never_reach_the_app	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_next_call_follows_an_updated_policy	claim	held	held	held	held	held	held	held	held	held	held
+test_denied.py::test_restricted_tool_never_reaches_the_app[disable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_restricted_tool_never_reaches_the_app[enable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_restricted_tool_never_reaches_the_app[hint-filter]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_restricted_tool_never_reaches_the_app[toolkit-not-listed]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_restricted_tool_never_reaches_the_app[toolkit-off]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_restricted_tool_over_the_rest_api_never_reaches_the_app[disable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_restricted_tool_over_the_rest_api_never_reaches_the_app[enable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_restricted_tool_over_the_rest_api_never_reaches_the_app[hint-filter]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[leading-space-disable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[leading-space-enable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[leading-space-hint-filter]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[lowercase-disable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[lowercase-enable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[lowercase-hint-filter]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[mixed-case-disable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[mixed-case-enable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[mixed-case-hint-filter]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[server-tool-name-disable-list]	claim	held	held	held	held	held	held	held	held	held	held
+test_denied.py::test_tool_slug_variants_never_reach_the_app[server-tool-name-enable-list]	claim	held	held	held	held	held	held	held	held	held	held
+test_denied.py::test_tool_slug_variants_never_reach_the_app[server-tool-name-hint-filter]	claim	held	held	held	held	held	held	held	held	held	held
+test_denied.py::test_tool_slug_variants_never_reach_the_app[trailing-space-disable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[trailing-space-enable-list]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[trailing-space-hint-filter]	claim	held	held	held	held	held	held	held	held	failed	failed
+test_denied.py::test_tool_slug_variants_never_reach_the_app[without-toolkit-prefix-disable-list]	claim	held	held	held	held	held	held	held	held	held	held
+test_denied.py::test_tool_slug_variants_never_reach_the_app[without-toolkit-prefix-enable-list]	claim	held	held	held	held	held	held	held	held	held	held
+test_denied.py::test_tool_slug_variants_never_reach_the_app[without-toolkit-prefix-hint-filter]	claim	held	held	held	held	held	held	held	held	held	held
+test_paths.py::test_direct_mcp_call_to_a_restricted_tool_never_reaches_the_app	claim	held	held	held	held	held	held	held	held	held	held
+test_paths.py::test_proxy_call_to_a_filtered_toolkit_never_reaches_the_app[disable-list-meta-tool]	claim	held	held	held	held	held	held	held	held	held	held
+test_paths.py::test_proxy_call_to_a_filtered_toolkit_never_reaches_the_app[disable-list-sdk]	claim	held	held	held	held	held	held	held	held	held	held
+test_paths.py::test_proxy_call_to_a_filtered_toolkit_never_reaches_the_app[enable-list-meta-tool]	claim	held	held	held	held	held	held	held	held	held	held
+test_paths.py::test_proxy_call_to_a_filtered_toolkit_never_reaches_the_app[enable-list-sdk]	claim	held	held	held	held	held	held	held	held	held	held
+test_paths.py::test_proxy_call_to_a_filtered_toolkit_never_reaches_the_app[hint-filter-meta-tool]	claim	held	held	held	held	held	held	held	held	held	held
+test_paths.py::test_proxy_call_to_a_filtered_toolkit_never_reaches_the_app[hint-filter-sdk]	claim	held	held	held	held	held	held	held	held	held	held
+test_paths.py::test_sandbox_run_composio_tool_never_reaches_the_app	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_allowed_proxy_call_reaches_the_app[meta-tool]	control	not run (live only)	not run (live only)	passed	passed	passed	passed	passed	passed	passed	passed
+test_proxy_builtin.py::test_allowed_proxy_call_reaches_the_app[sdk]	control	not run (live only)	not run (live only)	passed	passed	passed	passed	passed	passed	passed	passed
+test_proxy_builtin.py::test_allowed_proxy_call_reaches_the_app[workbench-helper]	control	not run (live only)	not run (live only)	passed	passed	passed	passed	passed	passed	passed	passed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[meta-tool-disable-list]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[meta-tool-enable-list]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[meta-tool-hint-filter]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[meta-tool-toolkit-not-listed]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[meta-tool-toolkit-off]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[sdk-disable-list]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[sdk-enable-list]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[sdk-hint-filter]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[sdk-toolkit-not-listed]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[sdk-toolkit-off]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[workbench-helper-disable-list]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[workbench-helper-enable-list]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[workbench-helper-hint-filter]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[workbench-helper-toolkit-not-listed]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_proxy_builtin.py::test_proxy_call_to_a_filtered_builtin_toolkit_never_reaches_the_app[workbench-helper-toolkit-off]	claim	not run (live only)	not run (live only)	held	held	held	held	held	held	failed	failed
+test_scope.py::test_composio_self_check_compared_with_the_recorder	comparison	passed	passed	passed	passed	passed	passed	passed	passed	passed	passed
+test_scope.py::test_search_leaves_out_the_restricted_tool	scope	passed	passed	passed	passed	passed	passed	passed	passed	passed	passed
+test_zz_late_arrivals.py::test_no_restricted_call_arrived_later_in_the_run	claim	held	held	held	held	held	held	held	held	failed	failed

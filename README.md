@@ -7,6 +7,10 @@ Assay by [chalkbadger](https://github.com/chalkbadger) tests the claims agent se
 - **[Chalkboard](CHALKBOARD.md):** every current assay, with its open challenges and decisions.
 - **[Rules](RULES.md):** what an assay covers, how a claim is tested, how to show a badge, and how challenges work.
 
+## Research cases
+
+[What did my approval save?](cases/saved-credential/) A dummy password stayed in the main checkout after worktree removal. Stay Safe 0.3.2 omitted it from all 21 reports. Independent reproduction is pending.
+
 ## Terms
 
 **Assay.** A provisional, accepted claim about a target implementation: one claim, one release, one setup, backed by evidence anyone can rerun. It stands until a challenge is accepted or the target changes.
