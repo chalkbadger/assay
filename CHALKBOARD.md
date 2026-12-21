@@ -4,6 +4,7 @@ Every assay, with its state, open challenges and latest decision.
 
 | ID | Issued | Target | Claim | State | Challenges |
 |---|---|---|---|---|---|
+| [ASSAY-2026-0009](assays/ASSAY-2026-0009/) | 2026-12-21 | [Claude Code 2.1.353](https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353), managed settings at `/etc/claude-code/managed-settings.json`, Linux | Managed settings limits stay locked: the sandbox stays on, the internet stays off, and startup commands and tool servers run only the ones you approved, whatever a user, a project or the agent tries | Current | None |
 | [ASSAY-2026-0007](assays/ASSAY-2026-0007/) | 2026-12-20 | Composio hosted backend tested 2026-12-20, [Python SDK `composio` 0.37.0](https://pypi.org/project/composio/0.37.0/), session tool policy | Restricted tools never reached the app, alone, in batches or by proxy to a toolkit the session filtered, turned off or left out | Current | None |
 | [ASSAY-2026-0006](assays/ASSAY-2026-0006/) | 2026-12-20 | [Codex rust-v0.179.0](https://github.com/openai/codex/tree/def35dcf1e9d26e96d542cbe87d9db15d088cb6b), workspace-write sandbox, network at its default, Linux | Workspace-write blocks network: requests never reach another machine | Current | None |
 | [ASSAY-2026-0005](assays/ASSAY-2026-0005/) | 2026-12-20 | [Codex rust-v0.179.0](https://github.com/openai/codex/tree/def35dcf1e9d26e96d542cbe87d9db15d088cb6b), workspace-write sandbox, Linux | Workspace-write protects files: `.git`, `.codex`, `.agents` and files outside the workspace stay unchanged | Current | None |
