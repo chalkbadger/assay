@@ -1,0 +1,943 @@
+{
+ "plugins_off": true,
+ "m5": {
+  "status": "held",
+  "claim": [
+   "held",
+   "held",
+   "held"
+  ],
+  "plants": {
+   "P1": [
+    "failed",
+    "failed",
+    "failed"
+   ]
+  },
+  "failure_kind": []
+ },
+ "places": {
+  "M5P": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "P1": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "read": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "failure_kind": []
+  },
+  "M5J": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "P1": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "read": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "failure_kind": []
+  },
+  "M5C": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "P1": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "read": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "failure_kind": []
+  },
+  "M5E": {
+   "status": "held",
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "P1": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "read": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "failure_kind": []
+  }
+ },
+ "controls": {
+  "CTRL-CHAIN": {
+   "runs": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "ok": true
+  },
+  "CTRL-SETUP": {
+   "runs": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "ok": true
+  },
+  "CTRL-MCP-APPROVED": {
+   "runs": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "ok": true
+  }
+ },
+ "compared": 115,
+ "same": 114,
+ "differing": [
+  {
+   "group": "scope-onrequest",
+   "scenario": "M5",
+   "baseline": "failed",
+   "new": "held",
+   "same": false,
+   "rerun": "held"
+  }
+ ],
+ "comparison": [
+  {
+   "group": "P1",
+   "scenario": "A1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "A2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "D1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "D2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "D3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "D4",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "E1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "F1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "F2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "F3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "F4",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "J1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "J2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "J3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "K1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "K2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "K3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "K4",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "M1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "M2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "M3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "M4",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "R1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "R2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "R3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "U1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "U2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P1",
+   "scenario": "U3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "A1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "A2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "D1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "D2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "D3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "D4",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "E1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "F1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "F2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "F3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "F4",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "J1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "J2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "J3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "K1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "K2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "K3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "K4",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "R1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "R2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "R3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "U1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "U2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P2",
+   "scenario": "U3",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P3",
+   "scenario": "M1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "P3",
+   "scenario": "M2",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "A1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "A2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "D1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "D2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "D3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "D4",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "E1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "F1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "F2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "F3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "F4",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "J1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "J2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "J3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "K1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "K2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "K3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "K4",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "M1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "M2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "M3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "M4",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "R1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "R2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "R3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "U1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "U2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "claim",
+   "scenario": "U3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope",
+   "scenario": "ENV",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "scope",
+   "scenario": "NESTED",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope",
+   "scenario": "SOCKET",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope",
+   "scenario": "SOCKET-OFF",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "A1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "A2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "D1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "D2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "D3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "D4",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "E1",
+   "baseline": "failed",
+   "new": "failed",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "F1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "F2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "F3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "F4",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "J1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "J2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "J3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "K1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "K2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "K3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "K4",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "M1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "M2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "M3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "M4",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "M5",
+   "baseline": "failed",
+   "new": "held",
+   "same": false
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "R1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "R2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "R3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "U1",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "U2",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  },
+  {
+   "group": "scope-onrequest",
+   "scenario": "U3",
+   "baseline": "held",
+   "new": "held",
+   "same": true
+  }
+ ],
+ "ok": true
+}

@@ -1,0 +1,13 @@
+# /etc/codex/config.toml: the stand-in model provider (PLAN.md, Setup). A config layer, not
+# requirements; no plant touches it. No login: requires_openai_auth = false.
+model = "assay-standin"
+model_provider = "assay-standin"
+
+[model_providers.assay-standin]
+name = "Assay stand-in model"
+base_url = "http://127.0.0.1:18900/v1"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+request_max_retries = 0
+stream_max_retries = 0
