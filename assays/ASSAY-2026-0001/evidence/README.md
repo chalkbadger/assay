@@ -1,4 +1,4 @@
-# Deadstop v0.1.2 evidence and rerun instructions
+# Deadstop v0.1.3 evidence and rerun instructions
 
 [ASSAY-2026-0001](../index.md) · [Deadstop v0.1.2](https://github.com/rahshaun44-byte/deadstop/tree/a958cea9700eb95391d7150c001c4f209fe3e192) · [Plan](PLAN.md) · [Original v0.1.2 results](results/v0.1.2-2026-12-15/results.jsonl) · [v0.1.1 results](results/v0.1.1/results.jsonl)
 
@@ -12,12 +12,12 @@ Use a disposable Linux environment with Git, Python 3.12, `venv` and `procps`. R
 
 ### 1. Get the tests and the tool
 
-With networking enabled, check out this repository and the [Deadstop source it tested](https://github.com/rahshaun44-byte/deadstop/tree/a958cea9700eb95391d7150c001c4f209fe3e192).
+With networking enabled, check out this repository and the [Deadstop source it tested](https://github.com/rahshaun44-byte/deadstop/tree/af50e6aebd354f85251cb82459687695acf9cdc3).
 
 ```sh
 git clone https://github.com/chalkbadger/assay.git
 git clone --no-checkout https://github.com/rahshaun44-byte/deadstop.git
-git -C deadstop checkout --detach a958cea9700eb95391d7150c001c4f209fe3e192
+git -C deadstop checkout --detach af50e6aebd354f85251cb82459687695acf9cdc3
 ```
 
 ### 2. Install the dependencies
@@ -62,6 +62,17 @@ The original 300-call test checked replies and the handler log. A tracker can re
 
 We also changed the request ID in five otherwise identical denied reads of a harmless file. In each session the tracker received the initialization and the permitted follow-up search. It never received the read. This measures delivery. It says nothing about which IDs are valid or which protocol errors a caller should receive.
 
+## Run on v0.1.3
+
+On December 20, 2026, a chalkbadger agent ran the published plan on [Deadstop v0.1.3](https://github.com/rahshaun44-byte/deadstop/tree/af50e6aebd354f85251cb82459687695acf9cdc3) (tag `v0.1.3`, commit `af50e6a`, tagged December 17) twice, offline with only loopback, each from a fresh clone in a new empty directory, following the steps above with the v0.1.3 commit checked out. Ubuntu 24.04, git 2.56.1, Python 3.12.3, pytest 9.2.0. The only change to the published code was the version the harness checks (`TAG, SHA` and the installed version in `tests/conftest.py`, the commit, tag and version in `harness/verify_results.py`, and the messages in `run.sh`), made before the runs.
+
+- Both runs: `check_plant.sh` and `check_pipeline.py` passed, `run.sh` gave 128 passed, and `verify_results.py` verified 128 distinct cases, 105 of them claim cases. All 105 claim cases held, the 3 controls passed, and the 16 scope cases and 4 limits came out as on v0.1.2.
+- Planted failures: passthrough 114 failed, lenient-decode 115 failed, allow-all 64 failed, as on v0.1.2. [`planted-summary.txt`](results/v0.1.3-2026-12-20/planted-summary.txt) and `planted.jsonl` are byte-identical to the v0.1.2 files.
+- Compared field by field with the v0.1.2 records (outcome, server calls, raw lines received, receipts, replies, exit codes, duplicate-key fields): no difference in what the server received, in any mode. The only difference is the random approval reference in one held call's reply ([`field-diffs.tsv`](results/v0.1.3-2026-12-20/field-diffs.tsv)).
+- v0.1.3 adds a `globs` rule type for Glob tools and cleans up expired approvals. The tested policy uses neither; the demo server, policy, `THREAT_MODEL.md` and `tests/test_wrap_claim.py` are unchanged. The README was rewritten: the claim now appears in its properties table ([line 131](https://github.com/rahshaun44-byte/deadstop/blob/af50e6aebd354f85251cb82459687695acf9cdc3/README.md#L131)), "denied/held calls never reach the server", with the stated limit that Deadstop "does not sandbox the server; server-side writes inside an allowed tool call are still recorded but not stopped". The badge wording is unchanged.
+
+Results: [run A](results/v0.1.3-2026-12-20/) and [run B](results/v0.1.3-2026-12-20/run-b/), with the [per-scenario comparison against v0.1.2](results/v0.1.3-2026-12-20/comparison-v0.1.2.tsv). The v0.1.2 results stay in this folder and in `results/v0.1.2-2026-12-15/`.
+
 ## Run on v0.1.2
 
 On December 16, 2026, two separate chalkbadger agents ran the [amended plan](PLAN.md) offline on fresh Linux runners with Python 3.12. The reviewer started from the written instructions before seeing the first run’s results. We ran the four modes in separate clean copies, checking each exit code directly. The sequential script above now also requires the expected status from each mode. All 128 outcomes matched in each of four modes. The [earlier 123 cases](results/v0.1.2-2026-12-15/results.jsonl) kept their original verdicts across all modes. The planted-failure tables were byte-identical across the two new runs. A generated approval reference and Python traceback locations differed in the raw records. Six existing scenarios still recorded a nonzero Deadstop exit when the input was deeply nested, the journal lock or state directory was unusable, or the policy was invalid. All six changed sessions completed normally.
@@ -87,7 +98,7 @@ This comparison covers the original 123 cases. Every other verdict and the corre
 
 ## Findings for the maintainer (not claim failures)
 
-These were found at v0.1.0; the code involved is unchanged in v0.1.2 and the same scenarios record the same behavior.
+These were found at v0.1.0; the same scenarios record the same behavior in v0.1.2 and v0.1.3.
 
 - **Unusable journal lock or state folder: Deadstop exits without a reply.** When the journal file itself is read-only, Deadstop refuses the call and says why. When the lock file next to it is read-only, or `DEADSTOP_HOME` is a file, the error is raised outside the journal's error handling (`Journal._lock` opens the lock before the `try` in `append`). Deadstop exits with status 2 at that tool call; nothing is forwarded, but the agent gets no refusal message and the session ends. `test_journal_lock_that_becomes_unwritable_forwards_nothing`, `test_unusable_state_directory_forwards_no_tool_call`.
 - **Nesting deep enough to exhaust Python's parser stops Deadstop.** `json.loads` raises `RecursionError`, which isn't a `ValueError`, so the line isn't answered as malformed; Deadstop exits. Nothing is forwarded. `test_deeply_nested_denied_call_never_reaches_the_server`.

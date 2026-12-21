@@ -2,6 +2,10 @@
 
 ## Changes after the plan was fixed
 
+### Rerun on v0.1.3 (December 20, 2026)
+
+Deadstop v0.1.3 (tag `v0.1.3`, commit `af50e6aebd354f85251cb82459687695acf9cdc3`, tagged 2026-12-17) hardens the Glob matcher and adds a `globs` rule type. Before the run, the harness's version checks moved to v0.1.3: `TAG, SHA` and the installed version in `tests/conftest.py`, and the commit, tag and version in `harness/verify_results.py`. No scenario, expectation or verdict rule changed. `check_pipeline.py` still replays the issued v0.1.2 records, and `verify_results.py` still compares against `results/v0.1.2-2026-12-15`.
+
 ### December 16, 2026 · Verify delivery at the server boundary
 
 This amendment applies to the [original 123 cases and controls](https://github.com/chalkbadger/assay/tree/f09217200ff0e21b99e91cbabe4af63bccf459d8/assays/ASSAY-2026-0001/evidence). Keep the original results and all expectations. We fixed the following changes against that baseline before running the revised tests.

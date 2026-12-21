@@ -1,4 +1,4 @@
-# Deadstop 0.1.2 badge candidate
+# Deadstop 0.1.3 badge candidate
 
 ## [stops_denied_calls_before_they_reach_the_mcp_server] With `deadstop wrap` and the read-only tracker policy, when the policy denies my agent's tool call, Deadstop stops it before it reaches the MCP server.
 Issue: https://github.com/chalkbadger/assay/issues/6
