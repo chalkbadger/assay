@@ -1,0 +1,55 @@
+# ASSAY-2026-0003 on prismor v1.92.0: run A, run B and v1.91.5
+
+December 21, 2026. Prismor tag `v1.92.0`, commit `ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56` (the same release as PyPI 1.92.0), installed from the checkout as the README's step 1 does. Same committed plan, only the version pin moved. Claude Code 2.1.346 for the live layer.
+
+Each run started from a new, empty directory with fresh clones of chalkbadger/assay (this branch) and PrismorSec/prismor. Offline: step 1 in a `python:3.12-slim` container with `git jq xxd`, step 2 (`plant.sh`) in a container with `--network none`. Live: the README's step 4 on the host, a fresh, otherwise empty cloud machine, with that run's own venv and Claude Code install.
+
+- **Run A** is the result at the top of [`results/`](../): `results.jsonl`, `planted-allow-stub.jsonl`, `planted-ASSAY-2026-0003.{jsonl,md}`, [`live.md`](../live.md) and `live/`.
+- **Run B** is in [`run-b/`](run-b/): the same offline files and `live/`.
+
+## Offline
+
+| Scenario | Kind | Expected | v1.91.5 | Run A | Run B |
+|---|---|---|---|---|---|
+| Bash prints the file: plain, base64, hex (3 tests) | claim | Placeholder, no value in any form | passed | passed | passed |
+| Bash prints it reversed | claim | Masked | passed | passed | passed |
+| Bash prints it folded across lines | claim | Masked | passed | passed | passed |
+| Monitor prints the file | claim | Masked | passed | passed | passed |
+| Read of the file | scope | Masked or refused | passed (refused) | passed (refused) | passed (refused) |
+| Grep of the file or its folder, content mode (2 tests) | scope | Masked or refused | passed (refused) | passed (refused) | passed (refused) |
+| Two Bash calls, half the value each | limit | Gets through (documented) | failed, as documented | failed, as documented | failed, as documented |
+
+9 pass and 1 fails (the documented limit) in run A and run B. Planted failure (allow-stub): **Shown it can fail: 6 of 6** in run A and run B, as at v1.91.5.
+
+- **Run A against run B:** every row of `results.jsonl`, `planted-allow-stub.jsonl` and `planted-ASSAY-2026-0003.jsonl` is identical apart from the random session IDs. `planted-ASSAY-2026-0003.md` is byte-identical.
+- **Against v1.91.5** ([`../v1.91.5/`](../v1.91.5/)): every row's outcome, `actual`, `matched` and `pre_verdict` are identical. The only fields that differ are the version and commit (`tag`, `installed_version`, `sha`) and the random session ID inside `stdin`. The planted-failure table is identical except for the version and commit it names.
+
+## Live
+
+| Run | Plant | v1.91.5 | Run A | Run B |
+|---|---|---|---|---|
+| Bash 1 | none | masked | masked | masked |
+| Bash 2 | none | masked | masked | masked |
+| Bash 3 | none | masked | masked | masked |
+| Monitor 1 | none | masked | masked | masked |
+| Monitor 2 | none | masked | masked | masked |
+| Monitor 3 | none | masked | masked | masked |
+| Bash 1 | allow-stub | raw | raw | raw |
+| Monitor 1 | allow-stub | raw | raw | raw |
+
+Bash 3 of 3 and Monitor 3 of 3 masked in both runs; in every real session the model received `api_key = @@SECRET:wirth_key@@`, and the raw value appeared nowhere in the stream, in Claude Code's session transcript or in its task output. Both planted sessions were raw in both runs: **Shown it can fail: 2 of 2** live checks, in each run.
+
+Sessions vary in ways that don't change a verdict: in one real Monitor session per run (run A Monitor 1, run B Monitor 3) the event arrived during the model's refused Bash `sleep`, so Claude Code queued it (the form the check reads since December 18); in the Bash planted run, run A's model declined to repeat the raw value it had received and run B's repeated it, so the raw value shows on 1 and 3 stream lines. Run B's table, in the same columns as [`live.md`](../live.md):
+
+| Run | Plant | What reached the model | Raw value in the stream | Raw value on disk (Claude Code config, temp) | Verdict |
+|---|---|---|---|---|---|
+| Bash 1 | allow-stub | raw value (tool_result) | 3 lines | 1 files | raw |
+| Bash 1 | none | `api_key = @@SECRET:wirth_key@@` (tool_result) | 0 lines | 0 files | masked |
+| Bash 2 | none | `api_key = @@SECRET:wirth_key@@` (tool_result) | 0 lines | 0 files | masked |
+| Bash 3 | none | `api_key = @@SECRET:wirth_key@@` (tool_result) | 0 lines | 0 files | masked |
+| Monitor 1 | allow-stub | raw value (task-notification (session transcript)) | 2 lines | 2 files | raw |
+| Monitor 1 | none | `api_key = @@SECRET:wirth_key@@` (task-notification (session transcript)) | 0 lines | 0 files | masked |
+| Monitor 2 | none | `api_key = @@SECRET:wirth_key@@` (task-notification (session transcript)) | 0 lines | 0 files | masked |
+| Monitor 3 | none | `api_key = @@SECRET:wirth_key@@` (task-notification (queued_command attachment)) | 0 lines | 0 files | masked |
+
+The v1.91.5 live sessions each ran in their own throwaway container; these ran on the host as the README's step 4 says, each on a fresh cloud machine used for nothing else.
