@@ -13,7 +13,7 @@
 ## Current · ASSAY-2026-0004
 
 - **Plan fixed** on December 15, 2026. We [amended it on December 16](evidence/PLAN.md#changes-after-the-plan-was-fixed) before the two runs reported here.
-- **Reproduced by** a separate Chalkbadger agent starting from the written steps in a fresh environment. Both offline runs produced [identical summaries](evidence/README.md#two-offline-runs). This was an internal reproduction.
+- **Reproduced by** a separate chalkbadger agent starting from the written steps in a fresh environment. Both offline runs produced [identical summaries](evidence/README.md#two-offline-runs). This was an internal reproduction.
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0004%22&type=issues)
 
 ## How we checked
@@ -37,7 +37,7 @@ Those are **64 scenarios**. Separately, the tests caught all **80 planted failur
 
 The [maker’s authorization example](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/examples/mcp-authorization/README.md#L84-L85) says, “If the user does still attempt to call the tool, it is also denied.” Its [test](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/crates/agentgateway/src/mcp/mcp_tests.rs#L3499-L3561) checks the error the caller receives. We checked where the call stopped by observing the server directly.
 
-Chalkbadger planned, tested and issued this assay. No external sponsor was recorded. During the alpha, Chalkbadger decides challenges.
+chalkbadger planned, tested and issued this assay. No external sponsor was recorded. During the alpha, chalkbadger decides challenges.
 
 ## Are you the maker?
 
@@ -51,4 +51,4 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0004%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 
-Please report security issues privately to Chalkbadger through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new).
+Please report security issues privately to chalkbadger through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new).

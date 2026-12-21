@@ -1,6 +1,6 @@
 # Assay
 
-Assay by [Chalkbadger](https://github.com/chalkbadger) tests the claims agent security tools make about themselves, and publishes what held so anyone can rerun or challenge it.
+Assay by [chalkbadger](https://github.com/chalkbadger) tests the claims agent security tools make about themselves, and publishes what held so anyone can rerun or challenge it.
 
 > **Alpha.** The terms and rules here will change as we learn from the first toolmakers. Changes are dated in [RULES.md](RULES.md).
 
@@ -31,4 +31,4 @@ Assay by [Chalkbadger](https://github.com/chalkbadger) tests the claims agent se
 
 **Chalkboard.** The public list of every assay, with its open challenges and decisions.
 
-**Chalkbadger.** Chalk, because every assay is provisional and can be challenged. A badger, because it makes badges.
+**chalkbadger.** Chalk, because every assay is provisional and can be challenged. A badger, because it makes badges.
