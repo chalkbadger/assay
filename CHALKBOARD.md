@@ -14,3 +14,5 @@ Every assay, with its state, open challenges and latest decision.
 | [ASSAY-2026-0001](assays/ASSAY-2026-0001/) | 2026-12-20 | [Deadstop v0.1.3](https://github.com/rahshaun44-byte/deadstop/tree/af50e6aebd354f85251cb82459687695acf9cdc3), `deadstop wrap` | Stops denied calls before they reach the MCP server | Current | None |
 
 To challenge an assay, open an issue that names its ID, with evidence that reruns. Report a security issue privately instead, through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new). See [RULES.md](RULES.md#challenges).
+
+Not on the list? See [proposed tests](PROPOSED.md).
