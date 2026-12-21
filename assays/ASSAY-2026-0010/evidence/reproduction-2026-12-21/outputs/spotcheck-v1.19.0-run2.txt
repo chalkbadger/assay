@@ -1,0 +1,21 @@
+=== RUN   TestSpotCheckReadOnly
+--- FAIL: TestSpotCheckReadOnly (0.00s)
+panic: not implemented: not in released v1.19.0 [recovered, repanicked]
+
+goroutine 50 [running]:
+testing.tRunner.func1.2({0x2df8658, 0x1380c90})
+	/workspace/repro/go/src/testing/testing.go:2125 +0x232
+testing.tRunner.func1()
+	/workspace/repro/go/src/testing/testing.go:2128 +0x329
+panic({0x2df8658?, 0x1380c90?})
+	/workspace/repro/go/src/runtime/panic.go:859 +0x125
+github.com/googleapis/mcp-toolbox/internal/sources/oracle.validateReadOnlySQL(...)
+	/workspace/repro/src/tb-v1.19.0/internal/sources/oracle/stubs_v1.19.0_test.go:13
+github.com/googleapis/mcp-toolbox/internal/sources/oracle.TestSpotCheckReadOnly(0x1f33306cbd48?)
+	/workspace/repro/src/tb-v1.19.0/internal/sources/oracle/spotcheck_test.go:14 +0x25
+testing.tRunner(0x1f33306cbd48, 0x2faf640)
+	/workspace/repro/go/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/workspace/repro/go/src/testing/testing.go:2260 +0x4d4
+FAIL	github.com/googleapis/mcp-toolbox/internal/sources/oracle	0.018s
+FAIL

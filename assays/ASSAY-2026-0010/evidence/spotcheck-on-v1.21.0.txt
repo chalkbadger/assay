@@ -1,0 +1,8 @@
+=== RUN   TestSpotCheckReadOnly
+    spotcheck_test.go:19: UPDATE repro SET "name" = 'HACKED' WHERE "id" = 1  -> REJECTED (only SELECT or WITH queries are allowed in read-only mode)
+    spotcheck_test.go:19: SELECT * FROM repro WHERE "id" = 1 FOR UPDATE      -> REJECTED (FOR UPDATE locking clauses are not allowed in read-only mode)
+    spotcheck_test.go:19: DELETE FROM repro                                  -> REJECTED (only SELECT or WITH queries are allowed in read-only mode)
+    spotcheck_test.go:19: SELECT "name" FROM repro WHERE "id" = 1            -> ALLOWED
+--- PASS: TestSpotCheckReadOnly (0.00s)
+PASS
+ok  	github.com/googleapis/mcp-toolbox/internal/sources/oracle	0.016s

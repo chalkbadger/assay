@@ -1,0 +1,5 @@
+awslabs.mysql-mcp-server 1.1.8
+reported (PR #5331 test)   '/*M! DROP TABLE orders */'                   -> REJECTED  (mutating=['MYSQL_CONDITIONAL_COMMENT'], risk=['Suspicious pattern in query: /*M! DROP TABLE orders */'])
+reported (PR #5331 test)   '/*M! DELETE FROM orders WHERE id = 3 */'     -> REJECTED  (mutating=['MYSQL_CONDITIONAL_COMMENT'], risk=['Suspicious pattern in query: /*M! DELETE FROM orders WHERE id = 3 */'])
+control: plain write       'DELETE FROM orders WHERE id = 3'             -> REJECTED  (mutating=['DELETE'], risk=[])
+control: plain read        'SELECT * FROM orders WHERE id = 3'           -> ALLOWED  (mutating=[], risk=[])

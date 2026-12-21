@@ -1,0 +1,9 @@
+PASS TestParseFromYamlOracle
+PASS TestBuildGoOraConnString
+PASS TestFailParseFromYaml
+PASS TestRunSQLExecutesDML
+PASS TestValidateReadOnlySQL
+PASS TestRunSQLReadOnlyEnforcementAndReadWrite
+PASS TestRunSQLReadOnlyFallbackForGoOraDriver
+PASS TestRunSQLSelectForUpdateRouting
+PASS TestRunSQLReadOnlyRetriesORA01466

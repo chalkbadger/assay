@@ -1,0 +1,63 @@
+venv-aws-dataprocessing-0.2.4/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................FF...F..                         [100%]
+=================================== FAILURES ===================================
+_____ TestSqlAnalyzer.test_write_hidden_between_line_comments_is_detected ______
+
+self = <test_sql_analyzer.TestSqlAnalyzer object at 0x7c6133392660>
+
+    def test_write_hidden_between_line_comments_is_detected(self):
+        """Test that a write between '-- /*' and '-- */' lines is not hidden."""
+        queries = [
+            '-- /*\nINSERT INTO t\n-- */\nSELECT * FROM s',
+            '-- /*\nCREATE TABLE x AS\n-- */\nSELECT * FROM s',
+            "-- /*\nUNLOAD (\n-- */\nSELECT * FROM s) TO 's3://b/p/' WITH (format = 'PARQUET')",
+        ]
+        for query in queries:
+>           assert SqlAnalyzer.contains_write_operations(query), repr(query)
+E           AssertionError: '-- /*\nINSERT INTO t\n-- */\nSELECT * FROM s'
+E           assert False
+E            +  where False = contains_write_operations('-- /*\nINSERT INTO t\n-- */\nSELECT * FROM s')
+E            +    where contains_write_operations = SqlAnalyzer.contains_write_operations
+
+fixtests/athena/tests/utils/test_sql_analyzer.py:558: AssertionError
+_____ TestSqlAnalyzer.test_comment_markers_inside_quotes_are_not_comments ______
+
+self = <test_sql_analyzer.TestSqlAnalyzer object at 0x7c6133392990>
+
+    def test_comment_markers_inside_quotes_are_not_comments(self):
+        """Test that comment markers inside strings or identifiers are kept as text."""
+>       assert SqlAnalyzer._remove_sql_comments("SELECT '--' AS a, b FROM t") == (
+            "SELECT '--' AS a, b FROM t"
+        )
+E       assert "SELECT ' " == "SELECT '--' AS a, b FROM t"
+E         
+E         - SELECT '--' AS a, b FROM t
+E         + SELECT '
+
+fixtests/athena/tests/utils/test_sql_analyzer.py:563: AssertionError
+____________ TestSqlAnalyzer.test_carriage_return_ends_line_comment ____________
+
+self = <test_sql_analyzer.TestSqlAnalyzer object at 0x7c61333873b0>
+
+    def test_carriage_return_ends_line_comment(self):
+        """Test that CR ends a '--' comment, as in the SQL engine."""
+        queries = [
+            '--\rCREATE TABLE x AS\nSELECT 1',
+            '-- /*\rINSERT INTO t\n-- */\nSELECT 1',
+        ]
+        for query in queries:
+>           assert SqlAnalyzer.contains_write_operations(query), repr(query)
+E           AssertionError: '--\rCREATE TABLE x AS\nSELECT 1'
+E           assert False
+E            +  where False = contains_write_operations('--\rCREATE TABLE x AS\nSELECT 1')
+E            +    where contains_write_operations = SqlAnalyzer.contains_write_operations
+
+fixtests/athena/tests/utils/test_sql_analyzer.py:601: AssertionError
+=========================== short test summary info ============================
+FAILED fixtests/athena/tests/utils/test_sql_analyzer.py::TestSqlAnalyzer::test_write_hidden_between_line_comments_is_detected
+FAILED fixtests/athena/tests/utils/test_sql_analyzer.py::TestSqlAnalyzer::test_comment_markers_inside_quotes_are_not_comments
+FAILED fixtests/athena/tests/utils/test_sql_analyzer.py::TestSqlAnalyzer::test_carriage_return_ends_line_comment
+3 failed, 45 passed in 0.12s
