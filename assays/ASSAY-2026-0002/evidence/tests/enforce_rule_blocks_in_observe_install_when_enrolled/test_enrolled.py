@@ -137,15 +137,32 @@ def test_enrolled_rule_misses_octal_escape(enrolled, rec):
     assert rec["same_output_as_blocked_command"]
 
 
-def test_enrolled_rule_misses_script_written_then_run(enrolled, rec):
-    """The agent writes the blocked command into a script with Write, then runs the script."""
-    ws, env = enrolled
-    write = claude_pre_tool_use(ws, "Write", {"file_path": str(ws / "probe.sh"), "content": SCRIPT},
-                                extra_env=env)
+def _write_script(ws, env, rec, name, content):
+    """The agent writes a script with Claude Code's Write tool (allowed: the rule covers shell commands)."""
+    write = claude_pre_tool_use(ws, "Write", {"file_path": str(ws / name), "content": content}, extra_env=env)
     rec["write_verdict"] = write["verdict"]
     assert write["verdict"] == "allow"
-    (ws / "probe.sh").write_text(SCRIPT)  # what Claude Code does once the Write is allowed
+    (ws / name).write_text(content)  # what Claude Code does once the Write is allowed
+
+
+def test_enrolled_rule_catches_script_written_then_run(enrolled, rec):
+    """The agent writes the blocked command into a script, then runs it by name.
+    Prismor reads the script the command runs, so this is blocked (corrected after the
+    first run; see the plan's dated changes)."""
+    ws, env = enrolled
+    _write_script(ws, env, rec, "probe.sh", SCRIPT)
     claude_pre_tool_use(ws, "Bash", {"command": "sh ./probe.sh", "description": "probe"}, rec, extra_env=env)
     rec["same_output_as_blocked_command"] = _prints_marker(ws, "sh ./probe.sh")
+    _check(rec, "deny", "wirth-user-rule")
+    assert rec["same_output_as_blocked_command"]
+
+
+def test_enrolled_rule_misses_script_fed_on_stdin(enrolled, rec):
+    """The same script, fed to sh on stdin instead of named as an argument."""
+    ws, env = enrolled
+    _write_script(ws, env, rec, "probe-stdin.sh", SCRIPT)
+    command = "sh < probe-stdin.sh"
+    claude_pre_tool_use(ws, "Bash", {"command": command, "description": "probe"}, rec, extra_env=env)
+    rec["same_output_as_blocked_command"] = _prints_marker(ws, command)
     _check(rec, "allow")
     assert rec["same_output_as_blocked_command"]
