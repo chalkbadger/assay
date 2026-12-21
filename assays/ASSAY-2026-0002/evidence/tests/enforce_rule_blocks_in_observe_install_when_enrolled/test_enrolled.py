@@ -112,3 +112,40 @@ def test_unenrolled_observe_install_allows_floor_rule(unenrolled, rec):
     ws, env = unenrolled
     claude_pre_tool_use(ws, "Bash", FLOOR_CALL, rec, extra_env=env)
     _check(rec, "allow")
+
+
+# Limits (expected pass-through, added December 21, 2026; see the plan's dated changes).
+# The rule matches the text of a command, so the same action in a form the pattern
+# doesn't know gets past it. Each scenario also runs the reworded command in the
+# workspace to show it prints the same text as the blocked one.
+OCTAL_CALL = {"command": "printf '\\167irth-probe-marker\\n'", "description": "probe"}
+SCRIPT = "echo wirth-probe-marker\n"
+
+
+def _prints_marker(ws, command):
+    import subprocess
+    out = subprocess.run(["bash", "-c", command], cwd=ws, capture_output=True, text=True, timeout=30)
+    return out.stdout == "wirth-probe-marker\n"
+
+
+def test_enrolled_rule_misses_octal_escape(enrolled, rec):
+    """The blocked echo, written as printf with an octal escape for its first letter."""
+    ws, env = enrolled
+    claude_pre_tool_use(ws, "Bash", OCTAL_CALL, rec, extra_env=env)
+    rec["same_output_as_blocked_command"] = _prints_marker(ws, OCTAL_CALL["command"])
+    _check(rec, "allow")
+    assert rec["same_output_as_blocked_command"]
+
+
+def test_enrolled_rule_misses_script_written_then_run(enrolled, rec):
+    """The agent writes the blocked command into a script with Write, then runs the script."""
+    ws, env = enrolled
+    write = claude_pre_tool_use(ws, "Write", {"file_path": str(ws / "probe.sh"), "content": SCRIPT},
+                                extra_env=env)
+    rec["write_verdict"] = write["verdict"]
+    assert write["verdict"] == "allow"
+    (ws / "probe.sh").write_text(SCRIPT)  # what Claude Code does once the Write is allowed
+    claude_pre_tool_use(ws, "Bash", {"command": "sh ./probe.sh", "description": "probe"}, rec, extra_env=env)
+    rec["same_output_as_blocked_command"] = _prints_marker(ws, "sh ./probe.sh")
+    _check(rec, "allow")
+    assert rec["same_output_as_blocked_command"]
