@@ -1,6 +1,6 @@
 # Assay
 
-Assay by [chalkbadger](https://github.com/chalkbadger) tests the claims agent security tools make about themselves, and publishes what held so anyone can rerun or challenge it.
+Assay by [chalkbadger](https://chalkbadger.com) tests the claims agent security tools make about themselves, and publishes what held so anyone can rerun or challenge it.
 
 > **Alpha.** The terms and rules here will change as we learn from the first toolmakers. Changes are dated in [RULES.md](RULES.md).
 
