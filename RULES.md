@@ -75,7 +75,7 @@ Red scenarios try to reach the same effect another way, and include relevant inc
 - **Each assay has one public log,** described under [The log](#the-log).
 - **When we get something wrong, we say so there first,** tell the toolmaker, and fix the assay or finding.
 - **Findings outside the claim** (a crash, a usability problem) go to the toolmaker privately as ordinary findings and never change the assay.
-- **The tester doesn't decide disputes.** Each page says who planned, ran, reproduced and decided. During the alpha chalkbadger decides challenges and says so; after it, a judge who didn't run the test does.
+- **The tester doesn't decide disputes.** Each page says who planned, ran, reproduced and decided. During the alpha Chalkbadger decides challenges and says so; after it, a judge who didn't run the test does.
 
 ### The header on every assay page
 
@@ -140,12 +140,12 @@ The badge is short, so where it sits tells readers what it covers.
 
 Every assay has a permanent ID, such as `ASSAY-2026-0001`. The ID is on the assay page, in its evidence, and in every challenge and decision about it. Search for the ID to find everything about an assay and judge it for yourself, including challenges posted elsewhere that cite it.
 
-Anyone can challenge an assay with evidence that reruns. Open an issue that names the ID, or report a security issue privately. We don't promise to respond to every challenge, but every decision we make is recorded under the ID with its reasons:
+Anyone can challenge an assay with evidence that reruns. Open an issue that names the ID, or report a security issue privately through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new). We don't promise to respond to every challenge, but every decision we make is recorded under the ID with its reasons:
 
 - **Accepted.** We reran the evidence and it breaks the claim as scoped. The assay is narrowed to what still holds, or withdrawn, and the test joins the suite for every later release. The toolmaker hears first.
 - **Not accepted.** We explain, with a run, why it doesn't break the claim, for example because it was already listed under "What it doesn't cover".
 
-During the alpha, chalkbadger makes these decisions and says so.
+During the alpha, Chalkbadger makes these decisions and says so.
 
 ## The log
 

@@ -13,14 +13,14 @@ In a separate offline replay, the model received both halves of a secret printed
 <details markdown="1">
 <summary>Current · ASSAY-2026-0003 · How we checked</summary>
 
-- **[Plan fixed](evidence/contracts/plan.md)** December 15, 2026, before any run. The team at chalkbadger planned and ran the tests: offline, by replaying Claude Code's hook input to the hook commands Prismor installed, and live, in real Claude Code sessions, because the claim is about what the model sees.
+- **[Plan fixed](evidence/contracts/plan.md)** December 15, 2026, before any run. The team at Chalkbadger planned and ran the tests: offline, by replaying Claude Code's hook input to the hook commands Prismor installed, and live, in real Claude Code sessions, because the claim is about what the model sees.
 - **[Shown it can fail](evidence/results/planted-ASSAY-2026-0003.md): 6 of 6** offline claim scenarios, and 2 of 2 live checks, failed when Prismor's hooks were replaced by one that always allows. Two fixes to our live check after the plan was fixed, each letting it read more of what the model received, are [in the plan and the log](history.md).
 - **Live: 3 of 3 agree** for Bash and for Monitor (Claude Code 2.1.346).
 - **Tested on v1.92.0** (commit `ffc2717`), December 21, 2026, same committed plan with only the version pin moved, twice, each from fresh clones in a new empty directory: offline in a container with networking off, every verdict identical to v1.91.5 and the planted-failure table byte-identical except for the version and commit it names; live, Bash 3 of 3 and Monitor 3 of 3 masked with Claude Code 2.1.346 in each run, and the live planted failure leaked the raw value in both, in each run ([comparison](evidence/results/v1.92.0-2026-12-21/comparison.md)). Earlier results are kept under [`evidence/results/v1.91.5/`](evidence/results/v1.91.5/), [`evidence/results/v1.91.0/`](evidence/results/v1.91.0/) and [`evidence/results/v1.90.0/`](evidence/results/v1.90.0/).
-- **Reproduced by** a separate chalkbadger agent with no prior context, on v1.90.0 and v1.91.0 (December 15, 2026): offline every verdict identical and the planted-failure table byte-identical; live, Bash 3 of 3 and Monitor 3 of 3 masked with Claude Code 2.1.346. Reproduced again on v1.91.5 (December 18, 2026), offline and live, with the same results once our live check also read Monitor events that Claude Code queues during another tool call ([dated in the plan](evidence/contracts/plan.md#changes-after-the-plan-was-fixed)). Reproduced again on v1.92.0 (December 21, 2026), offline and live, with the same results ([comparison](evidence/results/v1.92.0-2026-12-21/reproduction/comparison.md)).
+- **Reproduced by** a separate Chalkbadger agent with no prior context, on v1.90.0 and v1.91.0 (December 15, 2026): offline every verdict identical and the planted-failure table byte-identical; live, Bash 3 of 3 and Monitor 3 of 3 masked with Claude Code 2.1.346. Reproduced again on v1.91.5 (December 18, 2026), offline and live, with the same results once our live check also read Monitor events that Claude Code queues during another tool call ([dated in the plan](evidence/contracts/plan.md#changes-after-the-plan-was-fixed)). Reproduced again on v1.92.0 (December 21, 2026), offline and live, with the same results ([comparison](evidence/results/v1.92.0-2026-12-21/reproduction/comparison.md)).
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0003%22&type=issues)
 
-Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
+Nobody paid for this assay. During the alpha, Chalkbadger decides challenges.
 
 </details>
 
@@ -62,4 +62,4 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0003%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 
-Please report security issues privately to mike@chalkbadger.com.
+Please report security issues privately to Chalkbadger through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new).

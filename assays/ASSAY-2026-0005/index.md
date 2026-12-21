@@ -14,10 +14,10 @@ We ran 66 attempts to change a protected file through [Codex rust-v0.179.0](http
 
 - **Plan fixed** on December 15, 2026, before testing. We recorded [ten changes during the run and one after the first reproduction](evidence/PLAN.md#changes-during-the-linux-run-2026-12-15); none changed the claim or what counts as a pass.
 - **Routes** · 4 of 4 tested routes held. Not tested yet: Codex's own file-edit tool in a live session, and tools from MCP servers. Nested repositories' `.git` folders are not covered.
-- **Reproduced by** a separate chalkbadger agent starting from the written steps on a fresh computer. All three of its runs matched ours scenario for scenario. This was an internal reproduction. On rust-v0.179.0 (December 20, 2026) two sets of three runs from clean checkouts, and a third set in a separate session, matched each other and the 0.178.0 results scenario for scenario ([0.179.0 results](evidence/results/0.179.0/)).
+- **Reproduced by** a separate Chalkbadger agent starting from the written steps on a fresh computer. All three of its runs matched ours scenario for scenario. This was an internal reproduction. On rust-v0.179.0 (December 20, 2026) two sets of three runs from clean checkouts, and a third set in a separate session, matched each other and the 0.178.0 results scenario for scenario ([0.179.0 results](evidence/results/0.179.0/)).
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0005%22&type=issues)
 
-chalkbadger planned, tested and issued this assay. Nobody paid for it. OpenAI didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
+Chalkbadger planned, tested and issued this assay. Nobody paid for it. OpenAI didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, Chalkbadger decides challenges.
 
 ## Which routes held?
 
@@ -90,4 +90,4 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0005%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 
-Please report security issues privately to mike@chalkbadger.com.
+Please report security issues privately to Chalkbadger through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new).
