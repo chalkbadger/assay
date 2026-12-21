@@ -4,7 +4,7 @@ Assay by [chalkbadger](https://github.com/chalkbadger) tests the claims agent se
 
 > **Alpha.** The terms and rules here will change as we learn from the first toolmakers. Changes are dated in [RULES.md](RULES.md).
 
-- **[Why we test your tool](https://chalkbadger.com/#toolmakers):** for maintainers who found their tool here.
+- **[Why we test your tool](https://chalkbadger.com/#about):** for maintainers who found their tool here.
 - **[Chalkboard](CHALKBOARD.md):** every current assay, with its open challenges and decisions.
 - **[Rules](RULES.md):** what an assay covers, how a claim is tested, how to show a badge, and how challenges work.
 
