@@ -36,7 +36,7 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 - **Claude Code only.** Prismor documents a different path for Codex. Other agents weren't tested.
 
 <details markdown="1">
-<summary>Why the badge says “masks registered secrets · whole secrets only”</summary>
+<summary>Why the badge says “masks registered secrets”</summary>
 
 Prismor's words ([README.md at v1.92.0, line 72](https://github.com/PrismorSec/prismor/blob/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56/README.md#L72)):
 
@@ -44,7 +44,7 @@ Prismor's words ([README.md at v1.92.0, line 72](https://github.com/PrismorSec/p
 
 That's too general for what we tested. It held for secrets you register, in Bash and Monitor output, in Claude Code. A value split across commands gets through, as Prismor's docs say, and secrets nobody registered weren't tested. So the badge names registered secrets, and this page names the two tools. This capabilities line is unchanged from v1.90.0 (still line 72 at v1.92.0).
 
-Prismor's "stops secrets and personal data leaving" is a [pattern claim](../../RULES.md#boundary-claims-and-pattern-claims) that Assay can badge only for what the filter catches. The badge says "whole secrets only".
+Prismor's "stops secrets and personal data leaving" is a [pattern claim](../../RULES.md#boundary-claims-and-pattern-claims) that Assay can badge only for what the filter catches, so its badge is blue.
 
 The setup differed slightly between layers: the offline replays installed Prismor's hooks in observe mode, the live sessions in enforce mode (the two-layer setup Prismor's guide recommends). Both added cloaking with `prismor cloak install`, which does the masking. Prismor's cloaking README still lists base64 and reversed output as not masked; at v1.92.0 they were, as its Sweep and Cloak guide says. (v1.91.0 adds per-command minted credentials to cloaking; that path was not part of this claim.)
 
@@ -59,7 +59,7 @@ The setup differed slightly between layers: the offline replays installed Prismo
 You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
 ```markdown
-[![Assay · masks registered secrets · whole secrets only · prismor v1.92.0 · Claude Code](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0003.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0003/)
+[![Assay · masks registered secrets · prismor v1.92.0 · Claude Code](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0003.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0003/)
 ```
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0003%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
