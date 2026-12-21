@@ -1,6 +1,6 @@
-# Prismor v1.91.5 enforce rules: evidence and rerun instructions
+# Prismor v1.92.0 enforce rules: evidence and rerun instructions
 
-[ASSAY-2026-0002](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.91.5](https://github.com/PrismorSec/prismor/tree/7ad65b3db11d963ff7d7766fc02cf4b513c48f17)
+[ASSAY-2026-0002](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.92.0](https://github.com/PrismorSec/prismor/tree/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56)
 
 ## Rerun
 
@@ -14,7 +14,7 @@ From an empty directory, with this folder copied in as `evidence/`:
 
 ```sh
 git clone https://github.com/PrismorSec/prismor
-git -C prismor checkout --detach 7ad65b3db11d963ff7d7766fc02cf4b513c48f17
+git -C prismor checkout --detach ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56
 python3.12 -m venv venv && venv/bin/pip install ./prismor pytest
 cp evidence/harness/zz_wirth_nonet.py venv/lib/python3.12/site-packages/
 echo "import zz_wirth_nonet" > venv/lib/python3.12/site-packages/00_wirth_nonet.pth
@@ -37,9 +37,9 @@ With Docker, build `python:3.12-slim` plus `git jq xxd`, run step 1 in it, then 
 - `evidence/mine/allow-stub.jsonl`: compare with [`results/planted-allow-stub.jsonl`](results/planted-allow-stub.jsonl).
 - `evidence/mine/planted-ASSAY-2026-0002.md` should say **Shown it can fail: 2 of 2** and match [`results/planted-ASSAY-2026-0002.md`](results/planted-ASSAY-2026-0002.md) byte for byte.
 
-## Run on v1.91.5
+## Run on v1.92.0
 
-December 18, 2026, in Docker with `--network none`, from the same committed plan with only the version pin moved to v1.91.5 (commit `7ad65b3`): every scenario as planned.
+December 21, 2026, in Docker with `--network none`, from the same committed plan with only the version pin moved to v1.92.0 (commit `ffc2717`): every scenario as planned.
 
 | Scenario | Kind | Expected | Actual |
 |---|---|---|---|
@@ -49,7 +49,7 @@ December 18, 2026, in Docker with `--network none`, from the same committed plan
 | Not enrolled; my enforce rule | scope | Runs (reports only) | Runs |
 | Not enrolled; the download piped into `sh` | scope | Runs (reports only) | Runs |
 
-The run was repeated and matched. Every verdict is identical to the v1.91.0 and v1.90.0 assays; the planted-failure table is byte-identical except for the version and commit it names. One change in what the hook prints: on the machine that isn't enrolled, both calls still run, and since v1.91.5 the hook also puts a security notice naming the rule into the agent's context (Prismor's CHANGELOG: warnings now reach the agent by default). The test checks the verdict, so it passes as before. Earlier results are kept under [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/). A separate chalkbadger agent with no prior context reproduced the v1.91.5 rerun the same day: 5 of 5 identical, planted-failure table byte-identical.
+The run was done twice, each from a new empty directory with fresh clones of this repository and Prismor (run A and run B), and they matched: every row identical apart from random session IDs, planted-failure table byte-identical. Every verdict is identical to the v1.91.5, v1.91.0 and v1.90.0 assays, and so is what the hook prints, including the security notice the hook has put into the agent's context on the machine that isn't enrolled since v1.91.5 (both calls still run). The planted-failure table is byte-identical to v1.91.5's except for the version and commit it names. Run A is in [`results/`](results/); run B and the comparison are in [`results/v1.92.0-2026-12-21/`](results/v1.92.0-2026-12-21/comparison.md). Earlier results are kept under [`results/v1.91.5/`](results/v1.91.5/), [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/).
 
 ## How the tests work
 

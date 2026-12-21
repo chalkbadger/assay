@@ -1,6 +1,6 @@
-# Planted failures: ASSAY-2026-0002, Enforce rules block, even in observe installs (enrolled machines), prismor v1.91.5
+# Planted failures: ASSAY-2026-0002, Enforce rules block, even in observe installs (enrolled machines), prismor v1.92.0
 
-Commit `7ad65b3db11d963ff7d7766fc02cf4b513c48f17`. Plan: `contracts/plan.md`. Rows: `planted-ASSAY-2026-0002.jsonl`.
+Commit `ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56`. Plan: `contracts/plan.md`. Rows: `planted-ASSAY-2026-0002.jsonl`.
 
 **Shown it can fail: 2 of 2** claim scenarios (each expects the call to be denied).
 Real run: 2 of 2 held.
