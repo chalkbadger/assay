@@ -28,7 +28,11 @@ def main():
         ("object", {"a": 1}), ("array", [1]), ("boolean", True), ("fraction", 1.5),
         ("large-integer", 18446744073709551616)]}
     kinds.update(dict.fromkeys(added, "claim"))
-    require(Counter(kinds.values()) == dict(claim=105, control=3, scope=16, limit=4), "planned counts")
+    # Plan change of December 21, 2026: the 4 MiB allowed call is a limit case from v0.1.4.
+    long_allowed, = [k for k in known if k.endswith("::test_long_allowed_call_arrives_intact")]
+    require(kinds[long_allowed] == "control", "original kind of the 4 MiB case")
+    kinds[long_allowed] = "limit"
+    require(Counter(kinds.values()) == dict(claim=105, control=2, scope=16, limit=5), "planned counts")
     pipeline, = [k for k in known if k.endswith("::test_pipelined_denied_calls_never_reach_the_server")]
     stream = records(original / "planted-passthrough.jsonl")[pipeline]["raw_lines_received"]
     require(len(stream) == 300, "original pipeline")
@@ -38,8 +42,8 @@ def main():
         rows = records(Path(name))
         require({k: r["kind"] for k, r in rows.items()} == kinds, name)
         for k, row in rows.items():
-            require(row["sha"] == "af50e6aebd354f85251cb82459687695acf9cdc3"
-                    and row["tag"] == "v0.1.3" and row["installed_version"] == "0.1.3"
+            require(row["sha"] == "d36510fa943b75ba49fa8f7fc5aa499977c1a9b1"
+                    and row["tag"] == "v0.1.4" and row["installed_version"] == "0.1.4"
                     and row["clean"] is True and row["imported_from_src"] is True
                     and row.get("plant", "") == mode, f"{name} release for {k}")
             if not mode or row["kind"] == "control":
