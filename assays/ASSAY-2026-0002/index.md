@@ -11,13 +11,13 @@ We tested [Prismor v1.92.0](https://github.com/PrismorSec/prismor/tree/ffc2717bb
 <details markdown="1">
 <summary>Current · ASSAY-2026-0002 · How we checked</summary>
 
-- **[Plan fixed](evidence/contracts/plan.md)** December 15, 2026, before any run. The team at chalkbadger planned and ran the tests, offline, by replaying Claude Code's hook input to the hook commands Prismor installed. The plan is unchanged for this release; only the version pin moved to v1.92.0.
+- **[Plan fixed](evidence/contracts/plan.md)** December 15, 2026, before any run. The team at Chalkbadger planned and ran the tests, offline, by replaying Claude Code's hook input to the hook commands Prismor installed. The plan is unchanged for this release; only the version pin moved to v1.92.0.
 - **[Shown it can fail](evidence/results/planted-ASSAY-2026-0002.md): 2 of 2** claim scenarios failed when Prismor's hooks were replaced by one that always allows.
 - **Tested on v1.92.0** (commit `ffc2717`), December 21, 2026, offline in a container with networking off: all 5 verdicts identical to the v1.91.5 run, the planted-failure table byte-identical except for the version and commit it names. Run twice, each from fresh clones in a new empty directory; identical ([comparison](evidence/results/v1.92.0-2026-12-21/comparison.md)). Earlier results are kept under [`evidence/results/v1.91.5/`](evidence/results/v1.91.5/), [`evidence/results/v1.91.0/`](evidence/results/v1.91.0/) and [`evidence/results/v1.90.0/`](evidence/results/v1.90.0/).
-- **Reproduced by** a separate chalkbadger agent with no prior context, on v1.90.0, v1.91.0 (December 15, 2026), v1.91.5 (December 18, 2026) and v1.92.0 (December 21, 2026): 5 of 5 identical, planted-failure table byte-identical.
+- **Reproduced by** a separate Chalkbadger agent with no prior context, on v1.90.0, v1.91.0 (December 15, 2026), v1.91.5 (December 18, 2026) and v1.92.0 (December 21, 2026): 5 of 5 identical, planted-failure table byte-identical.
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0002%22&type=issues)
 
-Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
+Nobody paid for this assay. During the alpha, Chalkbadger decides challenges.
 
 </details>
 
@@ -58,4 +58,4 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0002%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 
-Please report security issues privately to mike@chalkbadger.com.
+Please report security issues privately to Chalkbadger through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new).

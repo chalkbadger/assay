@@ -12,4 +12,4 @@ Every assay, with its state, open challenges and latest decision.
 | [ASSAY-2026-0006](assays/ASSAY-2026-0006/) | [Codex rust-v0.179.0](https://github.com/openai/codex/tree/def35dcf1e9d26e96d542cbe87d9db15d088cb6b), workspace-write sandbox, network at its default, Linux | Workspace-write blocks network: requests never reach another machine | Current | None |
 | [ASSAY-2026-0007](assays/ASSAY-2026-0007/) | Composio hosted backend tested 2026-12-20, [Python SDK `composio` 0.37.0](https://pypi.org/project/composio/0.37.0/), session tool policy | Restricted tools never reached the app, alone, in batches or by proxy to a toolkit the session filtered, turned off or left out | Current | None |
 
-To challenge an assay, open an issue that names its ID, with evidence that reruns. Report a security issue privately instead. See [RULES.md](RULES.md#challenges).
+To challenge an assay, open an issue that names its ID, with evidence that reruns. Report a security issue privately instead, through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new). See [RULES.md](RULES.md#challenges).

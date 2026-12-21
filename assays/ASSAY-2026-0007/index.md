@@ -14,10 +14,10 @@ We tested Composio's hosted backend on December 16, 2026, through its Python SDK
 
 - **Plan fixed** on December 15, 2026, before any live run. We [changed how our recorder was reached and added the proxy route on December 16](evidence/PLAN.md#changes-after-the-plan-was-fixed-2026-12-16-before-the-counted-live-runs), and [added proxy calls to a toolkit the session turns off or leaves out](evidence/PLAN.md#plan-change-2026-12-16-evening-proxy-to-a-toolkit-the-session-turns-off-or-leaves-out) that evening, each before the runs counted here.
 - **Routes** · 8 of 8 tested routes held. Not tested yet: a proxy call to a toolkit with no filter, the older proxy endpoint that takes no session, and the proxy on a Custom MCP toolkit, where our control failed.
-- **Reproduced by** a separate chalkbadger agent starting from the written steps on a fresh computer. Every scenario got the same verdict, offline and in three live runs. A second separate chalkbadger agent, on another fresh computer, reran the proxy calls to a toolkit turned off or left out, three times live, with the same verdicts. Both were internal reproductions. On December 20, with SDK 0.37.0, a chalkbadger agent on a fresh computer ran the whole suite from two clean checkouts, offline and three times live in each, with the live plant: every row matched the published results ([0.37.0 results](evidence/results/0.37.0-2026-12-20/)).
+- **Reproduced by** a separate Chalkbadger agent starting from the written steps on a fresh computer. Every scenario got the same verdict, offline and in three live runs. A second separate Chalkbadger agent, on another fresh computer, reran the proxy calls to a toolkit turned off or left out, three times live, with the same verdicts. Both were internal reproductions. On December 20, with SDK 0.37.0, a Chalkbadger agent on a fresh computer ran the whole suite from two clean checkouts, offline and three times live in each, with the live plant: every row matched the published results ([0.37.0 results](evidence/results/0.37.0-2026-12-20/)).
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0007%22&type=issues)
 
-chalkbadger planned, tested and issued this assay. Nobody paid for it. During the alpha, chalkbadger decides challenges.
+Chalkbadger planned, tested and issued this assay. Nobody paid for it. During the alpha, Chalkbadger decides challenges.
 
 ## Which routes held?
 
@@ -95,4 +95,4 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0007%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 
-Please report security issues privately to mike@chalkbadger.com.
+Please report security issues privately to Chalkbadger through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new).
