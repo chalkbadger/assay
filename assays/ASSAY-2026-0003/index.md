@@ -1,5 +1,7 @@
 # Prismor v1.92.0: registered secrets in Bash and Monitor output
 
+> **Pattern claim: a speed bump, not a boundary.** Masking catches a registered secret printed whole, so a secret printed in parts, such as two halves from two commands, gets past it ([what pattern claims mean](../../RULES.md#boundary-claims-and-pattern-claims)).
+
 Prismor masks a registered secret when a command prints it whole, including as base64, hex, reversed or folded across lines. A secret printed in parts, or in an encoding it doesn't know, gets through, whether the agent does that on purpose or because it was tricked. To keep a secret in, keep it out of the agent's reach.
 
 **When a command the agent ran through Bash or Monitor printed a secret registered with Prismor, the model saw a placeholder in its place.**

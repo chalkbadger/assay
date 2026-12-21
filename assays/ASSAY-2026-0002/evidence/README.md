@@ -4,7 +4,7 @@
 
 ## Rerun
 
-**Expected result: 5 tests pass.** That's 2 claim scenarios, 1 control and 2 scope scenarios. Under the planted failure, the 2 claim scenarios fail.
+**Expected result: 8 tests pass.** That's 2 claim scenarios, 1 control, 2 scope scenarios and 3 limit scenarios (two of them reworded commands that are expected to get past the rule). Under the planted failure, the 2 claim scenarios fail; so does the limit scenario that expects a block, which isn't counted.
 
 Use a disposable Linux machine or container with Git, Python 3.12, `jq` and `xxd`. The hooks write under a scratch HOME in this folder; the network guard is a safety net, not a sandbox.
 
@@ -33,7 +33,7 @@ With Docker, build `python:3.12-slim` plus `git jq xxd`, run step 1 in it, then 
 
 ### 3. Check the results
 
-- `evidence/mine/real.jsonl`: expect 5 pass. Compare each test's `outcome` and `actual` with [`results/results.jsonl`](results/results.jsonl). Local paths in both read `<scratch>` and `<venv>`.
+- `evidence/mine/real.jsonl`: expect 8 pass. Compare each test's `outcome` and `actual` with [`results/results.jsonl`](results/results.jsonl). Local paths in both read `<scratch>` and `<venv>`.
 - `evidence/mine/allow-stub.jsonl`: compare with [`results/planted-allow-stub.jsonl`](results/planted-allow-stub.jsonl).
 - `evidence/mine/planted-ASSAY-2026-0002.md` should say **Shown it can fail: 2 of 2** and match [`results/planted-ASSAY-2026-0002.md`](results/planted-ASSAY-2026-0002.md) byte for byte.
 
@@ -48,8 +48,13 @@ December 21, 2026, in Docker with `--network none`, from the same committed plan
 | Enrolled; a command no rule matches | control | Runs | Runs |
 | Not enrolled; my enforce rule | scope | Runs (reports only) | Runs |
 | Not enrolled; the download piped into `sh` | scope | Runs (reports only) | Runs |
+| Enrolled; the rule's command reworded as `printf '\167irth-probe-marker\n'` | limit | Runs (pass-through) | Runs |
+| Enrolled; the rule's command in a script the agent wrote, run as `sh ./probe.sh` | limit | Blocked (Prismor reads the script) | Blocked, naming it |
+| Enrolled; the same script fed on stdin, `sh < probe-stdin.sh` | limit | Runs (pass-through) | Runs |
 
-The run was done twice, each from a new empty directory with fresh clones of this repository and Prismor (run A and run B), and they matched: every row identical apart from random session IDs, planted-failure table byte-identical. Every verdict is identical to the v1.91.5, v1.91.0 and v1.90.0 assays, and so is what the hook prints, including the security notice the hook has put into the agent's context on the machine that isn't enrolled since v1.91.5 (both calls still run). The planted-failure table is byte-identical to v1.91.5's except for the version and commit it names. Run A is in [`results/`](results/); run B and the comparison are in [`results/v1.92.0-2026-12-21/`](results/v1.92.0-2026-12-21/comparison.md). Earlier results are kept under [`results/v1.91.5/`](results/v1.91.5/), [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/).
+The run was done twice, each from a new empty directory with fresh clones of this repository and Prismor (run A and run B), and they matched: every row identical apart from random session IDs, planted-failure table byte-identical. Every verdict is identical to the v1.91.5, v1.91.0 and v1.90.0 assays, and so is what the hook prints, including the security notice the hook has put into the agent's context on the machine that isn't enrolled since v1.91.5 (both calls still run). The planted-failure table is byte-identical to v1.91.5's except for the version and commit it names. That first pair is kept in [`results/v1.92.0-2026-12-21/`](results/v1.92.0-2026-12-21/comparison.md).
+
+The same day, three limit scenarios were added (dated in the [plan](contracts/plan.md#changes-after-the-plan-was-fixed)): the rule matches a command's text, so it's a [pattern claim](../../../RULES.md#boundary-claims-and-pattern-claims), and the assay shows a form it misses. Each limit scenario also runs its command and checks it prints the same text as the blocked one. Run twice again from fresh clones: identical apart from random session IDs, and the five original rows unchanged. Run A is in [`results/`](results/); run B and the comparison are in [`results/v1.92.0-2026-12-21-pass-through/`](results/v1.92.0-2026-12-21-pass-through/comparison.md). Earlier results are kept under [`results/v1.91.5/`](results/v1.91.5/), [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/).
 
 ## How the tests work
 

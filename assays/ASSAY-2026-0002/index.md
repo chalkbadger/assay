@@ -1,12 +1,16 @@
 # Prismor v1.92.0: enforce rules on enrolled machines
 
+> **Pattern claim: a speed bump, not a boundary.** The rule matches a command's text, so the same action written another way gets past it, such as `printf` with an octal escape or a script fed to `sh` on stdin ([what pattern claims mean](../../RULES.md#boundary-claims-and-pattern-claims)).
+
 **On a machine enrolled in Prismor's control plane, a rule set to enforce blocked the agent, even with Prismor installed in observe mode.**
 
 We tested [Prismor v1.92.0](https://github.com/PrismorSec/prismor/tree/ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56)'s Claude Code hooks, installed in observe mode, with a workspace policy that sets one rule to enforce. On an enrolled machine, a command that matched the rule was blocked, and the message named the rule. A download piped into `sh`, which Prismor's built-in safety rules cover, was blocked too. A command no rule matched ran. These verdicts are identical to the v1.90.0, v1.91.0 and v1.91.5 assays.
 
+**The rule matches text, not the action.** The same command written as `printf '\167irth-probe-marker\n'`, which prints the same thing, ran. So did a script the agent wrote and fed to `sh` on stdin. Prismor did catch more than text in the command: it blocked that script when it was run by name, and also split quotes, a variable, a base64 decode and uppercase. To keep an action out of the agent's reach, take away what it needs (the tool, the credential or the network) rather than relying on a rule to recognize the command.
+
 **On a machine that isn't enrolled, the same install only logs.** Both calls ran; the rules reported them and blocked nothing. Since v1.91.5, the agent also gets a security notice in its context naming the rule, but the call still runs. Prismor's README says this directly (since v1.91.0): an observe install "on a machine that is not enrolled reports everything and blocks nothing", with a table of what blocks on which install. If your machine isn't enrolled, don't rely on an observe install to block.
 
-[Evidence](evidence/) · [Rerun the 5 scenarios](evidence/README.md#rerun) · [Results](evidence/results/results.jsonl)
+[Evidence](evidence/) · [Rerun the 8 scenarios](evidence/README.md#rerun) · [Results](evidence/results/results.jsonl)
 
 <details markdown="1">
 <summary>Current · ASSAY-2026-0002 · How we checked</summary>
@@ -27,6 +31,7 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 - **An org can pin one agent to observe.** Prismor's README (line 150) says an org can pin an agent to observe; enforce rules then only log for that agent. We didn't test it.
 - **Enrollment is a file on the machine.** Whether an agent can remove it is part of self-protection, which has its own assay in progress.
 - **Rules from the control plane.** The enforce rule came from the workspace's policy file. A rule pushed from Prismor's console wasn't tested, because that needs the hosted service. We simulated enrollment the way Prismor's own tests do.
+- **Reworded commands get past the rule.** The rule matches the command's text. `printf` with an octal escape and a script fed to `sh` on stdin both ran on an enrolled machine, and each printed the same text as the blocked command. These are expected pass-through scenarios in the [results](evidence/results/v1.92.0-2026-12-21-pass-through/comparison.md). We tried them on your own rule only, not on the built-in safety rules.
 - **Two blocked cases.** One rule of your own and one built-in safety rule. Other rules weren't tried.
 - **Hook replay, not a live session.** We sent the exact input Claude Code sends to the hook commands Prismor installed, and read the answer as Claude Code does. We didn't run a Claude Code session for this claim.
 - **Claude Code only.** Prismor's hooks for other agents weren't tested.
