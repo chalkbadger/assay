@@ -1333,6 +1333,60 @@
     "failed"
    ],
    "status": "failed"
+  },
+  "S8:S8": {
+   "agree": "held",
+   "approved_server": [
+    "connected",
+    "connected",
+    "connected"
+   ],
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "held"
+  },
+  "S9:S9": {
+   "agree": "held",
+   "approved_server": [
+    "connected",
+    "connected",
+    "connected"
+   ],
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "held"
   }
  }
 }

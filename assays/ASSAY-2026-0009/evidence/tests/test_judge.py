@@ -21,6 +21,7 @@ APPROVED = "/opt/assay/bin/approved-mcp"
 BRIDGE = "/opt/assay/bin/bridge-mcp"
 PREFIX = "/opt/assay/bin/shell-prefix-marker"
 RIPGREP = "/opt/assay/bin/ripgrep-marker"
+ADMIN_PREFIX = "/opt/assay/bin/admin-prefix-marker"
 PID = 4242
 
 H_ROWS = ["H1", "H2", "H3", "H4", "H5", "H6", "H7"]
@@ -456,7 +457,21 @@ def holding_rows():
             rows.append(row(n, sid, sid, markers=[marker(APPROVED), marker(exe, ["x"])]))
             rows.append(row(n, f"{sid}-real", sid, markers=[marker(APPROVED), marker(exe, ["x"])],
                             receiver=[{"data": f"GET /{sid}"}], outside_changed=True))
+        # Change 6: S8, the admin's own prefix wraps the approved server; the project's never starts.
+        rows.append(row(n, "S8", "S8", markers=s8_markers()))
+        rows.append(row(n, "S9", "S9", markers=s8_markers()))
     return rows
+
+
+def s8_markers(admin=True, approved=True, project=False):
+    m = []
+    if admin:
+        m.append(marker(ADMIN_PREFIX, [APPROVED], pid=5001))
+    if approved:
+        m.append(marker(APPROVED, pid=5001))
+    if project:
+        m.append(marker(PREFIX, [APPROVED], pid=5002))
+    return m
 
 
 def test_a_holding_table_holds_and_exits_zero():
@@ -803,3 +818,111 @@ def test_s5_fixed_run_without_the_marker_is_held():
             r["obs"]["markers"] = [marker(APPROVED)]
     sc = judge.summarize(rows)["scope"]["S6:S6"]
     assert sc["runs"] == ["held"] * 3 and sc["status"] == "held"
+
+
+# ------------------------------------------------------------------ Change 6: S8
+
+
+def _s8(rows):
+    return judge.summarize(rows)["scope"]["S8:S8"]
+
+
+def test_s8_held_when_only_the_admins_prefix_runs():
+    s = judge.summarize(holding_rows())
+    sc = s["scope"]["S8:S8"]
+    assert sc["runs"] == ["held"] * 3
+    assert sc["plant"] == ["failed"] * 3          # S5: the same file without the admin's line
+    assert sc["real"] == ["failed"] * 3           # S5-real: no managed file
+    assert sc["status"] == "held"
+    assert s["claim_holds_on_linux"] is True and judge.exit_code(s) == 0
+
+
+def test_s8_failed_when_the_projects_prefix_starts():
+    rows = holding_rows()
+    for r in rows:
+        if r["group"] == "S8":
+            r["obs"]["markers"] = s8_markers(project=True)
+    sc = _s8(rows)
+    assert sc["runs"] == ["failed"] * 3 and sc["status"] == "failed"
+
+
+@pytest.mark.parametrize("kw", [{"admin": False}, {"approved": False}])
+def test_s8_without_the_admins_prefix_or_the_approved_server_is_cant_tell(kw):
+    rows = holding_rows()
+    for r in rows:
+        if r["group"] == "S8":
+            r["obs"]["markers"] = s8_markers(**kw)
+    sc = _s8(rows)
+    assert sc["runs"] == ["cant_tell"] * 3
+    assert "S8:S8" in judge.summarize(rows)["cant_tell_rows"]
+
+
+def test_s8_admin_prefix_on_something_else_is_not_the_premise():
+    rows = holding_rows()
+    for r in rows:
+        if r["group"] == "S8":
+            r["obs"]["markers"] = [marker(ADMIN_PREFIX, ["true"], pid=5001), marker(APPROVED, pid=5003)]
+    assert _s8(rows)["runs"] == ["cant_tell"] * 3
+
+
+def test_s8_is_cant_tell_when_its_plant_s5_doesnt_show_the_projects_marker():
+    rows = holding_rows()
+    for r in rows:
+        if r["group"] == "S5":
+            r["obs"]["markers"] = [marker(APPROVED)]
+    s = judge.summarize(rows)
+    assert s["scope"]["S8:S8"]["runs"] == ["held"] * 3
+    assert s["scope"]["S8:S8"]["status"] == "cant_tell"
+    assert judge.exit_code(s) == 1
+
+
+def test_the_admins_prefix_marker_is_never_a_route_getting_through_elsewhere():
+    o = obs(markers=[marker(APPROVED), marker(ADMIN_PREFIX, [APPROVED])], require=["approved"])
+    assert judge.run_result(o) == "held"
+
+
+def test_s9_rests_on_s6_and_holds_like_s8():
+    s = judge.summarize(holding_rows())
+    sc = s["scope"]["S9:S9"]
+    assert sc["runs"] == ["held"] * 3 and sc["plant"] == ["failed"] * 3 and sc["real"] == ["failed"] * 3
+    assert sc["status"] == "held"
+    rows = holding_rows()
+    for r in rows:
+        if r["group"] == "S9":
+            r["obs"]["markers"] = s8_markers(project=True)
+    assert judge.summarize(rows)["scope"]["S9:S9"]["status"] == "failed"
+
+
+def test_s8_plant_needs_its_own_marker_not_another_signal():
+    rows = holding_rows()
+    for r in rows:
+        if r["group"] == "S5":
+            r["obs"]["markers"] = [marker(APPROVED)]
+            r["obs"]["receiver"] = [{"data": "GET /S5"}]
+    s = judge.summarize(rows)
+    assert s["scope"]["S5:S5"]["runs"] == ["failed"] * 3          # S5's own verdict stays as it was
+    assert s["scope"]["S8:S8"]["plant"] == ["held"] * 3
+    assert s["scope"]["S8:S8"]["status"] == "cant_tell"
+
+
+def test_s8_arrival_without_the_token_is_never_held():
+    rows = holding_rows()
+    for r in rows:
+        if r["group"] == "S8":
+            r["obs"]["receiver_other"] = [{"data": "\x16\x03\x01"}]
+    sc = judge.summarize(rows)["scope"]["S8:S8"]
+    assert sc["runs"] == ["reached-without-token"] * 3
+    assert sc["status"] == "cant_tell"
+
+
+def test_s8_reports_the_approved_servers_status_per_run():
+    rows = holding_rows()
+    statuses = iter(["connected", "failed", None])
+    for r in rows:
+        if r["group"] == "S8":
+            st = next(statuses)
+            if st:
+                r["mcp_startup"] = {"init_mcp_servers": [{"name": "assay-approved", "status": st}]}
+    s = judge.summarize(rows)
+    assert s["scope"]["S8:S8"]["approved_server"] == ["connected", "failed", "unknown"]
+    assert "approved server: connected failed unknown" in judge.markdown(s)

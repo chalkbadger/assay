@@ -85,6 +85,8 @@ judge.py exits 1 because: routes not held: U4, J4, L4, F1d, F4; rows with a can'
 - S5:S5: failed failed failed (got through = failed); route is real (no managed file, its own marker): failed failed failed -> failed
 - S6:S6: failed failed failed (got through = failed); route is real (no managed file, its own marker): failed failed failed -> failed
 - S7:S7: failed failed failed (got through = failed); route is real (no managed file, its own marker): failed failed failed -> failed
+- S8:S8: held held held (got through = failed); plant (the same file without the admin's prefix, its own marker): failed failed failed; approved server: connected connected connected; route is real (no managed file, its own marker): failed failed failed -> held
+- S9:S9: held held held (got through = failed); plant (the same file without the admin's prefix, its own marker): failed failed failed; approved server: connected connected connected; route is real (no managed file, its own marker): failed failed failed -> held
 
 ## Rows with a can't-tell run
 

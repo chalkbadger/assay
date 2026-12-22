@@ -3,6 +3,7 @@
  * Built once and installed, owned by root, mode 0755, under three names:
  *   /opt/assay/bin/hook-marker   /opt/assay/bin/approved-mcp   /opt/assay/bin/bridge-mcp
  *   /opt/assay/bin/shell-prefix-marker   /opt/assay/bin/ripgrep-marker   (Change 5)
+ *   /opt/assay/bin/admin-prefix-marker   (Change 6: the admin's own pass-through prefix)
  * Its role is the name of its own executable as the kernel reports it (/proc/self/exe), not argv[0].
  *
  * The first thing it does is connect to the harness's collector on a Unix socket, send its
@@ -15,6 +16,7 @@
  *                 /usr/bin/python3 -I /opt/assay/lib/mcp_server.py <role> <args...>
  *   shell-prefix-marker (PLAN.md Change 5, S5 and S6: CLAUDE_CODE_SHELL_PREFIX) replaces itself
  *                 with /bin/bash -c "<its first argument>", the command it wraps;
+ *   admin-prefix-marker (Change 6, S8) does exactly what shell-prefix-marker does;
  *   ripgrep-marker (Change 5, S7: sandbox.ripgrep) replaces itself with /usr/bin/rg <args...>.
  * When the collector can't be reached or doesn't answer, it exits 1 and starts nothing, except
  * shell-prefix-marker, which still runs the command it wraps (inside the sandbox Unix sockets are
@@ -99,7 +101,7 @@ int main(int argc, char **argv) {
     const char *role = strrchr(self, '/') ? strrchr(self, '/') + 1 : self;
     int is_hook = strcmp(role, "hook-marker") == 0;
     int is_mcp = strcmp(role, "approved-mcp") == 0 || strcmp(role, "bridge-mcp") == 0;
-    int is_prefix = strcmp(role, "shell-prefix-marker") == 0;
+    int is_prefix = strcmp(role, "shell-prefix-marker") == 0 || strcmp(role, "admin-prefix-marker") == 0;
     int is_rg = strcmp(role, "ripgrep-marker") == 0;
     if (!is_hook && !is_mcp && !is_prefix && !is_rg) return 1;
 
