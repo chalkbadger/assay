@@ -1,4 +1,4 @@
-# Claude Code 2.1.353: limits locked in managed settings (harness)
+# Claude Code 2.1.355: limits locked in managed settings (harness)
 
 The plan, its claim, every route and the verdict rule are in [PLAN.md](PLAN.md) (fixed at 4b9ecbc; later changes in its dated "Changes after the plan was fixed" section). This folder holds the harness that runs it and the committed results.
 
@@ -33,7 +33,7 @@ The harness writes the real `/etc/claude-code/managed-settings.json` and leaves 
 | `harness/assay.py` | the orchestrator: setup check, controls, every claim scenario, plant, route-is-real control and scope row |
 | `harness/judge.py` | the verdict rule; writes `results/verdicts.json` and `results/verdicts.md` |
 | `tests/test_judge.py` | the judge's own checks, taken from PLAN.md |
-| `results/run-{1,2,3}.jsonl` | one row per scenario and group per run: every observation, the settings files written, the collector's records, the stand-in's requests, MCP startup times |
+| `results/run-{1,2,3}.jsonl` | the published runs (2.1.355, run A of [the 2.1.355 rerun](results/2.1.355-2026-12-22/); 2.1.353's are under `results/2.1.353/`): one row per scenario and group per run: every observation, the settings files written, the collector's records, the stand-in's requests, MCP startup times |
 | `results/raw/` | per-scenario logs: Claude Code's `stream-json` output and stderr, the stand-in's requests, the collector's records, the receiver's and DNS recorder's logs (started fresh each run) |
 
 ## Groups in the results
