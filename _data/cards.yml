@@ -35,3 +35,6 @@
 "/assays/ASSAY-2026-0012/":
   description: "When a write was wrapped in a MariaDB /M! … / comment, the 1.1.8 read-only checks rejected it."
   image: "/assets/cards/ASSAY-2026-0012.png"
+"/assays/ASSAY-2026-0013/":
+  description: "Turn on read-only in Kubernetes MCP Server v0.2.0, and your agent can look at the cluster without changing it through the server's tools. Every write tool is hidden, and calling one by name is refused, however you turn read-only on, over stdio or HTTP."
+  image: "/assets/cards/ASSAY-2026-0013.png"
