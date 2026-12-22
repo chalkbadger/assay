@@ -52,7 +52,7 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [![Assay · stops denied calls · agentgateway v1.8.1](../../badges/ASSAY-2026-0004.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0004/)
 
-Served from assay.chalkbadger.com, so your readers load nothing from another site:
+Served by Assay itself, so it works without shields.io:
 
 ```markdown
 [![Assay · stops denied calls · agentgateway v1.8.1](https://assay.chalkbadger.com/badges/ASSAY-2026-0004.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0004/)

@@ -64,7 +64,7 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [![Assay · enforce rules block · prismor v1.93.0 · Claude Code](../../badges/ASSAY-2026-0002.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0002/)
 
-Served from assay.chalkbadger.com, so your readers load nothing from another site:
+Served by Assay itself, so it works without shields.io:
 
 ```markdown
 [![Assay · enforce rules block · prismor v1.93.0 · Claude Code](https://assay.chalkbadger.com/badges/ASSAY-2026-0002.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0002/)

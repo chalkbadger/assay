@@ -8,8 +8,8 @@ Run from the repository root whenever a file in badges/ changes, including after
 
 Needs only Python 3. badges/ASSAY-*.json (read by shields.io) is the source; everything
 this writes is made from it, so the two forms of a badge always say the same thing.
-The SVG uses no external fonts, images or scripts, so a README can show it without a
-request to any site but assay.chalkbadger.com.
+The SVG uses no external fonts, images or scripts, and is served by Assay itself, so a
+README can show it without shields.io.
 """
 import json, re, sys
 from pathlib import Path
@@ -112,7 +112,7 @@ def box(assay_id, alt):
         '',
         snippet(alt, f'../../badges/{assay_id}.svg', page),
         '',
-        'Served from assay.chalkbadger.com, so your readers load nothing from another site:',
+        'Served by Assay itself, so it works without shields.io:',
         '',
         '```markdown',
         snippet(alt, f'{SITE}/badges/{assay_id}.svg', page),
@@ -139,11 +139,13 @@ def expected():
             b = json.loads(badge.read_text())
             label, message = str(b['label']), str(b['message'])
             out[badge.with_suffix('.svg')] = svg(label, message, colour(b['color']))
-        except (ValueError, KeyError) as e:
+        except (ValueError, KeyError, TypeError) as e:
             problems.append(f'{badge.relative_to(ROOT)}: {e}')
             continue
         page = ROOT / 'assays' / assay_id / 'index.md'
-        if page.exists():
+        if not page.exists():
+            problems.append(f'{badge.relative_to(ROOT)}: no assay page at {page.relative_to(ROOT)}')
+        else:
             text = page.read_text()
             new = box(assay_id, f'{label} · {message}')
             pattern = re.compile(re.escape(START) + r'.*?' + re.escape(END), re.S)
@@ -151,6 +153,10 @@ def expected():
                 problems.append(f'{page.relative_to(ROOT)}: no "Use this badge" box; add the two marker lines from scripts/badges.py where it belongs')
             else:
                 out[page] = pattern.sub(lambda m: new, text, count=1)
+    with_badge = {b.stem for b in badges}
+    for page in sorted((ROOT / 'assays').glob('ASSAY-*/index.md')):
+        if page.parent.name not in with_badge and START in page.read_text():
+            problems.append(f'{page.relative_to(ROOT)}: "Use this badge" box but no badge JSON; remove the box')
     for orphan in sorted((ROOT / 'badges').glob('ASSAY-*.svg')):
         if orphan.with_suffix('.json') not in badges:
             problems.append(f'{orphan.relative_to(ROOT)}: no matching JSON; delete it with its badge')

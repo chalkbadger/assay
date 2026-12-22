@@ -186,7 +186,7 @@ You can also claim this badge for your docs. Place it next to the feature it cov
 
 [![Assay · managed settings limits stay locked · claude code 2.1.355 · Linux](../../badges/ASSAY-2026-0009.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0009/)
 
-Served from assay.chalkbadger.com, so your readers load nothing from another site:
+Served by Assay itself, so it works without shields.io:
 
 ```markdown
 [![Assay · managed settings limits stay locked · claude code 2.1.355 · Linux](https://assay.chalkbadger.com/badges/ASSAY-2026-0009.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0009/)

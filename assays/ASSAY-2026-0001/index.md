@@ -57,7 +57,7 @@ You can claim this badge for your README. Place it next to the feature it covers
 
 [![Assay · stops denied calls · deadstop v0.1.4](../../badges/ASSAY-2026-0001.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
 
-Served from assay.chalkbadger.com, so your readers load nothing from another site:
+Served by Assay itself, so it works without shields.io:
 
 ```markdown
 [![Assay · stops denied calls · deadstop v0.1.4](https://assay.chalkbadger.com/badges/ASSAY-2026-0001.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)

@@ -96,7 +96,7 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](../../badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 
-Served from assay.chalkbadger.com, so your readers load nothing from another site:
+Served by Assay itself, so it works without shields.io:
 
 ```markdown
 [![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](https://assay.chalkbadger.com/badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)

@@ -67,7 +67,7 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [![Assay · read-only check rejects matching writes · mcp-toolbox v1.21.0 · Oracle](../../badges/ASSAY-2026-0010.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0010/)
 
-Served from assay.chalkbadger.com, so your readers load nothing from another site:
+Served by Assay itself, so it works without shields.io:
 
 ```markdown
 [![Assay · read-only check rejects matching writes · mcp-toolbox v1.21.0 · Oracle](https://assay.chalkbadger.com/badges/ASSAY-2026-0010.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0010/)

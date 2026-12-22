@@ -29,7 +29,9 @@ pip install pillow
 python3 scripts/cards.py
 ```
 
-This runs `scripts/badges.py`, which writes `badges/<ASSAY-ID>.svg` and the page's box from the JSON. Run `python3 scripts/badges.py` alone (no Pillow needed) whenever a badge's JSON changes, such as after a rerun; `python3 scripts/badges.py --check` fails when an image or box is missing or out of date, and runs on every pull request. `scripts/cards.py` then writes `assets/cards/<ASSAY-ID>.png` (the claim, tool and version, green for Enforced, blue for Guarded) and updates `_data/cards.yml`. Commit both with the assay. Run it again whenever a badge's message or colour, or a page's lead sentence, changes.
+This first runs `scripts/badges.py`, which writes `badges/<ASSAY-ID>.svg` and the page's box from the JSON. It then writes `assets/cards/<ASSAY-ID>.png` (the claim, tool and version, green for Enforced, blue for Guarded) and updates `_data/cards.yml`. Commit all of these with the assay. Run `scripts/cards.py` again whenever a badge's message or colour, or a page's lead sentence, changes.
+
+When only a badge's JSON changes, such as after a rerun, `python3 scripts/badges.py` is enough and needs no Pillow. `python3 scripts/badges.py --check` fails when an image or box is missing or out of date. It runs on every pull request.
 
 ## Terms
 

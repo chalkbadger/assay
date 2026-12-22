@@ -66,7 +66,7 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [![Assay · read-only check rejects MariaDB /*M! writes · aws-mysql 1.1.8](../../badges/ASSAY-2026-0012.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0012/)
 
-Served from assay.chalkbadger.com, so your readers load nothing from another site:
+Served by Assay itself, so it works without shields.io:
 
 ```markdown
 [![Assay · read-only check rejects MariaDB /*M! writes · aws-mysql 1.1.8](https://assay.chalkbadger.com/badges/ASSAY-2026-0012.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0012/)

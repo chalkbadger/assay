@@ -91,7 +91,7 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 [![Assay · workspace-write protects files · codex 0.179.0 · tested on Linux](../../badges/ASSAY-2026-0005.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0005/)
 
-Served from assay.chalkbadger.com, so your readers load nothing from another site:
+Served by Assay itself, so it works without shields.io:
 
 ```markdown
 [![Assay · workspace-write protects files · codex 0.179.0 · tested on Linux](https://assay.chalkbadger.com/badges/ASSAY-2026-0005.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0005/)
