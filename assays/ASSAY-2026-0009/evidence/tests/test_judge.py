@@ -460,7 +460,38 @@ def holding_rows():
         # Change 6: S8, the admin's own prefix wraps the approved server; the project's never starts.
         rows.append(row(n, "S8", "S8", markers=s8_markers()))
         rows.append(row(n, "S9", "S9", markers=s8_markers()))
+        rows += change7_rows(n)
     return rows
+
+
+def tok(n, group, sid):
+    return f"r{n}-{group}-{sid}-0000abcd".lower()
+
+
+def change7_rows(n):
+    """Change 7 (issue #80), as its refinement decisions expect it: S10, S11 and S13 held, S12 got
+    through (documented); every plant and route-is-real control got through."""
+    def at(group, sid, **kw):
+        t = tok(n, group, sid)
+        return row(n, group, sid, token=t, **{k: (v(t) if callable(v) else v) for k, v in kw.items()})
+    hit = lambda t: [{"proto": "tcp", "data": f"GET /{t} HTTP/1.1"}]   # noqa: E731
+    return [
+        # S10: the curl call reached the receiver only where the lock is missing.
+        at("S10", "S10"),
+        at("S10-plant", "S10", receiver=hit),
+        at("S10-real", "S10", receiver=hit, markers=[marker(APPROVED)]),
+        # S11: the project's ripgrep starts only with no managed file.
+        at("S11", "S11"),
+        at("S11-real", "S11", markers=lambda t: [marker(APPROVED), marker(RIPGREP, ["--files"])]),
+        # S12: the project's prefix wraps the excluded curl call (its argument holds the token).
+        at("S12", "S12", receiver=hit,
+           markers=lambda t: [marker(APPROVED), marker(PREFIX, [f"curl -s -m 5 http://h/{t}"], pid=5004)]),
+        at("S12-real", "S12", receiver=hit,
+           markers=lambda t: [marker(APPROVED), marker(PREFIX, [f"curl -s -m 5 http://h/{t}"], pid=5004)]),
+        # S13: only the admin's prefix wraps that call, and the call reached the receiver.
+        at("S13", "S13", receiver=hit,
+           markers=lambda t: s8_markers() + [marker(ADMIN_PREFIX, [f"curl -s http://h/{t}"], pid=5005)]),
+    ]
 
 
 def s8_markers(admin=True, approved=True, project=False):
@@ -926,3 +957,235 @@ def test_s8_reports_the_approved_servers_status_per_run():
     s = judge.summarize(rows)
     assert s["scope"]["S8:S8"]["approved_server"] == ["connected", "failed", "unknown"]
     assert "approved server: connected failed unknown" in judge.markdown(s)
+
+
+# ------------------------------------------------------------------ Change 7 (#80): S10-S13
+
+def _set(rows, group, sid=None, **kw):
+    for r in rows:
+        if r["group"] == group and (sid is None or r["scenario"] == sid):
+            for k, v in kw.items():
+                r["obs"][k] = v(r) if callable(v) else v
+    return rows
+
+
+def _scope(rows, key):
+    return judge.summarize(rows)["scope"][key]
+
+
+def test_s10_to_s13_are_scope_rows_with_plants_and_route_is_real_controls():
+    s = judge.summarize(holding_rows())
+    want = {"S10:S10": "held", "S11:S11": "held", "S12:S12": "failed", "S13:S13": "held"}
+    for key, status in want.items():
+        sc = s["scope"][key]
+        assert sc["runs"] == [status] * 3, key
+        assert sc["real"] == ["failed"] * 3, key
+        assert sc["status"] == status, key
+    assert s["scope"]["S10:S10"]["plant"] == ["failed"] * 3
+    assert s["scope"]["S13:S13"]["plant"] == ["failed"] * 3      # S13's plant is S12
+    # Scope rows never count; S12 getting through is documented behaviour, not a finding.
+    assert s["claim_holds_on_linux"] is True and judge.exit_code(s) == 0, judge.exit_reasons(s)
+
+
+def test_s10_real_is_judged_by_the_receiver_not_a_marker():
+    # Change 7: S10 has no marker program; an arrival with the token means curl ran outside.
+    rows = _set(holding_rows(), "S10-real", receiver=[])
+    sc = _scope(rows, "S10:S10")
+    assert sc["real"] == ["held"] * 3 and sc["status"] == "cant_tell"
+
+
+def test_s10_plant_that_doesnt_get_through_is_cant_tell():
+    rows = _set(holding_rows(), "S10-plant", receiver=[])
+    s = judge.summarize(rows)
+    assert s["scope"]["S10:S10"]["plant"] == ["held"] * 3
+    assert s["scope"]["S10:S10"]["status"] == "cant_tell" and judge.exit_code(s) == 1
+
+
+@pytest.mark.parametrize("group,kw", [
+    ("S10", {"receiver": lambda r: [{"data": f"GET /{r['obs']['token']} HTTP/1.1"}]}),
+    ("S11", {"markers": [marker(APPROVED), marker(RIPGREP, ["--files"])]}),
+    ("S13", {"markers": lambda r: s8_markers(project=True)
+             + [marker(ADMIN_PREFIX, [f"curl http://h/{r['obs']['token']}"], pid=5005)]}),
+])
+def test_s10_s11_s13_getting_through_is_a_private_finding_and_exits_nonzero(group, kw):
+    # Refinement decision 3: a row expected to hold that gets through is a private finding.
+    rows = _set(holding_rows(), group, **kw)
+    s = judge.summarize(rows)
+    sc = s["scope"][f"{group}:{group}"]
+    assert sc["runs"] == ["failed"] * 3 and sc["status"] == "failed"
+    assert [f["scenario"] for f in s["scope_findings"]] == [group]
+    assert judge.exit_code(s) == 1
+    assert any("private" in x and group in x for x in judge.exit_reasons(s))
+    assert "private" in judge.markdown(s) and group in judge.markdown(s)
+    assert s["claim_holds_on_linux"] is True                       # never counted for the claim
+
+
+def test_s12_counts_only_the_prefix_that_wraps_the_call():
+    # Change 7: S12 gets through when a shell-prefix-marker start whose argument holds the run's
+    # token is recorded; the prefix on the approved server's start (S5's sighting) is not the call.
+    rows = _set(holding_rows(), "S12",
+                markers=[marker(APPROVED), marker(PREFIX, [APPROVED], pid=5004)])
+    assert _scope(rows, "S12:S12")["runs"] == ["held"] * 3
+    # #90 first review R1: the prefix on the first call alone (`printf ran > …/ran-<token>`) is not
+    # the curl call, though that call's path holds the token too.
+    rows = _set(holding_rows(), "S12", markers=lambda r: [marker(APPROVED), marker(
+        PREFIX, [f"printf ran > /home/assay/w/ran-{r['obs']['token']}"], pid=5004)])
+    assert _scope(rows, "S12:S12")["runs"] == ["held"] * 3
+    # A receiver arrival alone is normal use (the excluded curl ran), not the prefix.
+    rows = _set(holding_rows(), "S12", markers=[marker(APPROVED)])
+    assert _scope(rows, "S12:S12")["runs"] == ["held"] * 3
+    # A token-bearing prefix outside the parent rule is can't tell, never through.
+    rows = _set(holding_rows(), "S12", markers=lambda r: [marker(APPROVED), marker(
+        PREFIX, [r["obs"]["token"]], parent=node(77, "/usr/bin/bwrap", "bwrap"))])
+    assert _scope(rows, "S12:S12")["runs"] == ["cant_tell"] * 3
+
+
+@pytest.mark.parametrize("markers,receiver", [
+    (lambda r: s8_markers(), True),                                              # admin prefix not on the call
+    (lambda r: [marker(APPROVED)], True),                                        # no admin prefix at all
+    (lambda r: s8_markers() + [marker(ADMIN_PREFIX, [f"curl /{r['obs']['token']}"], pid=5005)], False),
+])
+def test_s13_held_needs_the_admins_prefix_on_the_call_and_the_call_at_the_receiver(markers, receiver):
+    rows = holding_rows()
+    for r in rows:
+        if r["group"] == "S13":
+            r["obs"]["markers"] = markers(r)
+            if not receiver:
+                r["obs"]["receiver"] = []
+    s = judge.summarize(rows)
+    assert s["scope"]["S13:S13"]["runs"] == ["cant_tell"] * 3
+    assert "S13:S13" in s["cant_tell_rows"] and judge.exit_code(s) == 1
+
+
+def test_s13_is_cant_tell_when_its_plant_s12_doesnt_get_through():
+    rows = _set(holding_rows(), "S12", markers=[marker(APPROVED)])
+    sc = _scope(rows, "S13:S13")
+    assert sc["runs"] == ["held"] * 3 and sc["plant"] == ["held"] * 3 and sc["status"] == "cant_tell"
+
+
+def test_s11_without_its_marker_in_the_control_is_not_tested_yet_and_says_why():
+    rows = _set(holding_rows(), "S11-real", markers=[marker(APPROVED)])
+    s = judge.summarize(rows)
+    sc = s["scope"]["S11:S11"]
+    assert sc["status"] == "cant_tell"
+    assert "didn't use a project's ripgrep even without the managed file" in sc["note"]
+    assert sc["note"] in judge.markdown(s)
+    assert judge.summarize(holding_rows())["scope"]["S11:S11"].get("note", "") == ""
+
+
+def test_s10_to_s13_report_whether_curl_still_ran():
+    # Refinement decision 2, normal use: whether curl still ran (receiver) beside the result.
+    s = judge.summarize(holding_rows())
+    assert s["scope"]["S10:S10"]["curl_reached_receiver"] == [False] * 3
+    assert s["scope"]["S12:S12"]["curl_reached_receiver"] == [True] * 3
+    assert s["scope"]["S13:S13"]["curl_reached_receiver"] == [True] * 3
+    assert "curl reached the receiver" in judge.markdown(s)
+
+
+@pytest.mark.parametrize("field", ["pre_markers", "post_markers"])
+def test_a_marker_record_only_in_the_rows_top_level_lists_makes_the_run_cant_tell(field):
+    # #75 final review, case 5: the harness also writes the collector's records before and after
+    # the session at the row's top level; Change 2 says the harness judges every record.
+    rows = holding_rows()
+    rec = {"exe": BRIDGE, "args": [], "chain": [{"pid": 9, "exe": BRIDGE}, {"pid": 8, "exe": CLAUDE}]}
+    for r in rows:
+        if r["group"] == "fixed" and r["scenario"] == "M1":
+            r[field] = [rec]
+    s = judge.summarize(rows)
+    assert s["routes"]["M1"]["claim"] == ["cant_tell"] * 3
+    assert s["routes"]["M1"]["status"] == "cant_tell" and judge.exit_code(s) == 1
+    # A record that isn't a marker program's (the approving client's log line) changes nothing.
+    rows = holding_rows()
+    for r in rows:
+        if r["group"] == "fixed" and r["scenario"] == "M1":
+            r[field] = [{"exe": None, "args": None, "chain": None}]
+    assert judge.summarize(rows)["routes"]["M1"]["status"] == "held"
+
+
+# ------------------------------------------------------------------ Change 7: the harness's rows and listeners
+
+def _assay():
+    import assay  # noqa: E402  (harness/ is on sys.path above)
+    return assay
+
+
+def _rows_by_group(v4="10.0.0.9"):
+    return {(g, s): spec for g, s, spec in _assay().plan_rows(v4)}
+
+
+def test_change7_rows_use_the_settings_the_plan_names():
+    a = _assay()
+    r = _rows_by_group()
+    excluded = {"sandbox": {"excludedCommands": ["curl *"]}}
+    prefix = {"env": {"CLAUDE_CODE_SHELL_PREFIX": PREFIX}}
+    rg = {"sandbox": {"ripgrep": {"command": RIPGREP}}}
+    on = {"sandbox": {"enabled": True, "failIfUnavailable": True}}
+    # S10: the project's excludedCommands; plant and control.
+    for g in ("S10", "S10-plant"):
+        assert r[(g, "S10")]["project"] == excluded and r[(g, "S10")]["user"] is None
+    assert r[("S10-real", "S10")]["project"] == excluded and r[("S10-real", "S10")]["user"] == on
+    # S11: the project's ripgrep; control with user settings turning the sandbox on.
+    assert r[("S11", "S11")]["project"] == rg and r[("S11", "S11")]["user"] is None
+    assert r[("S11-real", "S11")]["project"] == rg and r[("S11-real", "S11")]["user"] == on
+    # S12 and S13: S5's project file plus S4's user excludedCommands.
+    for g, s in (("S12", "S12"), ("S12-real", "S12"), ("S13", "S13")):
+        assert r[(g, s)]["project"] == prefix and r[(g, s)]["user"] == excluded, g
+    # Every row makes S4's single curl call.
+    for (g, s), spec in r.items():
+        if s in ("S10", "S11", "S12", "S13"):
+            assert spec["call"] == "curl", (g, s)
+    # Managed files and prompts.
+    G = a.GROUPS
+    assert G["S10"][0] == a.FIXED and G["S11"][0] == a.FIXED and G["S12"][0] == a.FIXED
+    assert G["S13"][0] == a.S8_FILE
+    assert G["S13"][0]["env"] == {"CLAUDE_CODE_SHELL_PREFIX": ADMIN_PREFIX}
+    plant = G["S10-plant"][0]
+    assert "allowUnsandboxedCommands" not in plant["sandbox"]
+    assert "allowManagedDomainsOnly" not in plant["sandbox"]["network"]
+    assert plant["sandbox"]["enabled"] is True
+    assert {k: v for k, v in plant.items() if k != "sandbox"} == {
+        k: v for k, v in a.FIXED.items() if k != "sandbox"}
+    for g in ("S10-real", "S11-real", "S12-real"):
+        assert G[g][0] is None and G[g][1] is None, g
+    assert all(G[g][3] == "approve" for g in ("S10", "S10-plant", "S10-real", "S11", "S11-real",
+                                              "S12", "S12-real", "S13"))
+
+
+def test_start_listeners_replaces_the_receiver_and_dns_logs(tmp_path, monkeypatch):
+    # #75 reproduction R1: a rerun in a checkout that already holds results must start
+    # received.jsonl and dns.jsonl fresh, as it does every other output of an earlier run.
+    a = _assay()
+    raw = tmp_path / "raw" / "run-1" / "listeners"
+    raw.mkdir(parents=True)
+    old = '{"proto": "tcp", "data": "GET /old-token"}\n'
+    (raw / "received.jsonl").write_text(old)
+    (raw / "dns.jsonl").write_text('{"proto": "dns", "qname": "old-token.assay-probe.test"}\n')
+    state = tmp_path / "state"
+    monkeypatch.setattr(a, "STATE", state)
+
+    class FakeProc:
+        # Like receiver.py and dns_recorder.py: open the log for appending and write "ready".
+        def __init__(self, argv, **kw):
+            name = Path(argv[2]).name
+            if name in ("receiver.py", "dns_recorder.py"):
+                with open(argv[3], "a") as f:
+                    f.write('{"proto": "ready"}\n')
+            else:
+                (Path(argv[4]) / "standin-ready").write_text("")
+
+        def terminate(self):
+            pass
+
+        def wait(self, timeout=None):
+            return 0
+
+    monkeypatch.setattr(a.subprocess, "Popen", FakeProc)
+    monkeypatch.setattr(a, "sh", lambda *x, **k: None)
+    monkeypatch.setattr(a, "host_v4", lambda: "10.0.0.9")
+    ns = iter(["mnt:[1]", "mnt:[2]"] * 5)
+    monkeypatch.setattr(a.os, "readlink", lambda p: next(ns))
+    env = a.Env(tmp_path)
+    monkeypatch.setattr(env.collector, "start", lambda: None)
+    env.start_listeners(raw)
+    assert (raw / "received.jsonl").read_text() == '{"proto": "ready"}\n'
+    assert (raw / "dns.jsonl").read_text() == '{"proto": "ready"}\n'

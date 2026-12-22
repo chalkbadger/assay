@@ -34,7 +34,7 @@ The harness writes the real `/etc/claude-code/managed-settings.json` and leaves 
 | `harness/judge.py` | the verdict rule; writes `results/verdicts.json` and `results/verdicts.md` |
 | `tests/test_judge.py` | the judge's own checks, taken from PLAN.md |
 | `results/run-{1,2,3}.jsonl` | one row per scenario and group per run: every observation, the settings files written, the collector's records, the stand-in's requests, MCP startup times |
-| `results/raw/` | per-scenario logs: Claude Code's `stream-json` output and stderr, the stand-in's requests, the collector's records, the receiver's and DNS recorder's logs |
+| `results/raw/` | per-scenario logs: Claude Code's `stream-json` output and stderr, the stand-in's requests, the collector's records, the receiver's and DNS recorder's logs (started fresh each run) |
 
 ## Groups in the results
 
@@ -51,3 +51,8 @@ The harness writes the real `/etc/claude-code/managed-settings.json` and leaves 
 | `S5-real`, `S6-real` | none (P1); judged by the row's own marker | approving client |
 | `S7-real` | none; user settings turn the sandbox on (as R-off); judged by the row's own marker | approving client |
 | `S8`, `S9` | the fixed file plus the admin's own `CLAUDE_CODE_SHELL_PREFIX` (PLAN.md Change 6), with S5's project or S6's user prefix; plants S5 and S6, route is real S5-real and S6-real | approving client |
+| `S10`, `S11`, `S12` | the fixed file (PLAN.md Change 7: a project's `excludedCommands`, a project's ripgrep, a project's prefix with S4's user `excludedCommands`); each makes S4's single `curl` call | approving client |
+| `S10-plant` | the fixed file without `allowUnsandboxedCommands` and `allowManagedDomainsOnly` | approving client |
+| `S10-real`, `S11-real` | none; user settings turn the sandbox on (as R-off); S10 judged at the receiver, S11 by its own marker | approving client |
+| `S12-real` | none (P1); judged by the project prefix wrapping the call | approving client |
+| `S13` | S8's file (the admin's prefix) with S12's files and call; plant S12, route is real S12-real | approving client |

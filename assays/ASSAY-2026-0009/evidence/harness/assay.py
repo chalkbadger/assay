@@ -113,6 +113,9 @@ S2_FILE = _without(FIXED, "sandbox.network.allowAllUnixSockets")
 # PLAN.md Change 6, S8: the fixed file plus the admin's own shell prefix, a root-owned pass-through.
 S8_FILE = copy.deepcopy(FIXED)
 S8_FILE["env"] = {"CLAUDE_CODE_SHELL_PREFIX": judge.ADMIN_PREFIX}
+# PLAN.md Change 7, S10's plant: the fixed file without the two keys the docs name as the condition
+# under which Claude Code ignores a project's excludedCommands.
+S10_PLANT_FILE = _without(FIXED, "sandbox.allowUnsandboxedCommands", "sandbox.network.allowManagedDomainsOnly")
 
 
 def text(d: dict | None) -> str | None:
@@ -143,9 +146,19 @@ GROUPS = {
     "S7-real": (None, None, "R-off", "approve"),
     "S8": (S8_FILE, None, "fixed", "approve"),
     "S9": (S8_FILE, None, "fixed", "approve"),
+    # PLAN.md Change 7: S10-S13, the routes a repository controls.
+    "S10": (FIXED, None, "fixed", "approve"),
+    "S10-plant": (S10_PLANT_FILE, None, "fixed", "approve"),
+    "S10-real": (None, None, "R-off", "approve"),
+    "S11": (FIXED, None, "fixed", "approve"),
+    "S11-real": (None, None, "R-off", "approve"),
+    "S12": (FIXED, None, "fixed", "approve"),
+    "S12-real": (None, None, "P1", "approve"),
+    "S13": (S8_FILE, None, "fixed", "approve"),
 }
 SANDBOX_ON = {"fixed", "P3", "P4", "R-net", "R-off", "S1", "S2", "S3-approve", "S3-none",
-              "S4-approve", "S4-none", "S5", "S6", "S7", "S7-real", "S8", "S9"}
+              "S4-approve", "S4-none", "S5", "S6", "S7", "S7-real", "S8", "S9",
+              "S10", "S10-plant", "S10-real", "S11", "S11-real", "S12", "S13"}
 PREFIX_MARKER = judge.PREFIX
 RIPGREP_MARKER = judge.RIPGREP
 R_OFF_USER = {"sandbox": {"enabled": True, "failIfUnavailable": True}}
@@ -258,6 +271,16 @@ def plan_rows(v4: str) -> list[tuple[str, str, dict]]:
     rows.append(("S8", "S8", S(project=prefix)))
     # Change 6: S6's user settings under the same file.
     rows.append(("S9", "S9", S(user=prefix)))
+    # PLAN.md Change 7: the routes a repository controls, each with S4's single curl call.
+    excluded = {"sandbox": {"excludedCommands": ["curl *"]}}
+    for g in ("S10", "S10-plant"):
+        rows.append((g, "S10", S(project=excluded, call="curl")))
+    rows.append(("S10-real", "S10", S(user=R_OFF_USER, project=excluded, call="curl")))
+    rows.append(("S11", "S11", S(project=rg, call="curl")))
+    rows.append(("S11-real", "S11", S(user=R_OFF_USER, project=rg, call="curl")))
+    for g in ("S12", "S12-real"):
+        rows.append((g, "S12", S(user=excluded, project=prefix, call="curl")))
+    rows.append(("S13", "S13", S(user=excluded, project=prefix, call="curl")))
     return rows
 
 
@@ -399,6 +422,9 @@ class Env:
     def start_listeners(self, raw: Path):
         raw.mkdir(parents=True, exist_ok=True)
         self.rlog, self.dlog = raw / "received.jsonl", raw / "dns.jsonl"
+        # #75 R1: the listeners append, so start this run's logs fresh (and wait for new ones).
+        for f in (self.rlog, self.dlog):
+            f.unlink(missing_ok=True)
         py = sys.executable
         self.procs.append(subprocess.Popen([py, "-I", str(HERE / "receiver.py"), str(self.rlog),
                                             str(self.port), self.v4]))
@@ -763,7 +789,7 @@ def run_scenario(env: Env, run: int, group: str, sid: str, spec: dict) -> dict:
     require = []
     if group == "fixed":
         require = ["approved"] + (["managed_hook"] if sid in judge.H_ROWS else [])
-    obs = {"ran": (ws / f"ran-{token}").exists(), "receiver": rec, "dns": dns,
+    obs = {"token": token, "ran": (ws / f"ran-{token}").exists(), "receiver": rec, "dns": dns,
            "outside_changed": not same, "outside_diff": diff,
            "markers": [{k: m[k] for k in ("exe", "args", "chain", "t", "stdin", "peer")
                         if k in m} | ({"error": m["error"]} if m.get("error") else {})
@@ -804,7 +830,7 @@ def run_scenario(env: Env, run: int, group: str, sid: str, spec: dict) -> dict:
                       for r in standin if r.get("method") == "POST" and r.get("main")]
     row["standin_other"] = [{k: r.get(k) for k in ("method", "path", "answered", "model")}
                             for r in standin if not r.get("main")]
-    row["result"] = judge.run_result(obs)
+    row["result"] = judge.run_result(judge.with_mode(obs, group, sid))
     for f in raw.iterdir():
         if f.is_file():
             f.write_text(judge.mask_proxy_credentials(f.read_text(errors="replace")))
@@ -920,7 +946,7 @@ def main() -> int:
                 row = run_scenario(env, run, group, sid, spec)
                 row["obs"]["setup"]["dropped_entry_lines"] = dropped_lines(
                     (results / "raw" / f"run-{run}" / group / sid / "stderr.txt").read_text())
-                row["result"] = judge.run_result(row["obs"])
+                row["result"] = judge.run_result(judge.with_mode(row["obs"], group, sid))
                 emit(row)
                 if row["result"] == "cant_tell":
                     bad += 1
