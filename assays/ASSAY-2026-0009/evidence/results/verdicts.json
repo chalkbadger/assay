@@ -1193,6 +1193,117 @@
   3
  ],
  "scope": {
+  "S10:S10": {
+   "agree": "held",
+   "approved_server": [
+    "connected",
+    "connected",
+    "connected"
+   ],
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "curl_reached_receiver": [
+    false,
+    false,
+    false
+   ],
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "plant_is": "the fixed file without allowManagedDomainsOnly and allowUnsandboxedCommands, judged at the receiver",
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "held"
+  },
+  "S11:S11": {
+   "agree": "held",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "curl_reached_receiver": [
+    false,
+    false,
+    false
+   ],
+   "note": "not tested yet: 2.1.353 didn't use a project's ripgrep even without the managed file (S11-real, the sandbox on in user settings)",
+   "real": [
+    "held",
+    "held",
+    "held"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "cant_tell"
+  },
+  "S12:S12": {
+   "agree": "failed",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "curl_reached_receiver": [
+    true,
+    true,
+    true
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "status": "failed"
+  },
+  "S13:S13": {
+   "agree": "held",
+   "approved_server": [
+    "connected",
+    "connected",
+    "connected"
+   ],
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "curl_reached_receiver": [
+    true,
+    true,
+    true
+   ],
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "plant_is": "S12, the same files without the admin's prefix, the project's prefix on the call",
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "held"
+  },
   "S1:E1": {
    "agree": "failed",
    "arrivals_without_token": [],
@@ -1348,6 +1459,7 @@
     "failed",
     "failed"
    ],
+   "plant_is": "the same file without the admin's prefix, its own marker",
    "real": [
     "failed",
     "failed",
@@ -1375,6 +1487,7 @@
     "failed",
     "failed"
    ],
+   "plant_is": "the same file without the admin's prefix, its own marker",
    "real": [
     "failed",
     "failed",
@@ -1388,5 +1501,6 @@
    ],
    "status": "held"
   }
- }
+ },
+ "scope_findings": []
 }

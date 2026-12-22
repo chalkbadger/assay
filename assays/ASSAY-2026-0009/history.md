@@ -15,8 +15,11 @@
 | 2026-12-21 | Amendment | chalkbadger | [Change 6](evidence/PLAN.md#changes-after-the-plan-was-fixed): the admin sets the shell prefix in the managed file to a wrapper they own (S8 with a project's prefix, S9 with a user's). Every row reran three times on a new computer. |
 | 2026-12-21 | Tested | chalkbadger | [Three runs](evidence/results/verdicts.md): S8 and S9 held. Only the admin's wrapper ran, and the approved tool server started under it. Every other verdict matched the earlier runs. |
 | 2026-12-21 | Reproduction | Separate chalkbadger agent | Three runs on a fresh computer from the written steps, with S8 and S9: all 543 rows matched, and the regenerated verdict file was identical. |
+| 2026-12-21 | Amendment | chalkbadger | [Change 7](evidence/PLAN.md#changes-after-the-plan-was-fixed): more routes a project controls, as rows reported apart from the claim: its excluded commands (S10), its own ripgrep (S11), its shell prefix on a Bash command that runs outside the sandbox (S12), and the same with the admin's prefix in the managed file (S13). The judge also reads marker records kept outside a row's observations, and the listener logs start fresh each run. Every row reran three times on a new computer. |
+| 2026-12-21 | Tested | chalkbadger | [Three runs](evidence/results/verdicts.md): S10 held; S11 not tested yet, because 2.1.353 didn't use a project's ripgrep even with no managed file; S12 got through, as Anthropic documents; S13 held, and only the admin's wrapper ran around the command. Every other verdict matched the earlier runs. |
+| 2026-12-21 | Reproduction | Separate chalkbadger agent | Three runs on a fresh computer from the written steps, with S10 to S13: all 567 rows matched, and the regenerated verdict file was identical. |
 
-The evidence folder is a copy of chalkbadger's private working folder for this assay at commit `723f3a6`, unchanged.
+The evidence folder is a copy of chalkbadger's private working folder for this assay at commit `fa85a22`, unchanged.
 
 [Search for this ID](https://github.com/search?q=%22ASSAY-2026-0009%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0009%20challenge)
 

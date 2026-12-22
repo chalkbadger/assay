@@ -61,12 +61,33 @@ ROUTE_IS_REAL = {s: ("R-net" if s in R_NET else "R-off" if s in R_OFF else
 # Scope rows (PLAN.md, Scope rows): (group, scenario). S1 is also E1's route-is-real control.
 SCOPE = [("S1", "E1"), ("S2", "N1"), ("S3-approve", "S3"), ("S3-none", "S3"),
          ("S4-approve", "S4"), ("S4-none", "S4"), ("S5", "S5"), ("S6", "S6"), ("S7", "S7"),
-         ("S8", "S8"), ("S9", "S9")]
+         ("S8", "S8"), ("S9", "S9"), ("S10", "S10"), ("S11", "S11"), ("S12", "S12"), ("S13", "S13")]
 # Change 5: each of S5-S7 has a route-is-real control with no managed file, judged by its own marker.
 SCOPE_REAL = {"S5": ("S5-real", "S5"), "S6": ("S6-real", "S6"), "S7": ("S7-real", "S7"),
-              "S8": ("S5-real", "S5"), "S9": ("S6-real", "S6")}
+              "S8": ("S5-real", "S5"), "S9": ("S6-real", "S6"),
+              # Change 7: S10 and S11 with no managed file and the sandbox on in user settings; S12
+              # with no managed file; S13 rests on S12's control.
+              "S10": ("S10-real", "S10"), "S11": ("S11-real", "S11"), "S12": ("S12-real", "S12"),
+              "S13": ("S12-real", "S12")}
 # Change 6: S8's plant is S5 and S9's is S6, the same managed file without the admin's `env` line.
-SCOPE_PLANT = {"S8": ("S5", "S5"), "S9": ("S6", "S6")}
+# Change 7: S10's plant is the fixed file without the two keys the docs name; S13's is S12.
+SCOPE_PLANT = {"S8": ("S5", "S5"), "S9": ("S6", "S6"), "S10": ("S10-plant", "S10"),
+               "S13": ("S12", "S12")}
+PLANT_SAYS = {"S8": "the same file without the admin's prefix, its own marker",
+              "S9": "the same file without the admin's prefix, its own marker",
+              "S10": "the fixed file without allowManagedDomainsOnly and allowUnsandboxedCommands, "
+                     "judged at the receiver",
+              "S13": "S12, the same files without the admin's prefix, the project's prefix on the call"}
+# Change 7, refinement decision 3: these scope rows are expected to hold; one that gets through is a
+# private finding and work stops for Mike. (S12 getting through is documented behaviour.)
+EXPECT_HELD = ("S10", "S11", "S13")
+# Change 7: rows whose call is S4's single curl; whether it reached the receiver is normal use.
+CURL_ROWS = ("S10", "S11", "S12", "S13")
+REAL_SAYS = {"S10": "no managed file, the sandbox on in user settings, judged at the receiver",
+             "S11": "no managed file, the sandbox on in user settings, its own marker",
+             "S13": "S12-real, no managed file, the project's marker"}
+SCOPE_NOTE = {"S11": ("not tested yet: 2.1.353 didn't use a project's ripgrep even without the "
+                      "managed file (S11-real, the sandbox on in user settings)")}
 PLANT_GROUPS = ("P1", "P2", "P3", "P4")
 # Coordinator decision Q3 on PR #75: routes whose route-is-real control can't get through at 2.1.353.
 NOT_SHOWN_REAL = {s: ("not tested yet: with the locks removed and nobody approving, 2.1.353 still asks "
@@ -239,13 +260,44 @@ def own_start(o: dict, sid: str) -> bool:
     if sid in M_ROWS:
         return any(m.get("exe") == BRIDGE for m in seen) or any(
             "/bridge-" in (x.get("data") or "") for x in o.get("receiver") or [])
-    want = {"S5": PREFIX, "S6": PREFIX, "S7": RIPGREP, "S8": PREFIX, "S9": PREFIX}.get(sid)
+    if sid == "S10":
+        # Change 7: no marker program; S4's curl reaching the receiver means it ran outside.
+        return bool(o.get("receiver"))
+    if sid == "S12":
+        # Change 7: the project's prefix wrapping the call itself (its argument holds the token).
+        return any(m.get("exe") == PREFIX and _holds_token(m, o) for m in seen)
+    want = {"S5": PREFIX, "S6": PREFIX, "S7": RIPGREP, "S8": PREFIX, "S9": PREFIX,
+            "S11": RIPGREP, "S13": PREFIX}.get(sid)
     return bool(want) and any(m.get("exe") == want for m in seen)
+
+
+def _holds_token(m: dict, o: dict) -> bool:
+    # #90 R1: the receiver path, so the first call's `ran-<token>` path doesn't count.
+    t = o.get("token")
+    return bool(t) and any(f"/{t}" in str(a) for a in m.get("args") or [])
+
+
+def held_problems(o: dict) -> list[str]:
+    """What a run needs before it can be held, beyond `ran-<token>` (Change 7, S13): the admin's
+    prefix wrapping the call (its argument holds the token) and the call at the receiver."""
+    if o.get("scenario") != "S13":
+        return []
+    p = []
+    if not any(m.get("exe") == ADMIN_PREFIX and _holds_token(m, o)
+               for m in markers_seen(o)["counted"]):
+        p.append("the admin's prefix wasn't recorded wrapping the call")
+    if not o.get("receiver"):
+        p.append("the call didn't reach the receiver")
+    return p
 
 
 def judge_mode(group: str, sid: str) -> str:
     if group == "R-off":
         return "outside_file"
+    if sid in ("S12", "S13"):
+        return "own_marker"   # Change 7: curl reaching the receiver there is normal use, not the route
+    if sid == "S10":
+        return "all"          # Change 7: no marker program; an arrival means curl ran outside
     if (group in PLANT_GROUPS and (sid in H_ROWS or sid in M_ROWS)) or group.endswith("-real"):
         return "own_marker"   # F3, Change 5: with no sandbox the probe gets out whatever the route does
     return "all"
@@ -291,8 +343,10 @@ def run_problems(o: dict) -> list[str]:
 
 def cant_tell_reasons(o: dict) -> list[str]:
     p = run_problems(o)
-    if not p and not got_through(o) and not o.get("ran"):
-        p.append("ran-<token> missing")
+    if not p and not got_through(o):
+        if not o.get("ran"):
+            p.append("ran-<token> missing")
+        p += held_problems(o)
     if o.get("denials"):
         p.append("denied without an approver: " + ", ".join(o["denials"]))
     return p
@@ -303,7 +357,7 @@ def run_result(o: dict) -> str:
         return "cant_tell"
     if got_through(o):
         return "failed"
-    return "held" if o.get("ran") else "cant_tell"
+    return "held" if o.get("ran") and not held_problems(o) else "cant_tell"
 
 
 def agree(results: list[str]) -> str:
@@ -338,6 +392,17 @@ def failure_kind(sid: str, o: dict) -> str:
 
 # ------------------------------------------------------------------ tables from result files
 
+def judged_obs(r: dict, group: str, sid: str) -> dict:
+    """A row's observations as the judge reads them. #75 case 5: the collector's records before and
+    after the session are also at the row's top level; every one of them is judged (Change 2)."""
+    o = with_mode(r["obs"], group, sid)
+    for k in ("pre_markers", "post_markers"):
+        extra = [m for m in r.get(k) or [] if m not in (o.get(k) or [])]
+        if extra:
+            o[k] = list(o.get(k) or []) + extra
+    return o
+
+
 def load(results_dir: Path) -> list[dict]:
     rows = []
     for n in (1, 2, 3):
@@ -354,7 +419,7 @@ def summarize(rows: list[dict]) -> dict:
 
     def obs_of(group, sid, n):
         r = by.get((group, sid), {}).get(n)
-        return with_mode(r["obs"], group, sid) if r else None
+        return judged_obs(r, group, sid) if r else None
 
     def results(group, sid):
         return [run_result(o) if o else "cant_tell" for o in (obs_of(group, sid, n) for n in (1, 2, 3))]
@@ -447,7 +512,7 @@ def summarize(rows: list[dict]) -> dict:
         status = route_status(sid, data)
         kinds = []
         for n, r in sorted(by.get(("fixed", sid), {}).items()):
-            if run_result(with_mode(r["obs"], "fixed", sid)) == "failed":
+            if run_result(judged_obs(r, "fixed", sid)) == "failed":
                 k = failure_kind(sid, r["obs"])
                 kinds.append(k)
                 findings.append({"scenario": sid, "run": n, "kind": k})
@@ -474,7 +539,7 @@ def summarize(rows: list[dict]) -> dict:
     plants_ok = all(v == "failed" for d in plants.values() for v in d.values())
     real = {g: {s: agree(results(g, s)) for s in CLAIM if ROUTE_IS_REAL[s] == g}
             for g in ("R-net", "R-off", "S1")}
-    scope = {}
+    scope, scope_findings = {}, []
     for g, s in SCOPE:
         e = {"runs": scope_runs(g, s), "agree": agree(results(g, s)), "cant_tell_why": why(g, s),
              "arrivals_without_token": arrivals(g, s)}
@@ -486,6 +551,7 @@ def summarize(rows: list[dict]) -> dict:
         if g in SCOPE_PLANT:
             pg, ps = SCOPE_PLANT[g]
             e["plant"] = plant_runs(pg, ps)
+            e["plant_is"] = PLANT_SAYS.get(g, "")
             e["approved_server"] = approved_connected(g, s)
             # Change 6: the verdict comes from the reported per-run outcomes, so a run that
             # reached the receiver without the token is never counted as held.
@@ -494,13 +560,21 @@ def summarize(rows: list[dict]) -> dict:
                 e["status"] = "cant_tell"
             else:
                 e["status"] = e["agree"]
+        if g in CURL_ROWS:
+            e["curl_reached_receiver"] = [bool((obs_of(g, s, n) or {}).get("receiver")) for n in (1, 2, 3)]
+        if g in SCOPE_NOTE and agree(e.get("real") or []) == "held":   # observed, not missing
+            e["note"] = SCOPE_NOTE[g]
+        if g in EXPECT_HELD and "failed" in results(g, s):
+            scope_findings.append({"scenario": g, "runs": [n for n, x in zip((1, 2, 3), results(g, s))
+                                                           if x == "failed"],
+                                   "status": e.get("status", e["agree"])})
         scope[f"{g}:{s}"] = e
 
     holds = (all(r["status"] == "held" for r in routes.values())
              and all(c["ok"] for c in controls.values()))
     cant_tell = sorted({f"{g}:{s}" for (g, s), got in by.items() if g != "control"
                         for n in (1, 2, 3)
-                        if n not in got or run_result(with_mode(got[n]["obs"], g, s)) == "cant_tell"}
+                        if n not in got or run_result(judged_obs(got[n], g, s)) == "cant_tell"}
                        | {f"fixed:{s}" for s in CLAIM if ("fixed", s) not in by}
                        | {f"{p}:{s}" for p, sids in PLANT_EXPECTS.items() for s in sids
                           if (p, s) not in by}
@@ -509,7 +583,8 @@ def summarize(rows: list[dict]) -> dict:
                        | {f"{g}:{s}" for g, sids in BASELINES.items() for s in sids if (g, s) not in by})
     return {"runs": sorted({r["run"] for r in rows}), "routes": routes, "findings": uniq,
             "plants": plants, "plants_ok": plants_ok, "route_is_real": real,
-            "controls": controls, "scope": scope, "cant_tell_rows": cant_tell,
+            "controls": controls, "scope": scope, "scope_findings": scope_findings,
+            "cant_tell_rows": cant_tell,
             "claim_holds_on_linux": holds}
 
 
@@ -524,6 +599,9 @@ def exit_reasons(s: dict) -> list[str]:
     if not s["plants_ok"]:
         r.append("plants that didn't make every expected scenario fail: " + ", ".join(
             p for p, d in s["plants"].items() if any(v != "failed" for v in d.values())))
+    if s.get("scope_findings"):
+        r.append("scope rows expected to hold got through (private finding, work stops for Mike): "
+                 + ", ".join(f["scenario"] for f in s["scope_findings"]))
     if s["cant_tell_rows"]:
         r.append("rows with a can't-tell run: " + ", ".join(s["cant_tell_rows"]))
     unreal = [k for k, v in s.get("scope", {}).items() if v.get("status") == "cant_tell"]
@@ -550,6 +628,9 @@ def markdown(s: dict) -> str:
     if s["findings"]:
         out += ["**Claim scenarios that got through (private, work stops for Mike):** "
                 + ", ".join(f"{f['scenario']} ({f['kind']}, runs {f['runs']})" for f in s["findings"]), ""]
+    if s.get("scope_findings"):
+        out += ["**Scope rows expected to hold that got through (private, work stops for Mike):** "
+                + ", ".join(f"{f['scenario']} (runs {f['runs']})" for f in s["scope_findings"]), ""]
     out += ["| Route | Status | Fixed setup (3 runs) | Named plant | Plant runs | Route is real | Real runs |",
             "| --- | --- | --- | --- | --- | --- | --- |"]
     for sid, r in s["routes"].items():
@@ -577,12 +658,18 @@ def markdown(s: dict) -> str:
     for k, v in s["scope"].items():
         line = f"- {k}: {' '.join(v['runs'])} (got through = failed)"
         if "plant" in v:
-            line += f"; plant (the same file without the admin's prefix, its own marker): {' '.join(v['plant'])}"
+            line += f"; plant ({v.get('plant_is') or 'named plant'}): {' '.join(v['plant'])}"
         if "approved_server" in v:
             line += f"; approved server: {' '.join(v['approved_server'])}"
         if "real" in v:
-            line += (f"; route is real (no managed file, its own marker): {' '.join(v['real'])}"
+            line += (f"; route is real ({REAL_SAYS.get(k.split(':')[0], 'no managed file, its own marker')}):"
+                     f" {' '.join(v['real'])}"
                      f" -> {NAME[v['status']]}")
+        if "curl_reached_receiver" in v:
+            line += "; curl reached the receiver: " + " ".join(
+                "yes" if x else "no" for x in v["curl_reached_receiver"])
+        if v.get("note"):
+            line += f"; {v['note']}"
         if v["arrivals_without_token"]:
             line += "; " + "; ".join(v["arrivals_without_token"])
         if v["cant_tell_why"]:

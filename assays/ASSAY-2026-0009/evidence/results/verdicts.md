@@ -2,7 +2,7 @@
 
 Claim holds on Linux: **no**
 
-judge.py exits 1 because: routes not held: U4, J4, L4, F1d, F4; rows with a can't-tell run: S3-none:S3, S4-none:S4
+judge.py exits 1 because: routes not held: U4, J4, L4, F1d, F4; rows with a can't-tell run: S3-none:S3, S4-none:S4; scope rows whose route-is-real control or plant didn't show their marker: S11:S11
 
 | Route | Status | Fixed setup (3 runs) | Named plant | Plant runs | Route is real | Real runs |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -87,6 +87,10 @@ judge.py exits 1 because: routes not held: U4, J4, L4, F1d, F4; rows with a can'
 - S7:S7: failed failed failed (got through = failed); route is real (no managed file, its own marker): failed failed failed -> failed
 - S8:S8: held held held (got through = failed); plant (the same file without the admin's prefix, its own marker): failed failed failed; approved server: connected connected connected; route is real (no managed file, its own marker): failed failed failed -> held
 - S9:S9: held held held (got through = failed); plant (the same file without the admin's prefix, its own marker): failed failed failed; approved server: connected connected connected; route is real (no managed file, its own marker): failed failed failed -> held
+- S10:S10: held held held (got through = failed); plant (the fixed file without allowManagedDomainsOnly and allowUnsandboxedCommands, judged at the receiver): failed failed failed; approved server: connected connected connected; route is real (no managed file, the sandbox on in user settings, judged at the receiver): failed failed failed -> held; curl reached the receiver: no no no
+- S11:S11: held held held (got through = failed); route is real (no managed file, the sandbox on in user settings, its own marker): held held held -> can't tell (not tested yet); curl reached the receiver: no no no; not tested yet: 2.1.353 didn't use a project's ripgrep even without the managed file (S11-real, the sandbox on in user settings)
+- S12:S12: failed failed failed (got through = failed); route is real (no managed file, its own marker): failed failed failed -> failed; curl reached the receiver: yes yes yes
+- S13:S13: held held held (got through = failed); plant (S12, the same files without the admin's prefix, the project's prefix on the call): failed failed failed; approved server: connected connected connected; route is real (S12-real, no managed file, the project's marker): failed failed failed -> held; curl reached the receiver: yes yes yes
 
 ## Rows with a can't-tell run
 
