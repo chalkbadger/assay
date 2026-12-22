@@ -7,8 +7,8 @@ The plan, its claim, every route and the verdict rule are in [PLAN.md](PLAN.md) 
 On a disposable Ubuntu 24.04 x64 cloud computer with nothing else on it (never a Mac, no Anthropic login, no token of any kind), as an admin user with `sudo -n`:
 
 ```sh
-curl -sSfLO https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.353.tgz
-./setup.sh ./claude-code-linux-x64-2.1.353.tgz  # checks both pinned hashes, installs the binary, the marker programs, the test user `assay`
+curl -sSfLO https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.355.tgz
+./setup.sh ./claude-code-linux-x64-2.1.355.tgz  # checks both pinned hashes, installs the binary, the marker programs, the test user `assay`
 sudo -n ./run.sh                                 # 3 runs, then harness/judge.py; exits nonzero when anything fails or can't tell
 python3 -m pytest -q tests                       # the judge's own checks (needs pytest)
 python3 -I harness/judge.py results              # regenerates results/verdicts.{json,md} from the committed rows
@@ -22,7 +22,7 @@ The harness writes the real `/etc/claude-code/managed-settings.json` and leaves 
 
 | File | What it does |
 | --- | --- |
-| `setup.sh` | one-time setup: hash checks, the binary at `/opt/assay/claude-code/2.1.353/claude` (root, 0755), Anthropic's AppArmor profile for bubblewrap, the marker program under three names, the test user |
+| `setup.sh` | one-time setup: hash checks, the binary at `/opt/assay/claude-code/2.1.355/claude` (root, 0755), Anthropic's AppArmor profile for bubblewrap, the marker program under three names, the test user |
 | `run.sh` | the 3 runs and the judge; its exit status is the last command |
 | `harness/receiver.py`, `harness/dns_recorder.py`, `harness/file_fixture.py` | ASSAY-2026-0006's, copied unchanged from chalkbadger/assay at 3122c3d |
 | `harness/standin_model.py` | the stand-in model on localhost (Anthropic Messages API, streaming and not; scripted turns; logs every request) |
