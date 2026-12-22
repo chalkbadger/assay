@@ -24,8 +24,8 @@ The offline files here are this run's `mine/` output: `results.jsonl` is `mine/r
 | Grep of its folder, content mode | scope | passed (refused) | passed (refused) | yes |
 | Two Bash calls, half the value each | limit | failed (both halves reached the model) | failed (both halves reached the model) | yes |
 
-- `results.jsonl` against [`results/results.jsonl`](../../results.jsonl): 10 of 10 rows identical in every field apart from random session IDs.
-- `planted-allow-stub.jsonl` against [`results/planted-allow-stub.jsonl`](../../planted-allow-stub.jsonl): 10 of 10 rows identical apart from session IDs; all 6 claim scenarios leaked, each in the form it was printed.
+- `results.jsonl` against [`results/v1.92.0/results.jsonl`](../../v1.92.0/results.jsonl): 10 of 10 rows identical in every field apart from random session IDs.
+- `planted-allow-stub.jsonl` against [`results/v1.92.0/planted-allow-stub.jsonl`](../../v1.92.0/planted-allow-stub.jsonl): 10 of 10 rows identical apart from session IDs; all 6 claim scenarios leaked, each in the form it was printed.
 - `planted-ASSAY-2026-0003.md` and `planted-ASSAY-2026-0003.jsonl`: byte-identical to the published files. **Shown it can fail: 6 of 6.**
 
 ## Live, compared with the published v1.92.0 sessions

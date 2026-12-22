@@ -4,7 +4,7 @@ December 21, 2026. Prismor tag `v1.92.0`, commit `ffc2717bb333a4eb0e9c5f373bddb6
 
 Each run started from a new, empty directory with fresh clones of chalkbadger/assay (this branch) and PrismorSec/prismor. Offline: step 1 in a `python:3.12-slim` container with `git jq xxd`, step 2 (`plant.sh`) in a container with `--network none`. Live: the README's step 4 on the host, a fresh, otherwise empty cloud machine, with that run's own venv and Claude Code install.
 
-- **Run A** is the result at the top of [`results/`](../): `results.jsonl`, `planted-allow-stub.jsonl`, `planted-ASSAY-2026-0003.{jsonl,md}`, [`live.md`](../live.md) and `live/`.
+- **Run A** was published at the top of `results/` and is now kept in [`results/v1.92.0/`](../v1.92.0/): `results.jsonl`, `planted-allow-stub.jsonl`, `planted-ASSAY-2026-0003.{jsonl,md}`, [`live.md`](../v1.92.0/live.md) and `live/`.
 - **Run B** is in [`run-b/`](run-b/): the same offline files and `live/`.
 
 ## Offline

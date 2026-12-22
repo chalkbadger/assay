@@ -78,7 +78,7 @@ def build(assay: str, spec: dict, real_p: str, stub_p: str, nohook_p: str, out: 
     claim = [r for r in rows if r["kind"] == "claim"]
     shown = sum(r["failed_under_plant"] for r in claim)
     held = sum(r["real_outcome"] == "passed" for r in claim)
-    lines = [f"# Planted failures: {assay}, {spec['title']}, prismor v1.92.0", "",
+    lines = [f"# Planted failures: {assay}, {spec['title']}, prismor v1.93.0", "",
              f"Commit `{rows[0]['sha']}`. Plan: `contracts/plan.md`. Rows: `planted-{assay}.jsonl`.", "",
              f"**Shown it can fail: {shown} of {len(claim)}** claim scenarios (each expects {spec['expects']}).",
              f"Real run: {held} of {len(claim)} held.", "",
