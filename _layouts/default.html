@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+    <link rel="icon" href="{{ "/assets/chalkbadger.png" | relative_url }}" type="image/png">
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+  </head>
+  <body>
+    <!-- Same as the theme's layout, with the chalkbadger header and no third-party scripts. -->
+    <header class="cb-header">
+      <div class="container-lg px-3">
+        <a class="cb-brand" href="https://chalkbadger.com/"><img src="{{ "/assets/chalkbadger.png" | relative_url }}" width="34" height="34" alt="">chalkbadger</a>
+        <a class="cb-site" href="{{ "/" | relative_url }}">{{ site.title | default: "assay" }}</a>
+      </div>
+    </header>
+    <div class="container-lg px-3 my-5 markdown-body">
+      {{ content }}
+    </div>
+  </body>
+</html>
