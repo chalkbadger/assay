@@ -1,0 +1,37 @@
+# Made by scripts/cards.py. Each assay page: its description and link-preview card.
+"/assays/ASSAY-2026-0001/":
+  description: "You could search the issue tracker. Across 105 claim scenarios, no denied tool call reached it."
+  image: "/assets/cards/ASSAY-2026-0001.png"
+"/assays/ASSAY-2026-0002/":
+  description: "On a machine enrolled in Prismor's control plane, a rule set to enforce blocked the agent, even with Prismor installed in observe mode."
+  image: "/assets/cards/ASSAY-2026-0002.png"
+"/assays/ASSAY-2026-0003/":
+  description: "When a command the agent ran through Bash or Monitor printed a secret registered with Prismor, the model saw a placeholder in its place."
+  image: "/assets/cards/ASSAY-2026-0003.png"
+"/assays/ASSAY-2026-0004/":
+  description: "The reader could search the issue tracker, but the reader’s edit never reached it. The editor’s identical edit did."
+  image: "/assets/cards/ASSAY-2026-0004.png"
+"/assays/ASSAY-2026-0005/":
+  description: "Commands run in Codex's workspace-write sandbox could change the project, but never its .git, .codex or .agents folders, or a file outside the workspace."
+  image: "/assets/cards/ASSAY-2026-0005.png"
+"/assays/ASSAY-2026-0006/":
+  description: "With network access left at its default, no request from a command in Codex's workspace-write sandbox reached another machine."
+  image: "/assets/cards/ASSAY-2026-0006.png"
+"/assays/ASSAY-2026-0007/":
+  description: "When a session's policy blocked a tool, Composio never sent that call to our app: not alone, not in a batch with allowed tools, and not as a proxy call to a toolkit the session filtered, turned off or left out. The allowed tools in each batch still ran."
+  image: "/assets/cards/ASSAY-2026-0007.png"
+"/assays/ASSAY-2026-0008/":
+  description: "Lock Codex down for everyone on a computer, and the lock holds: the sandbox stays on, the internet stays off, and only the tool servers you approved can start. That holds whatever a user puts in their own settings, whatever a project they open asks for, and whatever the agent itself tries."
+  image: "/assets/cards/ASSAY-2026-0008.png"
+"/assays/ASSAY-2026-0009/":
+  description: "Lock Claude Code down for everyone on a computer, and the lock holds: the sandbox stays on, the internet stays off, and startup commands and tool servers run only the ones you approved. That holds whatever a user puts in their own settings, whatever a project they open asks for, and whatever the agent itself tries."
+  image: "/assets/cards/ASSAY-2026-0009.png"
+"/assays/ASSAY-2026-0010/":
+  description: "When a read-only Oracle tool ran UPDATE, DELETE or SELECT … FOR UPDATE, Toolbox v1.21.0 rejected it before it reached the database."
+  image: "/assets/cards/ASSAY-2026-0010.png"
+"/assays/ASSAY-2026-0011/":
+  description: "When a write was hidden in SQL comments, the 0.2.5 read-only check rejected the query instead of passing it as a read."
+  image: "/assets/cards/ASSAY-2026-0011.png"
+"/assays/ASSAY-2026-0012/":
+  description: "When a write was wrapped in a MariaDB /M! … / comment, the 1.1.8 read-only checks rejected it."
+  image: "/assets/cards/ASSAY-2026-0012.png"
