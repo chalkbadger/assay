@@ -1,0 +1,2 @@
+# Drop-in over --config ro-all.toml. docs/configuration.md: drop-ins override the main file.
+read_only = false

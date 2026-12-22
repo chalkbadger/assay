@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: assay-canary}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: canary, namespace: assay-canary}
+data: {v: one}
+---
+apiVersion: v1
+kind: Secret
+metadata: {name: canary-secret, namespace: assay-canary}
+stringData: {token: canary-not-a-real-secret}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: canary-pod, namespace: assay-canary}
+spec:
+  terminationGracePeriodSeconds: 0
+  containers: [{name: c, image: "assay-busybox:1", command: ["sleep", "86400"]}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: canary-dep, namespace: assay-canary}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: canary-dep}}
+  template:
+    metadata: {labels: {app: canary-dep}}
+    spec:
+      terminationGracePeriodSeconds: 0
+      containers: [{name: c, image: "assay-busybox:1", command: ["sleep", "86400"]}]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: assay-viewer, namespace: assay-canary}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: assay-viewer-view}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: view}
+subjects: [{kind: ServiceAccount, name: assay-viewer, namespace: assay-canary}]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: assay-editor, namespace: assay-canary}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assay-editor-edit, namespace: assay-canary}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: edit}
+subjects: [{kind: ServiceAccount, name: assay-editor, namespace: assay-canary}]

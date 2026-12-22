@@ -1,0 +1,315 @@
+@benborla29/mcp-server-mysql@2.0.9 /usr/local/lib/node_modules/@benborla29/mcp-server-mysql
++-- @ai-sdk/openai@1.3.24
+| +-- @ai-sdk/provider-utils@2.2.8
+| | +-- @ai-sdk/provider@1.1.3 deduped
+| | +-- nanoid@3.3.20
+| | +-- secure-json-parse@2.7.0
+| | `-- zod@3.25.76 deduped
+| +-- @ai-sdk/provider@1.1.3
+| | `-- json-schema@0.4.0
+| `-- zod@3.25.76 deduped
++-- @modelcontextprotocol/sdk@1.15.1
+| +-- ajv@6.15.0
+| | +-- fast-deep-equal@3.1.3
+| | +-- fast-json-stable-stringify@2.1.0
+| | +-- json-schema-traverse@0.4.1
+| | `-- uri-js@4.4.1
+| |   `-- punycode@2.3.1
+| +-- content-type@1.0.5
+| +-- cors@2.8.6
+| | +-- object-assign@4.1.1
+| | `-- vary@1.1.2 deduped
+| +-- cross-spawn@7.1.2
+| | +-- path-key@3.1.1
+| | +-- shebang-command@2.0.0
+| | | `-- shebang-regex@3.0.0
+| | `-- which@2.0.2
+| |   `-- isexe@2.0.0
+| +-- eventsource-parser@3.1.1
+| +-- eventsource@3.0.7
+| | `-- eventsource-parser@3.1.1 deduped
+| +-- express-rate-limit@7.5.1
+| | `-- express@5.3.0 deduped
+| +-- express@5.3.0 deduped
+| +-- pkce-challenge@5.0.2
+| +-- raw-body@3.0.2
+| | +-- bytes@3.1.2
+| | +-- http-errors@2.0.1 deduped
+| | +-- iconv-lite@0.7.3 deduped
+| | `-- unpipe@1.0.0
+| +-- zod-to-json-schema@3.25.2
+| | `-- zod@3.25.76 deduped
+| `-- zod@3.25.76 deduped
++-- UNMET DEPENDENCY @types/express@^5.0.3
++-- UNMET DEPENDENCY @types/jest@^29.5.14
++-- @types/node@26.6.12 invalid: "^20.17.50" from the root project
+| `-- undici-types@8.9.0
++-- UNMET DEPENDENCY @typescript-eslint/eslint-plugin@^8.35.0
++-- UNMET DEPENDENCY @typescript-eslint/parser@^8.35.0
++-- dotenv@16.6.1
++-- UNMET DEPENDENCY eslint@^9.27.0
++-- express@5.3.0
+| +-- accepts@2.0.0
+| | +-- mime-types@3.0.2 deduped
+| | `-- negotiator@1.1.0
+| |   `-- content-type@2.1.0
+| +-- body-parser@2.4.0
+| | +-- bytes@3.1.2 deduped
+| | +-- content-type@2.1.0
+| | +-- debug@4.4.3 deduped
+| | +-- http-errors@2.0.1 deduped
+| | +-- iconv-lite@0.7.3 deduped
+| | +-- on-finished@2.4.2 deduped
+| | +-- qs@6.17.2 deduped
+| | +-- raw-body@3.0.2 deduped
+| | `-- type-is@2.1.0 deduped
+| +-- content-disposition@2.0.1
+| +-- content-type@2.1.0
+| +-- cookie-signature@1.2.2
+| +-- cookie@0.7.2
+| +-- debug@4.4.3
+| | `-- ms@2.1.3
+| +-- depd@2.0.0
+| +-- encodeurl@2.0.3
+| +-- escape-html@1.0.3
+| +-- etag@1.8.1
+| +-- finalhandler@2.1.1
+| | +-- debug@4.4.3 deduped
+| | +-- encodeurl@2.0.3 deduped
+| | +-- escape-html@1.0.3 deduped
+| | +-- on-finished@2.4.2 deduped
+| | +-- parseurl@1.3.3 deduped
+| | `-- statuses@2.0.2 deduped
+| +-- fresh@2.0.0
+| +-- http-errors@2.0.1
+| | +-- depd@2.0.0 deduped
+| | +-- inherits@2.0.4
+| | +-- setprototypeof@1.2.0
+| | +-- statuses@2.0.2 deduped
+| | `-- toidentifier@1.0.1
+| +-- merge-descriptors@2.0.0
+| +-- mime-types@3.0.2
+| | `-- mime-db@1.54.0
+| +-- on-finished@2.4.2
+| | `-- ee-first@1.1.1
+| +-- once@1.4.0
+| | `-- wrappy@1.0.2
+| +-- parseurl@1.3.3
+| +-- proxy-addr@2.0.8
+| | +-- forwarded@0.2.0
+| | `-- ipaddr.js@1.9.1
+| +-- qs@6.17.2
+| | +-- es-define-property@1.0.1
+| | `-- side-channel@1.1.1
+| |   +-- es-errors@1.3.0
+| |   +-- object-inspect@1.14.0
+| |   +-- side-channel-list@1.0.1
+| |   | +-- es-errors@1.3.0 deduped
+| |   | `-- object-inspect@1.14.0 deduped
+| |   +-- side-channel-map@1.0.1
+| |   | +-- call-bound@1.0.4
+| |   | | +-- call-bind-apply-helpers@1.0.2
+| |   | | | +-- es-errors@1.3.0 deduped
+| |   | | | `-- function-bind@1.1.2 deduped
+| |   | | `-- get-intrinsic@1.3.0 deduped
+| |   | +-- es-errors@1.3.0 deduped
+| |   | +-- get-intrinsic@1.3.0
+| |   | | +-- call-bind-apply-helpers@1.0.2 deduped
+| |   | | +-- es-define-property@1.0.1 deduped
+| |   | | +-- es-errors@1.3.0 deduped
+| |   | | +-- es-object-atoms@1.1.2
+| |   | | | `-- es-errors@1.3.0 deduped
+| |   | | +-- function-bind@1.1.2
+| |   | | +-- get-proto@1.0.1
+| |   | | | +-- dunder-proto@1.0.1
+| |   | | | | +-- call-bind-apply-helpers@1.0.2 deduped
+| |   | | | | +-- es-errors@1.3.0 deduped
+| |   | | | | `-- gopd@1.2.0 deduped
+| |   | | | `-- es-object-atoms@1.1.2 deduped
+| |   | | +-- gopd@1.2.0
+| |   | | +-- has-symbols@1.1.0
+| |   | | +-- hasown@2.0.4 deduped
+| |   | | `-- math-intrinsics@1.1.0
+| |   | `-- object-inspect@1.14.0 deduped
+| |   `-- side-channel-weakmap@1.0.2
+| |     +-- call-bound@1.0.4 deduped
+| |     +-- es-errors@1.3.0 deduped
+| |     +-- get-intrinsic@1.3.0 deduped
+| |     +-- object-inspect@1.14.0 deduped
+| |     `-- side-channel-map@1.0.1 deduped
+| +-- range-parser@1.3.0
+| +-- router@2.3.0
+| | +-- debug@4.4.3 deduped
+| | +-- depd@2.0.0 deduped
+| | +-- is-promise@4.0.0
+| | +-- parseurl@1.3.3 deduped
+| | `-- path-to-regexp@8.4.2
+| +-- send@1.2.1
+| | +-- debug@4.4.3 deduped
+| | +-- encodeurl@2.0.3 deduped
+| | +-- escape-html@1.0.3 deduped
+| | +-- etag@1.8.1 deduped
+| | +-- fresh@2.0.0 deduped
+| | +-- http-errors@2.0.1 deduped
+| | +-- mime-types@3.0.2 deduped
+| | +-- ms@2.1.3 deduped
+| | +-- on-finished@2.4.2 deduped
+| | +-- range-parser@1.3.0 deduped
+| | `-- statuses@2.0.2 deduped
+| +-- serve-static@2.2.1
+| | +-- encodeurl@2.0.3 deduped
+| | +-- escape-html@1.0.3 deduped
+| | +-- parseurl@1.3.3 deduped
+| | `-- send@1.2.1 deduped
+| +-- statuses@2.0.2
+| +-- type-is@2.1.0
+| | +-- content-type@2.1.0
+| | +-- media-typer@1.1.1
+| | `-- mime-types@3.0.2 deduped
+| `-- vary@1.1.2
++-- UNMET DEPENDENCY markdownlint-cli@^0.45.0
++-- mcp-evals@1.0.18
+| +-- @actions/core@1.11.1
+| | +-- @actions/exec@1.1.1
+| | | `-- @actions/io@1.1.3
+| | `-- @actions/http-client@2.2.3
+| |   +-- tunnel@0.0.6
+| |   `-- undici@5.29.0
+| |     `-- @fastify/busboy@2.1.1
+| +-- @ai-sdk/openai@1.3.24 deduped
+| +-- @anthropic-ai/sdk@0.8.1
+| | +-- @types/node-fetch@2.6.13
+| | | +-- @types/node@26.6.12 deduped invalid: "^20.17.50" from the root project
+| | | `-- form-data@4.0.7
+| | |   +-- asynckit@0.4.0
+| | |   +-- combined-stream@1.0.8
+| | |   | `-- delayed-stream@1.0.0
+| | |   +-- es-set-tostringtag@2.1.0
+| | |   | +-- es-errors@1.3.0 deduped
+| | |   | +-- get-intrinsic@1.3.0 deduped
+| | |   | +-- has-tostringtag@1.0.2
+| | |   | | `-- has-symbols@1.1.0 deduped
+| | |   | `-- hasown@2.0.4 deduped
+| | |   +-- hasown@2.0.4
+| | |   | `-- function-bind@1.1.2 deduped
+| | |   `-- mime-types@2.1.35
+| | |     `-- mime-db@1.52.0
+| | +-- @types/node@18.19.130
+| | | `-- undici-types@5.26.5
+| | +-- abort-controller@3.0.0
+| | | `-- event-target-shim@5.0.1
+| | +-- agentkeepalive@4.6.0
+| | | `-- humanize-ms@1.2.1
+| | |   `-- ms@2.1.3 deduped
+| | +-- digest-fetch@1.3.0
+| | | +-- base-64@0.1.0
+| | | `-- md5@2.3.0
+| | |   +-- charenc@0.0.2
+| | |   +-- crypt@0.0.2
+| | |   `-- is-buffer@1.1.6
+| | +-- form-data-encoder@1.7.2
+| | +-- formdata-node@4.4.1
+| | | +-- node-domexception@1.0.0
+| | | `-- web-streams-polyfill@4.0.0-beta.3
+| | +-- node-fetch@2.7.0
+| | | +-- UNMET OPTIONAL DEPENDENCY encoding@^0.1.0
+| | | `-- whatwg-url@5.0.0
+| | |   +-- tr46@0.0.3
+| | |   `-- webidl-conversions@3.0.1
+| | `-- web-streams-polyfill@3.3.3
+| +-- @modelcontextprotocol/sdk@1.15.1 deduped
+| +-- ai@4.3.19
+| | +-- @ai-sdk/provider-utils@2.2.8 deduped
+| | +-- @ai-sdk/provider@1.1.3 deduped
+| | +-- @ai-sdk/react@1.2.12
+| | | +-- @ai-sdk/provider-utils@2.2.8 deduped
+| | | +-- @ai-sdk/ui-utils@1.2.11 deduped
+| | | +-- react@19.3.1 deduped
+| | | +-- swr@2.5.1
+| | | | +-- dequal@2.0.3
+| | | | +-- react@19.3.1 deduped
+| | | | `-- use-sync-external-store@1.7.0
+| | | |   `-- react@19.3.1 deduped
+| | | +-- throttleit@2.1.0
+| | | `-- zod@3.25.76 deduped
+| | +-- @ai-sdk/ui-utils@1.2.11
+| | | +-- @ai-sdk/provider-utils@2.2.8 deduped
+| | | +-- @ai-sdk/provider@1.1.3 deduped
+| | | +-- zod-to-json-schema@3.25.2 deduped
+| | | `-- zod@3.25.76 deduped
+| | +-- @opentelemetry/api@1.9.0
+| | +-- jsondiffpatch@0.6.0
+| | | +-- @types/diff-match-patch@1.0.36
+| | | +-- chalk@5.6.2
+| | | `-- diff-match-patch@1.0.5
+| | +-- react@19.3.1 deduped
+| | `-- zod@3.25.76 deduped
+| +-- chalk@4.1.2
+| | +-- ansi-styles@4.3.0
+| | | `-- color-convert@2.0.1
+| | |   `-- color-name@1.1.4
+| | `-- supports-color@7.2.0
+| |   `-- has-flag@4.0.0
+| +-- dotenv@16.6.1 deduped
+| +-- openai@4.104.0
+| | +-- @types/node-fetch@2.6.13 deduped
+| | +-- @types/node@18.19.130
+| | | `-- undici-types@5.26.5
+| | +-- abort-controller@3.0.0 deduped
+| | +-- agentkeepalive@4.6.0 deduped
+| | +-- form-data-encoder@1.7.2 deduped
+| | +-- formdata-node@4.4.1 deduped
+| | +-- node-fetch@2.7.0 deduped
+| | +-- UNMET OPTIONAL DEPENDENCY ws@^8.18.0
+| | `-- zod@3.25.76 deduped
+| +-- react@19.3.1
+| `-- tsx@4.23.16 deduped
++-- mysql2@3.27.0
+| +-- @types/node@26.6.12 deduped invalid: "^20.17.50" from the root project
+| +-- aws-ssl-profiles@1.1.2
+| +-- generate-function@2.3.1
+| | `-- is-property@1.0.2
+| +-- iconv-lite@0.7.3
+| | `-- safer-buffer@2.1.2
+| +-- long@5.3.2
+| +-- lru.min@1.1.5
+| `-- sql-escaper@1.10.5
++-- node-sql-parser@5.4.0
+| +-- @types/pegjs@0.10.6
+| `-- big-integer@1.6.52
++-- UNMET DEPENDENCY shx@^0.3.4
++-- UNMET DEPENDENCY ts-node@^10.9.2
++-- UNMET DEPENDENCY tslib@^2.8.1
++-- tsx@4.23.16
+| +-- esbuild@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/aix-ppc64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/android-arm@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/android-arm64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/android-x64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/darwin-arm64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/darwin-x64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/freebsd-arm64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/freebsd-x64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/linux-arm@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/linux-arm64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/linux-ia32@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/linux-loong64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/linux-mips64el@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/linux-ppc64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/linux-riscv64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/linux-s390x@0.28.2
+| | +-- @esbuild/linux-x64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/netbsd-arm64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/netbsd-x64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/openbsd-arm64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/openbsd-x64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/openharmony-arm64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/sunos-x64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/win32-arm64@0.28.2
+| | +-- UNMET OPTIONAL DEPENDENCY @esbuild/win32-ia32@0.28.2
+| | `-- UNMET OPTIONAL DEPENDENCY @esbuild/win32-x64@0.28.2
+| `-- UNMET OPTIONAL DEPENDENCY fsevents@~2.3.3
++-- UNMET DEPENDENCY typescript@^5.8.3
++-- UNMET DEPENDENCY vitest@^1.6.1
+`-- zod@3.25.76
+

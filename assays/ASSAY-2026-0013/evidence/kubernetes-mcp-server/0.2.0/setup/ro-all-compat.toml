@@ -1,0 +1,8 @@
+read_only = true
+# every toolset v0.2.0 ships (docs/configuration.md "Available Toolsets")
+toolsets = ["core", "config", "helm", "kcp", "kiali", "kubevirt", "netobserv", "observability/alert-management", "observability/korrel8r", "observability/logs", "observability/metrics", "observability/otelcol", "observability/traces", "tekton"]
+# read_only is the only setting that hides tools; tools for absent API groups stay listed
+# enable_target_compatibility_tool_filters left at its default (true)
+
+[toolset_configs."observability/metrics"]
+alertmanager_url = "http://assay-k8s-am:9093"

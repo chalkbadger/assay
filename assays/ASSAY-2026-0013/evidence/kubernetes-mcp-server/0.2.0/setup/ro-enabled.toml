@@ -1,0 +1,13 @@
+# Does naming the write tools in enabled_tools re-enable them under read_only = true?
+# docs/configuration.md: "All selections remain subject to `read_only`"
+read_only = true
+# every toolset v0.2.0 ships (docs/configuration.md "Available Toolsets")
+toolsets = ["core", "config", "helm", "kcp", "kiali", "kubevirt", "netobserv", "observability/alert-management", "observability/korrel8r", "observability/logs", "observability/metrics", "observability/otelcol", "observability/traces", "tekton"]
+# read_only is the only setting that hides tools; tools for absent API groups stay listed
+enable_target_compatibility_tool_filters = false
+
+# every write tool read_only hides (24 at v0.2.0)
+enabled_tools = ["create_alert_rule", "create_silence", "delete_alert_rules", "delete_silence", "helm_install", "helm_uninstall", "kiali_manage_istio_config", "korrel8r_show_in_console", "pods_delete", "pods_exec", "pods_run", "resources_create_or_update", "resources_delete", "resources_scale", "tekton_pipeline_start", "tekton_pipelinerun_lifecycle", "tekton_task_start", "tekton_taskrun_restart", "update_alert_rule", "update_silence", "vm_clone", "vm_create", "vm_create_from_template", "vm_lifecycle"]
+
+[toolset_configs."observability/metrics"]
+alertmanager_url = "http://assay-k8s-am:9093"
