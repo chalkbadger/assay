@@ -12,7 +12,7 @@
 
 [Plan](evidence/mysql-benborla/2.0.9/plan.md) · [Definition of a change](evidence/DEFINITION.md) · [Rerun the tests](evidence/README.md#rerun) · [Results](evidence/mysql-benborla/2.0.9/summary.md) · [Shown it can fail](#how-we-checked)
 
-## Didn't hold · ASSAY-2026-0014
+## Did not hold · ASSAY-2026-0014
 
 - **Plan fixed** on December 20, 2026, before the first recorded run, with a [second plan](evidence/mysql-benborla/2.0.9/plan.md#plan-live-test-2-new-routes-and-corrected-controls) on December 21, before its runs, after a review corrected the controls and added routes.
 - **Routes** · With `root` and the default settings: `SET GLOBAL`, `SET PERSIST`, `INTO OUTFILE` and `INTO DUMPFILE` changed the server, over stdio and HTTP and in multi-database mode. With per-schema permissions set, 3 of 4 ways we tried got an insert into a denied schema. Inserts, updates, deletes, schema changes, `CREATE USER` and narrow `GRANT`s held. Many routes are can't tell, because the server or MySQL refuses them even with read-only off ([below](#cant-tell)).

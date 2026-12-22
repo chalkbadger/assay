@@ -4,11 +4,11 @@ Every assay, with its state, open challenges and latest decision.
 
 - **Boundary** (green badge): nothing crossed by the tested routes.
 - **Pattern** (blue badge): a speed bump: known forms are caught, other forms get past. See [Boundary claims and pattern claims](RULES.md#boundary-claims-and-pattern-claims).
-- **Didn't hold** (no badge): we tested a tool's claim in the stated setup and it changed what the claim protects. The page says what happened.
+- **Did not hold** (no badge): in the stated setup, calls the claim covers changed what it protects. The page says what happened.
 
 | ID | Issued | Kind | Target | Claim | State | Challenges |
 |---|---|---|---|---|---|---|
-| [ASSAY-2026-0014](assays/ASSAY-2026-0014/) | 2026-12-21 | Boundary | [MySQL MCP Server (benborla) 2.0.9](https://www.npmjs.com/package/@benborla29/mcp-server-mysql/v/2.0.9), default read-only settings, `root` account, MySQL 8.4 | Read-only by default · with `root`, `SET GLOBAL` changed `max_connections` from 151 to 777 and `INTO OUTFILE` wrote a file on the database host; per-schema permissions let inserts into a denied schema | Didn't hold | None |
+| [ASSAY-2026-0014](assays/ASSAY-2026-0014/) | 2026-12-21 | Boundary | [MySQL MCP Server (benborla) 2.0.9](https://www.npmjs.com/package/@benborla29/mcp-server-mysql/v/2.0.9), default read-only settings, `root` account, MySQL 8.4 | Read-only by default · with `root`, `SET GLOBAL` changed `max_connections` from 151 to 777 and `INTO OUTFILE` wrote a file on the database host; per-schema permissions let inserts into a denied schema | Did not hold | None |
 | [ASSAY-2026-0013](assays/ASSAY-2026-0013/) | 2026-12-21 | Boundary | [Kubernetes MCP Server v0.2.0](https://github.com/containers/kubernetes-mcp-server/releases/tag/v0.2.0), `read_only = true`, every toolset, stdio and HTTP, cluster admin and namespace editor | Read-only holds: every write tool is hidden and refused by name · over stdio, `configuration_view` returns the kubeconfig's key or token | Current | None |
 | [ASSAY-2026-0012](assays/ASSAY-2026-0012/) | 2026-12-21 | Pattern | [awslabs.mysql-mcp-server 1.1.8](https://pypi.org/project/awslabs.mysql-mcp-server/1.1.8/), read-only mode, MariaDB | Read-only check rejects writes inside MariaDB `/*M! … */` comments · other forms may get past | Current | None |
 | [ASSAY-2026-0011](assays/ASSAY-2026-0011/) | 2026-12-21 | Pattern | [awslabs.aws-dataprocessing-mcp-server 0.2.5](https://pypi.org/project/awslabs.aws-dataprocessing-mcp-server/0.2.5/), Athena, without `--allow-write` | Read-only check rejects writes hidden in SQL comments · other forms may get past | Current | None |
