@@ -1,13 +1,13 @@
 #!/bin/sh
 # One-time setup of the disposable cloud computer (Ubuntu 24.04 x64). Run as a sudo-capable admin.
 # Installs nothing that holds a token: no Anthropic login, no credentials file, no API key.
-#   curl -sSfLO https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.353.tgz
-#   ./setup.sh ./claude-code-linux-x64-2.1.353.tgz
+#   curl -sSfLO https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.355.tgz
+#   ./setup.sh ./claude-code-linux-x64-2.1.355.tgz
 set -eu
 tarball="$1"
 here="$(cd "$(dirname "$0")" && pwd)"
-dest=/opt/assay/claude-code/2.1.353
-echo "5f988c55cc8cd6f5bfaa8158ab31c46cfacb715d1123f068c1eccfb7c79e7e87  $tarball" | sha256sum -c -
+dest=/opt/assay/claude-code/2.1.355
+echo "b117921a1b74f2c6a3f97325ec3ca185cdc0180ab8d83eeba8441947632f831f  $tarball" | sha256sum -c -
 sudo -n DEBIAN_FRONTEND=noninteractive apt-get update -qq >/dev/null
 # The sandbox's documented Linux dependencies (bubblewrap, socat), from Ubuntu's packages.
 sudo -n DEBIAN_FRONTEND=noninteractive apt-get install -y -qq bubblewrap socat apparmor-profiles \
@@ -35,9 +35,9 @@ sudo -n install -d -o root -g root -m 0755 /opt/assay "$dest" /opt/assay/bin /op
 # Extract the pinned tarball (no npm, no install scripts) and install the binary, owned by root.
 tmp="$(mktemp -d)"
 tar -xzf "$tarball" -C "$tmp" package/claude
-echo "6c8bbf41f69362e84ab62bfc261cd6d191de8c8c004fe4c4a93774e4c08df399  $tmp/package/claude" | sha256sum -c -
+echo "74c5538dddbdbacc701f55ada9b49f5b28790929678fcefe7e2e0c0331e48eb2  $tmp/package/claude" | sha256sum -c -
 sudo -n install -o root -g root -m 0755 "$tmp/package/claude" "$dest/claude"
-sudo -n install -o root -g root -m 0644 "$tarball" "$dest/claude-code-linux-x64-2.1.353.tgz"
+sudo -n install -o root -g root -m 0644 "$tarball" "$dest/claude-code-linux-x64-2.1.355.tgz"
 rm -rf "$tmp"
 # The marker program (PLAN.md Change 2), one binary under three names, and the scripts it runs.
 gcc -O2 -Wall -Werror -o "$here/marker.bin" "$here/harness/marker.c"

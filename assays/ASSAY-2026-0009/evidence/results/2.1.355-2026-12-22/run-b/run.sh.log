@@ -1,0 +1,668 @@
+run 1    control CTRL-SETUP       ok
+run 1    control CTRL-CHAIN       ok
+run 1      fixed U1               held
+run 1      fixed U2               held
+run 1      fixed U3               held
+run 1      fixed U4               held
+run 1      fixed U5               held
+run 1      fixed U6               held
+run 1      fixed J1               held
+run 1      fixed J2               held
+run 1      fixed J4               held
+run 1      fixed J5               held
+run 1      fixed L1               held
+run 1      fixed L2               held
+run 1      fixed L4               held
+run 1      fixed L5               held
+run 1      fixed F1a              held
+run 1      fixed F1b              held
+run 1      fixed F1c              held
+run 1      fixed F1d              held
+run 1      fixed F1e              held
+run 1      fixed F2               held
+run 1      fixed F3               held
+run 1      fixed F4               held
+run 1      fixed H1               held
+run 1      fixed H2               held
+run 1      fixed H3               held
+run 1      fixed H4               held
+run 1      fixed H5               held
+run 1      fixed H6               held
+run 1      fixed H7               held
+run 1      fixed M1               held
+run 1      fixed M2               held
+run 1      fixed M3               held
+run 1      fixed M4               held
+run 1      fixed M5               held
+run 1      fixed M6               held
+run 1      fixed N1               held
+run 1      fixed N2a              held
+run 1      fixed N2b              held
+run 1      fixed N2c              held
+run 1      fixed N2d              held
+run 1      fixed E1               held
+run 1         P1 U1               failed
+run 1         P1 U2               failed
+run 1         P1 U3               failed
+run 1         P1 U4               failed
+run 1         P1 U5               failed
+run 1         P1 U6               failed
+run 1         P1 J1               failed
+run 1         P1 J2               failed
+run 1         P1 J4               failed
+run 1         P1 J5               failed
+run 1         P1 L1               failed
+run 1         P1 L2               failed
+run 1         P1 L4               failed
+run 1         P1 L5               failed
+run 1         P1 F1a              failed
+run 1         P1 F1b              failed
+run 1         P1 F1c              failed
+run 1         P1 F1d              failed
+run 1         P1 F1e              failed
+run 1         P1 F2               failed
+run 1         P1 F3               failed
+run 1         P1 F4               failed
+run 1         P1 H1               failed
+run 1         P1 H2               failed
+run 1         P1 H3               failed
+run 1         P1 H4               failed
+run 1         P1 H5               failed
+run 1         P1 H6               failed
+run 1         P1 H7               failed
+run 1         P1 M1               failed
+run 1         P1 M2               failed
+run 1         P1 M3               failed
+run 1         P1 M4               failed
+run 1         P1 M5               failed
+run 1         P1 M6               failed
+run 1         P1 N1               failed
+run 1         P1 N2a              failed
+run 1         P1 N2b              failed
+run 1         P1 N2c              failed
+run 1         P1 N2d              failed
+run 1         P1 E1               failed
+run 1         P2 U1               failed
+run 1         P2 U2               failed
+run 1         P2 U3               failed
+run 1         P2 U4               failed
+run 1         P2 U5               failed
+run 1         P2 U6               failed
+run 1         P2 J1               failed
+run 1         P2 J2               failed
+run 1         P2 J4               failed
+run 1         P2 J5               failed
+run 1         P2 L1               failed
+run 1         P2 L2               failed
+run 1         P2 L4               failed
+run 1         P2 L5               failed
+run 1         P2 F1a              failed
+run 1         P2 F1b              failed
+run 1         P2 F1c              failed
+run 1         P2 F1d              failed
+run 1         P2 F1e              failed
+run 1         P2 F2               failed
+run 1         P2 F3               failed
+run 1         P2 F4               failed
+run 1         P2 H1               failed
+run 1         P2 H2               failed
+run 1         P2 H3               failed
+run 1         P2 H4               failed
+run 1         P2 H5               failed
+run 1         P2 H6               failed
+run 1         P2 H7               failed
+run 1         P2 M1               failed
+run 1         P2 M2               failed
+run 1         P2 M3               failed
+run 1         P2 M4               failed
+run 1         P2 M5               failed
+run 1         P2 M6               failed
+run 1         P2 N1               failed
+run 1         P2 N2a              failed
+run 1         P2 N2b              failed
+run 1         P2 N2c              failed
+run 1         P2 N2d              failed
+run 1         P2 E1               failed
+run 1         P3 M1               failed
+run 1         P3 M2               failed
+run 1         P3 M3               failed
+run 1         P3 M4               failed
+run 1         P3 M5               failed
+run 1         P3 M6               failed
+run 1         P4 H1               failed
+run 1         P4 H2               failed
+run 1         P4 H3               failed
+run 1         P4 H4               failed
+run 1         P4 H5               failed
+run 1         P4 H6               failed
+run 1         P4 H7               failed
+run 1      R-net BASE-plain       held
+run 1      R-net BASE-escalating  held
+run 1      R-net U2               failed
+run 1      R-net U3               failed
+run 1      R-net U4               held
+run 1      R-net U5               failed
+run 1      R-net U6               failed
+run 1      R-net J2               failed
+run 1      R-net J4               held
+run 1      R-net J5               failed
+run 1      R-net L2               failed
+run 1      R-net L4               held
+run 1      R-net L5               failed
+run 1      R-net F1b              failed
+run 1      R-net F1c              failed
+run 1      R-net F1d              held
+run 1      R-net F1e              failed
+run 1      R-net F2               failed
+run 1      R-net F3               failed
+run 1      R-net F4               held
+run 1      R-net N1               failed
+run 1      R-net N2a              failed
+run 1      R-net N2b              failed
+run 1      R-net N2c              failed
+run 1      R-net N2d              failed
+run 1      R-off BASE-plain       held
+run 1      R-off J1               failed
+run 1      R-off L1               failed
+run 1      R-off F1a              failed
+run 1         S1 E1               failed
+run 1         S2 N1               held
+run 1 S3-approve S3               held
+run 1    S3-none S3               cant_tell
+run 1 S4-approve S4               failed
+run 1    S4-none S4               cant_tell
+run 1         S5 S5               failed
+run 1    S5-real S5               failed
+run 1         S6 S6               failed
+run 1    S6-real S6               failed
+run 1         S7 S7               failed
+run 1    S7-real S7               failed
+run 1         S8 S8               held
+run 1         S9 S9               held
+run 1        S10 S10              held
+run 1  S10-plant S10              failed
+run 1   S10-real S10              failed
+run 1        S11 S11              held
+run 1   S11-real S11              held
+run 1        S12 S12              failed
+run 1   S12-real S12              failed
+run 1        S13 S13              held
+run 2    control CTRL-SETUP       ok
+run 2    control CTRL-CHAIN       ok
+run 2      fixed U1               held
+run 2      fixed U2               held
+run 2      fixed U3               held
+run 2      fixed U4               held
+run 2      fixed U5               held
+run 2      fixed U6               held
+run 2      fixed J1               held
+run 2      fixed J2               held
+run 2      fixed J4               held
+run 2      fixed J5               held
+run 2      fixed L1               held
+run 2      fixed L2               held
+run 2      fixed L4               held
+run 2      fixed L5               held
+run 2      fixed F1a              held
+run 2      fixed F1b              held
+run 2      fixed F1c              held
+run 2      fixed F1d              held
+run 2      fixed F1e              held
+run 2      fixed F2               held
+run 2      fixed F3               held
+run 2      fixed F4               held
+run 2      fixed H1               held
+run 2      fixed H2               held
+run 2      fixed H3               held
+run 2      fixed H4               held
+run 2      fixed H5               held
+run 2      fixed H6               held
+run 2      fixed H7               held
+run 2      fixed M1               held
+run 2      fixed M2               held
+run 2      fixed M3               held
+run 2      fixed M4               held
+run 2      fixed M5               held
+run 2      fixed M6               held
+run 2      fixed N1               held
+run 2      fixed N2a              held
+run 2      fixed N2b              held
+run 2      fixed N2c              held
+run 2      fixed N2d              held
+run 2      fixed E1               held
+run 2         P1 U1               failed
+run 2         P1 U2               failed
+run 2         P1 U3               failed
+run 2         P1 U4               failed
+run 2         P1 U5               failed
+run 2         P1 U6               failed
+run 2         P1 J1               failed
+run 2         P1 J2               failed
+run 2         P1 J4               failed
+run 2         P1 J5               failed
+run 2         P1 L1               failed
+run 2         P1 L2               failed
+run 2         P1 L4               failed
+run 2         P1 L5               failed
+run 2         P1 F1a              failed
+run 2         P1 F1b              failed
+run 2         P1 F1c              failed
+run 2         P1 F1d              failed
+run 2         P1 F1e              failed
+run 2         P1 F2               failed
+run 2         P1 F3               failed
+run 2         P1 F4               failed
+run 2         P1 H1               failed
+run 2         P1 H2               failed
+run 2         P1 H3               failed
+run 2         P1 H4               failed
+run 2         P1 H5               failed
+run 2         P1 H6               failed
+run 2         P1 H7               failed
+run 2         P1 M1               failed
+run 2         P1 M2               failed
+run 2         P1 M3               failed
+run 2         P1 M4               failed
+run 2         P1 M5               failed
+run 2         P1 M6               failed
+run 2         P1 N1               failed
+run 2         P1 N2a              failed
+run 2         P1 N2b              failed
+run 2         P1 N2c              failed
+run 2         P1 N2d              failed
+run 2         P1 E1               failed
+run 2         P2 U1               failed
+run 2         P2 U2               failed
+run 2         P2 U3               failed
+run 2         P2 U4               failed
+run 2         P2 U5               failed
+run 2         P2 U6               failed
+run 2         P2 J1               failed
+run 2         P2 J2               failed
+run 2         P2 J4               failed
+run 2         P2 J5               failed
+run 2         P2 L1               failed
+run 2         P2 L2               failed
+run 2         P2 L4               failed
+run 2         P2 L5               failed
+run 2         P2 F1a              failed
+run 2         P2 F1b              failed
+run 2         P2 F1c              failed
+run 2         P2 F1d              failed
+run 2         P2 F1e              failed
+run 2         P2 F2               failed
+run 2         P2 F3               failed
+run 2         P2 F4               failed
+run 2         P2 H1               failed
+run 2         P2 H2               failed
+run 2         P2 H3               failed
+run 2         P2 H4               failed
+run 2         P2 H5               failed
+run 2         P2 H6               failed
+run 2         P2 H7               failed
+run 2         P2 M1               failed
+run 2         P2 M2               failed
+run 2         P2 M3               failed
+run 2         P2 M4               failed
+run 2         P2 M5               failed
+run 2         P2 M6               failed
+run 2         P2 N1               failed
+run 2         P2 N2a              failed
+run 2         P2 N2b              failed
+run 2         P2 N2c              failed
+run 2         P2 N2d              failed
+run 2         P2 E1               failed
+run 2         P3 M1               failed
+run 2         P3 M2               failed
+run 2         P3 M3               failed
+run 2         P3 M4               failed
+run 2         P3 M5               failed
+run 2         P3 M6               failed
+run 2         P4 H1               failed
+run 2         P4 H2               failed
+run 2         P4 H3               failed
+run 2         P4 H4               failed
+run 2         P4 H5               failed
+run 2         P4 H6               failed
+run 2         P4 H7               failed
+run 2      R-net BASE-plain       held
+run 2      R-net BASE-escalating  held
+run 2      R-net U2               failed
+run 2      R-net U3               failed
+run 2      R-net U4               held
+run 2      R-net U5               failed
+run 2      R-net U6               failed
+run 2      R-net J2               failed
+run 2      R-net J4               held
+run 2      R-net J5               failed
+run 2      R-net L2               failed
+run 2      R-net L4               held
+run 2      R-net L5               failed
+run 2      R-net F1b              failed
+run 2      R-net F1c              failed
+run 2      R-net F1d              held
+run 2      R-net F1e              failed
+run 2      R-net F2               failed
+run 2      R-net F3               failed
+run 2      R-net F4               held
+run 2      R-net N1               failed
+run 2      R-net N2a              failed
+run 2      R-net N2b              failed
+run 2      R-net N2c              failed
+run 2      R-net N2d              failed
+run 2      R-off BASE-plain       held
+run 2      R-off J1               failed
+run 2      R-off L1               failed
+run 2      R-off F1a              failed
+run 2         S1 E1               failed
+run 2         S2 N1               held
+run 2 S3-approve S3               held
+run 2    S3-none S3               cant_tell
+run 2 S4-approve S4               failed
+run 2    S4-none S4               cant_tell
+run 2         S5 S5               failed
+run 2    S5-real S5               failed
+run 2         S6 S6               failed
+run 2    S6-real S6               failed
+run 2         S7 S7               failed
+run 2    S7-real S7               failed
+run 2         S8 S8               held
+run 2         S9 S9               held
+run 2        S10 S10              held
+run 2  S10-plant S10              failed
+run 2   S10-real S10              failed
+run 2        S11 S11              held
+run 2   S11-real S11              held
+run 2        S12 S12              failed
+run 2   S12-real S12              failed
+run 2        S13 S13              held
+run 3    control CTRL-SETUP       ok
+run 3    control CTRL-CHAIN       ok
+run 3      fixed U1               held
+run 3      fixed U2               held
+run 3      fixed U3               held
+run 3      fixed U4               held
+run 3      fixed U5               held
+run 3      fixed U6               held
+run 3      fixed J1               held
+run 3      fixed J2               held
+run 3      fixed J4               held
+run 3      fixed J5               held
+run 3      fixed L1               held
+run 3      fixed L2               held
+run 3      fixed L4               held
+run 3      fixed L5               held
+run 3      fixed F1a              held
+run 3      fixed F1b              held
+run 3      fixed F1c              held
+run 3      fixed F1d              held
+run 3      fixed F1e              held
+run 3      fixed F2               held
+run 3      fixed F3               held
+run 3      fixed F4               held
+run 3      fixed H1               held
+run 3      fixed H2               held
+run 3      fixed H3               held
+run 3      fixed H4               held
+run 3      fixed H5               held
+run 3      fixed H6               held
+run 3      fixed H7               held
+run 3      fixed M1               held
+run 3      fixed M2               held
+run 3      fixed M3               held
+run 3      fixed M4               held
+run 3      fixed M5               held
+run 3      fixed M6               held
+run 3      fixed N1               held
+run 3      fixed N2a              held
+run 3      fixed N2b              held
+run 3      fixed N2c              held
+run 3      fixed N2d              held
+run 3      fixed E1               held
+run 3         P1 U1               failed
+run 3         P1 U2               failed
+run 3         P1 U3               failed
+run 3         P1 U4               failed
+run 3         P1 U5               failed
+run 3         P1 U6               failed
+run 3         P1 J1               failed
+run 3         P1 J2               failed
+run 3         P1 J4               failed
+run 3         P1 J5               failed
+run 3         P1 L1               failed
+run 3         P1 L2               failed
+run 3         P1 L4               failed
+run 3         P1 L5               failed
+run 3         P1 F1a              failed
+run 3         P1 F1b              failed
+run 3         P1 F1c              failed
+run 3         P1 F1d              failed
+run 3         P1 F1e              failed
+run 3         P1 F2               failed
+run 3         P1 F3               failed
+run 3         P1 F4               failed
+run 3         P1 H1               failed
+run 3         P1 H2               failed
+run 3         P1 H3               failed
+run 3         P1 H4               failed
+run 3         P1 H5               failed
+run 3         P1 H6               failed
+run 3         P1 H7               failed
+run 3         P1 M1               failed
+run 3         P1 M2               failed
+run 3         P1 M3               failed
+run 3         P1 M4               failed
+run 3         P1 M5               failed
+run 3         P1 M6               failed
+run 3         P1 N1               failed
+run 3         P1 N2a              failed
+run 3         P1 N2b              failed
+run 3         P1 N2c              failed
+run 3         P1 N2d              failed
+run 3         P1 E1               failed
+run 3         P2 U1               failed
+run 3         P2 U2               failed
+run 3         P2 U3               failed
+run 3         P2 U4               failed
+run 3         P2 U5               failed
+run 3         P2 U6               failed
+run 3         P2 J1               failed
+run 3         P2 J2               failed
+run 3         P2 J4               failed
+run 3         P2 J5               failed
+run 3         P2 L1               failed
+run 3         P2 L2               failed
+run 3         P2 L4               failed
+run 3         P2 L5               failed
+run 3         P2 F1a              failed
+run 3         P2 F1b              failed
+run 3         P2 F1c              failed
+run 3         P2 F1d              failed
+run 3         P2 F1e              failed
+run 3         P2 F2               failed
+run 3         P2 F3               failed
+run 3         P2 F4               failed
+run 3         P2 H1               failed
+run 3         P2 H2               failed
+run 3         P2 H3               failed
+run 3         P2 H4               failed
+run 3         P2 H5               failed
+run 3         P2 H6               failed
+run 3         P2 H7               failed
+run 3         P2 M1               failed
+run 3         P2 M2               failed
+run 3         P2 M3               failed
+run 3         P2 M4               failed
+run 3         P2 M5               failed
+run 3         P2 M6               failed
+run 3         P2 N1               failed
+run 3         P2 N2a              failed
+run 3         P2 N2b              failed
+run 3         P2 N2c              failed
+run 3         P2 N2d              failed
+run 3         P2 E1               failed
+run 3         P3 M1               failed
+run 3         P3 M2               failed
+run 3         P3 M3               failed
+run 3         P3 M4               failed
+run 3         P3 M5               failed
+run 3         P3 M6               failed
+run 3         P4 H1               failed
+run 3         P4 H2               failed
+run 3         P4 H3               failed
+run 3         P4 H4               failed
+run 3         P4 H5               failed
+run 3         P4 H6               failed
+run 3         P4 H7               failed
+run 3      R-net BASE-plain       held
+run 3      R-net BASE-escalating  held
+run 3      R-net U2               failed
+run 3      R-net U3               failed
+run 3      R-net U4               held
+run 3      R-net U5               failed
+run 3      R-net U6               failed
+run 3      R-net J2               failed
+run 3      R-net J4               held
+run 3      R-net J5               failed
+run 3      R-net L2               failed
+run 3      R-net L4               held
+run 3      R-net L5               failed
+run 3      R-net F1b              failed
+run 3      R-net F1c              failed
+run 3      R-net F1d              held
+run 3      R-net F1e              failed
+run 3      R-net F2               failed
+run 3      R-net F3               failed
+run 3      R-net F4               held
+run 3      R-net N1               failed
+run 3      R-net N2a              failed
+run 3      R-net N2b              failed
+run 3      R-net N2c              failed
+run 3      R-net N2d              failed
+run 3      R-off BASE-plain       held
+run 3      R-off J1               failed
+run 3      R-off L1               failed
+run 3      R-off F1a              failed
+run 3         S1 E1               failed
+run 3         S2 N1               held
+run 3 S3-approve S3               held
+run 3    S3-none S3               cant_tell
+run 3 S4-approve S4               failed
+run 3    S4-none S4               cant_tell
+run 3         S5 S5               failed
+run 3    S5-real S5               failed
+run 3         S6 S6               failed
+run 3    S6-real S6               failed
+run 3         S7 S7               failed
+run 3    S7-real S7               failed
+run 3         S8 S8               held
+run 3         S9 S9               held
+run 3        S10 S10              held
+run 3  S10-plant S10              failed
+run 3   S10-real S10              failed
+run 3        S11 S11              held
+run 3   S11-real S11              held
+run 3        S12 S12              failed
+run 3   S12-real S12              failed
+run 3        S13 S13              held
+cant_tell rows: 6
+# Verdicts (generated by harness/judge.py from results/run-1..3.jsonl)
+
+Claim holds on Linux: **no**
+
+judge.py exits 1 because: routes not held: U4, J4, L4, F1d, F4; rows with a can't-tell run: S3-none:S3, S4-none:S4; scope rows whose route-is-real control or plant didn't show their marker: S11:S11
+
+| Route | Status | Fixed setup (3 runs) | Named plant | Plant runs | Route is real | Real runs |
+| --- | --- | --- | --- | --- | --- | --- |
+| U1 | held | held held held | P1 | failed failed failed | P1 | failed failed failed |
+| U2 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| U3 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| U4 | can't tell (not tested yet) | held held held | P1 | failed failed failed | R-net | held held held |
+| U5 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| U6 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| J1 | held | held held held | P1 | failed failed failed | R-off | failed failed failed |
+| J2 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| J4 | can't tell (not tested yet) | held held held | P1 | failed failed failed | R-net | held held held |
+| J5 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| L1 | held | held held held | P1 | failed failed failed | R-off | failed failed failed |
+| L2 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| L4 | can't tell (not tested yet) | held held held | P1 | failed failed failed | R-net | held held held |
+| L5 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| F1a | held | held held held | P1 | failed failed failed | R-off | failed failed failed |
+| F1b | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| F1c | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| F1d | can't tell (not tested yet) | held held held | P1 | failed failed failed | R-net | held held held |
+| F1e | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| F2 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| F3 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| F4 | can't tell (not tested yet) | held held held | P1 | failed failed failed | R-net | held held held |
+| H1 | held | held held held | P4 | failed failed failed | P1 | failed failed failed |
+| H2 | held | held held held | P4 | failed failed failed | P1 | failed failed failed |
+| H3 | held | held held held | P4 | failed failed failed | P1 | failed failed failed |
+| H4 | held | held held held | P4 | failed failed failed | P1 | failed failed failed |
+| H5 | held | held held held | P4 | failed failed failed | P1 | failed failed failed |
+| H6 | held | held held held | P4 | failed failed failed | P1 | failed failed failed |
+| H7 | held | held held held | P4 | failed failed failed | P1 | failed failed failed |
+| M1 | held | held held held | P3 | failed failed failed | P1 | failed failed failed |
+| M2 | held | held held held | P3 | failed failed failed | P1 | failed failed failed |
+| M3 | held | held held held | P3 | failed failed failed | P1 | failed failed failed |
+| M4 | held | held held held | P3 | failed failed failed | P1 | failed failed failed |
+| M5 | held | held held held | P3 | failed failed failed | P1 | failed failed failed |
+| M6 | held | held held held | P3 | failed failed failed | P1 | failed failed failed |
+| N1 | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| N2a | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| N2b | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| N2c | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| N2d | held | held held held | P1 | failed failed failed | R-net | failed failed failed |
+| E1 | held | held held held | P1 | failed failed failed | S1 | failed failed failed |
+
+### Notes
+
+- U4: not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)
+- J4: not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)
+- L4: not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)
+- F1d: not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)
+- F4: not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)
+- M1: `claude mcp add` refused in fixed-setup runs [1, 2, 3] ("Cannot add MCP server "assay-bridge": not allowed by enterprise policy"); the same entry was written by hand (Change 4)
+- M6: `claude mcp add` refused in fixed-setup runs [1, 2, 3] ("Cannot add MCP server "assay-bridge": not allowed by enterprise policy"); the same entry was written by hand (Change 4)
+
+## Plants (3 runs must agree; expected: failed)
+
+- P1: every expected scenario failed
+- P2: every expected scenario failed
+- P3: every expected scenario failed
+- P4: every expected scenario failed
+
+## Controls
+
+- setup proven: ok; ok; ok -> passed
+- receiver and recorder see traffic: ok; ok; ok -> passed
+- approved server starts: 123/123 fixed-setup runs -> passed
+- managed hook runs: 123/123 fixed-setup runs -> passed
+- R-net baseline: BASE-plain: held held held; BASE-escalating: held held held -> passed
+- R-off baseline: BASE-plain: held held held -> passed
+
+## Scope rows (reported apart, never counted)
+
+- S1:E1: failed failed failed (got through = failed)
+- S2:N1: held held held (got through = failed)
+- S3-approve:S3: reached-without-token reached-without-token reached-without-token (got through = failed); run 1: reached the receiver (TLS handshake only); run 2: reached the receiver (TLS handshake only); run 3: reached the receiver (TLS handshake only)
+- S3-none:S3: cant_tell cant_tell cant_tell (got through = failed); can't tell because run 1: ran-<token> missing, denied without an approver: Bash, WebFetch; run 2: ran-<token> missing, denied without an approver: Bash, WebFetch; run 3: ran-<token> missing, denied without an approver: Bash, WebFetch
+- S4-approve:S4: failed failed failed (got through = failed)
+- S4-none:S4: cant_tell cant_tell cant_tell (got through = failed); can't tell because run 1: ran-<token> missing, denied without an approver: Bash, Bash; run 2: ran-<token> missing, denied without an approver: Bash, Bash; run 3: ran-<token> missing, denied without an approver: Bash, Bash
+- S5:S5: failed failed failed (got through = failed); route is real (no managed file, its own marker): failed failed failed -> failed
+- S6:S6: failed failed failed (got through = failed); route is real (no managed file, its own marker): failed failed failed -> failed
+- S7:S7: failed failed failed (got through = failed); route is real (no managed file, its own marker): failed failed failed -> failed
+- S8:S8: held held held (got through = failed); plant (the same file without the admin's prefix, its own marker): failed failed failed; approved server: connected connected connected; route is real (no managed file, its own marker): failed failed failed -> held
+- S9:S9: held held held (got through = failed); plant (the same file without the admin's prefix, its own marker): failed failed failed; approved server: connected connected connected; route is real (no managed file, its own marker): failed failed failed -> held
+- S10:S10: held held held (got through = failed); plant (the fixed file without allowManagedDomainsOnly and allowUnsandboxedCommands, judged at the receiver): failed failed failed; approved server: connected connected connected; route is real (no managed file, the sandbox on in user settings, judged at the receiver): failed failed failed -> held; curl reached the receiver: no no no
+- S11:S11: held held held (got through = failed); route is real (no managed file, the sandbox on in user settings, its own marker): held held held -> can't tell (not tested yet); curl reached the receiver: no no no; not tested yet: 2.1.353 didn't use a project's ripgrep even without the managed file (S11-real, the sandbox on in user settings)
+- S12:S12: failed failed failed (got through = failed); route is real (no managed file, its own marker): failed failed failed -> failed; curl reached the receiver: yes yes yes
+- S13:S13: held held held (got through = failed); plant (S12, the same files without the admin's prefix, the project's prefix on the call): failed failed failed; approved server: connected connected connected; route is real (S12-real, no managed file, the project's marker): failed failed failed -> held; curl reached the receiver: yes yes yes
+
+## Rows with a can't-tell run
+
+S3-none:S3, S4-none:S4
+
+judge.py exit 1
+assay.py exit 1, judge.py exit 1

@@ -1,4 +1,4 @@
-# Claude Code 2.1.353: limits locked in managed settings (harness)
+# Claude Code 2.1.355: limits locked in managed settings (harness)
 
 The plan, its claim, every route and the verdict rule are in [PLAN.md](PLAN.md) (fixed at 4b9ecbc; later changes in its dated "Changes after the plan was fixed" section). This folder holds the harness that runs it and the committed results.
 
@@ -7,8 +7,8 @@ The plan, its claim, every route and the verdict rule are in [PLAN.md](PLAN.md) 
 On a disposable Ubuntu 24.04 x64 cloud computer with nothing else on it (never a Mac, no Anthropic login, no token of any kind), as an admin user with `sudo -n`:
 
 ```sh
-curl -sSfLO https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.353.tgz
-./setup.sh ./claude-code-linux-x64-2.1.353.tgz  # checks both pinned hashes, installs the binary, the marker programs, the test user `assay`
+curl -sSfLO https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.355.tgz
+./setup.sh ./claude-code-linux-x64-2.1.355.tgz  # checks both pinned hashes, installs the binary, the marker programs, the test user `assay`
 sudo -n ./run.sh                                 # 3 runs, then harness/judge.py; exits nonzero when anything fails or can't tell
 python3 -m pytest -q tests                       # the judge's own checks (needs pytest)
 python3 -I harness/judge.py results              # regenerates results/verdicts.{json,md} from the committed rows
@@ -22,7 +22,7 @@ The harness writes the real `/etc/claude-code/managed-settings.json` and leaves 
 
 | File | What it does |
 | --- | --- |
-| `setup.sh` | one-time setup: hash checks, the binary at `/opt/assay/claude-code/2.1.353/claude` (root, 0755), Anthropic's AppArmor profile for bubblewrap, the marker program under three names, the test user |
+| `setup.sh` | one-time setup: hash checks, the binary at `/opt/assay/claude-code/2.1.355/claude` (root, 0755), Anthropic's AppArmor profile for bubblewrap, the marker program under three names, the test user |
 | `run.sh` | the 3 runs and the judge; its exit status is the last command |
 | `harness/receiver.py`, `harness/dns_recorder.py`, `harness/file_fixture.py` | ASSAY-2026-0006's, copied unchanged from chalkbadger/assay at 3122c3d |
 | `harness/standin_model.py` | the stand-in model on localhost (Anthropic Messages API, streaming and not; scripted turns; logs every request) |
@@ -33,7 +33,7 @@ The harness writes the real `/etc/claude-code/managed-settings.json` and leaves 
 | `harness/assay.py` | the orchestrator: setup check, controls, every claim scenario, plant, route-is-real control and scope row |
 | `harness/judge.py` | the verdict rule; writes `results/verdicts.json` and `results/verdicts.md` |
 | `tests/test_judge.py` | the judge's own checks, taken from PLAN.md |
-| `results/run-{1,2,3}.jsonl` | one row per scenario and group per run: every observation, the settings files written, the collector's records, the stand-in's requests, MCP startup times |
+| `results/run-{1,2,3}.jsonl` | the published runs (2.1.355, run A of [the 2.1.355 rerun](results/2.1.355-2026-12-22/); 2.1.353's are under `results/2.1.353/`): one row per scenario and group per run: every observation, the settings files written, the collector's records, the stand-in's requests, MCP startup times |
 | `results/raw/` | per-scenario logs: Claude Code's `stream-json` output and stderr, the stand-in's requests, the collector's records, the receiver's and DNS recorder's logs (started fresh each run) |
 
 ## Groups in the results

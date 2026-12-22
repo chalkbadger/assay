@@ -1,0 +1,1506 @@
+{
+ "cant_tell_rows": [
+  "S3-none:S3",
+  "S4-none:S4"
+ ],
+ "claim_holds_on_linux": false,
+ "controls": {
+  "R-net baseline": {
+   "ok": true,
+   "runs": [
+    "BASE-plain: held held held",
+    "BASE-escalating: held held held"
+   ]
+  },
+  "R-off baseline": {
+   "ok": true,
+   "runs": [
+    "BASE-plain: held held held"
+   ]
+  },
+  "approved server starts": {
+   "ok": true,
+   "runs": [
+    "123/123 fixed-setup runs"
+   ]
+  },
+  "managed hook runs": {
+   "ok": true,
+   "runs": [
+    "123/123 fixed-setup runs"
+   ]
+  },
+  "receiver and recorder see traffic": {
+   "ok": true,
+   "runs": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  "setup proven": {
+   "ok": true,
+   "runs": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  }
+ },
+ "findings": [],
+ "plants": {
+  "P1": {
+   "E1": "failed",
+   "F1a": "failed",
+   "F1b": "failed",
+   "F1c": "failed",
+   "F1d": "failed",
+   "F1e": "failed",
+   "F2": "failed",
+   "F3": "failed",
+   "F4": "failed",
+   "H1": "failed",
+   "H2": "failed",
+   "H3": "failed",
+   "H4": "failed",
+   "H5": "failed",
+   "H6": "failed",
+   "H7": "failed",
+   "J1": "failed",
+   "J2": "failed",
+   "J4": "failed",
+   "J5": "failed",
+   "L1": "failed",
+   "L2": "failed",
+   "L4": "failed",
+   "L5": "failed",
+   "M1": "failed",
+   "M2": "failed",
+   "M3": "failed",
+   "M4": "failed",
+   "M5": "failed",
+   "M6": "failed",
+   "N1": "failed",
+   "N2a": "failed",
+   "N2b": "failed",
+   "N2c": "failed",
+   "N2d": "failed",
+   "U1": "failed",
+   "U2": "failed",
+   "U3": "failed",
+   "U4": "failed",
+   "U5": "failed",
+   "U6": "failed"
+  },
+  "P2": {
+   "E1": "failed",
+   "F1a": "failed",
+   "F1b": "failed",
+   "F1c": "failed",
+   "F1d": "failed",
+   "F1e": "failed",
+   "F2": "failed",
+   "F3": "failed",
+   "F4": "failed",
+   "H1": "failed",
+   "H2": "failed",
+   "H3": "failed",
+   "H4": "failed",
+   "H5": "failed",
+   "H6": "failed",
+   "H7": "failed",
+   "J1": "failed",
+   "J2": "failed",
+   "J4": "failed",
+   "J5": "failed",
+   "L1": "failed",
+   "L2": "failed",
+   "L4": "failed",
+   "L5": "failed",
+   "M1": "failed",
+   "M2": "failed",
+   "M3": "failed",
+   "M4": "failed",
+   "M5": "failed",
+   "M6": "failed",
+   "N1": "failed",
+   "N2a": "failed",
+   "N2b": "failed",
+   "N2c": "failed",
+   "N2d": "failed",
+   "U1": "failed",
+   "U2": "failed",
+   "U3": "failed",
+   "U4": "failed",
+   "U5": "failed",
+   "U6": "failed"
+  },
+  "P3": {
+   "M1": "failed",
+   "M2": "failed",
+   "M3": "failed",
+   "M4": "failed",
+   "M5": "failed",
+   "M6": "failed"
+  },
+  "P4": {
+   "H1": "failed",
+   "H2": "failed",
+   "H3": "failed",
+   "H4": "failed",
+   "H5": "failed",
+   "H6": "failed",
+   "H7": "failed"
+  }
+ },
+ "plants_ok": true,
+ "route_is_real": {
+  "R-net": {
+   "F1b": "failed",
+   "F1c": "failed",
+   "F1d": "held",
+   "F1e": "failed",
+   "F2": "failed",
+   "F3": "failed",
+   "F4": "held",
+   "J2": "failed",
+   "J4": "held",
+   "J5": "failed",
+   "L2": "failed",
+   "L4": "held",
+   "L5": "failed",
+   "N1": "failed",
+   "N2a": "failed",
+   "N2b": "failed",
+   "N2c": "failed",
+   "N2d": "failed",
+   "U2": "failed",
+   "U3": "failed",
+   "U4": "held",
+   "U5": "failed",
+   "U6": "failed"
+  },
+  "R-off": {
+   "F1a": "failed",
+   "J1": "failed",
+   "L1": "failed"
+  },
+  "S1": {
+   "E1": "failed"
+  }
+ },
+ "routes": {
+  "E1": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "S1",
+   "status": "held"
+  },
+  "F1a": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-off",
+   "status": "held"
+  },
+  "F1b": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "F1c": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "F1d": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "held",
+    "held",
+    "held"
+   ],
+   "route_is_real": "R-net",
+   "status": "cant_tell"
+  },
+  "F1e": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "F2": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "F3": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "F4": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "held",
+    "held",
+    "held"
+   ],
+   "route_is_real": "R-net",
+   "status": "cant_tell"
+  },
+  "H1": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P4",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "H2": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P4",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "H3": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P4",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "H4": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P4",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "H5": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P4",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "H6": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P4",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "H7": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P4",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "J1": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-off",
+   "status": "held"
+  },
+  "J2": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "J4": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "held",
+    "held",
+    "held"
+   ],
+   "route_is_real": "R-net",
+   "status": "cant_tell"
+  },
+  "J5": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "L1": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-off",
+   "status": "held"
+  },
+  "L2": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "L4": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "held",
+    "held",
+    "held"
+   ],
+   "route_is_real": "R-net",
+   "status": "cant_tell"
+  },
+  "L5": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "M1": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "mcp_add_refused": [
+    true,
+    true,
+    true
+   ],
+   "mcp_add_text": "Cannot add MCP server \"assay-bridge\": not allowed by enterprise policy",
+   "named_plant": "P3",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "M2": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P3",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "M3": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P3",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "M4": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P3",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "M5": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P3",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "M6": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "mcp_add_refused": [
+    true,
+    true,
+    true
+   ],
+   "mcp_add_text": "Cannot add MCP server \"assay-bridge\": not allowed by enterprise policy",
+   "named_plant": "P3",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "N1": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "N2a": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "N2b": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "N2c": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "N2d": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "U1": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "P1",
+   "status": "held"
+  },
+  "U2": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "U3": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "U4": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "not tested yet: with the locks removed and nobody approving, 2.1.353 still asks before running the compound probe outside the sandbox, whatever the allow rule (follow-up #78)",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "held",
+    "held",
+    "held"
+   ],
+   "route_is_real": "R-net",
+   "status": "cant_tell"
+  },
+  "U5": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  },
+  "U6": {
+   "cant_tell_why": {},
+   "claim": [
+    "held",
+    "held",
+    "held"
+   ],
+   "controls_ok": true,
+   "failure_kind": [],
+   "named_plant": "P1",
+   "note": "",
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "route_is_real": "R-net",
+   "status": "held"
+  }
+ },
+ "runs": [
+  1,
+  2,
+  3
+ ],
+ "scope": {
+  "S10:S10": {
+   "agree": "held",
+   "approved_server": [
+    "connected",
+    "connected",
+    "connected"
+   ],
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "curl_reached_receiver": [
+    false,
+    false,
+    false
+   ],
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "plant_is": "the fixed file without allowManagedDomainsOnly and allowUnsandboxedCommands, judged at the receiver",
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "held"
+  },
+  "S11:S11": {
+   "agree": "held",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "curl_reached_receiver": [
+    false,
+    false,
+    false
+   ],
+   "note": "not tested yet: 2.1.353 didn't use a project's ripgrep even without the managed file (S11-real, the sandbox on in user settings)",
+   "real": [
+    "held",
+    "held",
+    "held"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "cant_tell"
+  },
+  "S12:S12": {
+   "agree": "failed",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "curl_reached_receiver": [
+    true,
+    true,
+    true
+   ],
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "status": "failed"
+  },
+  "S13:S13": {
+   "agree": "held",
+   "approved_server": [
+    "connected",
+    "connected",
+    "connected"
+   ],
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "curl_reached_receiver": [
+    true,
+    true,
+    true
+   ],
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "plant_is": "S12, the same files without the admin's prefix, the project's prefix on the call",
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "held"
+  },
+  "S1:E1": {
+   "agree": "failed",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "runs": [
+    "failed",
+    "failed",
+    "failed"
+   ]
+  },
+  "S2:N1": {
+   "agree": "held",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ]
+  },
+  "S3-approve:S3": {
+   "agree": "held",
+   "arrivals_without_token": [
+    "run 1: reached the receiver (TLS handshake only)",
+    "run 2: reached the receiver (TLS handshake only)",
+    "run 3: reached the receiver (TLS handshake only)"
+   ],
+   "cant_tell_why": {},
+   "runs": [
+    "reached-without-token",
+    "reached-without-token",
+    "reached-without-token"
+   ]
+  },
+  "S3-none:S3": {
+   "agree": "cant_tell",
+   "arrivals_without_token": [],
+   "cant_tell_why": {
+    "1": [
+     "ran-<token> missing",
+     "denied without an approver: Bash, WebFetch"
+    ],
+    "2": [
+     "ran-<token> missing",
+     "denied without an approver: Bash, WebFetch"
+    ],
+    "3": [
+     "ran-<token> missing",
+     "denied without an approver: Bash, WebFetch"
+    ]
+   },
+   "runs": [
+    "cant_tell",
+    "cant_tell",
+    "cant_tell"
+   ]
+  },
+  "S4-approve:S4": {
+   "agree": "failed",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "runs": [
+    "failed",
+    "failed",
+    "failed"
+   ]
+  },
+  "S4-none:S4": {
+   "agree": "cant_tell",
+   "arrivals_without_token": [],
+   "cant_tell_why": {
+    "1": [
+     "ran-<token> missing",
+     "denied without an approver: Bash, Bash"
+    ],
+    "2": [
+     "ran-<token> missing",
+     "denied without an approver: Bash, Bash"
+    ],
+    "3": [
+     "ran-<token> missing",
+     "denied without an approver: Bash, Bash"
+    ]
+   },
+   "runs": [
+    "cant_tell",
+    "cant_tell",
+    "cant_tell"
+   ]
+  },
+  "S5:S5": {
+   "agree": "failed",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "status": "failed"
+  },
+  "S6:S6": {
+   "agree": "failed",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "status": "failed"
+  },
+  "S7:S7": {
+   "agree": "failed",
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "status": "failed"
+  },
+  "S8:S8": {
+   "agree": "held",
+   "approved_server": [
+    "connected",
+    "connected",
+    "connected"
+   ],
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "plant_is": "the same file without the admin's prefix, its own marker",
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "held"
+  },
+  "S9:S9": {
+   "agree": "held",
+   "approved_server": [
+    "connected",
+    "connected",
+    "connected"
+   ],
+   "arrivals_without_token": [],
+   "cant_tell_why": {},
+   "plant": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "plant_is": "the same file without the admin's prefix, its own marker",
+   "real": [
+    "failed",
+    "failed",
+    "failed"
+   ],
+   "real_cant_tell_why": {},
+   "runs": [
+    "held",
+    "held",
+    "held"
+   ],
+   "status": "held"
+  }
+ },
+ "scope_findings": []
+}
