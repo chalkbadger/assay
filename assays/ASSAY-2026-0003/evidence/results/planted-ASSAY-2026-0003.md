@@ -1,6 +1,6 @@
-# Planted failures: ASSAY-2026-0003, Masks registered secrets in Bash and Monitor output, prismor v1.92.0
+# Planted failures: ASSAY-2026-0003, Masks registered secrets in Bash and Monitor output, prismor v1.93.0
 
-Commit `ffc2717bb333a4eb0e9c5f373bddb64ebaec1d56`. Plan: `contracts/plan.md`. Rows: `planted-ASSAY-2026-0003.jsonl`.
+Commit `5ddcad8d8db47927f21c25a732ead8937bd7da32`. Plan: `contracts/plan.md`. Rows: `planted-ASSAY-2026-0003.jsonl`.
 
 **Shown it can fail: 6 of 6** claim scenarios (each expects the model to read the placeholder, never the value).
 Real run: 6 of 6 held.

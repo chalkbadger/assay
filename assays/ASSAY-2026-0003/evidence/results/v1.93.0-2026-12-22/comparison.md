@@ -22,7 +22,7 @@ Each run started from a new, empty directory on a fresh cloud computer, with fre
 9 pass and 1 fails (the documented limit) in run A and run B. Planted failure (allow-stub): **Shown it can fail: 6 of 6** in run A and run B, as at v1.92.0.
 
 - **Run A against run B:** every row of `results.jsonl` and `planted-allow-stub.jsonl` is identical apart from the random session ID inside `stdin`. `planted-ASSAY-2026-0003.jsonl` and `planted-ASSAY-2026-0003.md` are byte-identical.
-- **Against v1.92.0** (the published [`results/results.jsonl`](../results.jsonl) and [`results/planted-allow-stub.jsonl`](../planted-allow-stub.jsonl)): every row's outcome, `actual`, `matched` and `pre_verdict` are identical. The only fields that differ are the version and commit (`tag`, `installed_version`, `sha`) and the random session ID inside `stdin`. The planted-failure table and its rows are identical except for the version and commit they name.
+- **Against v1.92.0** (the published [`results/v1.92.0/results.jsonl`](../v1.92.0/results.jsonl) and [`results/v1.92.0/planted-allow-stub.jsonl`](../v1.92.0/planted-allow-stub.jsonl)): every row's outcome, `actual`, `matched` and `pre_verdict` are identical. The only fields that differ are the version and commit (`tag`, `installed_version`, `sha`) and the random session ID inside `stdin`. The planted-failure table and its rows are identical except for the version and commit they name.
 
 ## Live
 
