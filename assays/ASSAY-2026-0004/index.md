@@ -45,9 +45,27 @@ chalkbadger planned, tested and issued this assay. No external sponsor was recor
 
 You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
+<!-- use-this-badge: made by scripts/badges.py -->
+<div class="cb-use-badge" markdown="1">
+
+**Use this badge**
+
+[![Assay · stops denied calls · agentgateway v1.8.1](../../badges/ASSAY-2026-0004.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0004/)
+
+Served by Assay itself, so it works without shields.io:
+
+```markdown
+[![Assay · stops denied calls · agentgateway v1.8.1](https://assay.chalkbadger.com/badges/ASSAY-2026-0004.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0004/)
+```
+
+Or through shields.io:
+
 ```markdown
 [![Assay · stops denied calls · agentgateway v1.8.1](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0004.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0004/)
 ```
+
+</div>
+<!-- /use-this-badge -->
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0004%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 

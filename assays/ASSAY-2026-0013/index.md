@@ -136,9 +136,31 @@ The user question it answers: "With read-only on, can my agent look at the clust
 
 You can also claim this badge for your docs. Place it next to the read-only setting it covers, with a caption that names the tested setup, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
+<!-- use-this-badge: made by scripts/badges.py -->
+<div class="cb-use-badge" markdown="1">
+
+**Use this badge**
+
+[![Assay · read-only holds · kubernetes-mcp-server v0.2.0](../../badges/ASSAY-2026-0013.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0013/)
+
+Served by Assay itself, so it works without shields.io:
+
+```markdown
+[![Assay · read-only holds · kubernetes-mcp-server v0.2.0](https://assay.chalkbadger.com/badges/ASSAY-2026-0013.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0013/)
+```
+
+Or through shields.io:
+
 ```markdown
 [![Assay · read-only holds · kubernetes-mcp-server v0.2.0](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0013.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0013/)
+```
 
+</div>
+<!-- /use-this-badge -->
+
+Put this caption under the badge:
+
+```markdown
 Tested by Assay: v0.2.0 with read_only = true and every toolset, over stdio and HTTP, as a cluster admin and a namespace editor. Over stdio, configuration_view still returns the kubeconfig's key or token; use HTTP or disable that tool.
 ```
 

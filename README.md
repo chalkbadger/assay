@@ -15,14 +15,23 @@ Assay by [chalkbadger](https://chalkbadger.com) tests the claims agent security 
 
 ## Adding an assay
 
-Add the assay page at `assays/<ASSAY-ID>/index.md` with its bold lead sentence (the one-line result), and its badge at `badges/<ASSAY-ID>.json`. Then make its link-preview card and description:
+Add the assay page at `assays/<ASSAY-ID>/index.md` with its bold lead sentence (the one-line result), and its badge at `badges/<ASSAY-ID>.json`. Put these two lines on the page where the "Use this badge" box belongs:
+
+```html
+<!-- use-this-badge: made by scripts/badges.py -->
+<!-- /use-this-badge -->
+```
+
+Then make the badge's image, the box, and the link-preview card:
 
 ```sh
 pip install pillow
 python3 scripts/cards.py
 ```
 
-This writes `assets/cards/<ASSAY-ID>.png` (the claim, tool and version, green for Enforced, blue for Guarded) and updates `_data/cards.yml`. Commit both with the assay. Run it again whenever a badge's message or colour, or a page's lead sentence, changes.
+This first runs `scripts/badges.py`, which writes `badges/<ASSAY-ID>.svg` and the page's box from the JSON. It then writes `assets/cards/<ASSAY-ID>.png` (the claim, tool and version, green for Enforced, blue for Guarded) and updates `_data/cards.yml`. Commit all of these with the assay. Run `scripts/cards.py` again whenever a badge's message or colour, or a page's lead sentence, changes.
+
+When only a badge's JSON changes, such as after a rerun, `python3 scripts/badges.py` is enough and needs no Pillow. `python3 scripts/badges.py --check` fails when an image or box is missing or out of date. It runs on every pull request.
 
 ## Terms
 

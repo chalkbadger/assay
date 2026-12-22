@@ -48,4 +48,28 @@ Deadstop's README lists the claim with its tests: “[denied/held calls never re
 
 </details>
 
+You can claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
+
+<!-- use-this-badge: made by scripts/badges.py -->
+<div class="cb-use-badge" markdown="1">
+
+**Use this badge**
+
+[![Assay · stops denied calls · deadstop v0.1.4](../../badges/ASSAY-2026-0001.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
+
+Served by Assay itself, so it works without shields.io:
+
+```markdown
+[![Assay · stops denied calls · deadstop v0.1.4](https://assay.chalkbadger.com/badges/ASSAY-2026-0001.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
+```
+
+Or through shields.io:
+
+```markdown
+[![Assay · stops denied calls · deadstop v0.1.4](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0001.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
+```
+
+</div>
+<!-- /use-this-badge -->
+
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new) with `ASSAY-2026-0001` and reproducible evidence. Report security issues privately to chalkbadger through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new).

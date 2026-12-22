@@ -179,9 +179,27 @@ The user question it answers: "If I lock Claude Code's limits in managed setting
 
 You can also claim this badge for your docs. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
+<!-- use-this-badge: made by scripts/badges.py -->
+<div class="cb-use-badge" markdown="1">
+
+**Use this badge**
+
+[![Assay · managed settings limits stay locked · claude code 2.1.355 · Linux](../../badges/ASSAY-2026-0009.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0009/)
+
+Served by Assay itself, so it works without shields.io:
+
+```markdown
+[![Assay · managed settings limits stay locked · claude code 2.1.355 · Linux](https://assay.chalkbadger.com/badges/ASSAY-2026-0009.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0009/)
+```
+
+Or through shields.io:
+
 ```markdown
 [![Assay · managed settings limits stay locked · claude code 2.1.355 · Linux](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0009.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0009/)
 ```
+
+</div>
+<!-- /use-this-badge -->
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0009%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 

@@ -8,6 +8,7 @@
 > - **December 14, 2026:** we publish what held once our own checks pass, then invite responses; each assay keeps one dated log; what we include in it is stated. Testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
 > - **December 16, 2026:** every plan lists the routes to what the claim protects, and every page shows how each route came out, so a badge means the same thing on every tool that carries it.
 > - **December 21, 2026:** pattern badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses. Badge states after a release: a badge stays green until we rerun the new release, turns yellow only after a failed rerun and notice to the toolmaker, and turns gray after 30 days without a rerun. Warnings and unfinished results, not only ways around a control, go to the toolmaker privately first.
+> - **December 22, 2026:** each badge is also served as an image by Assay itself, so a README can show it without shields.io. [Showing your badge](#showing-your-badge) and each assay page give both forms to copy.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -132,6 +133,20 @@ The badge is short, so where it sits tells readers what it covers.
 - **Keep it linked to its assay page,** and keep its text as issued.
 - **Keep it away from parts we didn't test,** such as a feature list where it would read as a seal on everything.
 - **When it turns yellow or gray,** leave it in place. It turns green again when a newer release is rerun and holds.
+
+**Copy it from the assay page.** Each page has two ready-made lines, both linking to the assay page. They show the same text and colour, and change together; the first also shows the chalkbadger badger. For example, for ASSAY-2026-0001:
+
+- Served by Assay itself, so it works without shields.io:
+
+  ```markdown
+  [![Assay · stops denied calls · deadstop v0.1.4](https://assay.chalkbadger.com/badges/ASSAY-2026-0001.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
+  ```
+
+- Through shields.io:
+
+  ```markdown
+  [![Assay · stops denied calls · deadstop v0.1.4](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0001.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
+  ```
 
 ## Publishing
 

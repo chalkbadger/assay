@@ -59,9 +59,27 @@ The maker makes a [pattern claim](../../RULES.md#boundary-claims-and-pattern-cla
 
 You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
+<!-- use-this-badge: made by scripts/badges.py -->
+<div class="cb-use-badge" markdown="1">
+
+**Use this badge**
+
+[![Assay · read-only check rejects MariaDB /*M! writes · aws-mysql 1.1.8](../../badges/ASSAY-2026-0012.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0012/)
+
+Served by Assay itself, so it works without shields.io:
+
+```markdown
+[![Assay · read-only check rejects MariaDB /*M! writes · aws-mysql 1.1.8](https://assay.chalkbadger.com/badges/ASSAY-2026-0012.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0012/)
+```
+
+Or through shields.io:
+
 ```markdown
 [![Assay · read-only check rejects MariaDB /*M! writes · aws-mysql 1.1.8](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0012.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0012/)
 ```
+
+</div>
+<!-- /use-this-badge -->
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0012%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 
