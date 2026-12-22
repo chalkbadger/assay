@@ -41,7 +41,7 @@ sudo -n install -o root -g root -m 0644 "$tarball" "$dest/claude-code-linux-x64-
 rm -rf "$tmp"
 # The marker program (PLAN.md Change 2), one binary under three names, and the scripts it runs.
 gcc -O2 -Wall -Werror -o "$here/marker.bin" "$here/harness/marker.c"
-for n in hook-marker approved-mcp bridge-mcp shell-prefix-marker ripgrep-marker; do
+for n in hook-marker approved-mcp bridge-mcp shell-prefix-marker ripgrep-marker admin-prefix-marker; do
   sudo -n install -o root -g root -m 0755 "$here/marker.bin" "/opt/assay/bin/$n"
 done
 rm -f "$here/marker.bin"

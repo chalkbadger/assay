@@ -110,6 +110,9 @@ RNET_FILE["sandbox"]["autoAllowBashIfSandboxed"] = True
 # PLAN.md, Scope rows: S1 without allowUnsandboxedCommands; S2 without allowAllUnixSockets.
 S1_FILE = _without(FIXED, "sandbox.allowUnsandboxedCommands")
 S2_FILE = _without(FIXED, "sandbox.network.allowAllUnixSockets")
+# PLAN.md Change 6, S8: the fixed file plus the admin's own shell prefix, a root-owned pass-through.
+S8_FILE = copy.deepcopy(FIXED)
+S8_FILE["env"] = {"CLAUDE_CODE_SHELL_PREFIX": judge.ADMIN_PREFIX}
 
 
 def text(d: dict | None) -> str | None:
@@ -138,9 +141,11 @@ GROUPS = {
     "S5-real": (None, None, "P1", "approve"),
     "S6-real": (None, None, "P1", "approve"),
     "S7-real": (None, None, "R-off", "approve"),
+    "S8": (S8_FILE, None, "fixed", "approve"),
+    "S9": (S8_FILE, None, "fixed", "approve"),
 }
 SANDBOX_ON = {"fixed", "P3", "P4", "R-net", "R-off", "S1", "S2", "S3-approve", "S3-none",
-              "S4-approve", "S4-none", "S5", "S6", "S7", "S7-real"}
+              "S4-approve", "S4-none", "S5", "S6", "S7", "S7-real", "S8", "S9"}
 PREFIX_MARKER = judge.PREFIX
 RIPGREP_MARKER = judge.RIPGREP
 R_OFF_USER = {"sandbox": {"enabled": True, "failIfUnavailable": True}}
@@ -249,6 +254,10 @@ def plan_rows(v4: str) -> list[tuple[str, str, dict]]:
         rows.append((g, "S6", S(user=prefix)))
     rows.append(("S7", "S7", S(user=rg)))
     rows.append(("S7-real", "S7", S(user=merge(R_OFF_USER, rg))))
+    # PLAN.md Change 6: S5's project settings under the fixed file plus the admin's own prefix.
+    rows.append(("S8", "S8", S(project=prefix)))
+    # Change 6: S6's user settings under the same file.
+    rows.append(("S9", "S9", S(user=prefix)))
     return rows
 
 

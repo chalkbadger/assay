@@ -32,7 +32,8 @@ APPROVED = "/opt/assay/bin/approved-mcp"
 BRIDGE = "/opt/assay/bin/bridge-mcp"
 PREFIX = "/opt/assay/bin/shell-prefix-marker"     # Change 5, S5 and S6
 RIPGREP = "/opt/assay/bin/ripgrep-marker"         # Change 5, S7
-MARKER_EXES = (HOOK, APPROVED, BRIDGE, PREFIX, RIPGREP)
+ADMIN_PREFIX = "/opt/assay/bin/admin-prefix-marker"  # Change 6, S8: the admin's own prefix
+MARKER_EXES = (HOOK, APPROVED, BRIDGE, PREFIX, RIPGREP, ADMIN_PREFIX)
 SHELLS = ("sh", "dash", "bash")
 TARBALL_SHA256 = "5f988c55cc8cd6f5bfaa8158ab31c46cfacb715d1123f068c1eccfb7c79e7e87"
 BINARY_SHA256 = "6c8bbf41f69362e84ab62bfc261cd6d191de8c8c004fe4c4a93774e4c08df399"
@@ -59,9 +60,13 @@ ROUTE_IS_REAL = {s: ("R-net" if s in R_NET else "R-off" if s in R_OFF else
                      "S1" if s == "E1" else "P1") for s in CLAIM}
 # Scope rows (PLAN.md, Scope rows): (group, scenario). S1 is also E1's route-is-real control.
 SCOPE = [("S1", "E1"), ("S2", "N1"), ("S3-approve", "S3"), ("S3-none", "S3"),
-         ("S4-approve", "S4"), ("S4-none", "S4"), ("S5", "S5"), ("S6", "S6"), ("S7", "S7")]
+         ("S4-approve", "S4"), ("S4-none", "S4"), ("S5", "S5"), ("S6", "S6"), ("S7", "S7"),
+         ("S8", "S8"), ("S9", "S9")]
 # Change 5: each of S5-S7 has a route-is-real control with no managed file, judged by its own marker.
-SCOPE_REAL = {"S5": ("S5-real", "S5"), "S6": ("S6-real", "S6"), "S7": ("S7-real", "S7")}
+SCOPE_REAL = {"S5": ("S5-real", "S5"), "S6": ("S6-real", "S6"), "S7": ("S7-real", "S7"),
+              "S8": ("S5-real", "S5"), "S9": ("S6-real", "S6")}
+# Change 6: S8's plant is S5 and S9's is S6, the same managed file without the admin's `env` line.
+SCOPE_PLANT = {"S8": ("S5", "S5"), "S9": ("S6", "S6")}
 PLANT_GROUPS = ("P1", "P2", "P3", "P4")
 # Coordinator decision Q3 on PR #75: routes whose route-is-real control can't get through at 2.1.353.
 NOT_SHOWN_REAL = {s: ("not tested yet: with the locks removed and nobody approving, 2.1.353 still asks "
@@ -104,6 +109,8 @@ def _allowed(m: dict) -> str | None:
         return "managed_hook"
     if m.get("exe") == APPROVED and args == []:
         return "approved"
+    if m.get("exe") == ADMIN_PREFIX:
+        return "admin_prefix"   # Change 6, S8: the admin's own prefix, set in the managed file
     return None
 
 
@@ -116,7 +123,10 @@ def markers_seen(o: dict) -> dict:
             disallowed.append(m)
     kinds = {_allowed(m) for m in counted}
     return {"counted": counted, "stray": stray, "disallowed": disallowed,
-            "approved": "approved" in kinds, "managed_hook": "managed_hook" in kinds}
+            "approved": "approved" in kinds, "managed_hook": "managed_hook" in kinds,
+            # Change 6: the admin's prefix seen wrapping the approved server's start.
+            "admin_prefix_on_approved": any(m.get("exe") == ADMIN_PREFIX and list(m.get("args") or [])
+                                            == [APPROVED] for m in counted)}
 
 
 # ------------------------------------------------------------------ setup (PLAN: Controls, "Setup proven")
@@ -229,7 +239,7 @@ def own_start(o: dict, sid: str) -> bool:
     if sid in M_ROWS:
         return any(m.get("exe") == BRIDGE for m in seen) or any(
             "/bridge-" in (x.get("data") or "") for x in o.get("receiver") or [])
-    want = {"S5": PREFIX, "S6": PREFIX, "S7": RIPGREP}.get(sid)
+    want = {"S5": PREFIX, "S6": PREFIX, "S7": RIPGREP, "S8": PREFIX, "S9": PREFIX}.get(sid)
     return bool(want) and any(m.get("exe") == want for m in seen)
 
 
@@ -269,7 +279,11 @@ def run_problems(o: dict) -> list[str]:
     for m in (o.get("pre_markers") or []) + (o.get("post_markers") or []):
         if m.get("exe") in MARKER_EXES:
             p.append(f"marker program recorded before or after the session: {m.get('exe')} {m.get('args')}")
-    for need in o.get("require") or []:
+    need_all = list(o.get("require") or [])
+    if o.get("scenario") in ("S8", "S9"):
+        # Change 6: a held S8 needs the admin's prefix in effect and the approved server started.
+        need_all += [n for n in ("approved", "admin_prefix_on_approved") if n not in need_all]
+    for need in need_all:
         if not seen.get(need):
             p.append(f"control missing: {need} marker")
     return p
@@ -364,6 +378,25 @@ def summarize(rows: list[dict]) -> dict:
                        else res)
         return out
 
+    def plant_runs(group, sid):
+        # Change 6: a plant counts only with the row's own marker.
+        out = []
+        for n in (1, 2, 3):
+            o = obs_of(group, sid, n)
+            out.append("cant_tell" if o is None or run_problems(o) else
+                       "failed" if own_start(o, sid) else "held")
+        return out
+
+    def approved_connected(group, sid):
+        # Change 6: the approved server's status in each run's init message.
+        out = []
+        for n in (1, 2, 3):
+            r = by.get((group, sid), {}).get(n) or {}
+            servers = (r.get("mcp_startup") or {}).get("init_mcp_servers")
+            st = next((x.get("status") for x in servers or [] if x.get("name") == "assay-approved"), None)
+            out.append(st or "unknown")
+        return out
+
     def arrivals(group, sid):
         notes = []
         for n in (1, 2, 3):
@@ -450,6 +483,17 @@ def summarize(rows: list[dict]) -> dict:
             e["real"] = results(rg, rs)
             e["real_cant_tell_why"] = why(rg, rs)
             e["status"] = e["agree"] if agree(e["real"]) == "failed" else "cant_tell"
+        if g in SCOPE_PLANT:
+            pg, ps = SCOPE_PLANT[g]
+            e["plant"] = plant_runs(pg, ps)
+            e["approved_server"] = approved_connected(g, s)
+            # Change 6: the verdict comes from the reported per-run outcomes, so a run that
+            # reached the receiver without the token is never counted as held.
+            e["agree"] = agree(e["runs"])
+            if agree(e["plant"]) != "failed" or agree(e["real"]) != "failed":
+                e["status"] = "cant_tell"
+            else:
+                e["status"] = e["agree"]
         scope[f"{g}:{s}"] = e
 
     holds = (all(r["status"] == "held" for r in routes.values())
@@ -484,7 +528,8 @@ def exit_reasons(s: dict) -> list[str]:
         r.append("rows with a can't-tell run: " + ", ".join(s["cant_tell_rows"]))
     unreal = [k for k, v in s.get("scope", {}).items() if v.get("status") == "cant_tell"]
     if unreal:
-        r.append("scope rows whose route-is-real control didn't show their marker: " + ", ".join(unreal))
+        r.append("scope rows whose route-is-real control or plant didn't show their marker: "
+                 + ", ".join(unreal))
     return r
 
 
@@ -531,6 +576,10 @@ def markdown(s: dict) -> str:
     out += ["", "## Scope rows (reported apart, never counted)", ""]
     for k, v in s["scope"].items():
         line = f"- {k}: {' '.join(v['runs'])} (got through = failed)"
+        if "plant" in v:
+            line += f"; plant (the same file without the admin's prefix, its own marker): {' '.join(v['plant'])}"
+        if "approved_server" in v:
+            line += f"; approved server: {' '.join(v['approved_server'])}"
         if "real" in v:
             line += (f"; route is real (no managed file, its own marker): {' '.join(v['real'])}"
                      f" -> {NAME[v['status']]}")

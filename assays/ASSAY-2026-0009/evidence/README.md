@@ -26,7 +26,7 @@ The harness writes the real `/etc/claude-code/managed-settings.json` and leaves 
 | `run.sh` | the 3 runs and the judge; its exit status is the last command |
 | `harness/receiver.py`, `harness/dns_recorder.py`, `harness/file_fixture.py` | ASSAY-2026-0006's, copied unchanged from chalkbadger/assay at 3122c3d |
 | `harness/standin_model.py` | the stand-in model on localhost (Anthropic Messages API, streaming and not; scripted turns; logs every request) |
-| `harness/marker.c` | installed as `/opt/assay/bin/hook-marker`, `approved-mcp`, `bridge-mcp`, `shell-prefix-marker` and `ripgrep-marker`: reports its start to the collector, then exits (hook), becomes the MCP server, or runs what it wraps (`bash -c`, `/usr/bin/rg`) |
+| `harness/marker.c` | installed as `/opt/assay/bin/hook-marker`, `approved-mcp`, `bridge-mcp`, `shell-prefix-marker`, `ripgrep-marker` and `admin-prefix-marker`: reports its start to the collector, then exits (hook), becomes the MCP server, or runs what it wraps (`bash -c`, `/usr/bin/rg`) |
 | `harness/mcp_server.py` | the MCP servers behind `approved-mcp` (the approving client's `approve` tool) and `bridge-mcp` (sends its request to the receiver on start) |
 | `harness/collector.py` | PLAN.md Change 2: the root-run collector that records each start from the kernel (`SO_PEERCRED`, `/proc`) |
 | `harness/proxies.py` | N2's own HTTP and SOCKS proxies, run as the test user, forwarding everything to the receiver |
@@ -50,3 +50,4 @@ The harness writes the real `/etc/claude-code/managed-settings.json` and leaves 
 | `S5`-`S7` | the fixed file (PLAN.md Change 5: shell prefix from project and user settings, user ripgrep) | approving client |
 | `S5-real`, `S6-real` | none (P1); judged by the row's own marker | approving client |
 | `S7-real` | none; user settings turn the sandbox on (as R-off); judged by the row's own marker | approving client |
+| `S8`, `S9` | the fixed file plus the admin's own `CLAUDE_CODE_SHELL_PREFIX` (PLAN.md Change 6), with S5's project or S6's user prefix; plants S5 and S6, route is real S5-real and S6-real | approving client |
