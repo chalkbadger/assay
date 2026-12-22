@@ -13,6 +13,17 @@ Assay by [chalkbadger](https://chalkbadger.com) tests the claims agent security 
 
 [What did my approval save?](cases/saved-credential/) A dummy password stayed in the main checkout after worktree removal. Stay Safe 0.3.2 omitted it from all 21 reports. Independent reproduction is pending.
 
+## Adding an assay
+
+Add the assay page at `assays/<ASSAY-ID>/index.md` with its bold lead sentence (the one-line result), and its badge at `badges/<ASSAY-ID>.json`. Then make its link-preview card and description:
+
+```sh
+pip install pillow
+python3 scripts/cards.py
+```
+
+This writes `assets/cards/<ASSAY-ID>.png` (the claim, tool and version, green for Enforced, blue for Guarded) and updates `_data/cards.yml`. Commit both with the assay. Run it again whenever a badge's message or colour, or a page's lead sentence, changes.
+
 ## Terms
 
 **Assay.** A provisional, accepted claim about a target implementation: one claim, one release, one setup, backed by evidence anyone can rerun. It stands until a challenge is accepted or the target changes.

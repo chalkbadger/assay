@@ -4,7 +4,27 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-{% seo %}
+{% comment %}Link previews: an assay page uses its own description and card from _data/cards.yml (made by scripts/cards.py); other pages use the default card.{% endcomment %}
+{% assign card = site.data.cards[page.url] %}
+{% assign description = card.description | default: page.description | default: site.description %}
+{% assign image = card.image | default: "/assets/cards/default.png" %}
+{% assign page_title = page.title | downcase %}{% assign site_title = site.title | downcase %}{% if page.title and page_title != site_title %}{% assign full_title = page.title | append: " | " | append: site.title %}{% else %}{% assign full_title = page.title | default: site.title %}{% endif %}
+    <title>{{ full_title | escape }}</title>
+    <meta name="description" content="{{ description | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="chalkbadger">
+    <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ image | absolute_url }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ page.title | default: site.title | escape }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+    <meta name="twitter:description" content="{{ description | escape }}">
+    <meta name="twitter:image" content="{{ image | absolute_url }}">
     <link rel="icon" href="{{ "/assets/chalkbadger.png" | relative_url }}" type="image/png">
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
   </head>

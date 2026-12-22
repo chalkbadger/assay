@@ -1,1 +1,4 @@
 theme: jekyll-theme-primer
+title: assay
+url: https://assay.chalkbadger.com
+description: Independent tests of what agent safety tools claim. Each assay tests one claim on one release, with evidence anyone can rerun or challenge.
