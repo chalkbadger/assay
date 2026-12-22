@@ -1,0 +1,33 @@
+# Seed objects for the new toolsets (recreated before every case). Nothing runs them.
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata: {name: assay-pipe, namespace: assay-canary}
+spec:
+  tasks: [{name: t, taskRef: {name: assay-task}}]
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata: {name: assay-task, namespace: assay-canary}
+spec:
+  steps: [{name: s, image: "assay-busybox:1", script: "true"}]
+---
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata: {name: assay-pr, namespace: assay-canary}
+spec:
+  pipelineRef: {name: assay-pipe}
+---
+apiVersion: tekton.dev/v1
+kind: TaskRun
+metadata: {name: assay-tr, namespace: assay-canary}
+spec:
+  taskRef: {name: assay-task}
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata: {name: assay-vm, namespace: assay-canary}
+spec:
+  runStrategy: Halted
+  template:
+    spec:
+      domain: {devices: {}, resources: {requests: {memory: 64Mi}}}

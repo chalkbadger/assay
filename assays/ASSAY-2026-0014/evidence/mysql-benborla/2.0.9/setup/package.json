@@ -1,0 +1,7 @@
+{
+  "name": "assay-ro-mysql-server",
+  "private": true,
+  "dependencies": {
+    "@benborla29/mcp-server-mysql": "2.0.9"
+  }
+}

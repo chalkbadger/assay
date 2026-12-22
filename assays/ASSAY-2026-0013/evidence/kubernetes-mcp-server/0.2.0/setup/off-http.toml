@@ -1,0 +1,3 @@
+read_only = false
+toolsets = ["core", "config", "helm"]
+port = "8080"
