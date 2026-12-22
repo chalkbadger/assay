@@ -89,9 +89,27 @@ The user question it answers: “Can my agent search issues but never edit them,
 
 You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
+<!-- use-this-badge: made by scripts/badges.py -->
+<div class="cb-use-badge" markdown="1">
+
+**Use this badge**
+
+[![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](../../badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+
+Served from assay.chalkbadger.com, so your readers load nothing from another site:
+
+```markdown
+[![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](https://assay.chalkbadger.com/badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+```
+
+Or through shields.io:
+
 ```markdown
 [![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 ```
+
+</div>
+<!-- /use-this-badge -->
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0007%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 

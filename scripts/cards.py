@@ -5,7 +5,7 @@ Run from the repository root after adding or changing an assay:
 
     python3 scripts/cards.py
 
-Needs Python 3 and Pillow (pip install pillow). Writes:
+Needs Python 3 and Pillow (pip install pillow). Runs scripts/badges.py first, then writes:
 - assets/cards/default.png: the card for every page without its own.
 - assets/cards/ASSAY-*.png: one per assay, from badges/ASSAY-*.json (claim, tool and
   version, green for Enforced, blue for Guarded) and the assay page's bold lead sentence.
@@ -14,6 +14,8 @@ Needs Python 3 and Pillow (pip install pillow). Writes:
 import json, random, re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+
+import badges  # scripts/badges.py
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / 'assets' / 'fonts'
@@ -124,6 +126,8 @@ def lead_sentence(page):
 
 
 def main():
+    if badges.main():  # the badge SVGs and page boxes first, from the same JSON
+        raise SystemExit(1)
     cards = ROOT / 'assets' / 'cards'
     cards.mkdir(parents=True, exist_ok=True)
     default_card(DEFAULT_TAGLINE, 'assay.chalkbadger.com', cards / 'default.png')

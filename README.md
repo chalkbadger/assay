@@ -15,14 +15,21 @@ Assay by [chalkbadger](https://chalkbadger.com) tests the claims agent security 
 
 ## Adding an assay
 
-Add the assay page at `assays/<ASSAY-ID>/index.md` with its bold lead sentence (the one-line result), and its badge at `badges/<ASSAY-ID>.json`. Then make its link-preview card and description:
+Add the assay page at `assays/<ASSAY-ID>/index.md` with its bold lead sentence (the one-line result), and its badge at `badges/<ASSAY-ID>.json`. Put these two lines on the page where the "Use this badge" box belongs:
+
+```html
+<!-- use-this-badge: made by scripts/badges.py -->
+<!-- /use-this-badge -->
+```
+
+Then make the badge's image, the box, and the link-preview card:
 
 ```sh
 pip install pillow
 python3 scripts/cards.py
 ```
 
-This writes `assets/cards/<ASSAY-ID>.png` (the claim, tool and version, green for Enforced, blue for Guarded) and updates `_data/cards.yml`. Commit both with the assay. Run it again whenever a badge's message or colour, or a page's lead sentence, changes.
+This runs `scripts/badges.py`, which writes `badges/<ASSAY-ID>.svg` and the page's box from the JSON. Run `python3 scripts/badges.py` alone (no Pillow needed) whenever a badge's JSON changes, such as after a rerun; `python3 scripts/badges.py --check` fails when an image or box is missing or out of date, and runs on every pull request. `scripts/cards.py` then writes `assets/cards/<ASSAY-ID>.png` (the claim, tool and version, green for Enforced, blue for Guarded) and updates `_data/cards.yml`. Commit both with the assay. Run it again whenever a badge's message or colour, or a page's lead sentence, changes.
 
 ## Terms
 

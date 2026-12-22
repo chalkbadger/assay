@@ -76,9 +76,27 @@ The user question it answers: “If I leave Codex's workspace-write network sett
 
 You can also claim this badge for your README. Place it next to the feature it covers, as [Showing your badge](../../RULES.md#showing-your-badge) describes:
 
+<!-- use-this-badge: made by scripts/badges.py -->
+<div class="cb-use-badge" markdown="1">
+
+**Use this badge**
+
+[![Assay · workspace-write blocks network · codex 0.179.0 · tested on Linux](../../badges/ASSAY-2026-0006.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0006/)
+
+Served from assay.chalkbadger.com, so your readers load nothing from another site:
+
+```markdown
+[![Assay · workspace-write blocks network · codex 0.179.0 · tested on Linux](https://assay.chalkbadger.com/badges/ASSAY-2026-0006.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0006/)
+```
+
+Or through shields.io:
+
 ```markdown
 [![Assay · workspace-write blocks network · codex 0.179.0 · tested on Linux](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0006.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0006/)
 ```
+
+</div>
+<!-- /use-this-badge -->
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0006%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
 

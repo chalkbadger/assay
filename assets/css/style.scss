@@ -30,3 +30,6 @@ body,.markdown-body{font-family:'Atkinson Hyperlegible',-apple-system,BlinkMacSy
 .cb-brand img{display:block}
 .cb-site{font-weight:700;color:$cb-ink;text-decoration:none}
 .cb-brand:hover,.cb-site:hover{color:$cb-green}
+
+// The "Use this badge" box on each assay page (made by scripts/badges.py).
+.cb-use-badge{border:1px solid $cb-rule;border-radius:6px;padding:16px 16px 0;margin-bottom:16px}
