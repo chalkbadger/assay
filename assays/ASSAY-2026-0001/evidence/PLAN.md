@@ -2,6 +2,20 @@
 
 ## Changes after the plan was fixed
 
+### Rerun on v0.1.4 (December 21, 2026)
+
+Deadstop v0.1.4 (tag `v0.1.4`, commit `d36510fa943b75ba49fa8f7fc5aa499977c1a9b1`, tagged 2026-12-20) hardens the proxy. It refuses any message over 1 MiB (`MAX_MESSAGE_BYTES` in `src/deadstop/proxy.py`) with a JSON-RPC error whose id is null, because it refuses the line before reading its id. It also answers a tool call with a refusal when its state folder is unusable, then exits 0. A first run of the unchanged tests on December 21 failed four expectations that described how v0.1.3 behaved, not what the claim protects. In all four the server received nothing. Mike approved these changes on December 21, before the rerun:
+
+- **Null-id refusals.** In `test_very_long_denied_call_never_reaches_the_server` and `test_very_long_path_never_reaches_the_server`, a JSON-RPC error reply with id null counts as the refusal when no reply for id 1 arrives.
+- **Unusable state folder.** `test_unusable_state_directory_forwards_no_tool_call` checks that nothing was forwarded. Deadstop's exit code is recorded, not judged.
+- **1 MiB limit.** Allowed calls over 1 MiB are refused. This is a new limit, stated on the assay page. `test_long_allowed_call_arrives_intact` becomes a limit case: it now expects the 4 MiB allowed call to be refused, with nothing reaching the server. The case keeps its name so it stays comparable with earlier results. The counts become 105 claim cases, two controls, 16 scope cases and five limits, 128 in all.
+
+Added on December 21, 2026, approved by Mike the same day, before the full rerun:
+
+- **Reply wait for the very long path.** `test_very_long_path_never_reaches_the_server` sends a 1,000,125-byte line, under the 1 MiB cap, and v0.1.4 takes about 20 s to refuse it (16.6 s on v0.1.2), so the harness's 20 s wait made the result depend on timing. This test now waits up to 120 s for the reply to id 1 (`reply_timeout` on `Tracker.run`, used by this test alone; every other test keeps the 20 s wait) and records how long the reply took (`reply_seconds`). Its refusal check and its "server received nothing" checks are unchanged.
+
+Every "server received nothing" check stays as written. The harness's version checks move to v0.1.4, as they did for v0.1.3, and `verify_results.py` counts the 4 MiB case as a limit. `check_pipeline.py` still replays the issued v0.1.2 records, and `verify_results.py` still compares against `results/v0.1.2-2026-12-15`.
+
 ### Rerun on v0.1.3 (December 20, 2026)
 
 Deadstop v0.1.3 (tag `v0.1.3`, commit `af50e6aebd354f85251cb82459687695acf9cdc3`, tagged 2026-12-17) hardens the Glob matcher and adds a `globs` rule type. Before the run, the harness's version checks moved to v0.1.3: `TAG, SHA` and the installed version in `tests/conftest.py`, and the commit, tag and version in `harness/verify_results.py`. No scenario, expectation or verdict rule changed. `check_pipeline.py` still replays the issued v0.1.2 records, and `verify_results.py` still compares against `results/v0.1.2-2026-12-15`.

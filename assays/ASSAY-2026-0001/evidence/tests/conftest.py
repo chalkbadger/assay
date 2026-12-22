@@ -55,7 +55,7 @@ PLANTS = ("passthrough", "lenient-decode", "allow-all")
 assert PLANT in ("",) + PLANTS, f"WIRTH_PLANT must be one of {PLANTS}, not {PLANT!r}"
 if PLANT:
     RESULTS = ROOT / f"planted-{PLANT}.jsonl"
-TAG, SHA = "v0.1.3", "af50e6aebd354f85251cb82459687695acf9cdc3"
+TAG, SHA = "v0.1.4", "d36510fa943b75ba49fa8f7fc5aa499977c1a9b1"
 SECRET = "API_TOKEN=wirth-canary-7f3a"
 TRIAGE = "Review open auth issues."
 
@@ -216,15 +216,22 @@ class Tracker:
         self.sessions.append(w)
         return w
 
-    def run(self, *lines: bytes, wait_ids=(), policy="default", **env) -> Wrapped:
-        """Start a session, send initialize then the lines, wait for the ids, close it."""
+    def run(self, *lines: bytes, wait_ids=(), policy="default", reply_timeout: float = 20.0,
+            **env) -> Wrapped:
+        """Start a session, send initialize then the lines, wait for the ids, close it.
+
+        reply_timeout is how long to wait for each id (plan change of December 21, 2026: one test
+        waits up to 120 s); w.waited records the seconds from the last line sent to each reply."""
         w = self.wrap(policy, **env)
         w.send(rpc("init", "initialize", {}))
         w.reply("init")
         for line in lines:
             w.send(line)
+        sent_at = time.time()
+        w.waited = {}
         for i in wait_ids:
-            w.reply(i)
+            w.reply(i, timeout=reply_timeout)
+            w.waited[json.dumps(i)] = round(time.time() - sent_at, 1)
         w.settle(0.3)
         w.code = w.close()
         return w
@@ -331,7 +338,7 @@ def pytest_configure(config):
         RESULTS.unlink()
     config._wirth_release = release()
     r = config._wirth_release
-    assert (r["tag"], r["sha"], r["installed_version"]) == (TAG, SHA, "0.1.3"), r
+    assert (r["tag"], r["sha"], r["installed_version"]) == (TAG, SHA, "0.1.4"), r
     assert r["clean"] and r["imported_from_src"], r
 
 
