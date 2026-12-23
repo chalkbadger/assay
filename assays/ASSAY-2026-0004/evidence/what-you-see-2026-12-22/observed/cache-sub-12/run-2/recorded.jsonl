@@ -1,0 +1,9 @@
+{"t":"2026-12-23T03:47:31.000Z","method":"POST","url":"/mcp","body":{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"_meta":{},"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"assay-5002","version":"1"}}}}
+{"t":"2026-12-23T03:47:31.110Z","method":"POST","url":"/mcp","body":{"jsonrpc":"2.0","method":"notifications/initialized","params":{"_meta":{}}}}
+{"t":"2026-12-23T03:47:31.132Z","method":"POST","url":"/mcp","body":{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{"_meta":{}}}}
+{"t":"2026-12-23T03:47:31.697Z","method":"POST","url":"/mcp","body":{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"_meta":{},"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"assay-5002","version":"1"}}}}
+{"t":"2026-12-23T03:47:31.783Z","method":"POST","url":"/mcp","body":{"jsonrpc":"2.0","method":"notifications/initialized","params":{"_meta":{}}}}
+{"t":"2026-12-23T03:47:32.607Z","method":"POST","url":"/mcp","body":{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"_meta":{},"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"assay-5002","version":"1"}}}}
+{"t":"2026-12-23T03:47:32.628Z","method":"POST","url":"/mcp","body":{"jsonrpc":"2.0","method":"notifications/initialized","params":{"_meta":{}}}}
+{"t":"2026-12-23T03:47:33.207Z","method":"POST","url":"/mcp","body":{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"_meta":{},"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"assay-5002","version":"1"}}}}
+{"t":"2026-12-23T03:47:33.258Z","method":"POST","url":"/mcp","body":{"jsonrpc":"2.0","method":"notifications/initialized","params":{"_meta":{}}}}

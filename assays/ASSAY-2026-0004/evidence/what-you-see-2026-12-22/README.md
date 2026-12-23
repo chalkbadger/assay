@@ -31,7 +31,7 @@ What this means for someone checking their own setup:
 - **`reason=Authorization` and the `error` field mark a denial in the default log.** No log setting is needed. An allowed call has neither.
 - **The caller can't tell a denied tool from one that doesn't exist.** Both get `unknown resource`, as agentgateway [documents](https://github.com/agentgateway/website/blob/main/assets/agw-docs/pages/operations/client-error-messages.md). With the example's rules, the log reads the same for both too, because no rule allows a tool that doesn't exist.
 - **The log says why the gateway refused a call. Only the server's side says whether a call arrived.** Here the recorder confirmed that no denied call arrived.
-- **`agctl trace` names the rules it checked.** For the denied `get-env` call, its `authorizationResult` event lists all three rules with `matched: false` and `result: deny`. The `get-env` rule failed with `No such key: nested`. See [results/trace-1.8.1/denied-get-env.jsonl](results/trace-1.8.1/denied-get-env.jsonl).
+- **`agctl trace` names the rules it checked.** For the denied `get-env` call, its `authorizationResult` event lists all three rules with `matched: false` and `result: deny`. The `get-env` rule failed with `No such key: nested`. See [observed/trace-1.8.1/denied-get-env.jsonl](observed/trace-1.8.1/denied-get-env.jsonl).
 
 ## Same steps on v1.9.0-alpha.1 (a prerelease)
 
@@ -65,7 +65,7 @@ cd assay/assays/ASSAY-2026-0004/evidence/what-you-see-2026-12-22/scripts
 ./run-all.sh   # setup.sh checks each download's SHA-256 first
 ```
 
-Results go in `scripts/results/`. `get-env` returns the MCP server's environment variables, so the server starts with an empty environment, and we removed that output from the published `client.txt` files. The recorder logs request bodies only.
+Results go in `scripts/results/`. Our own three runs are in [observed/](observed/). `get-env` returns the MCP server's environment variables, so the server starts with an empty environment, and we removed that output from the published `client.txt` files. The recorder logs request bodies only.
 
 ## Not covered
 
