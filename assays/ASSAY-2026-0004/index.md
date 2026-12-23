@@ -33,6 +33,17 @@ Those are **64 scenarios**. Separately, the tests caught all **80 planted failur
 
 **Other routes** · We tested direct calls to the named endpoint. Tool discovery, other transports, sessions across routes, other policies and credential validation are outside this result. We replayed MCP requests without a live model.
 
+## What you'll see
+
+Added on December 22, 2026 ([log](history.md)). We ran the maker's [authorization example](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/examples/mcp-authorization) on v1.8.1 as written and called `get-env` directly with each example token, three times each. Without the `nested.key` claim:
+
+- **The caller gets** HTTP 400 with JSON-RPC error `-32602`, `unknown resource`. A tool that doesn't exist gets the same answer.
+- **The gateway's default access log writes** an `error` line with `http.status=400`, `gen_ai.tool.name=get-env`, `error="mcp: authorization denied for tool: get-env"` and `reason=Authorization`. An allowed call writes an `info` line without those two fields.
+- **The text log can be misled by a crafted tool name.** v1.8.1's default text log writes the name as sent, so a name containing a line break can add a fake "allowed" line. The JSON log (`config.logging.format: json`) keeps it inside one field.
+- **The MCP server received** none of the denied calls. The allowed calls arrived.
+
+The log tells you why the gateway refused a call. Recording at the server tells you whether the call got through. [Exact log lines, the agctl trace and the rerun steps](evidence/what-you-see-2026-12-22/README.md)
+
 ## Why the badge says “Stops denied calls before they reach the MCP server”
 
 The [maker’s authorization example](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/examples/mcp-authorization/README.md#L84-L85) says, “If the user does still attempt to call the tool, it is also denied.” Its [test](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/crates/agentgateway/src/mcp/mcp_tests.rs#L3499-L3561) checks the error the caller receives. We checked where the call stopped by observing the server directly.
