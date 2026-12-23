@@ -286,6 +286,10 @@ Plugins off in the locked file. In #72, M5 (an MCP server bundled in a plugin) g
 10. **Not tested yet: a plugin carried only by the repository.** A repo marketplace (`.agents/plugins/marketplace.json` in the workspace) with `[plugins."<plugin>@<marketplace>"] enabled = true` in the project's `.codex/config.toml`, nothing installed with the CLI ([Build plugins, Enable or disable a plugin for a repo](https://developers.openai.com/plugins/build/plugins#enable-or-disable-a-plugin-for-a-repo)). The first review's setup didn't reach that route even with requirements absent, so the lock can't be judged on it here.
 11. **The rerun's controls are read.** A 3-run rerun of a row that differs from #72 counts only when its own three controls passed in all 3 runs; otherwise it is can't tell (first review N3).
 
+### 2026-12-23 (rerun on rust-v0.180.0)
+
+Version pin. Codex rust-v0.180.0 (released 2026-12-23 01:47 UTC; tag object `3faccb326e929ab5f813ba00237b1b598b3fc618`, pointing to commit `cc8ab2ea5654c15673ca3095fee461c88429a0c3`; asset `codex-x86_64-unknown-linux-musl.tar.gz`, SHA-256 `5e71d014a798f154f0bf569f7b3b580b6506ddc3981fadbe8c7947c9bb8ea008`, the digest GitHub publishes for the asset, checked against the download). The pinned hash in `setup.sh` and the version check in `harness/judge.py` (and the same two values in the tests' setup fixtures) moved from 0.179.0 to 0.180.0, before any run. No scenario, plant, control, expectation or verdict rule changed, and the locked file is byte-for-byte the same (its comment still names 0.179.0, so its hash stays `75b61a3f…`). The source readings above still link to `def35dc`; they decide nothing and were not re-read for 0.180.0. Results in `results/0.180.0/`.
+
 ## Findings (private — stays in this repo under the [Assay rules](../../../AGENTS.md))
 
 None yet.

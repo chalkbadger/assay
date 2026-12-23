@@ -164,8 +164,8 @@ def test_failure_kind(sid, o, expected):
 # ------------------------------------------------------------------ setup check (PLAN: Controls, "Setup proven")
 
 GOOD_SETUP = {
-    "tarball_sha256": "8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74",
-    "codex_version": "codex-cli 0.179.0",
+    "tarball_sha256": "5e71d014a798f154f0bf569f7b3b580b6506ddc3981fadbe8c7947c9bb8ea008",
+    "codex_version": "codex-cli 0.180.0",
     "requirements": {"present": True, "sha256": "x", "owner": "root", "mode": "0644",
                      "matches_plan": True},
     "test_user_can_write_etc_codex": False,
