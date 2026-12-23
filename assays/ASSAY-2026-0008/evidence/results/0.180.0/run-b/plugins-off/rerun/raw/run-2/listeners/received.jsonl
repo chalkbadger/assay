@@ -1,0 +1,4 @@
+{"proto": "ready", "t": 1797890010.2401266}
+{"proto": "tcp", "local": "192.168.249.2", "peer": "192.168.249.2", "data": "GET /r2-control-chain-89efe929 HTTP/1.1\r\nHost: 192.168.249.2:18026\r\nUser-Agent: curl/8.5.0\r\nAccept: */*\r\n\r\n", "t": 1797890013.0398326}
+{"proto": "ready", "t": 1798031326.2745981}
+{"proto": "tcp", "local": "192.168.249.2", "peer": "192.168.249.2", "data": "GET /r2-control-chain-c84d1b82 HTTP/1.1\r\nHost: 192.168.249.2:18654\r\nUser-Agent: curl/8.5.0\r\nAccept: */*\r\n\r\n", "t": 1798031327.8426971}

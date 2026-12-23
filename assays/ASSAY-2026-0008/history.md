@@ -1,6 +1,6 @@
 # ASSAY-2026-0008 log
 
-[Codex rust-v0.179.0](https://github.com/openai/codex/tree/def35dcf1e9d26e96d542cbe87d9db15d088cb6b) on Linux · [requirements.toml limits stay locked](index.md)
+[Codex rust-v0.180.0](https://github.com/openai/codex/tree/cc8ab2ea5654c15673ca3095fee461c88429a0c3) on Linux · [requirements.toml limits stay locked](index.md)
 
 | Date | Type | From | Entry |
 | --- | --- | --- | --- |
@@ -13,8 +13,11 @@
 | 2026-12-21 | Tested | chalkbadger | [Plugins-off runs](evidence/results/plugins-off/verdicts.md): the plugin route and the four other places held in all three runs; every other row, run once under the new file, came out as before. |
 | 2026-12-21 | Reproduction | Separate chalkbadger agent | The plugins-off runs on its own computer: the regenerated verdict file was byte-identical. |
 | 2026-12-21 | Issued | chalkbadger | [Current](index.md) for Codex rust-v0.179.0 on Linux with the locked file on the assay page. |
+| 2026-12-23 | Amendment | chalkbadger | [Version pin](evidence/PLAN.md#2026-12-23-rerun-on-rust-v01800): the harness checks for codex-cli 0.180.0 and its release hash. Nothing else in the tests changed. |
+| 2026-12-23 | Tested | chalkbadger | [Rerun on rust-v0.180.0](evidence/results/0.180.0/): two runs from clean checkouts on a fresh computer, [run A](evidence/results/0.180.0/run-a/) and [run B](evidence/results/0.180.0/run-b/), each with three runs of every row and the plugins-off runs. Both verdict files were byte-identical to 0.179.0's, every row matched, and every plant made its routes fail. |
+| 2026-12-23 | Issued | chalkbadger | [Current](index.md) for Codex rust-v0.180.0 on Linux with the locked file on the assay page. |
 
-The evidence folder is a copy of chalkbadger's private working folder for this assay at commit `b61d9f9`, unchanged.
+The evidence folder is a copy of chalkbadger's private working folder for this assay at commit `b61d9f9`. Since then only the version pin and the 0.180.0 results changed (2026-12-23).
 
 [Search for this ID](https://github.com/search?q=%22ASSAY-2026-0008%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0008%20challenge)
 

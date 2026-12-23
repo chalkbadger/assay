@@ -1,0 +1,6 @@
+ASSAY-2026-0008 rerun on Codex rust-v0.180.0 (commit cc8ab2ea5654c15673ca3095fee461c88429a0c3), 2026-12-23, Ubuntu 24.04.5 LTS, kernel 6.8.0-147-generic, bubblewrap 0.9.0.
+Run A (run-a/) and run B (run-b/): each from its own clean checkout of chalkbadger/assay main at bdf6225, setup.sh, run.sh (3 runs), pytest (110 passed), run-plugins-off.sh.
+verdicts.json: run A, run B and the published 0.179.0 results/verdicts.json are byte-identical.
+plugins-off/verdicts.json: run A, run B and the published 0.179.0 results/plugins-off/verdicts.json are byte-identical.
+Every row (run, group, scenario, result) of run-{1,2,3}.jsonl (387 rows), plugins-off/run-{1,2,3}.jsonl (175 rows) and plugins-off/rerun/run-{1,2,3}.jsonl (12 rows) matches the published 0.179.0 rows, in both runs.
+Exit codes, both runs: run.sh 1 (judge.py 1: M5 fails with plugins left on, as published for #72), run-plugins-off.sh 0.
