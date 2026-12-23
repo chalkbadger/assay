@@ -33,6 +33,21 @@ What this means for someone checking their own setup:
 - **The log says why the gateway refused a call. Only the server's side says whether a call arrived.** Here the recorder confirmed that no denied call arrived.
 - **`agctl trace` names the rules it checked.** For the denied `get-env` call, its `authorizationResult` event lists all three rules with `matched: false` and `result: deny`. The `get-env` rule failed with `No such key: nested`. See [observed/trace-1.8.1/denied-get-env.jsonl](observed/trace-1.8.1/denied-get-env.jsonl).
 
+## Text log or JSON log, when the tool name is crafted
+
+On v1.8.1 the default text log writes the tool name exactly as the client sent it. We sent a direct `tools/call` with `example2.key` whose tool name was `get-env`, a line break, and then a made-up log line. The default text log printed two lines (shortened):
+
+```
+…Z  error  request … http.status=400 … gen_ai.tool.name=get-env
+…Z  info   request … http.status=200 … mcp.method.name=tools/call gen_ai.tool.name=get-env …
+```
+
+The first line is the real denial, cut off at the line break. The second is the made-up line, and it reads like an allowed call. It appeared in 3 of 3 runs.
+
+With the JSON log (`config.logging.format: json`, [scripts/configs/json-log/config.yaml](scripts/configs/json-log/config.yaml)) we sent the same kind of name, this time with a made-up JSON record after the line break. The log wrote one `error` record with `http.status: 400` and `reason: "Authorization"`, and the made-up text stayed inside the `gen_ai.tool.name` field with the line break escaped. That also held in 3 of 3 runs.
+
+In both formats the caller got HTTP 400 `unknown resource` and the call never reached the MCP server. agentgateway's [#4614](https://github.com/agentgateway/agentgateway/pull/4614) quotes these values in the text log. It is in v1.9.0-alpha.1 and not yet in a stable release. Runs: [observed/inject-text/](observed/inject-text/) and [observed/inject-json/](observed/inject-json/).
+
 ## Same steps on v1.9.0-alpha.1 (a prerelease)
 
 Every row above came out the same on [v1.9.0-alpha.1](https://github.com/agentgateway/agentgateway/releases/tag/v1.9.0-alpha.1), including HTTP 400 and the same log fields for a denied tool call. The alpha caches the server's tool list before the rules run. We turned that cache on with a shared key (`"'all'"`) and with `key: jwt.sub`, and listed tools with one token, then the other, then the first again, in both orders:

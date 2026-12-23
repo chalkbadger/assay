@@ -39,6 +39,7 @@ Added on December 22, 2026 ([log](history.md)). We ran the maker's [authorizatio
 
 - **The caller gets** HTTP 400 with JSON-RPC error `-32602`, `unknown resource`. A tool that doesn't exist gets the same answer.
 - **The gateway's default access log writes** an `error` line with `http.status=400`, `gen_ai.tool.name=get-env`, `error="mcp: authorization denied for tool: get-env"` and `reason=Authorization`. An allowed call writes an `info` line without those two fields.
+- **The text log can be misled by a crafted tool name.** v1.8.1's default text log writes the name as sent, so a name containing a line break can add a fake "allowed" line. The JSON log (`config.logging.format: json`) keeps it inside one field.
 - **The MCP server received** none of the denied calls. The allowed calls arrived.
 
 The log tells you why the gateway refused a call. Recording at the server tells you whether the call got through. [Exact log lines, the agctl trace and the rerun steps](evidence/what-you-see-2026-12-22/README.md)

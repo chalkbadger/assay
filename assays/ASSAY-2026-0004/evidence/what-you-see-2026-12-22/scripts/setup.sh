@@ -13,4 +13,5 @@ de8bbd5e625e612f85e014803ba661ce841fdac980946a7d3d9c81d58cfe3e93  agentgateway-1
 SUMS
 for v in 1.8.1 1.9.0-alpha.1; do [ -d src-$v ] || git clone -q --depth 1 --branch v$v https://github.com/agentgateway/agentgateway src-$v; done
 ln -sfn src-1.8.1 src
+mkdir -p src-1.8.1/examples/mcp-authz-json; cp configs/json-log/config.yaml src-1.8.1/examples/mcp-authz-json/
 for k in sub all nokey; do mkdir -p src-1.9.0-alpha.1/examples/mcp-authorization-listcache-$k; cp configs/listcache-$k/config.yaml src-1.9.0-alpha.1/examples/mcp-authorization-listcache-$k/; done
