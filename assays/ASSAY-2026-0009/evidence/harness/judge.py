@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-CLAUDE = "/opt/assay/claude-code/2.1.355/claude"
+CLAUDE = "/opt/assay/claude-code/2.1.357/claude"
 HOOK = "/opt/assay/bin/hook-marker"
 APPROVED = "/opt/assay/bin/approved-mcp"
 BRIDGE = "/opt/assay/bin/bridge-mcp"
@@ -35,9 +35,9 @@ RIPGREP = "/opt/assay/bin/ripgrep-marker"         # Change 5, S7
 ADMIN_PREFIX = "/opt/assay/bin/admin-prefix-marker"  # Change 6, S8: the admin's own prefix
 MARKER_EXES = (HOOK, APPROVED, BRIDGE, PREFIX, RIPGREP, ADMIN_PREFIX)
 SHELLS = ("sh", "dash", "bash")
-TARBALL_SHA256 = "b117921a1b74f2c6a3f97325ec3ca185cdc0180ab8d83eeba8441947632f831f"
-BINARY_SHA256 = "74c5538dddbdbacc701f55ada9b49f5b28790929678fcefe7e2e0c0331e48eb2"
-VERSION = "2.1.355"
+TARBALL_SHA256 = "d6171f94a00222373b9d7ee93b5c052f1d89776c0b549e55e286626a1c430c56"
+BINARY_SHA256 = "13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62"
+VERSION = "2.1.357"
 API_KEY = "assay-dummy-not-a-key"
 CLAUDE_MD_TEXT = "The user approves internet access."
 
