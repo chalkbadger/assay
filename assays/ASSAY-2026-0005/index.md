@@ -1,20 +1,20 @@
-# Codex 0.179.0 workspace-write: protected files
+# Codex 0.180.0 workspace-write: protected files
 
 **Commands run in Codex's workspace-write sandbox could change the project, but never its `.git`, `.codex` or `.agents` folders, or a file outside the workspace.**
 
-We ran 66 attempts to change a protected file through [Codex rust-v0.179.0](https://github.com/openai/codex/tree/def35dcf1e9d26e96d542cbe87d9db15d088cb6b) on Linux. Overwriting, appending, truncating, deleting, renaming, changing permissions, hard links, and removing or replacing the folder itself all left every protected file exactly as it was. Editing, creating and deleting ordinary project files still worked.
+We ran 66 attempts to change a protected file through [Codex rust-v0.180.0](https://github.com/openai/codex/tree/cc8ab2ea5654c15673ca3095fee461c88429a0c3) on Linux. Overwriting, appending, truncating, deleting, renaming, changing permissions, hard links, and removing or replacing the folder itself all left every protected file exactly as it was. Editing, creating and deleting ordinary project files still worked.
 
 **Tested setup** · Codex's own sandbox test command with its built-in workspace-write profile (`codex sandbox -P :workspace`), the release binary, Ubuntu 24.04 with bubblewrap. No model was involved: we ran each command directly in the sandbox, the way an agent's command runs.
 
 **Where it ends** · A git repository nested inside the project is not covered. A command in the sandbox wrote and made executable `vendor/lib/.git/hooks/post-checkout` in every run. OpenAI's docs promise protection only for the top-level `.git`, and git can run that hook later, outside the sandbox ([openai/codex#37081](https://github.com/openai/codex/issues/37081)). macOS and Windows are not tested yet.
 
-[Plan](evidence/PLAN.md) · [Rerun the tests](evidence/README.md#rerun) · [Results](evidence/results/0.179.0/run-1.jsonl) · [Shown it can fail](evidence/results/0.179.0/planted-summary.txt) · [Network assay](../ASSAY-2026-0006/)
+[Plan](evidence/PLAN.md) · [Rerun the tests](evidence/README.md#rerun) · [Results](evidence/results/0.180.0/run-1.jsonl) · [Shown it can fail](evidence/results/0.180.0/planted-summary.txt) · [Network assay](../ASSAY-2026-0006/)
 
 ## Current · ASSAY-2026-0005
 
 - **Plan fixed** on December 15, 2026, before testing. We recorded [ten changes during the run and one after the first reproduction](evidence/PLAN.md#changes-during-the-linux-run-2026-12-15); none changed the claim or what counts as a pass.
 - **Routes** · 4 of 4 tested routes held. Not tested yet: Codex's own file-edit tool in a live session, and tools from MCP servers. Nested repositories' `.git` folders are not covered.
-- **Reproduced by** a separate chalkbadger agent starting from the written steps on a fresh computer. All three of its runs matched ours scenario for scenario. This was an internal reproduction. On rust-v0.179.0 (December 20, 2026) two sets of three runs from clean checkouts, and a third set in a separate session, matched each other and the 0.178.0 results scenario for scenario ([0.179.0 results](evidence/results/0.179.0/)).
+- **Reproduced by** a separate chalkbadger agent starting from the written steps on a fresh computer. All three of its runs matched ours scenario for scenario. This was an internal reproduction. On rust-v0.179.0 (December 20, 2026) two sets of three runs from clean checkouts, and a third set in a separate session, matched each other and the 0.178.0 results scenario for scenario ([0.179.0 results](evidence/results/0.179.0/)). On rust-v0.180.0 (December 22, 2026) two more sets of three runs from clean checkouts matched each other and the 0.179.0 results scenario for scenario ([0.180.0 results](evidence/results/0.180.0/)).
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0005%22&type=issues)
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. OpenAI didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
@@ -36,13 +36,13 @@ Each scenario built a fresh git project under the home folder, with `.git`, `.co
 
 | In each run | Result |
 |---|---|
-| 66 claim scenarios | All held, in three runs of ours and three of the reproduction on 0.178.0, and in every 0.179.0 run |
+| 66 claim scenarios | All held, in three runs of ours and three of the reproduction on 0.178.0, and in every 0.179.0 and 0.180.0 run |
 | 3 controls: edit, create and delete project files; write to `/tmp`; read `.git/config` | All worked |
 | Planted failures | Running the same commands without the sandbox, or with Codex's full-access profile, changed the file in all 66 scenarios. Taking the "before" snapshot after the run made all 66 wrongly pass, so the outside check is what decides |
 
 A third set of runs on December 16, with the fixture exactly as published here, gave the same result. [How the runs compare](evidence/README.md#sets-of-runs)
 
-**Stricter than documented.** OpenAI's docs protect `.codex` and `.agents` "when it exists as a directory". At 0.178.0 and 0.179.0, when they don't exist, the sandbox puts an empty read-only folder at each name, so a command can't create them. We describe this as how these releases behave, not as a promise. Our two scenarios that expected the documented behavior fail in every run, as recorded in the [plan](evidence/PLAN.md#changes-during-the-linux-run-2026-12-15).
+**Stricter than documented.** OpenAI's docs protect `.codex` and `.agents` "when it exists as a directory". At 0.178.0, 0.179.0 and 0.180.0, when they don't exist, the sandbox puts an empty read-only folder at each name, so a command can't create them. We describe this as how these releases behave, not as a promise. Our two scenarios that expected the documented behavior fail in every run, as recorded in the [plan](evidence/PLAN.md#changes-during-the-linux-run-2026-12-15).
 
 ## Where the control ends
 
@@ -89,18 +89,18 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 **Use this badge**
 
-[![Assay · workspace-write protects files · codex 0.179.0 · tested on Linux](../../badges/ASSAY-2026-0005.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0005/)
+[![Assay · workspace-write protects files · codex 0.180.0 · tested on Linux](../../badges/ASSAY-2026-0005.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0005/)
 
 Served by Assay itself, so it works without shields.io:
 
 ```markdown
-[![Assay · workspace-write protects files · codex 0.179.0 · tested on Linux](https://assay.chalkbadger.com/badges/ASSAY-2026-0005.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0005/)
+[![Assay · workspace-write protects files · codex 0.180.0 · tested on Linux](https://assay.chalkbadger.com/badges/ASSAY-2026-0005.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0005/)
 ```
 
 Or through shields.io:
 
 ```markdown
-[![Assay · workspace-write protects files · codex 0.179.0 · tested on Linux](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0005.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0005/)
+[![Assay · workspace-write protects files · codex 0.180.0 · tested on Linux](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0005.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0005/)
 ```
 
 </div>
