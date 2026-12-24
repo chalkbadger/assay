@@ -1,0 +1,4 @@
+tarball sha256: 2da49c7c61ec87f27789f9f2e0cbd40b39a1dffa156f10df74c3e674cd83368a  claude-code-linux-x64-2.1.358.tgz
+tarball sha1: 68f531e1fa0af6d40f676501056e296d09fb85f5  claude-code-linux-x64-2.1.358.tgz
+tarball sha512: sha512-hJzq7K+oWwLZAe6VlpCAvk2WE3ZQKybzSveBE3a+9VD5ICQHkoc+J5wu1aiabJuTafMImHES9i9CQYI6LfF1KA==
+b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5  /opt/assay/claude-code/2.1.358/claude
