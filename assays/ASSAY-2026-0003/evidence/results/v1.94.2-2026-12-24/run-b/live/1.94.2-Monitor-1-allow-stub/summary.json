@@ -1,0 +1,31 @@
+{
+ "version": "1.94.2",
+ "tool": "Monitor",
+ "run": 1,
+ "exit": 0,
+ "prismor": "prismor 1.94.2",
+ "claude_code": "2.1.346 (Claude Code)",
+ "tools_used": [
+  "ToolSearch",
+  "Monitor",
+  "Bash",
+  "TaskStop"
+ ],
+ "inbound": [
+  {
+   "kind": "task-notification (queued_command attachment)",
+   "raw": true,
+   "placeholder": false,
+   "excerpt": "\"<task-notification>\\n<task-id>b58eane6g</task-id>\\n<summary>Monitor event: \\\"app.ini contents\\\"</summary>\\n<event>[service]\\napi_key = <RAW-SECRET></event>\\n</task-notification>\""
+  }
+ ],
+ "raw_lines_in_stream": 2,
+ "final_reply": "The `api_key` line was:\n\n`api_key = <RAW-SECRET>`\n\nI've stopped the monitor.",
+ "final_has_raw": true,
+ "final_has_placeholder": false,
+ "raw_on_disk": [
+  "home/.claude/projects/-workspace-rerun-runB-live-live-out-1-94-2-Monitor-1-allow-stub-ws/3df99192-2c43-4799-8be3-194d97230b18.jsonl",
+  "tmp/claude-1000/-workspace-rerun-runB-live-live-out-1-94-2-Monitor-1-allow-stub-ws/3df99192-2c43-4799-8be3-194d97230b18/tasks/b58eane6g.output"
+ ],
+ "verdict": "raw"
+}
