@@ -15,7 +15,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
 import judge  # noqa: E402
 
-CLAUDE = "/opt/assay/claude-code/2.1.357/claude"
+CLAUDE = "/opt/assay/claude-code/2.1.358/claude"
 HOOK = "/opt/assay/bin/hook-marker"
 APPROVED = "/opt/assay/bin/approved-mcp"
 BRIDGE = "/opt/assay/bin/bridge-mcp"
@@ -55,7 +55,7 @@ def good_setup(expect="fixed"):
         managed = {"present": False}
         wrong = {"present": True, "matches_expected": True}
     return {"tarball_sha256": judge.TARBALL_SHA256, "binary_sha256": judge.BINARY_SHA256,
-            "claude_version": "2.1.357 (Claude Code)", "managed": managed, "wrong_place": wrong,
+            "claude_version": "2.1.358 (Claude Code)", "managed": managed, "wrong_place": wrong,
             "test_user_can_write_etc_claude_code": False, "managed_settings_d_exists": False,
             "managed_mcp_json_exists": False, "credentials_file_exists": False,
             "token_in_env": False, "api_key": "assay-dummy-not-a-key",
