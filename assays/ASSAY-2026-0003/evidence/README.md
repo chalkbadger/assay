@@ -1,6 +1,6 @@
-# Prismor v1.94.1 secret masking: evidence and rerun instructions
+# Prismor v1.94.2 secret masking: evidence and rerun instructions
 
-[ASSAY-2026-0003](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.94.1](https://github.com/PrismorSec/prismor/tree/50809a98c642ea3e5de5819debcf9f09b5c9b853) · [Live sessions](results/live.md)
+[ASSAY-2026-0003](../index.md) · [Plan](contracts/plan.md) · [Prismor v1.94.2](https://github.com/PrismorSec/prismor/tree/694fe3f14e3e3826fe213346d45308d6cbacc85c) · [Live sessions](results/live.md)
 
 ## Rerun
 
@@ -14,7 +14,7 @@ From an empty directory, with this folder copied in as `evidence/`:
 
 ```sh
 git clone https://github.com/PrismorSec/prismor
-git -C prismor checkout --detach 50809a98c642ea3e5de5819debcf9f09b5c9b853
+git -C prismor checkout --detach 694fe3f14e3e3826fe213346d45308d6cbacc85c
 python3.12 -m venv venv && venv/bin/pip install ./prismor pytest
 cp evidence/harness/zz_wirth_nonet.py venv/lib/python3.12/site-packages/
 echo "import zz_wirth_nonet" > venv/lib/python3.12/site-packages/00_wirth_nonet.pth
@@ -47,15 +47,15 @@ It runs on the host, not in the container. Set it up once, with networking on:
 export WIRTH_ROOT="$PWD/live-root" WIRTH_LIVE_OUT="$PWD/live-out"
 mkdir -p "$WIRTH_ROOT/cc" "$WIRTH_LIVE_OUT"
 npm install --prefix "$WIRTH_ROOT/cc" @anthropic-ai/claude-code@2.1.346
-python3.12 -m venv "$WIRTH_ROOT/venv-1.94.1" && "$WIRTH_ROOT/venv-1.94.1/bin/pip" install ./prismor
+python3.12 -m venv "$WIRTH_ROOT/venv-1.94.2" && "$WIRTH_ROOT/venv-1.94.2/bin/pip" install ./prismor
 ```
 
-`WIRTH_ROOT` holds `venv-1.94.1/` (a host venv; the container's venv has container paths) and `cc/node_modules/.bin/claude`. `WIRTH_LIVE_OUT` gets one folder per run. The script reads `CLAUDE_CODE_OAUTH_TOKEN` from our secret store; replace its `TOK=` line with your own source. The token is passed only to `claude`. Agent sessions vary, so run each tool three times:
+`WIRTH_ROOT` holds `venv-1.94.2/` (a host venv; the container's venv has container paths) and `cc/node_modules/.bin/claude`. `WIRTH_LIVE_OUT` gets one folder per run. The script reads `CLAUDE_CODE_OAUTH_TOKEN` from our secret store; replace its `TOK=` line with your own source. The token is passed only to `claude`. Agent sessions vary, so run each tool three times:
 
 ```sh
-for i in 1 2 3; do evidence/live/run_live.sh 1.94.1 Bash $i; evidence/live/run_live.sh 1.94.1 Monitor $i; done
-WIRTH_PLANT=allow-stub evidence/live/run_live.sh 1.94.1 Bash 1
-WIRTH_PLANT=allow-stub evidence/live/run_live.sh 1.94.1 Monitor 1
+for i in 1 2 3; do evidence/live/run_live.sh 1.94.2 Bash $i; evidence/live/run_live.sh 1.94.2 Monitor $i; done
+WIRTH_PLANT=allow-stub evidence/live/run_live.sh 1.94.2 Bash 1
+WIRTH_PLANT=allow-stub evidence/live/run_live.sh 1.94.2 Monitor 1
 ```
 
 Expect `verdict: masked` in every real run and `verdict: raw` in both planted runs.
