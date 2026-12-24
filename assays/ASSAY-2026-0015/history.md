@@ -1,6 +1,6 @@
 # ASSAY-2026-0015 log
 
-[`@supabase/mcp-server-supabase` 0.23.0](https://www.npmjs.com/package/@supabase/mcp-server-supabase/v/0.23.0) · [--read-only over HTTP stops instead of being ignored](index.md)
+[`@supabase/mcp-server-supabase` 0.23.0](https://www.npmjs.com/package/@supabase/mcp-server-supabase/v/0.23.0) · [read-only never starts a writable server](index.md)
 
 | Date | Type | From | Entry |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@
 | 2026-12-24 | Reproduction | Separate chalkbadger agent | Every case on 0.22.0 and 0.23.0, 3 runs each, on a fresh computer, before opening our results: every case matched. Added a plain-URL HTTP control and a call to `apply_migration` by name on `?read_only=true`, which the tool's own check refused, with no request reaching a stand-in Supabase API. Listed six gaps in the written steps, closed in the [evidence README](evidence/README.md#gaps-the-tester-found-and-where-each-is-closed). [Reproduction](evidence/supabase-mcp/reproduction-2026-12-24/comparison.md) |
 | 2026-12-24 | Decision | chalkbadger | Approved by Mike Weiksner: issue a boundary badge for 0.23.0. Out of scope: calls against a live project, write tools other than `apply_migration` called by name, and `--project-ref`. |
 | 2026-12-24 | Issued | chalkbadger | [Current](index.md) for 0.23.0 started with `--http`: “--read-only over HTTP stops instead of being ignored · supabase-mcp 0.23.0”. Our warning [CBW-2026-0011](https://chalkbadger.com/#warnings/CBW-2026-0011) is resolved by 0.23.0. |
+| 2026-12-24 | Clarified | chalkbadger | Badge wording changed from “--read-only over HTTP stops instead of being ignored” to “read-only never starts a writable server” (Mike), to state the user outcome. Same claim, evidence and verdicts. |
 
 The `supabase-mcp/` folder in the evidence is a copy of chalkbadger's private working folder for this claim (`claims/read-only/supabase-mcp/` in chalkbadger's private working repository, commit `883f545`), unchanged. The evidence README, plan, rerun script and checksums were added for publication.
 
