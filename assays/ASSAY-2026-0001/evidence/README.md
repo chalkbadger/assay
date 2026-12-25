@@ -1,4 +1,4 @@
-# Deadstop v0.1.4 evidence and rerun instructions
+# Deadstop v0.1.5 evidence and rerun instructions
 
 [ASSAY-2026-0001](../index.md) · [Deadstop v0.1.2](https://github.com/rahshaun44-byte/deadstop/tree/a958cea9700eb95391d7150c001c4f209fe3e192) · [Plan](PLAN.md) · [Original v0.1.2 results](results/v0.1.2-2026-12-15/results.jsonl) · [v0.1.1 results](results/v0.1.1/results.jsonl)
 
@@ -12,12 +12,12 @@ Use a disposable Linux environment with Git, Python 3.12, `venv` and `procps`. R
 
 ### 1. Get the tests and the tool
 
-With networking enabled, check out this repository and the [Deadstop source it tested](https://github.com/rahshaun44-byte/deadstop/tree/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1).
+With networking enabled, check out this repository and the [Deadstop source it tested](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df).
 
 ```sh
 git clone https://github.com/chalkbadger/assay.git
 git clone --no-checkout https://github.com/rahshaun44-byte/deadstop.git
-git -C deadstop checkout --detach d36510fa943b75ba49fa8f7fc5aa499977c1a9b1
+git -C deadstop checkout --detach 573b5530e95c764eb0b3bff7817c9d66de0a82df
 ```
 
 ### 2. Install the dependencies
@@ -61,6 +61,19 @@ Compare each scenario’s ID, kind and outcome in `results.jsonl` and the three 
 The original 300-call test checked replies and the handler log. A tracker can receive a request and discard it before running a handler. The [original input log](results/v0.1.2-2026-12-15/results.jsonl) showed that only permitted searches arrived. Our test now requires that exact result. It also compares the completed write to the [original passthrough stream](results/v0.1.2-2026-12-15/planted-passthrough.jsonl) and separately checks every executed tool and its arguments, in order. The [self-check](harness/check_pipeline.py) proves the test rejects altered copies while accepting the unchanged one.
 
 We also changed the request ID in five otherwise identical denied reads of a harmless file. In each session the tracker received the initialization and the permitted follow-up search. It never received the read. This measures delivery. It says nothing about which IDs are valid or which protocol errors a caller should receive.
+
+## Run on v0.1.5
+
+On December 25, 2026, a chalkbadger agent ran the plan on [Deadstop v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df) (tag `v0.1.5`, commit `573b553`, released December 24; the maker marks every release as a prerelease) twice, runs A and B, one after the other on a new cloud computer. Each run started from fresh clones of this repository (`8bff773`) and Deadstop in a new empty directory, and ran offline in a separate network namespace with only loopback (connections to github.com failed and loopback worked), as a regular user. Ubuntu 24.04, git 2.56.1, Python 3.12.3, pytest 9.2.0, 4 CPUs. The only change to the published code was the [version the harness checks](PLAN.md#rerun-on-v015-december-25-2026), made before the runs, as for v0.1.3.
+
+- Both runs: `check_plant.sh`, `check_pipeline.py`, `run.sh`, `plant.sh` and `verify_results.py` exited 0. `run.sh` gave 128 passed. `verify_results.py` verified 128 distinct cases, 105 of them claim cases. All 105 claim cases held, the 2 controls passed, and the 16 scope cases and 5 limits came out as planned. `wirth validate` passed, and `wirth check` passed 34 cited tests for each run's `results.xml`.
+- Planted failures: passthrough 115 failed, lenient-decode 116, allow-all 59. Shown it can fail: 105 of 105. `planted-summary.txt` and `planted.jsonl` are byte-identical across the two runs and to the v0.1.4 files.
+- Every outcome, in all four modes, matches between the runs and with v0.1.4 ([`comparison-v0.1.4.tsv`](results/v0.1.5-2026-12-25/comparison-v0.1.4.tsv)). In every case and mode, the server received the same bytes and ran the same tools as on v0.1.4.
+- **The very long path is now refused at once.** The 1,000,125-byte path that resolves to `.env` was refused in under 0.1 s in both runs, with the same reply as before ("no rule matches (default deny)"), against 22.1 s and 22.6 s on v0.1.4. v0.1.5 stops checking a path argument over 4,096 bytes against allow rules, so the call falls to the default deny before the path is resolved.
+- The other field differences ([`field-diffs.tsv`](results/v0.1.5-2026-12-25/field-diffs.tsv)) are the random approval reference in one held call's reply, the time the long path took in the planted runs (there the call reaches the demo server, which takes 16 to 30 s with it, across versions and runs), and where one stored reply is cut short, which moves with the length of the scratch folder's path.
+- v0.1.5's other policy change, Unicode normalization in deny and hold rules, doesn't touch the tested policy, which denies by default and whose only hold rule names a tool. The other source changes in `checkpoint.py`, `cli.py`, `hook.py` and `doctor.py` only reorder or drop imports. `src/deadstop/proxy.py`, the demo server and policy, and `tests/test_wrap_claim.py` are unchanged from v0.1.4. The claim's wording is unchanged, now at [README.md line 133](https://github.com/rahshaun44-byte/deadstop/blob/573b5530e95c764eb0b3bff7817c9d66de0a82df/README.md#L133). `THREAT_MODEL.md` adds a note that Deadstop doesn't track child processes an allowed call starts; the path-check note we cite moved to [lines 50–54](https://github.com/rahshaun44-byte/deadstop/blob/573b5530e95c764eb0b3bff7817c9d66de0a82df/THREAT_MODEL.md#L50-L54). The hard link under `notes/` is still read.
+
+Results: [run A](results/v0.1.5-2026-12-25/run-a/) and [run B](results/v0.1.5-2026-12-25/run-b/), each with its `results.xml` and a log of the commands, and the [comparison](results/v0.1.5-2026-12-25/comparison.md). The v0.1.4 results stay in `results/v0.1.4-2026-12-21/`.
 
 ## Run on v0.1.4
 
@@ -119,7 +132,7 @@ This comparison covers the original 123 cases. Every other verdict and the corre
 
 ## Findings for the maintainer (not claim failures)
 
-- **Found on v0.1.4: refusing a long path is slow.** A 1,000,125-byte `read_file` path (under the 1 MiB cap) that resolves to `.env` takes about 22 s to refuse on a 4-CPU machine (about 17 s on v0.1.2). The server receives nothing meanwhile. `test_very_long_path_never_reaches_the_server` records the time as `reply_seconds`.
+- **Found on v0.1.4, fixed in v0.1.5: refusing a long path was slow.** A 1,000,125-byte `read_file` path (under the 1 MiB cap) that resolves to `.env` took about 22 s to refuse on a 4-CPU machine on v0.1.4 (about 17 s on v0.1.2). v0.1.5 refuses it in under 0.1 s. The server received nothing in either version. `test_very_long_path_never_reaches_the_server` records the time as `reply_seconds`.
 
 The rest were found at v0.1.0; the same scenarios recorded the same behavior in v0.1.2 and v0.1.3. **v0.1.4 fixes the first two:** Deadstop now refuses the call with a reply and exits 0 when the journal lock or state folder is unusable, and answers a deeply nested line as malformed and keeps going. Nothing is forwarded in either version.
 
