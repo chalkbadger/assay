@@ -28,6 +28,8 @@ On December 25, 2026, a separate chalkbadger agent on a new cloud computer, with
 
 Two things it flagged were fixed before this was published: `recount.py` now confirms a plant by the denied call arriving (it could earlier pass a plant with an empty record), and `environment.json` is now committed and inside the archive. Neither changed a verdict.
 
+Two more full reruns were made from the public evidence folder on December 25, on `linux/amd64`: one by us and one by a second separate agent. Both matched all 628 verdicts, and `recount.py` agreed on each. In the second, 6 cases first ended CAN'T TELL because Bifrost didn't start in time on a 4-CPU machine running 3 cases at once; rerun one at a time with their plants, they matched.
+
 ## Combined bypasses
 
 On December 25, 2026, after the full run, we spent half a day on combined bypasses on v2.9.2 (`linux/arm64`, offline, same harness). 23 probes each combined two or more of the techniques the shared attacks use one at a time: the widening header crossed with altered names, unprefixed names, the three routes and calls with no ID; two key headers in either order; altered method names crossed with altered tool names; prefix confusion; and batches mixing an allowed search with a denied edit. **The restricted key's edit reached the tracker in none.** 20 were blocked with the allowed search proven to arrive, and for the widening-header probes the allow-all key's twin delivered the same edit. 3 couldn't decide on their own, because Bifrost refuses that altered method or escaped name for every key; each is the same as a standalone attack the full run already caught. These probes aren't part of the badge's counts, and their records aren't published.

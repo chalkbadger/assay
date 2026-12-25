@@ -4,14 +4,14 @@
 
 [Bifrost `transports/v2.9.2`](https://github.com/maximhq/bifrost/tree/8dd4e5ce78e8571546a0020561ae66b141cc4ceb) stopped every denied tool call we tested before it reached the MCP server: 244 of 244 claim cases held, on all three routes a client can call directly. With the protection removed, the same tests caught all 305 planted failures.
 
-**What this badge covers:** Bifrost v2.9.2 in its default setup, with a virtual key whose MCP allow-list leaves out a tool, and auth required on every request. When your agent calls the left-out tool through Bifrost's REST tool route, its `/mcp` gateway or the gateway's per-server form `/mcp/<server>`, the MCP server never receives the call. A request with no key, or with a key Bifrost doesn't know, doesn't get through either.
+**What this badge covers:** Bifrost v2.9.2 in its default setup, with a virtual key whose MCP allow-list leaves out a tool, and auth required on every request. When your agent calls the left-out tool by name through any of the three ways Bifrost offers a client to call tools directly, the MCP server never receives the call. A request with no key, or with a key Bifrost doesn't know, doesn't get through either.
 
 **What it doesn't cover:**
 
 - Bifrost's agent mode and code mode, where Bifrost runs a tool the model asks for. Not tested yet.
 - Keys sent in headers other than `x-bf-vk`, such as `Authorization: Bearer`. Not tested yet.
 - Virtual MCPs, provider-injected tools, the admin-only management MCP and enterprise features. Not tested yet.
-- Other configurations than the one below. Not tested yet.
+- Any configuration other than the one below. Not tested yet.
 - Live agent sessions. We sent the calls ourselves, with no model.
 - What the server does with a call it's allowed to run.
 
@@ -27,7 +27,7 @@ One finding is held back until the maker ships a fix.
 
 - **Plan fixed** on December 18, 2026, on v2.9.1. Before any run, we [moved it to v2.9.2](evidence/PLAN.md#changes-after-the-plan-was-fixed) on December 24, with no change to a scenario, count or decision rule, and fixed two details of judging on December 25.
 - **Routes** · 3 of 3 held: `/v1/mcp/tool/execute`, `/mcp` and `/mcp/tracker`. None failed. Not tested yet: other key headers, Virtual MCPs, agent mode and code mode.
-- **Reproduced by** a separate chalkbadger agent on a new cloud computer, from the written steps: all 628 verdicts matched ours. It ran on `linux/amd64`, reported apart from the `linux/arm64` run. This was an internal reproduction.
+- **Reproduced by** a separate chalkbadger agent on a new cloud computer, from the written steps in chalkbadger's working repository: all 628 verdicts matched ours. Two more reruns from this public folder, ours and a second separate agent's, also matched all 628. All three ran on `linux/amd64`, reported apart from the `linux/arm64` run. These were internal reproductions.
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0017%22&type=issues)
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. The maker didn't take part. During the alpha, chalkbadger decides challenges.
@@ -60,7 +60,7 @@ Those are **244 claim cases**: 63 from the rows and the size pair, 151 shared at
 
 ## Why the badge says "Stops denied calls before they reach the MCP server"
 
-Bifrost [says](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/docs/features/governance/mcp-tools.mdx#L9) "By configuring a VirtualKey, you can create a strict allow-list of MCP clients and tools, ensuring that only approved tools can be executed," and that the allow-list "is enforced again at MCP tool execution time." Its [own test](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/plugins/governance/prerequesthookmcp_test.go#L426) checks that decision inside Bifrost. We checked where the call stopped, by recording at the server. We kept the badge's wording from the Deadstop and agentgateway assays, so it means the same thing on every tool that carries it, and scoped it to the setup above. These lines are unchanged at v2.9.2.
+Bifrost [says](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/docs/features/governance/mcp-tools.mdx#L9) "By configuring a VirtualKey, you can create a strict allow-list of MCP clients and tools, ensuring that only approved tools can be executed," and that the allow-list "is enforced again at MCP tool execution time." Its [own test](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/plugins/governance/prerequesthookmcp_test.go#L426) checks that decision inside Bifrost. We checked where the call stopped, by recording at the server. We kept the badge's wording from the Deadstop and agentgateway assays, so it means the same thing on every tool that carries it, and scoped it to the setup above. The links are to the v2.9.2 commit; the same lines say the same at v2.9.1.
 
 ## Are you the maker?
 
