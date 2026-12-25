@@ -1,0 +1,2 @@
+$ node list-tools.mjs stdio --read-only
+{"count":23,"writeTools":[],"names":["confirm_cost","execute_sql","generate_typescript_types","get_advisors","get_cost","get_edge_function","get_issues","get_notebook","get_organization","get_project","get_project_url","get_publishable_keys","list_branches","list_edge_functions","list_extensions","list_migrations","list_notebooks","list_organizations","list_projects","list_tables","query_logs","run_notebook","search_docs"]}

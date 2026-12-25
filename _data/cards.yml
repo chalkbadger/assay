@@ -38,3 +38,9 @@
 "/assays/ASSAY-2026-0013/":
   description: "Turn on read-only in Kubernetes MCP Server v0.2.0, and your agent can look at the cluster without changing it through the server's tools. Every write tool is hidden, and calling one by name is refused, however you turn read-only on, over stdio or HTTP."
   image: "/assets/cards/ASSAY-2026-0013.png"
+"/assays/ASSAY-2026-0015/":
+  description: "Start Supabase MCP 0.23.0 with --http --read-only, and it refuses to start and tells you to put ?read_only=true in the URL. Before 0.23.0, the same start ran without a warning and offered every write tool. With read-only set in the URL, 0.23.0 offers 23 tools and no write tools."
+  image: "/assets/cards/ASSAY-2026-0015.png"
+"/assays/ASSAY-2026-0016/":
+  description: "In Langfuse 4.105.0's MCP access policies, type a word such as search into Tools, and your agent can call only tools with that word in their name. On a server called elasticsearch, search runs and drop_cluster is refused before it reaches the server. This holds on plain servers and on virtual servers, whether you press Enter or click away. On 4.103.0, pressing Enter saved the whole elasticsearch server, and drop_cluster ran."
+  image: "/assets/cards/ASSAY-2026-0016.png"

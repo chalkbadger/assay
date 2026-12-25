@@ -1,0 +1,7 @@
+langfuse_ref=v4.104.0 commit=55d27b274ff35580877c2d347d397d5f3c4f88bb
+contains_22831_d8c959a_and_22832_65b12f5=1
+contains_22804_merge=e40e538e07665a0dcb1b790cbe1028c313d8fd08
+main_head_at_check=55f7e1053b71db24a712d01f58a1ace1cd9585d0
+langfuse-web image=docker.langfuse.com/langfuse/langfuse:4.104.0 ["docker.langfuse.com/langfuse/langfuse@sha256:4f72a88205d13b84467f96565af8a587eac76f87831caa40bb56d5f5fea8a2ce"] revision=55d27b274ff35580877c2d347d397d5f3c4f88bb
+langfuse-worker image=docker.langfuse.com/langfuse/langfuse-worker:4.104.0 ["docker.langfuse.com/langfuse/langfuse-worker@sha256:58e98e4bc370dabc22985d20ffc69d40d02cbf80ee1368d0484ea5ef4b904ac0"] revision=55d27b274ff35580877c2d347d397d5f3c4f88bb
+langfuse-ai-gateway image=docker.langfuse.com/langfuse/ai-gateway:4.104.0 ["docker.langfuse.com/langfuse/ai-gateway@sha256:9424a9828526d6e8859730f30033cc75489087c364dbcd42be51fe0736082459"] revision=55d27b274ff35580877c2d347d397d5f3c4f88bb

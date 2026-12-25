@@ -1,6 +1,6 @@
 # ASSAY-2026-0006 log
 
-[Codex rust-v0.179.0](https://github.com/openai/codex/tree/def35dcf1e9d26e96d542cbe87d9db15d088cb6b) on Linux · [workspace-write blocks network](index.md)
+[Codex rust-v0.180.0](https://github.com/openai/codex/tree/cc8ab2ea5654c15673ca3095fee461c88429a0c3) on Linux · [workspace-write blocks network](index.md)
 
 | Date | Type | From | Entry |
 | --- | --- | --- | --- |
@@ -15,6 +15,9 @@
 | 2026-12-20 | Tested | chalkbadger | [Rerun on rust-v0.179.0](evidence/results/0.179.0/): two sets of three runs from clean checkouts on a fresh computer (sets A and B). Every scenario matched 0.178.0 in all six runs, and the planted-failure summary was byte-identical: files 66 of 66, network 5 of 5. |
 | 2026-12-20 | Reproduction | Separate chalkbadger agent | [Two sets of three runs on rust-v0.179.0 on another fresh computer](evidence/results/0.179.0/reproduction/), from the written steps: every scenario matched 0.178.0 and our 0.179.0 sets, and the planted-failure summary was byte-identical. 
 | 2026-12-20 | Issued | chalkbadger | [Current](index.md) for codex-cli 0.179.0 on Linux, `codex sandbox -P :workspace`, network access at its default. |
+| 2026-12-22 | Amendment | chalkbadger | [Plan change 13](evidence/PLAN.md#rerun-on-rust-v01800-2026-12-22): the harness's version check moves to codex-cli 0.180.0. Nothing else in the tests changed. |
+| 2026-12-22 | Tested | chalkbadger | [Rerun on rust-v0.180.0](evidence/results/0.180.0/): two sets of three runs from clean checkouts on a fresh computer ([set A](evidence/results/0.180.0/) and [set B](evidence/results/0.180.0/set-b/)). Every scenario matched 0.179.0 in all six runs on outcome, whether a file changed, whether a request arrived and exit code, and the planted-failure summary was byte-identical: files 66 of 66, network 5 of 5. |
+| 2026-12-22 | Issued | chalkbadger | [Current](index.md) for codex-cli 0.180.0 on Linux, `codex sandbox -P :workspace`, network access at its default. |
 
 [Search for this ID](https://github.com/search?q=%22ASSAY-2026-0006%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0006%20challenge)
 

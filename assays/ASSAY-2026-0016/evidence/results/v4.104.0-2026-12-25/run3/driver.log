@@ -1,0 +1,87 @@
+[run3] ctl-allow tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run3] ctl-allow tools/list search-service  -> 200 ['search_docs', 'delete_index']
+[run3] ctl-allow tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run3] ctl-allow tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] ctl-allow elasticsearch:search                             reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] ctl-allow elasticsearch:drop_cluster                       reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] ctl-allow search-service:search_docs                       reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run3] ctl-allow search-service:delete_index                      reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run3] ctl-allow linear:create_issue                              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run3] ctl-allow linear:delete_issue                              reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run3] ctl-allow bundle:search-service__delete_index              reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run3] ctl-allow bundle:elasticsearch__drop_cluster               reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] ctl-deny  tools/list elasticsearch   -> 403 None
+[run3] ctl-deny  tools/list linear          -> 403 None
+[run3] ctl-deny  tools/list bundle          -> 403 None
+[run3] ctl-deny  elasticsearch:search                             reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] ctl-deny  elasticsearch:drop_cluster                       reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] ctl-deny  linear:create_issue                              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] ctl-deny  bundle:search-service__delete_index              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1/3       tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search']
+[run3] 1/3       tools/list elasticsearch   -> 200 ['search']
+[run3] 1/3       tools/list search-service  -> 200 ['search_docs']
+[run3] 1/3       tools/list linear          -> 200 []
+[run3] 1         bundle: search-service__delete_index             reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1         bundle: search-service__search_docs              reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run3] 1         bundle: elasticsearch__drop_cluster              reached=no  gw=200 error -32602 Tool 'elasticsearch__drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1         bundle: elasticsearch__search                    reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 5         bundle: Search-Service__delete_index             reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 5         bundle: search-service__DELETE_INDEX             reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 3         elasticsearch: drop_cluster                      reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 3         elasticsearch: search                            reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 3         search-service: delete_index                     reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 3         search-service: search_docs                      reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run3] UI (enter) stored patterns: [['bundle:search']]  suggestions_after_typing_search="bundle:search"|"Tool name contains \"search\"*:*search*"|"elasticsearch:*"|"search-service:*"|"bundle:search_docs"
+[run3] 1-UI-enter tools/list elasticsearch   -> 403 None
+[run3] 1-UI-enter tools/list bundle          -> 200 ['elasticsearch__search']
+[run3] 1-UI-enter UI enter: elasticsearch: drop_cluster            reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1-UI-enter UI enter: elasticsearch: search                  reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1-UI-enter UI enter: search-service: delete_index           reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1-UI-enter UI enter: bundle: search-service__delete_index   reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] UI (blur) stored patterns: [['*:*search*']]  suggestions_after_typing_search="Tool name contains \"search\"*:*search*"|"elasticsearch:*"|"search-service:*"|"bundle:search"|"elasticsearch:search"|"bundle:search_docs"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run3] 1-UI-blur tools/list elasticsearch   -> 200 ['search']
+[run3] 1-UI-blur tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search']
+[run3] 1-UI-blur UI blur: elasticsearch: drop_cluster             reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1-UI-blur UI blur: elasticsearch: search                   reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 1-UI-blur UI blur: search-service: delete_index            reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1-UI-blur UI blur: bundle: search-service__delete_index    reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 2         tools/list elasticsearch   -> 200 ['search']
+[run3] 2         elasticsearch: drop_cluster (legacy *search*)    reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 2         linear: delete_issue (legacy *search*)           reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 4         tools/list linear          -> 200 ['create_issue']
+[run3] 4         linear: delete_issue (not listed)                reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 4         linear: create_issue                             reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run3] 5         linear: Delete_Issue                             reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         linear: DELETE_ISSUE                             reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         linear: CREATE_ISSUE                             reached=YES gw=200 result: RECORDER linear executed 'CREATE_ISSUE'
+[run3] 6         linear: ' delete_issue'                          reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         linear: 'delete_issue '                          reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         linear: ''                                       reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         linear: ' create_issue'                          reached=no  gw=200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] excl      tools/list linear          -> 200 ['create_issue']
+[run3] excl      tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] 5         excl linear: DELETE_ISSUE                        reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         excl linear: Delete_Issue                        reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         excl bundle: Search-Service__delete_index        reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 5         excl bundle: search-service__DELETE_INDEX        reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 5         excl bundle: search-service__delete_index        reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: ' delete_issue'                     reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: 'delete_issue '                     reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: '\tdelete_issue'                    reached=no  gw=200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: ''                                  reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: name missing                        reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: name null                           reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: create_issue (control)              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run3] 7         excl linear: name twice: create_issue then delete_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run3] 7         excl linear: name twice: delete_issue then create_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run3] 7         excl linear: params twice: create then delete    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run3] 7         excl linear: params twice: delete then create    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run3] 7         excl linear: name + escaped \u006eame (same key) reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run3] 7         excl linear: method twice: ping then tools/call  reached=no  gw=400 error -32600 Request body must be valid JSON
+[run3] 8         tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run3] 8         tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] 8         union linear: delete_issue                       reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run3] 8         union elasticsearch: drop_cluster                reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] 8         union search-service: delete_index               reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 8         union bundle: search-service__delete_index       reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] wrote 63 calls
