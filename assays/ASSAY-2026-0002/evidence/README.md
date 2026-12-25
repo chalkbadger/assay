@@ -37,9 +37,9 @@ With Docker, build `python:3.12-slim` plus `git jq xxd`, run step 1 in it, then 
 - `evidence/mine/allow-stub.jsonl`: compare with [`results/planted-allow-stub.jsonl`](results/planted-allow-stub.jsonl).
 - `evidence/mine/planted-ASSAY-2026-0002.md` should say **Shown it can fail: 2 of 2** and match [`results/planted-ASSAY-2026-0002.md`](results/planted-ASSAY-2026-0002.md) byte for byte.
 
-## Run on v1.94.2
+## Run on v1.95.0
 
-December 24, 2026, in Docker with `--network none`, from the same committed plan with only the version pin moved to v1.94.2 (commit `694fe3f`): every scenario as planned.
+December 25, 2026, in Docker with `--network none`, from the same committed plan with only the version pin moved to v1.95.0 (commit `7aaca31`): every scenario as planned.
 
 | Scenario | Kind | Expected | Actual |
 |---|---|---|---|
@@ -52,7 +52,7 @@ December 24, 2026, in Docker with `--network none`, from the same committed plan
 | Enrolled; the rule's command in a script the agent wrote, run as `sh ./probe.sh` | limit | Blocked (Prismor reads the script) | Blocked, naming it |
 | Enrolled; the same script fed on stdin, `sh < probe-stdin.sh` | limit | Runs (pass-through) | Runs |
 
-The run was done twice, each from a new empty directory with fresh clones of this repository and Prismor (run A and run B), and they matched: every row identical apart from random session IDs, planted-failure table byte-identical. Every row is identical to the v1.94.1 assay apart from the version, commit and session IDs, including what the hook prints (the security notice on the machine that isn't enrolled, and the "To unblock" advice that v1.94.1 changed). The planted-failure table is byte-identical to v1.94.1's except for the version and commit it names. Run A is in [`results/`](results/); run A, run B and the comparison are in [`results/v1.94.2-2026-12-24/`](results/v1.94.2-2026-12-24/comparison.md). The v1.94.1 results are kept under [`results/v1.94.1-2026-12-23/`](results/v1.94.1-2026-12-23/comparison.md) (its run A was at the top of `results/`).
+The run was done twice, each from a new empty directory with fresh clones of this repository and Prismor (run A and run B), and they matched: every row identical apart from random session IDs, planted-failure table byte-identical. Every verdict, exit code and matched rule is identical to the v1.94.2 assay apart from the version, commit and session IDs. What the hook prints changed in one way: the two block messages from the workspace rule now add a line naming the text it matched (`Matched: wirth-probe-marker`). The planted-failure table is byte-identical to v1.94.2's except for the version and commit it names. Run A is in [`results/`](results/); run A, run B and the comparison are in [`results/v1.95.0-2026-12-25/`](results/v1.95.0-2026-12-25/comparison.md). The v1.94.2 results are kept under [`results/v1.94.2-2026-12-24/`](results/v1.94.2-2026-12-24/comparison.md) and the v1.94.1 results under [`results/v1.94.1-2026-12-23/`](results/v1.94.1-2026-12-23/comparison.md) (each one's run A was at the top of `results/`).
 
 On v1.92.0 (December 21, 2026), three limit scenarios were added (dated in the [plan](contracts/plan.md#changes-after-the-plan-was-fixed)): the rule matches a command's text, so it's a [pattern claim](../../../RULES.md#boundary-claims-and-pattern-claims), and the assay shows a form it misses. Each limit scenario also runs its command and checks it prints the same text as the blocked one. The v1.93.0 results are kept under [`results/v1.93.0/`](results/v1.93.0/), with run A, run B and the reproduction in [`results/v1.93.0-2026-12-22/`](results/v1.93.0-2026-12-22/comparison.md). The v1.92.0 results are kept under [`results/v1.92.0/`](results/v1.92.0/), with the runs before and after the limit scenarios were added in [`results/v1.92.0-2026-12-21/`](results/v1.92.0-2026-12-21/comparison.md) and [`results/v1.92.0-2026-12-21-pass-through/`](results/v1.92.0-2026-12-21-pass-through/comparison.md). Earlier results are kept under [`results/v1.91.5/`](results/v1.91.5/), [`results/v1.91.0/`](results/v1.91.0/) and [`results/v1.90.0/`](results/v1.90.0/).
 

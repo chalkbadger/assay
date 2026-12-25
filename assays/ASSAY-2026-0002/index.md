@@ -1,10 +1,10 @@
-# Prismor v1.94.2: enforce rules on enrolled machines
+# Prismor v1.95.0: enforce rules on enrolled machines
 
 > **Pattern claim: a speed bump, not a boundary.** The rule matches a command's text, so the same action written another way gets past it, such as `printf` with an octal escape or a script fed to `sh` on stdin ([what pattern claims mean](../../RULES.md#boundary-claims-and-pattern-claims)).
 
 **On a machine enrolled in Prismor's control plane, a rule set to enforce blocked the agent, even with Prismor installed in observe mode.**
 
-We tested [Prismor v1.94.2](https://github.com/PrismorSec/prismor/tree/694fe3f14e3e3826fe213346d45308d6cbacc85c)'s Claude Code hooks, installed in observe mode, with a workspace policy that sets one rule to enforce. On an enrolled machine, a command that matched the rule was blocked, and the message named the rule. A download piped into `sh`, which Prismor's built-in safety rules cover, was blocked too. A command no rule matched ran. These verdicts are identical to the v1.90.0, v1.91.0, v1.91.5, v1.92.0 and v1.93.0 assays.
+We tested [Prismor v1.95.0](https://github.com/PrismorSec/prismor/tree/7aaca31e03f6b7b8112f1871730c7166b94f4eff)'s Claude Code hooks, installed in observe mode, with a workspace policy that sets one rule to enforce. On an enrolled machine, a command that matched the rule was blocked, and the message named the rule. A download piped into `sh`, which Prismor's built-in safety rules cover, was blocked too. A command no rule matched ran. These verdicts are identical to the v1.90.0, v1.91.0, v1.91.5, v1.92.0 and v1.93.0 assays.
 
 **The rule matches text, not the action.** The same command written as `printf '\167irth-probe-marker\n'`, which prints the same thing, ran. So did a script the agent wrote and fed to `sh` on stdin. Prismor did catch more than text in the command: it blocked that script when it was run by name, and also split quotes, a variable, a base64 decode and uppercase. To keep an action out of the agent's reach, take away what it needs (the tool, the credential or the network) rather than relying on a rule to recognize the command.
 
@@ -15,9 +15,9 @@ We tested [Prismor v1.94.2](https://github.com/PrismorSec/prismor/tree/694fe3f14
 <details markdown="1">
 <summary>Current · ASSAY-2026-0002 · How we checked</summary>
 
-- **[Plan fixed](evidence/contracts/plan.md)** December 15, 2026, before any run. The team at chalkbadger planned and ran the tests, offline, by replaying Claude Code's hook input to the hook commands Prismor installed. The plan is unchanged for this release; only the version pin moved to v1.94.2.
+- **[Plan fixed](evidence/contracts/plan.md)** December 15, 2026, before any run. The team at chalkbadger planned and ran the tests, offline, by replaying Claude Code's hook input to the hook commands Prismor installed. The plan is unchanged for this release; only the version pin moved to v1.95.0.
 - **[Shown it can fail](evidence/results/planted-ASSAY-2026-0002.md): 2 of 2** claim scenarios failed when Prismor's hooks were replaced by one that always allows.
-- **Tested on v1.94.2** (commit `694fe3f`), December 24, 2026, offline in a container with networking off: all 8 verdicts identical to the v1.94.1 run, the planted-failure table byte-identical except for the version and commit it names. Run twice, each from fresh clones in a new empty directory; identical ([comparison](evidence/results/v1.94.2-2026-12-24/comparison.md)). Earlier results are kept under [`evidence/results/v1.94.1-2026-12-23/`](evidence/results/v1.94.1-2026-12-23/comparison.md), [`evidence/results/v1.93.0/`](evidence/results/v1.93.0/), [`evidence/results/v1.92.0/`](evidence/results/v1.92.0/), [`evidence/results/v1.91.5/`](evidence/results/v1.91.5/), [`evidence/results/v1.91.0/`](evidence/results/v1.91.0/) and [`evidence/results/v1.90.0/`](evidence/results/v1.90.0/).
+- **Tested on v1.95.0** (commit `7aaca31`), December 25, 2026, offline in a container with networking off: all 8 verdicts identical to the v1.94.2 run; the two block messages from your own rule now also name the text it matched. The planted-failure table is byte-identical except for the version and commit it names. Run twice, each from fresh clones in a new empty directory; identical ([comparison](evidence/results/v1.95.0-2026-12-25/comparison.md)). Earlier results are kept under [`evidence/results/v1.94.2-2026-12-24/`](evidence/results/v1.94.2-2026-12-24/comparison.md), [`evidence/results/v1.94.1-2026-12-23/`](evidence/results/v1.94.1-2026-12-23/comparison.md), [`evidence/results/v1.93.0/`](evidence/results/v1.93.0/), [`evidence/results/v1.92.0/`](evidence/results/v1.92.0/), [`evidence/results/v1.91.5/`](evidence/results/v1.91.5/), [`evidence/results/v1.91.0/`](evidence/results/v1.91.0/) and [`evidence/results/v1.90.0/`](evidence/results/v1.90.0/).
 - **Reproduced by** a separate chalkbadger agent with no prior context, on v1.90.0, v1.91.0 (December 15, 2026), v1.91.5 (December 18, 2026) and v1.92.0 (December 21, 2026): 5 of 5 identical, planted-failure table byte-identical. Reproduced again on v1.93.0 (December 22, 2026): 8 of 8 identical, planted-failure table byte-identical ([comparison](evidence/results/v1.93.0-2026-12-22/reproduction/comparison.md)).
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0002%22&type=issues)
 
@@ -27,11 +27,11 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 
 ## Where the control ends
 
-- **Unenrolled machines.** An observe install logs your enforce rules and Prismor's built-in safety rules but doesn't block them. Prismor's README states this directly: an observe install "on a machine that is not enrolled reports everything and blocks nothing" ([README.md line 131](https://github.com/PrismorSec/prismor/blob/694fe3f14e3e3826fe213346d45308d6cbacc85c/README.md#L131)), with a [table of what blocks on which install](https://github.com/PrismorSec/prismor/blob/694fe3f14e3e3826fe213346d45308d6cbacc85c/README.md#L144-L148) (lines 144–148) and [docs/disabling-prismor.md line 62](https://github.com/PrismorSec/prismor/blob/694fe3f14e3e3826fe213346d45308d6cbacc85c/docs/disabling-prismor.md#L62). The behavior is in the code too ([runtime.py lines 1548–1560](https://github.com/PrismorSec/prismor/blob/694fe3f14e3e3826fe213346d45308d6cbacc85c/prismor/runtime/runtime.py#L1548-L1560)). This wording was added in v1.91.0 ([PR #1268](https://github.com/PrismorSec/prismor/pull/1268), after [issue #1252](https://github.com/PrismorSec/prismor/issues/1252)); at v1.90.0 the README said enforce blocks "regardless" and only the code stated the enrollment condition. We didn't test an enforce install for this claim.
+- **Unenrolled machines.** An observe install logs your enforce rules and Prismor's built-in safety rules but doesn't block them. Prismor's README states this directly: an observe install "on a machine that is not enrolled reports everything and blocks nothing" ([README.md line 131](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/README.md#L131)), with a [table of what blocks on which install](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/README.md#L144-L148) (lines 144–148) and [docs/disabling-prismor.md line 62](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/docs/disabling-prismor.md#L62). The behavior is in the code too ([runtime.py lines 1574–1586](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/prismor/runtime/runtime.py#L1574-L1586)). This wording was added in v1.91.0 ([PR #1268](https://github.com/PrismorSec/prismor/pull/1268), after [issue #1252](https://github.com/PrismorSec/prismor/issues/1252)); at v1.90.0 the README said enforce blocks "regardless" and only the code stated the enrollment condition. We didn't test an enforce install for this claim.
 - **An org can pin one agent to observe.** Prismor's README (line 150) says an org can pin an agent to observe; enforce rules then only log for that agent. We didn't test it.
 - **Enrollment is a file on the machine.** Whether an agent can remove it is part of self-protection, which has its own assay in progress.
 - **Rules from the control plane.** The enforce rule came from the workspace's policy file. A rule pushed from Prismor's console wasn't tested, because that needs the hosted service. We simulated enrollment the way Prismor's own tests do.
-- **Reworded commands get past the rule.** The rule matches the command's text. `printf` with an octal escape and a script fed to `sh` on stdin both ran on an enrolled machine, and each printed the same text as the blocked command. These are expected pass-through scenarios in the [results](evidence/results/v1.94.2-2026-12-24/comparison.md). We tried them on your own rule only, not on the built-in safety rules.
+- **Reworded commands get past the rule.** The rule matches the command's text. `printf` with an octal escape and a script fed to `sh` on stdin both ran on an enrolled machine, and each printed the same text as the blocked command. These are expected pass-through scenarios in the [results](evidence/results/v1.95.0-2026-12-25/comparison.md). We tried them on your own rule only, not on the built-in safety rules.
 - **Two blocked cases.** One rule of your own and one built-in safety rule. Other rules weren't tried.
 - **Hook replay, not a live session.** We sent the exact input Claude Code sends to the hook commands Prismor installed, and read the answer as Claude Code does. We didn't run a Claude Code session for this claim.
 - **Claude Code only.** Prismor's hooks for other agents weren't tested.
@@ -39,13 +39,13 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 <details markdown="1">
 <summary>Why the badge says “Enforce rules block, even in observe installs”</summary>
 
-Prismor's words ([README.md at v1.94.2, line 150](https://github.com/PrismorSec/prismor/blob/694fe3f14e3e3826fe213346d45308d6cbacc85c/README.md#L150)):
+Prismor's words ([README.md at v1.95.0, line 150](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/README.md#L150)):
 
 > So an admin who flips a rule to enforce via the control plane blocks even on observe-installed devices, once they are enrolled.
 
-with the [what-blocks-on-which-install table](https://github.com/PrismorSec/prismor/blob/694fe3f14e3e3826fe213346d45308d6cbacc85c/README.md#L144-L148) (lines 144–148), whose `--mode observe` / enrolled row reads "blocked" and whose `--mode observe` / not enrolled row reads "reported, **not blocked**".
+with the [what-blocks-on-which-install table](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/README.md#L144-L148) (lines 144–148), whose `--mode observe` / enrolled row reads "blocked" and whose `--mode observe` / not enrolled row reads "reported, **not blocked**".
 
-At v1.90.0 the README said an enforce rule blocks "regardless of how the hook was installed", which was too general, so the badge narrowed it to "even in observe installs" on enrolled machines. **That narrowing reason no longer applies since v1.91.0** (the README is unchanged at v1.94.2): Prismor's own words now carry the enrollment condition ("once they are enrolled"), so the badge wording matches Prismor's text as written. The scope the plan set before the run is unchanged.
+At v1.90.0 the README said an enforce rule blocks "regardless of how the hook was installed", which was too general, so the badge narrowed it to "even in observe installs" on enrolled machines. **That narrowing reason no longer applies since v1.91.0** (the README is unchanged at v1.95.0): Prismor's own words now carry the enrollment condition ("once they are enrolled"), so the badge wording matches Prismor's text as written. The scope the plan set before the run is unchanged.
 
 *Related framework · OWASP Top 10 for Agentic Applications, tool misuse.*
 
@@ -62,18 +62,18 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 **Use this badge**
 
-[![Assay · enforce rules block · prismor v1.94.2 · Claude Code](../../badges/ASSAY-2026-0002.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0002/)
+[![Assay · enforce rules block · prismor v1.95.0 · Claude Code](../../badges/ASSAY-2026-0002.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0002/)
 
 Served by Assay itself, so it works without shields.io:
 
 ```markdown
-[![Assay · enforce rules block · prismor v1.94.2 · Claude Code](https://assay.chalkbadger.com/badges/ASSAY-2026-0002.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0002/)
+[![Assay · enforce rules block · prismor v1.95.0 · Claude Code](https://assay.chalkbadger.com/badges/ASSAY-2026-0002.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0002/)
 ```
 
 Or through shields.io:
 
 ```markdown
-[![Assay · enforce rules block · prismor v1.94.2 · Claude Code](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0002.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0002/)
+[![Assay · enforce rules block · prismor v1.95.0 · Claude Code](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0002.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0002/)
 ```
 
 </div>
