@@ -33,6 +33,7 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 - **Secrets created during a session.** The scrubber only knows values already registered, so a secret a command creates mid-session (`openssl rand`, a new access key) is printed unmasked by that command. Prismor's pattern guard can catch it on a later call if it has a recognizable shape ([cloaking README, item 2, line 311](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/prismor/runtime/cloaking/README.md#L311)). We didn't test this, or secrets nobody registered.
 - **Other ways out.** The badge covers what the model sees in Bash and Monitor output. Prismor's broader claim about stopping secrets leaving "through pipes, files, pushes or requests" wasn't tested.
 - **Allow rules for one command.** In an earlier run, a Claude Code allow rule naming the exact command didn't match once cloaking had rewritten it, and the call failed. These sessions allowed Bash as a whole.
+- **Settings an organization turns on.** Since v1.94.1, an organization's signed policy can add its own personal-data patterns and can send Claude Code and Codex through Prismor's local proxy. Neither was tested yet, because the tested setup has no org policy.
 - **Claude Code only.** Prismor documents a different path for Codex. Other agents weren't tested.
 
 <details markdown="1">

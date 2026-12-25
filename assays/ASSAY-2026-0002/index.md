@@ -34,6 +34,7 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 - **Reworded commands get past the rule.** The rule matches the command's text. `printf` with an octal escape and a script fed to `sh` on stdin both ran on an enrolled machine, and each printed the same text as the blocked command. These are expected pass-through scenarios in the [results](evidence/results/v1.95.0-2026-12-25/comparison.md). We tried them on your own rule only, not on the built-in safety rules.
 - **Two blocked cases.** One rule of your own and one built-in safety rule. Other rules weren't tried.
 - **Hook replay, not a live session.** We sent the exact input Claude Code sends to the hook commands Prismor installed, and read the answer as Claude Code does. We didn't run a Claude Code session for this claim.
+- **Settings an organization turns on.** Since v1.94.1, an organization's signed policy can add its own personal-data patterns and can send Claude Code and Codex through Prismor's local proxy. Neither was tested yet, because the tested setup has no org policy.
 - **Claude Code only.** Prismor's hooks for other agents weren't tested.
 
 <details markdown="1">
