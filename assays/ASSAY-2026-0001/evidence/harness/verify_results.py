@@ -42,8 +42,8 @@ def main():
         rows = records(Path(name))
         require({k: r["kind"] for k, r in rows.items()} == kinds, name)
         for k, row in rows.items():
-            require(row["sha"] == "d36510fa943b75ba49fa8f7fc5aa499977c1a9b1"
-                    and row["tag"] == "v0.1.4" and row["installed_version"] == "0.1.4"
+            require(row["sha"] == "573b5530e95c764eb0b3bff7817c9d66de0a82df"
+                    and row["tag"] == "v0.1.5" and row["installed_version"] == "0.1.5"
                     and row["clean"] is True and row["imported_from_src"] is True
                     and row.get("plant", "") == mode, f"{name} release for {k}")
             if not mode or row["kind"] == "control":

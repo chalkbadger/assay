@@ -139,13 +139,13 @@ The badge is short, so where it sits tells readers what it covers.
 - Served by Assay itself, so it works without shields.io:
 
   ```markdown
-  [![Assay · stops denied calls · deadstop v0.1.4](https://assay.chalkbadger.com/badges/ASSAY-2026-0001.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
+  [![Assay · stops denied calls · deadstop v0.1.5](https://assay.chalkbadger.com/badges/ASSAY-2026-0001.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
   ```
 
 - Through shields.io:
 
   ```markdown
-  [![Assay · stops denied calls · deadstop v0.1.4](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0001.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
+  [![Assay · stops denied calls · deadstop v0.1.5](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0001.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0001/)
   ```
 
 ## Publishing

@@ -23,7 +23,7 @@ Every assay, with its state, open challenges and latest decision.
 | [ASSAY-2026-0004](assays/ASSAY-2026-0004/) | 2026-12-16 | Boundary | [agentgateway v1.8.1](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf), standalone Streamable HTTP with strict JWT and tool rules | Stops denied calls before they reach the MCP server | Current | None |
 | [ASSAY-2026-0003](assays/ASSAY-2026-0003/) | 2026-12-15 | Pattern | [Prismor v1.93.0](https://github.com/PrismorSec/prismor/tree/5ddcad8d8db47927f21c25a732ead8937bd7da32), Claude Code, cloaking on | Masks registered secrets | Current | None |
 | [ASSAY-2026-0002](assays/ASSAY-2026-0002/) | 2026-12-15 | Pattern | [Prismor v1.93.0](https://github.com/PrismorSec/prismor/tree/5ddcad8d8db47927f21c25a732ead8937bd7da32), Claude Code hooks, enrolled machines | Enforce rules block, even in observe installs | Current | None |
-| [ASSAY-2026-0001](assays/ASSAY-2026-0001/) | 2026-12-20 | Boundary | [Deadstop v0.1.4](https://github.com/rahshaun44-byte/deadstop/tree/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1), `deadstop wrap` | Stops denied calls before they reach the MCP server | Current | None |
+| [ASSAY-2026-0001](assays/ASSAY-2026-0001/) | 2026-12-20 | Boundary | [Deadstop v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df), `deadstop wrap` | Stops denied calls before they reach the MCP server | Current | None |
 
 To challenge an assay, open an issue that names its ID, with evidence that reruns. Report a security issue privately instead, through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new). See [RULES.md](RULES.md#challenges).
 

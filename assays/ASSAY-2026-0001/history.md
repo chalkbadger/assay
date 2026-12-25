@@ -1,6 +1,6 @@
 # ASSAY-2026-0001 log
 
-[Deadstop v0.1.4](https://github.com/rahshaun44-byte/deadstop/tree/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1): stops denied calls before they reach the MCP server. [The assay](index.md).
+[Deadstop v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df): stops denied calls before they reach the MCP server. [The assay](index.md).
 
 | Date | Type | From | Entry |
 |---|---|---|---|
@@ -24,6 +24,8 @@
 | 2026-12-20 | Issued | chalkbadger | Current, on v0.1.3 |
 | 2026-12-21 | Tested | chalkbadger | [v0.1.4](https://github.com/rahshaun44-byte/deadstop/tree/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1) (commit [`d36510f`](https://github.com/rahshaun44-byte/deadstop/commit/d36510fa943b75ba49fa8f7fc5aa499977c1a9b1)), from a [plan change](evidence/PLAN.md#rerun-on-v014-december-21-2026) committed before the run: v0.1.4 refuses any message over 1 MiB, so the 4 MiB allowed call became a limit, two refusals may carry id null, the unusable state folder is judged by what was forwarded, and the very long path may take up to 120 s to be refused. Every "server received nothing" check is unchanged. [Two runs](evidence/README.md#run-on-v014) (run A and run B), each on its own new computer from fresh clones, offline with only loopback: 128 of 128 as planned (105 claim, 2 control, 16 scope, 5 limit), identical to each other. Shown it can fail: 105 of 105, planted-failure table byte-identical across the runs. Apart from the 4 MiB call, the server received the same bytes as on v0.1.3 |
 | 2026-12-21 | Issued | chalkbadger | Current, on v0.1.4. New limit: messages over 1 MiB are refused, allowed or not |
+| 2026-12-25 | Tested | chalkbadger | [v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df) (commit [`573b553`](https://github.com/rahshaun44-byte/deadstop/commit/573b5530e95c764eb0b3bff7817c9d66de0a82df), released 2026-12-24), from a [plan change](evidence/PLAN.md#rerun-on-v015-december-25-2026) committed before the run that only moves the version pin. [Two runs](evidence/README.md#run-on-v015), [run A](evidence/results/v0.1.5-2026-12-25/run-a/) and [run B](evidence/results/v0.1.5-2026-12-25/run-b/), each from fresh clones in a new empty directory, offline with only loopback: 128 of 128 as planned (105 claim, 2 control, 16 scope, 5 limit), identical to each other and to v0.1.4. Shown it can fail: 105 of 105, planted-failure table byte-identical to v0.1.4. The server received the same bytes as on v0.1.4 in every case. The very long path is now refused in under 0.1 s instead of about 22 s |
+| 2026-12-25 | Issued | chalkbadger | Current, on v0.1.5 |
 
 ## What changed since v0.1.0
 
