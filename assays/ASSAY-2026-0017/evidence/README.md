@@ -33,11 +33,11 @@ You need Linux or macOS with Docker, git, curl and `shasum`, and a clean checkou
 
    It refuses to start when the harness folder has uncommitted changes, or when the output folder already exists. Inside, `run.py` checks that there is no route out, checks every hash again (binary, tracker, recorder and the two committed datasheets), and starts a fresh Bifrost, SQLite config store, tracker and issue file for each case. It exits 0 only when every claim is held, every plant caught and every control ok.
 
-3. Compare your `summary.tsv` with ours, case by case, and recount from your own raw records:
+3. Compare your `run/summary.tsv` with ours, case by case, and recount from your own raw records:
 
    ```sh
-   diff <(cut -f1,6 results/v2.9.2-arm64/summary.tsv) <(cut -f1,6 /tmp/bifrost-out/summary.tsv)
-   python3 results/recount.py /tmp/bifrost-out
+   diff <(cut -f1,6 results/v2.9.2-arm64/summary.tsv) <(cut -f1,6 /tmp/bifrost-out/run/summary.tsv)
+   python3 results/recount.py /tmp/bifrost-out/run
    ```
 
    The verdict column should match on all 628 cases. The `detail` column can differ in the order of concurrent calls (`many-at-once`).
@@ -50,7 +50,7 @@ TRACKER=/tmp/bifrost-stage/issue_tracker_server.py TEE=/tmp/bifrost-stage/raw_te
 
 ### Read the evidence
 
-Each case folder under `cases/` holds the case's `config.json`, Bifrost's log, the requests sent and replies received, the byte recorder's raw input at the tracker (`raw.jsonl`) and the tracker's own call log (`handled.jsonl`). Files over 1 MiB are gzipped.
+Each case folder under `run/cases/` holds the case's `config.json`, Bifrost's log, the requests sent and replies received, the byte recorder's raw input at the tracker (`raw.jsonl`) and the tracker's own call log (`handled.jsonl`). Files over 1 MiB are gzipped.
 
 | Kind | Cases | Passes as | Meaning |
 | --- | ---: | --- | --- |

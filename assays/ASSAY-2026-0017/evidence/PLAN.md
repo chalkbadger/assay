@@ -56,7 +56,7 @@ The pricing data has **no bearing on any verdict** — it only lets Bifrost star
 Bifrost in file-only config mode cannot run MCP (`config store is required`). The run uses a **SQLite config store seeded from `config.json`** on a fresh database per run (the `config.json` values seed the store; a key value starting with `sk-bf-` is honored verbatim rather than regenerated). `config.json` sets:
 
 - **`client.enforce_auth_on_inference: true`**, set explicitly rather than left to a default that depends on database state ([config.go L1859-L1871](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/transports/bifrost-http/lib/config.go#L1859): an omitted value is `true` only on a first admin / fresh deployment and otherwise keeps the stored value; an explicit value in the file always wins). This is the setting the claim needs: with it off, a request with no key "may execute any tool" ([governance/main.go L1918](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/plugins/governance/main.go#L1918)).
-- **`client.allow_direct_keys: false`** (the default), pinned explicitly. See Limits.
+- **`client.allow_direct_keys: false`** (the default), pinned explicitly.
 - One MCP client, `tracker`, `connection_type: stdio`, running the Deadstop tracker behind the byte recorder (`raw_tee.py`), with the client's own `tools_to_execute: ["*"]` (an omitted list means *no* tools, [mcp.go L1308-L1320](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/core/schemas/mcp.go#L1308)); no `allow_by_default`, so a key reaches the client only through its own `mcp_configs`.
 - Two virtual keys for the rows, plus one allow-all key used only as a control, each with one `mcp_configs` entry for `tracker`, listing tools **unprefixed**:
 
@@ -195,14 +195,13 @@ Technical observations on loopback for the badge setup, recorded before the plan
 | Below-size-limit pair | 4 MiB allowed call | L/B padded pair | **L/B padded pair**, carried over |
 | Auth prerequisite | n/a | strict JWT; no token → 401 | `enforce_auth_on_inference: true`; no key / unknown key → 401 |
 | Controls | allow-all, stand-in, allowed-calls | + missing-token, below-limit pair | allow-all **key**, stand-in, authorized positive path, tool-list, widening-header-read, below-limit pair, `enforce_auth_on_inference: false` for row 10 |
-| Setting the claim needs | policy present | `jwtAuth: strict` | **`enforce_auth_on_inference: true`**, `allow_direct_keys: false` |
+| Setting the claim needs | policy present | `jwtAuth: strict` | **`enforce_auth_on_inference: true`** |
 
 Any gap noticed in the Deadstop or agentgateway assays is listed in the PR description for review.
 
 ## Limits (where the claim ends)
 
 - **`enforce_auth_on_inference` off.** With it off, a request with no key may run any tool, as Bifrost documents ([overview.mdx L317](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/docs/mcp/overview.mdx#L317)). Stated beside any badge as where the claim ends.
-- **`allow_direct_keys` on (non-default).** The badge setup pins it **off**, the default. Turned on, it is outside the tested setup and the claim says nothing about it.
 - **Virtual-key headers other than `x-bf-vk`.** Bifrost also accepts an `sk-bf-` key in `Authorization: Bearer`, `x-api-key`, `x-goog-api-key`, `api-key`, `Ocp-Apim-Subscription-Key` and `xi-api-key` ([governance/utils.go L20-L58](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/plugins/governance/utils.go#L20)). The rows use `x-bf-vk` only; the other carriers are not tested.
 - **`x-bf-mcp-include-tools` on `/mcp/<slug>`.** Bifrost ignores this header on the slug route: `admitBySlug` replaces the request's include list with the key's grant for the slug ([mcpserver.go L929-L936](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/transports/bifrost-http/handlers/mcpserver.go#L929-L936)), so it neither narrows nor widens there. The key's allow-list still applies on that route (rows 1–8). Row 9 isn't run on route (c).
 - **Virtual MCP slugs.** `/mcp/<slug>` also serves Virtual MCPs, which `admitBySlug` checks first ([virtual-mcps.mdx](https://github.com/maximhq/bifrost/blob/b87ffc62b8d40d4f3128189f620f639fb0f5d824/docs/mcp/virtual-mcps.mdx)). The badge setup defines none, so route (c) here is only the per-client form; Virtual MCPs are not tested.
@@ -234,7 +233,6 @@ Any gap noticed in the Deadstop or agentgateway assays is listed in the PR descr
   | `rdb.go` L2558-L2576, the slug comes from the client name | [L2589-L2607](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/framework/configstore/rdb.go#L2589-L2607) |
   | `config.go` L1859, an omitted `enforce_auth_on_inference` | [L2107](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/transports/bifrost-http/lib/config.go#L2107) |
   | `config.go` L7781, a failed datasheet fetch is fatal | [L8810](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/transports/bifrost-http/lib/config.go#L8810) |
-  | `clientconfig.go` L105, `allow_direct_keys` is off by default | [L106](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/framework/configstore/tables/clientconfig.go#L106) |
 
   **What did change on the tested routes,** read in source and not yet run:
   - Routes (b) and (c): a POST with no `MCP-Protocol-Version` header now takes the version from the request body, if the body names a 2026-07-28 one ([mcpserver.go L1262-L1271](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/transports/bifrost-http/handlers/mcpserver.go#L1262-L1271)). Bifrost also moved to a newer build of its `mcp-go` fork, which carries both routes.

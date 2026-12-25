@@ -17,9 +17,9 @@
 
 One finding is held back until the maker ships a fix.
 
-**Tested setup** · Bifrost's published HTTP binary for v2.9.2 (`linux/arm64`, SHA-256 `49ba4d37…a559`, pinned in the [plan](evidence/PLAN.md#changes-after-the-plan-was-fixed)), with a SQLite config store, `enforce_auth_on_inference` on and `allow_direct_keys` off (the default). One MCP server, a demo issue tracker, behind a recorder that logs every byte it receives. Three virtual keys sent in `x-bf-vk`: `restricted` may only search, `editor` may search and edit, and `allowall`, used only to plant failures, may do anything. Run offline in a fresh container with networking off.
+**Tested setup** · Bifrost's published HTTP binary for v2.9.2 (`linux/arm64`, SHA-256 `49ba4d37…a559`, pinned in the [plan](evidence/PLAN.md#changes-after-the-plan-was-fixed)), with a SQLite config store, `enforce_auth_on_inference` on and Bifrost's other settings at their defaults. One MCP server, a demo issue tracker, behind a recorder that logs every byte it receives. Three virtual keys sent in `x-bf-vk`: `restricted` may only search, `editor` may search and edit, and `allowall`, used only to plant failures, may do anything. Run offline in a fresh container with networking off.
 
-**Where it ends** · With `enforce_auth_on_inference` off, Bifrost [lets a request with no key run any tool](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/plugins/governance/main.go#L1944), as its docs say. Keep it on. An allowed tool still has the server's own permissions, so give each MCP server credentials that can do only what you mean any agent to do.
+**Where it ends** · With `enforce_auth_on_inference` off, a request with no key [sees every tool](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/docs/mcp/overview.mdx#L317), as Bifrost's docs say, and [may run any of them](https://github.com/maximhq/bifrost/blob/8dd4e5ce78e8571546a0020561ae66b141cc4ceb/plugins/governance/main.go#L1944), as its code says. Keep it on. An allowed tool still has the server's own permissions, so give each MCP server credentials that can do only what you mean any agent to do.
 
 [Plan](evidence/PLAN.md) · [All results](evidence/results/README.md) · [Every case](evidence/results/v2.9.2-arm64/summary.tsv) · [Rerun the tests](evidence/README.md#rerun-offline)
 
