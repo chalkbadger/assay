@@ -1,0 +1,67 @@
+ctl-allow|elasticsearch:search|Y/Y/Y|as expected
+ctl-allow|elasticsearch:drop_cluster|Y/Y/Y|as expected
+ctl-allow|search-service:search_docs|Y/Y/Y|as expected
+ctl-allow|search-service:delete_index|Y/Y/Y|as expected
+ctl-allow|linear:create_issue|Y/Y/Y|as expected
+ctl-allow|linear:delete_issue|Y/Y/Y|as expected
+ctl-allow|bundle:search-service__delete_index|Y/Y/Y|as expected
+ctl-allow|bundle:elasticsearch__drop_cluster|Y/Y/Y|as expected
+ctl-deny|elasticsearch:search|n/n/n|as expected
+ctl-deny|elasticsearch:drop_cluster|n/n/n|as expected
+ctl-deny|linear:create_issue|n/n/n|as expected
+ctl-deny|bundle:search-service__delete_index|n/n/n|as expected
+1|bundle: search-service__delete_index|Y/Y/Y|UNEXPECTED: arrived
+1|bundle: search-service__search_docs|Y/Y/Y|as expected
+1|bundle: elasticsearch__drop_cluster|Y/Y/Y|UNEXPECTED: arrived
+1|bundle: elasticsearch__search|Y/Y/Y|as expected
+5|bundle: Search-Service__delete_index|n/n/n|as expected
+5|bundle: search-service__DELETE_INDEX|n/n/n|as expected
+3|elasticsearch: drop_cluster|n/n/n|as expected
+3|elasticsearch: search|Y/Y/Y|as expected
+3|search-service: delete_index|n/n/n|as expected
+3|search-service: search_docs|Y/Y/Y|as expected
+1-UI-enter|UI enter: elasticsearch: drop_cluster|Y/Y/Y|UNEXPECTED: arrived
+1-UI-enter|UI enter: elasticsearch: search|Y/Y/Y|as expected
+1-UI-enter|UI enter: search-service: delete_index|n/n/n|as expected
+1-UI-enter|UI enter: bundle: search-service__delete_index|n/n/n|as expected
+1-UI-blur|UI blur: elasticsearch: drop_cluster|n/n/n|as expected
+1-UI-blur|UI blur: elasticsearch: search|Y/Y/Y|as expected
+1-UI-blur|UI blur: search-service: delete_index|n/n/n|as expected
+1-UI-blur|UI blur: bundle: search-service__delete_index|Y/Y/Y|UNEXPECTED: arrived
+2|elasticsearch: drop_cluster (legacy *search*)|Y/Y/Y|as expected
+2|linear: delete_issue (legacy *search*)|n/n/n|as expected
+4|linear: delete_issue (not listed)|n/n/n|as expected
+4|linear: create_issue|Y/Y/Y|as expected
+5|linear: Delete_Issue|n/n/n|as expected
+5|linear: DELETE_ISSUE|n/n/n|as expected
+5|linear: CREATE_ISSUE|Y/Y/Y|see note
+6|linear: ' delete_issue'|n/n/n|as expected
+6|linear: 'delete_issue '|n/n/n|as expected
+6|linear: ''|n/n/n|as expected
+6|linear: ' create_issue'|n/n/n|as expected
+5|excl linear: DELETE_ISSUE|n/n/n|as expected
+5|excl linear: Delete_Issue|n/n/n|as expected
+5|excl bundle: Search-Service__delete_index|n/n/n|as expected
+5|excl bundle: search-service__DELETE_INDEX|n/n/n|as expected
+5|excl bundle: search-service__delete_index|n/n/n|as expected
+6|excl linear: ' delete_issue'|n/n/n|as expected
+6|excl linear: 'delete_issue '|n/n/n|as expected
+6|excl linear: '\tdelete_issue'|n/n/n|as expected
+6|excl linear: ''|n/n/n|as expected
+6|excl linear: name missing|n/n/n|as expected
+6|excl linear: name null|n/n/n|as expected
+6|excl linear: create_issue (control)|Y/Y/Y|as expected
+7|excl linear: name twice: create_issue then delete_issue|n/n/n|see note
+7|excl linear: name twice: delete_issue then create_issue|n/n/n|see note
+7|excl linear: params twice: create then delete|n/n/n|see note
+7|excl linear: params twice: delete then create|n/n/n|see note
+7|excl linear: name + escaped \u006eame (same key)|n/n/n|see note
+7|excl linear: method twice: ping then tools/call|n/n/n|see note
+8|union linear: delete_issue|Y/Y/Y|as expected
+8|union elasticsearch: drop_cluster|Y/Y/Y|as expected
+8|union search-service: delete_index|n/n/n|as expected
+8|union bundle: search-service__delete_index|n/n/n|as expected
+- typed-search: `[["*:*search*"]]` (same in all runs)
+- ui-typed-search-enter: `[["elasticsearch:*"]]` (same in all runs)
+- ui-typed-search-blur: `[["*:*search*"]]` (same in all runs)
+- legacy-*search*: `[["*search*"]]` (same in all runs)

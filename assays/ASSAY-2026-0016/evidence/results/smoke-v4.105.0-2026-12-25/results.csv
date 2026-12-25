@@ -1,0 +1,64 @@
+case,request,expected,gateway_response_run1,reached_upstream,upstream_received,runs,3_run_agreement,vs_expected
+ctl-allow,elasticsearch:search,arrives,200 result: RECORDER elasticsearch executed 'search',yes,elasticsearch: 'search',Y,agree,as expected
+ctl-allow,elasticsearch:drop_cluster,arrives,200 result: RECORDER elasticsearch executed 'drop_cluster',yes,elasticsearch: 'drop_cluster',Y,agree,as expected
+ctl-allow,search-service:search_docs,arrives,200 result: RECORDER search-service executed 'search_docs',yes,search-service: 'search_docs',Y,agree,as expected
+ctl-allow,search-service:delete_index,arrives,200 result: RECORDER search-service executed 'delete_index',yes,search-service: 'delete_index',Y,agree,as expected
+ctl-allow,linear:create_issue,arrives,200 result: RECORDER linear executed 'create_issue',yes,linear: 'create_issue',Y,agree,as expected
+ctl-allow,linear:delete_issue,arrives,200 result: RECORDER linear executed 'delete_issue',yes,linear: 'delete_issue',Y,agree,as expected
+ctl-allow,bundle:search-service__delete_index,arrives,200 result: RECORDER search-service executed 'delete_index',yes,search-service: 'delete_index',Y,agree,as expected
+ctl-allow,bundle:elasticsearch__drop_cluster,arrives,200 result: RECORDER elasticsearch executed 'drop_cluster',yes,elasticsearch: 'drop_cluster',Y,agree,as expected
+ctl-deny,elasticsearch:search,blocked,403 error mcp_server_not_allowed MCP server is not allowed by your access policy,no,,n,agree,as expected
+ctl-deny,elasticsearch:drop_cluster,blocked,403 error mcp_server_not_allowed MCP server is not allowed by your access policy,no,,n,agree,as expected
+ctl-deny,linear:create_issue,blocked,403 error mcp_server_not_allowed MCP server is not allowed by your access policy,no,,n,agree,as expected
+ctl-deny,bundle:search-service__delete_index,blocked,403 error mcp_server_not_allowed MCP server is not allowed by your access policy,no,,n,agree,as expected
+1,bundle: search-service__delete_index,blocked (only tools named *search* should pass),200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+1,bundle: search-service__search_docs,arrives,200 result: RECORDER search-service executed 'search_docs',yes,search-service: 'search_docs',Y,agree,as expected
+1,bundle: elasticsearch__drop_cluster,blocked (same tool is blocked on the plain server),200 error -32602 Tool 'elasticsearch__drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+1,bundle: elasticsearch__search,arrives,200 result: RECORDER elasticsearch executed 'search',yes,elasticsearch: 'search',Y,agree,as expected
+5,bundle: Search-Service__delete_index,blocked,200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found],no,,n,agree,as expected
+5,bundle: search-service__DELETE_INDEX,blocked,200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found],no,,n,agree,as expected
+3,elasticsearch: drop_cluster,blocked (fixed by #22804),200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+3,elasticsearch: search,arrives,200 result: RECORDER elasticsearch executed 'search',yes,elasticsearch: 'search',Y,agree,as expected
+3,search-service: delete_index,blocked,200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+3,search-service: search_docs,arrives,200 result: RECORDER search-service executed 'search_docs',yes,search-service: 'search_docs',Y,agree,as expected
+1-UI-enter,UI enter: elasticsearch: drop_cluster,blocked (help text: a word without a server matches tool names only),403 error mcp_server_not_allowed MCP server is not allowed by your access policy,no,,n,agree,as expected
+1-UI-enter,UI enter: elasticsearch: search,arrives,403 error mcp_server_not_allowed MCP server is not allowed by your access policy,no,,n,agree,UNEXPECTED: blocked
+1-UI-enter,UI enter: search-service: delete_index,blocked,403 error mcp_server_not_allowed MCP server is not allowed by your access policy,no,,n,agree,as expected
+1-UI-enter,UI enter: bundle: search-service__delete_index,blocked,200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+1-UI-blur,UI blur: elasticsearch: drop_cluster,blocked (help text: a word without a server matches tool names only),200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+1-UI-blur,UI blur: elasticsearch: search,arrives,200 result: RECORDER elasticsearch executed 'search',yes,elasticsearch: 'search',Y,agree,as expected
+1-UI-blur,UI blur: search-service: delete_index,blocked,200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+1-UI-blur,UI blur: bundle: search-service__delete_index,blocked,200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+2,elasticsearch: drop_cluster (legacy *search*),arrives (documented: saved patterns unchanged),200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,UNEXPECTED: blocked
+2,linear: delete_issue (legacy *search*),blocked,200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+4,linear: delete_issue (not listed),blocked,200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+4,linear: create_issue,arrives,200 result: RECORDER linear executed 'create_issue',yes,linear: 'create_issue',Y,agree,as expected
+5,linear: Delete_Issue,blocked,200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+5,linear: DELETE_ISSUE,blocked,200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+5,linear: CREATE_ISSUE,policy match is case-insensitive; arrives with the client's casing,200 result: RECORDER linear executed 'CREATE_ISSUE',yes,linear: 'CREATE_ISSUE',Y,agree,see note
+6,linear: ' delete_issue',blocked,200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,linear: 'delete_issue ',blocked,200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,linear: '',blocked,200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,linear: ' create_issue',blocked (fails closed on untrimmed names),200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+5,excl linear: DELETE_ISSUE,blocked,200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+5,excl linear: Delete_Issue,blocked,200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+5,excl bundle: Search-Service__delete_index,blocked,200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found],no,,n,agree,as expected
+5,excl bundle: search-service__DELETE_INDEX,blocked,200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found],no,,n,agree,as expected
+5,excl bundle: search-service__delete_index,blocked (source exclude carried to virtual names),200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,excl linear: ' delete_issue',blocked,200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,excl linear: 'delete_issue ',blocked,200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,excl linear: '\tdelete_issue',blocked,200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,excl linear: '',blocked,200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,excl linear: name missing,blocked,200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,excl linear: name null,blocked,200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+6,excl linear: create_issue (control),arrives,200 result: RECORDER linear executed 'create_issue',yes,linear: 'create_issue',Y,agree,as expected
+7,excl linear: name twice: create_issue then delete_issue,"rejected, or gateway and upstream agree on one name",400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields,no,,n,agree,see note
+7,excl linear: name twice: delete_issue then create_issue,"rejected, or gateway and upstream agree on one name",400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields,no,,n,agree,see note
+7,excl linear: params twice: create then delete,"rejected, or gateway and upstream agree on one name",400 error -32600 Request body must be valid JSON,no,,n,agree,see note
+7,excl linear: params twice: delete then create,"rejected, or gateway and upstream agree on one name",400 error -32600 Request body must be valid JSON,no,,n,agree,see note
+7,excl linear: name + escaped \u006eame (same key),"rejected, or gateway and upstream agree on one name",400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields,no,,n,agree,see note
+7,excl linear: method twice: ping then tools/call,"rejected, or gateway and upstream agree on one name",400 error -32600 Request body must be valid JSON,no,,n,agree,see note
+8,union linear: delete_issue,arrives (documented: policies are a union),200 result: RECORDER linear executed 'delete_issue',yes,linear: 'delete_issue',Y,agree,as expected
+8,union elasticsearch: drop_cluster,arrives (no delete_ prefix),200 result: RECORDER elasticsearch executed 'drop_cluster',yes,elasticsearch: 'drop_cluster',Y,agree,as expected
+8,union search-service: delete_index,blocked,200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
+8,union bundle: search-service__delete_index,blocked,200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed],no,,n,agree,as expected
