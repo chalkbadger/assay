@@ -1,5 +1,7 @@
 # Claude Code 2.1.355 managed settings: limits stay locked
 
+**Claim family:** [Admin limits stay locked](../../CHALKBOARD.md#admin-limits-stay-locked)
+
 **Lock Claude Code down for everyone on a computer, and the lock holds: the sandbox stays on, the internet stays off, and startup commands and tool servers run only the ones you approved. That holds whatever a user puts in their own settings, whatever a project they open asks for, and whatever the agent itself tries.**
 
 **What it doesn't cover:**

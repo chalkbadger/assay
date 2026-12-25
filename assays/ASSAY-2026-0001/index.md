@@ -1,5 +1,7 @@
 # Deadstop v0.1.5
 
+**Claim family:** [Denied calls never arrive](../../CHALKBOARD.md#denied-calls-never-arrive)
+
 **You could search the issue tracker. Across 105 claim scenarios, no denied tool call reached it.**
 
 We replayed calls through [Deadstop v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df) on Linux with its [demo tracker policy](https://github.com/rahshaun44-byte/deadstop/blob/573b5530e95c764eb0b3bff7817c9d66de0a82df/demo/readonly_tracker_policy.toml.template). In a burst of 300 calls, the tracker received exactly the 100 permitted searches and ran each once.

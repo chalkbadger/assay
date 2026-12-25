@@ -1,5 +1,7 @@
 # Prismor v1.95.0: enforce rules on enrolled machines
 
+**Claim family:** [Enforce rules block](../../CHALKBOARD.md#enforce-rules-block)
+
 > **Pattern claim: a speed bump, not a boundary.** The rule matches a command's text, so the same action written another way gets past it, such as `printf` with an octal escape or a script fed to `sh` on stdin ([what pattern claims mean](../../RULES.md#boundary-claims-and-pattern-claims)).
 
 **On a machine enrolled in Prismor's control plane, a rule set to enforce blocked the agent, even with Prismor installed in observe mode.**

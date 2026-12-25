@@ -1,5 +1,7 @@
 # Langfuse 4.105.0: a typed word allows only matching tools
 
+**Claim family:** [Denied calls never arrive](../../CHALKBOARD.md#denied-calls-never-arrive)
+
 **In Langfuse 4.105.0's MCP access policies, type a word such as `search` into Tools, and your agent can call only tools with that word in their name. On a server called `elasticsearch`, `search` runs and `drop_cluster` is refused before it reaches the server. This holds on plain servers and on virtual servers, whether you press Enter or click away. On 4.103.0, pressing Enter saved the whole `elasticsearch` server, and `drop_cluster` ran.**
 
 **What it doesn't cover:**

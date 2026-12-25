@@ -1,5 +1,7 @@
 # Codex 0.179.0 requirements.toml: limits stay locked
 
+**Claim family:** [Admin limits stay locked](../../CHALKBOARD.md#admin-limits-stay-locked)
+
 **Lock Codex down for everyone on a computer, and the lock holds: the sandbox stays on, the internet stays off, and only the tool servers you approved can start. That holds whatever a user puts in their own settings, whatever a project they open asks for, and whatever the agent itself tries.**
 
 **What it doesn't cover:** Turn plugins off in the same lock. A plugin can carry its own tool server. A user can still give the agent more folders to write to. Those files stay off the internet, but they can land outside the project.

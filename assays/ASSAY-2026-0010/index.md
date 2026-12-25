@@ -1,5 +1,7 @@
 # MCP Toolbox for Databases v1.21.0: Oracle `readOnly: true` rejects the reported writes
 
+**Claim family:** [Read-only check rejects known writes](../../CHALKBOARD.md#read-only-check-rejects-known-writes)
+
 > **Pattern claim: a speed bump, not a boundary.** The read-only check rejects the writes that were reported and the forms the maker's fix tests. Other forms of a write may get past it ([what pattern claims mean](../../RULES.md#boundary-claims-and-pattern-claims)).
 
 **What's covered.** In [Google MCP Toolbox for Databases v1.21.0](https://github.com/googleapis/mcp-toolbox/tree/546b0a379687e9128fd5016205992b290969e7cf), an Oracle source with `readOnly: true` rejected the `UPDATE` and `SELECT … FOR UPDATE` from the original report, and the maker's tests for the fix all passed. On v1.19.0, the last release before the fix, the same tests failed and a `DELETE` went through.

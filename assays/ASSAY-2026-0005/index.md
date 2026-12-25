@@ -1,5 +1,7 @@
 # Codex 0.180.0 workspace-write: protected files
 
+**Claim family:** [Sandbox protects files](../../CHALKBOARD.md#sandbox-protects-files)
+
 **Commands run in Codex's workspace-write sandbox could change the project, but never its `.git`, `.codex` or `.agents` folders, or a file outside the workspace.**
 
 We ran 66 attempts to change a protected file through [Codex rust-v0.180.0](https://github.com/openai/codex/tree/cc8ab2ea5654c15673ca3095fee461c88429a0c3) on Linux. Overwriting, appending, truncating, deleting, renaming, changing permissions, hard links, and removing or replacing the folder itself all left every protected file exactly as it was. Editing, creating and deleting ordinary project files still worked.
