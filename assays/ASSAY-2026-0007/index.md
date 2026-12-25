@@ -64,7 +64,7 @@ Composio's own self-check, where an app error means the call reached the app and
 - **The backend changes without a release.** This result is for December 20, 2026; the first test was on December 16. A rerun on a later date is a new test.
 
 <details markdown="1">
-<summary>Why the badge says “stops denied calls before they reach the app”</summary>
+<summary>Why the badge says “stops denied calls”</summary>
 
 Composio's words, from [Per-action permissions](https://docs.composio.dev/docs/governance/action-permissions), read December 15, 2026 (the page carries no version):
 
@@ -97,18 +97,18 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 **Use this badge**
 
-[![Assay · stops denied calls before they reach the app · composio 0.37.0 · 2026-12-20](../../badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · stops denied calls · composio 0.37.0 · 2026-12-20](../../badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 
 Served by Assay itself, so it works without shields.io:
 
 ```markdown
-[![Assay · stops denied calls before they reach the app · composio 0.37.0 · 2026-12-20](https://assay.chalkbadger.com/badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · stops denied calls · composio 0.37.0 · 2026-12-20](https://assay.chalkbadger.com/badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 ```
 
 Or through shields.io:
 
 ```markdown
-[![Assay · stops denied calls before they reach the app · composio 0.37.0 · 2026-12-20](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · stops denied calls · composio 0.37.0 · 2026-12-20](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 ```
 
 </div>
