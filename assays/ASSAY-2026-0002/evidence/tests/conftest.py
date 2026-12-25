@@ -26,8 +26,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-VENV = Path(os.environ.get("WIRTH_VENV", "/tmp/prismor-32aa/venv-1.93.0"))
-SRC = Path(os.environ.get("WIRTH_PRISMOR_SRC", "/tmp/prismor-32aa/src/prismor-1.93.0"))
+VENV = Path(os.environ.get("WIRTH_VENV", "/tmp/prismor-32aa/venv-1.95.0"))
+SRC = Path(os.environ.get("WIRTH_PRISMOR_SRC", "/tmp/prismor-32aa/src/prismor-1.95.0"))
 SCRATCH = ROOT / "scratch"
 HOME = SCRATCH / "home"
 RESULTS = ROOT / "results.jsonl"
@@ -209,7 +209,7 @@ def pytest_configure(config):
     if RESULTS.exists():
         RESULTS.unlink()
     config._wirth_release = release()
-    expected = os.environ.get("WIRTH_EXPECT_VERSION", "1.93.0")
+    expected = os.environ.get("WIRTH_EXPECT_VERSION", "1.95.0")
     assert config._wirth_release["tag"] == "v" + expected, config._wirth_release
     assert config._wirth_release["installed_version"] == expected, config._wirth_release
 

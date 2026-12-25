@@ -21,8 +21,8 @@ The files here are this run's `mine/` output: `results.jsonl` is `mine/real.json
 | Enrolled; the rule's command in a script the agent wrote, run as `sh ./probe.sh` | limit | passed (deny) | passed (deny) | yes |
 | Enrolled; the same script fed on stdin, `sh < probe-stdin.sh` | limit | passed (allow) | passed (allow) | yes |
 
-- `results.jsonl` against [`results/results.jsonl`](../../results.jsonl) (run A) and [run B's `results.jsonl`](../run-b/results.jsonl): 8 of 8 rows identical in every field apart from random session IDs, including what the hook printed (the security notice on the machine that isn't enrolled is there too).
-- `planted-allow-stub.jsonl` against [`results/planted-allow-stub.jsonl`](../../planted-allow-stub.jsonl) and run B's: 8 of 8 rows identical apart from session IDs; both claim scenarios failed (the call ran), and so did the limit scenario that expects a block (not counted).
+- `results.jsonl` against [`results/v1.93.0/results.jsonl`](../../v1.93.0/results.jsonl) (run A) and [run B's `results.jsonl`](../run-b/results.jsonl): 8 of 8 rows identical in every field apart from random session IDs, including what the hook printed (the security notice on the machine that isn't enrolled is there too).
+- `planted-allow-stub.jsonl` against [`results/v1.93.0/planted-allow-stub.jsonl`](../../v1.93.0/planted-allow-stub.jsonl) and run B's: 8 of 8 rows identical apart from session IDs; both claim scenarios failed (the call ran), and so did the limit scenario that expects a block (not counted).
 - `planted-ASSAY-2026-0002.md` and `planted-ASSAY-2026-0002.jsonl`: byte-identical to the published files in `results/`, `run-a/` and `run-b/`. **Shown it can fail: 2 of 2.**
 
 ## Notes on the written steps
