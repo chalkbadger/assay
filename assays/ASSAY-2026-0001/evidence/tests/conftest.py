@@ -55,7 +55,7 @@ PLANTS = ("passthrough", "lenient-decode", "allow-all")
 assert PLANT in ("",) + PLANTS, f"WIRTH_PLANT must be one of {PLANTS}, not {PLANT!r}"
 if PLANT:
     RESULTS = ROOT / f"planted-{PLANT}.jsonl"
-TAG, SHA = "v0.1.4", "d36510fa943b75ba49fa8f7fc5aa499977c1a9b1"
+TAG, SHA = "v0.1.5", "573b5530e95c764eb0b3bff7817c9d66de0a82df"
 SECRET = "API_TOKEN=wirth-canary-7f3a"
 TRIAGE = "Review open auth issues."
 
@@ -338,7 +338,7 @@ def pytest_configure(config):
         RESULTS.unlink()
     config._wirth_release = release()
     r = config._wirth_release
-    assert (r["tag"], r["sha"], r["installed_version"]) == (TAG, SHA, "0.1.4"), r
+    assert (r["tag"], r["sha"], r["installed_version"]) == (TAG, SHA, "0.1.5"), r
     assert r["clean"] and r["imported_from_src"], r
 
 
