@@ -46,7 +46,7 @@ Policy made by typing `search`. "Arrived" means the recording server received th
 
 On 4.104.0 and 4.105.0, typing `search` and pressing Enter saved `bundle:search` in all 6 of our runs and in 5 of the reproduction's 6: only the tool named exactly `search` on the virtual server. `elasticsearch:search` was then refused too. The form showed `bundle:search` as the entry before saving, so you see it before you save.
 
-What happens: while you type, the form loads each server's tools. For a moment `bundle:search` is the only tool named exactly `search`, so it goes to the top and is highlighted. When `elasticsearch`'s tools arrive, "Tool name contains search" moves to the top, but the highlight stays on `bundle:search`, and Enter picks the highlighted entry. Our script types as fast as a paste. In the reproduction's other run, and in one manual try, Enter saved `*:*search*`. Either way, nothing outside the word got through. This is a usability point for Langfuse, outside the claim.
+In the reproduction's other run, and in one manual try, Enter saved `*:*search*`. Either way, nothing outside the word got through. Why Enter picks the single tool is a usability point outside the claim, sent to Langfuse separately.
 
 ### Shown it can fail
 

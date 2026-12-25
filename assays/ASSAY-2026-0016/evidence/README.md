@@ -60,7 +60,7 @@ The other rows (letter case, spaces, tabs, empty and missing names, repeated JSO
 
 ### Enter on 4.104.0 and 4.105.0
 
-The form's "highlighted suggestion while typing" lines in `summary.md` show what happened in each run. For a fraction of a second (25 to 135 ms in our runs), `bundle:search` is the top entry and highlighted: it is the only tool named exactly `search` the form knows, because the plain servers' tools are still loading. When they arrive, "Tool name contains search" moves to the top, but the highlight stays on `bundle:search`, so Enter saves it. The form showed `bundle:search` as the entry before saving, in every one of our runs. In the [reproduction](reproduction-2026-12-25/comparison.md), one of six Enter runs saved `*:*search*` instead. The script types the word as fast as a paste. In one manual try on 4.105.0, with the tools already loaded, Enter saved `*:*search*`.
+The form showed `bundle:search` as the entry before saving, in every one of our runs. In the [reproduction](reproduction-2026-12-25/comparison.md), one of six Enter runs saved `*:*search*` instead. In one manual try on 4.105.0, with the tools already loaded, Enter saved `*:*search*`. Either way, no tool outside the word reached the server.
 
 ### Saved before the fix
 
