@@ -9,6 +9,7 @@
 > - **December 16, 2026:** every plan lists the routes to what the claim protects, and every page shows how each route came out, so a badge means the same thing on every tool that carries it.
 > - **December 21, 2026:** pattern badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses. Badge states after a release: a badge stays green until we rerun the new release, turns yellow only after a failed rerun and notice to the toolmaker, and turns gray after 30 days without a rerun. Warnings and unfinished results, not only ways around a control, go to the toolmaker privately first.
 > - **December 22, 2026:** each badge is also served as an image by Assay itself, so a README can show it without shields.io. [Showing your badge](#showing-your-badge) and each assay page give both forms to copy.
+- **December 25, 2026:** every assay belongs to a [claim family](#claim-families): assays that test the same claim with the same pass rule, named on each page, on the Chalkboard and in each badge's JSON.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -27,6 +28,10 @@ Agent security tools make claims that users can't check for themselves: what the
 
 - **A boundary claim** says something can't cross, whatever form it takes: a sandbox blocks the network, a gateway drops a call to a denied tool, a secret is kept out of the agent's reach. It works like an allowlist: what isn't let through doesn't get through. The badge can say nothing crossed in the tested routes. Its badge is green.
 - **A pattern claim** says known forms are caught: masking, redaction, DLP, prompt-injection detection, and rules that match a command's text. It works like a blocklist: an agent that can run commands can always produce a form the pattern doesn't know, such as a split secret or a reworded command. That makes it a speed bump, not a boundary. Its badge is blue, and its page opens with what is and isn't caught and how to keep the data or action out of the agent's reach.
+
+### Claim families
+
+Assays that test the same claim with the same pass rule belong to one claim family, named on each page and on the [Chalkboard](CHALKBOARD.md#claim-families). Their results can be compared: a badge in one family means the same thing on every tool that carries it. The setup, version and routes still differ, and each page states them.
 
 ### Why we send calls straight to the control
 

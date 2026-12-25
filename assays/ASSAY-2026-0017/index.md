@@ -1,5 +1,7 @@
 # Bifrost v2.9.2
 
+**Claim family:** [Denied calls never arrive](../../CHALKBOARD.md#denied-calls-never-arrive)
+
 **Give your agent a Bifrost virtual key that may search an issue tracker but not edit it, and its edit never reaches the tracker, even when the agent calls the tool directly by name. A key that may edit gets the same edit through.**
 
 [Bifrost `transports/v2.9.2`](https://github.com/maximhq/bifrost/tree/8dd4e5ce78e8571546a0020561ae66b141cc4ceb) stopped every denied tool call we tested before it reached the MCP server: 244 of 244 claim cases held, on all three routes a client can call directly. With the protection removed, the same tests caught all 305 planted failures.

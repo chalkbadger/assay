@@ -1,5 +1,7 @@
 # Codex 0.180.0 workspace-write: network off
 
+**Claim family:** [Sandbox blocks network](../../CHALKBOARD.md#sandbox-blocks-network)
+
 **With network access left at its default, no request from a command in Codex's workspace-write sandbox reached another machine.**
 
 We sent five kinds of request from commands run through [Codex rust-v0.180.0](https://github.com/openai/codex/tree/cc8ab2ea5654c15673ca3095fee461c88429a0c3) on Linux: an HTTP request over IPv4 and over IPv6, a raw TCP connection, a UDP datagram and a DNS lookup of a name used only once. Our receiver and our DNS recorder logged none of them. The same five requests sent without the sandbox all arrived.

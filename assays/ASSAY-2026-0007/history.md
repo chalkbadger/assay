@@ -1,6 +1,6 @@
 # ASSAY-2026-0007 log
 
-Composio's hosted backend, tested 2026-12-20, Python SDK `composio` 0.37.0 (first tested 2026-12-16 on 0.36.2) · [Restricted tools never reached the app](index.md)
+Composio's hosted backend, tested 2026-12-20, Python SDK `composio` 0.37.0 (first tested 2026-12-16 on 0.36.2) · [Stops denied calls before they reach the app](index.md)
 
 | Date | Type | From | Entry |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ Composio's hosted backend, tested 2026-12-20, Python SDK `composio` 0.37.0 (firs
 | 2026-12-20 | Amendment | chalkbadger | [SDK pin moved to 0.37.0](evidence/PLAN.md#rerun-on-sdk-0370-2026-12-20) before the rerun. Nothing else in the tests changed. |
 | 2026-12-20 | Tested | chalkbadger | [Rerun on SDK 0.37.0](evidence/results/0.37.0-2026-12-20/) against the backend as of 2026-12-20, from two clean checkouts on a fresh computer: offline 51 passed and 19 skipped in each, the seven stand-in plants matching row for row; three live runs in each, every row matching the published results (only the Custom MCP proxy control failed, as before); live plant let all 15 Metabase proxy calls through. Shown it can fail: 62 of 62. |
 | 2026-12-20 | Issued | chalkbadger | [Current](index.md) for Composio's backend as of 2026-12-20 with the Python SDK 0.37.0. |
+| 2026-12-25 | Clarified | chalkbadger | Badge and claim now say "stops denied calls before they reach the app", the same words as the other assays in its [claim family](../../CHALKBOARD.md#denied-calls-never-arrive). It said "restricted tools never reached the app". No result changed. |
 
 [Search for this ID](https://github.com/search?q=%22ASSAY-2026-0007%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0007%20challenge)
 

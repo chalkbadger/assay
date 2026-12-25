@@ -1,5 +1,7 @@
 # agentgateway v1.8.1
 
+**Claim family:** [Denied calls never arrive](../../CHALKBOARD.md#denied-calls-never-arrive)
+
 **The reader could search the issue tracker, but the reader’s edit never reached it. The editor’s identical edit did.**
 
 [agentgateway v1.8.1](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf) stopped every denied tool call we tested before it reached the MCP server. In a separate burst of 300 calls, the tracker received exactly the 100 permitted searches, each once.

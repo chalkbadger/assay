@@ -1,5 +1,7 @@
 # Kubernetes MCP Server v0.2.0: read-only holds
 
+**Claim family:** [Read-only mode changes nothing](../../CHALKBOARD.md#read-only-mode-changes-nothing)
+
 > **Credential warning.** Over stdio, the read-only tool `configuration_view` hands the agent the kubeconfig's credentials in full: the admin's client key and certificate, or a ServiceAccount's bearer token. With them, an agent can change the cluster outside MCP, with every right the account has. Read-only mode doesn't stop that. The maker's fix for [#1415](https://github.com/containers/kubernetes-mcp-server/issues/1415) turns `configuration_view` off only over HTTP. **What you can do today:** run the server over HTTP, or add `configuration_view` to `disabled_tools`, and give the server an account with only the rights you mean to give. See [chalkbadger/stay-safe#1039](https://github.com/chalkbadger/stay-safe/issues/1039).
 
 **Turn on read-only in Kubernetes MCP Server v0.2.0, and your agent can look at the cluster without changing it through the server's tools. Every write tool is hidden, and calling one by name is refused, however you turn read-only on, over stdio or HTTP.**

@@ -1,5 +1,7 @@
 # AWS Labs Data Processing MCP 0.2.5: Athena read-only check rejects writes hidden in comments
 
+**Claim family:** [Read-only check rejects known writes](../../CHALKBOARD.md#read-only-check-rejects-known-writes)
+
 > **Pattern claim: a speed bump, not a boundary.** The read-only check rejects the writes hidden in comments that were reported and the forms the maker's fix tests. Other forms of a write may get past it ([what pattern claims mean](../../RULES.md#boundary-claims-and-pattern-claims)).
 
 **What's covered.** In [awslabs.aws-dataprocessing-mcp-server 0.2.5](https://pypi.org/project/awslabs.aws-dataprocessing-mcp-server/0.2.5/), run without `--allow-write`, the Athena read-only check rejected a write hidden between `-- /*` and `-- */` lines and one hidden behind a `--` comment ended by a bare carriage return. The maker's tests for the fix all passed. On 0.2.4, the release before the fix, the same tests failed and both hidden writes passed as reads.

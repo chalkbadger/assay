@@ -1,5 +1,7 @@
 # Composio session tool policy, tested December 20, 2026
 
+**Claim family:** [Denied calls never arrive](../../CHALKBOARD.md#denied-calls-never-arrive)
+
 **When a session's policy blocked a tool, Composio never sent that call to our app: not alone, not in a batch with allowed tools, and not as a proxy call to a toolkit the session filtered, turned off or left out. The allowed tools in each batch still ran.**
 
 We tested Composio's hosted backend on December 16, 2026, through its Python SDK [`composio` 0.36.2](https://pypi.org/project/composio/0.36.2/) and REST API v3.1, and again on December 20, 2026, through [`composio` 0.37.0](https://pypi.org/project/composio/0.37.0/), with the same results. Our app was a small issue tracker with a search tool and an edit tool, and a recorder logged every request that reached it. Under five policy shapes that blocked the edit tool, none of 56 attempts to reach it through eight routes arrived, in three live runs and three more by a separate tester. That includes the proxy, the route that got around a session restriction in [ComposioHQ/composio#4034](https://github.com/ComposioHQ/composio/issues/4034), on toolkits with a tool or hint filter and on toolkits the session turned off or left out, the case in that issue.
@@ -62,7 +64,7 @@ Composio's own self-check, where an app error means the call reached the app and
 - **The backend changes without a release.** This result is for December 20, 2026; the first test was on December 16. A rerun on a later date is a new test.
 
 <details markdown="1">
-<summary>Why the badge says “restricted tools never reached the app”</summary>
+<summary>Why the badge says “stops denied calls before they reach the app”</summary>
 
 Composio's words, from [Per-action permissions](https://docs.composio.dev/docs/governance/action-permissions), read December 15, 2026 (the page carries no version):
 
@@ -75,7 +77,8 @@ Our wording: “With a Composio session (Python SDK 0.37.0) whose policy blocks 
 - **Scope added.** Their sentence covers every toolkit and every tool call. We tested one SDK release, sessions only, a Custom MCP toolkit, Metabase's proxy, and the policy shapes in the plan.
 - **Proxy added.** On December 16, before its runs, we found an agent can reach the proxy from every session's sandbox, so the [plan change](evidence/PLAN.md#plan-change-2026-12-16-proxy-route-issue-4034-fixed-before-its-runs) brought proxy calls into the claim, using Composio's own words for the proxy. That evening, [another change](evidence/PLAN.md#plan-change-2026-12-16-evening-proxy-to-a-toolkit-the-session-turns-off-or-leaves-out) added proxy calls to a toolkit the session turns off or leaves out, the case in #4034, which the route-list rule requires.
 - **“The app's API” became “the app”.** Our app is a server we run, and what it received is the evidence. Built-in toolkits call third-party APIs we can't watch.
-- **“Reached”, in the past tense, on the badge.** The backend can't be pinned, so the badge names the date it was tested.
+- **The same words as its claim family.** The badge uses the wording of the other assays in [Denied calls never arrive](../../CHALKBOARD.md#denied-calls-never-arrive), with “the app” in place of “the MCP server”, since Composio sends calls to an app's API. Until December 25, 2026, it said “restricted tools never reached the app”. No result changed.
+- **The date on the badge.** The backend can't be pinned, so the badge names the date it was tested.
 
 The user question it answers: “Can my agent search issues but never edit them, even when it batches calls or uses the proxy?”
 
@@ -94,18 +97,18 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 **Use this badge**
 
-[![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](../../badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · stops denied calls before they reach the app · composio 0.37.0 · 2026-12-20](../../badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 
 Served by Assay itself, so it works without shields.io:
 
 ```markdown
-[![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](https://assay.chalkbadger.com/badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · stops denied calls before they reach the app · composio 0.37.0 · 2026-12-20](https://assay.chalkbadger.com/badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 ```
 
 Or through shields.io:
 
 ```markdown
-[![Assay · restricted tools never reached the app · composio 0.37.0 · 2026-12-20](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · stops denied calls before they reach the app · composio 0.37.0 · 2026-12-20](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 ```
 
 </div>

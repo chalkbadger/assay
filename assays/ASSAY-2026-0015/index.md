@@ -1,5 +1,7 @@
 # Supabase MCP 0.23.0: read-only never starts a writable server
 
+**Claim family:** [Read-only offers no write tools](../../CHALKBOARD.md#read-only-offers-no-write-tools)
+
 **Start Supabase MCP 0.23.0 with `--http --read-only`, and it refuses to start and tells you to put `?read_only=true` in the URL. Before 0.23.0, the same start ran without a warning and offered every write tool. With read-only set in the URL, 0.23.0 offers 23 tools and no write tools.**
 
 **What it doesn't cover:**

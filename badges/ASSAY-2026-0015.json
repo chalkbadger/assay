@@ -1,1 +1,1 @@
-{"schemaVersion":1,"label":"Assay","message":"read-only never starts a writable server · supabase-mcp 0.23.0","color":"2ea44f","cacheSeconds":3600}
+{"schemaVersion":1,"label":"Assay","message":"read-only never starts a writable server · supabase-mcp 0.23.0","color":"2ea44f","cacheSeconds":3600,"family":"Read-only offers no write tools"}

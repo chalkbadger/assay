@@ -15,7 +15,7 @@ Assay by [chalkbadger](https://chalkbadger.com) tests the claims agent security 
 
 ## Adding an assay
 
-Add the assay page at `assays/<ASSAY-ID>/index.md` with its bold lead sentence (the one-line result), and its badge at `badges/<ASSAY-ID>.json`. Put these two lines on the page where the "Use this badge" box belongs:
+Add the assay page at `assays/<ASSAY-ID>/index.md` with its bold lead sentence (the one-line result), and its badge at `badges/<ASSAY-ID>.json`. Give it a [claim family](RULES.md#claim-families): put `**Claim family:** [<family>](../../CHALKBOARD.md#<anchor>)` on the page's third line, `"family": "<family>"` in the badge JSON, and the family in the Chalkboard's Family column and its list of claim families. Put these two lines on the page where the "Use this badge" box belongs:
 
 ```html
 <!-- use-this-badge: made by scripts/badges.py -->
