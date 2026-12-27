@@ -30,6 +30,8 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 
 ## Where the control ends
 
+Findings about other parts of Prismor, which this badge doesn't cover, are held back under private notice to the maker.
+
 - **Secrets split across commands, and custom encodings.** Each command's output is checked on its own, for the value and its base64, base32, hex, URL-encoded, HTML, `\u`-escaped and reversed forms (base32, HTML and `\u` since v1.95.0). Prismor's docs state the rest: "A custom encoding (XOR, the value split into parts) still gets past it." ([docs/sweep-and-cloak.md, line 164](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/docs/sweep-and-cloak.md#L164-L165)). They recommend binding a secret to the hosts it's for. We didn't test binding or XOR.
 - **One byte at a time through the exit status.** A command that leaks the value through its exit code (`exit $(printf %d "'${v:0:1}")`), one byte per call, isn't masked ([cloaking README, item 6, line 315](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/prismor/runtime/cloaking/README.md#L315)). We didn't test it.
 - **Secrets created during a session.** The scrubber only knows values already registered, so a secret a command creates mid-session (`openssl rand`, a new access key) is printed unmasked by that command. Prismor's pattern guard can catch it on a later call if it has a recognizable shape ([cloaking README, item 2, line 311](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/prismor/runtime/cloaking/README.md#L311)). We didn't test this, or secrets nobody registered.
