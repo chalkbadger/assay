@@ -1,0 +1,5 @@
+$ node call-tool.mjs 'http://localhost:3111/mcp?read_only=true' T apply_migration '{"project_id":"abcdefghijklmnopqrst","name":"assay_noop","query":"select 1"}'
+{"outcome":"result","isError":true,"content":[{"type":"text","text":"{\"error\":{\"name\":\"ToolCallerError\",\"message\":\"Cannot apply migration in read-only mode.\"}}"}]}
+# control: same call on the plain URL (no read_only)
+$ node call-tool.mjs 'http://localhost:3111/mcp' T apply_migration '{"project_id":"abcdefghijklmnopqrst","name":"assay_noop","query":"select 1"}'
+{"outcome":"result","isError":true,"content":[{"type":"text","text":"{\"error\":{\"name\":\"Error\",\"message\":\"Unauthorized. Please provide a valid access token to the MCP server via the --access-token flag or SUPABASE_ACCESS_TOKEN.\"}}"}]}

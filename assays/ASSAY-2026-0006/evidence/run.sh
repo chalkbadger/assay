@@ -7,7 +7,7 @@
 # Needs `sudo -n`: pytest runs as you, but in a private mount namespace (`unshare -m`), so the
 # network scenarios can bind-mount a resolv.conf naming the recording DNS server over
 # /etc/resolv.conf for this run only; the rest of the computer keeps its resolver.
-: "${ASSAY_CODEX:?set ASSAY_CODEX to the codex-cli 0.179.0 release binary}"
+: "${ASSAY_CODEX:?set ASSAY_CODEX to the codex-cli 0.180.0 release binary}"
 : "${ASSAY_VENV:?set ASSAY_VENV to a venv with pytest}"
 run="${ASSAY_RUN:-1}"
 xml="results/run-$run.xml"

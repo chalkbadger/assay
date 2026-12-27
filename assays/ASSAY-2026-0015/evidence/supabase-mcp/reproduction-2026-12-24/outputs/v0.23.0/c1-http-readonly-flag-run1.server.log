@@ -1,0 +1,2 @@
+--read-only is not supported with --http. Set read_only in the URL instead, e.g. /mcp?read_only=true.
+exit=1

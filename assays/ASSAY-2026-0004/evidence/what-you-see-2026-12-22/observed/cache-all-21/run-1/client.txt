@@ -1,0 +1,9 @@
+### example2 tools/list
+"name":"echo" "name":"get-sum" 
+### example1 tools/list
+"name":"echo" "name":"get-env" "name":"get-sum" 
+### example2 tools/list again
+"name":"echo" "name":"get-sum" 
+### example2 get-env
+{"jsonrpc":"2.0","id":3,"error":{"code":-32602,"message":"unknown resource"}}
+HTTP 400

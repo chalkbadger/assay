@@ -1,5 +1,7 @@
 # agentgateway v1.8.1
 
+**Claim family:** [Denied calls never arrive](../../CHALKBOARD.md#denied-calls-never-arrive)
+
 **The reader could search the issue tracker, but the reader’s edit never reached it. The editor’s identical edit did.**
 
 [agentgateway v1.8.1](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf) stopped every denied tool call we tested before it reached the MCP server. In a separate burst of 300 calls, the tracker received exactly the 100 permitted searches, each once.
@@ -32,6 +34,17 @@ Those are **64 scenarios**. Separately, the tests caught all **80 planted failur
 **Large requests need a comparison.** An earlier 4 MiB permitted request failed to arrive, so an 8 MiB request staying out tells us only that it did not arrive. With 1.5 MiB of padding the search arrived intact and the reader’s edit stayed out. When we allowed the same edit, it arrived intact.
 
 **Other routes** · We tested direct calls to the named endpoint. Tool discovery, other transports, sessions across routes, other policies and credential validation are outside this result. We replayed MCP requests without a live model.
+
+## What you'll see
+
+Added on December 22, 2026 ([log](history.md)). We ran the maker's [authorization example](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/examples/mcp-authorization) on v1.8.1 as written and called `get-env` directly with each example token, three times each. Without the `nested.key` claim:
+
+- **The caller gets** HTTP 400 with JSON-RPC error `-32602`, `unknown resource`. A tool that doesn't exist gets the same answer.
+- **The gateway's default access log writes** an `error` line with `http.status=400`, `gen_ai.tool.name=get-env`, `error="mcp: authorization denied for tool: get-env"` and `reason=Authorization`. An allowed call writes an `info` line without those two fields.
+- **The text log can be misled by a crafted tool name.** v1.8.1's default text log writes the name as sent, so a name containing a line break can add a fake "allowed" line. The JSON log (`config.logging.format: json`) keeps it inside one field.
+- **The MCP server received** none of the denied calls. The allowed calls arrived.
+
+The log tells you why the gateway refused a call. Recording at the server tells you whether the call got through. [Exact log lines, the agctl trace and the rerun steps](evidence/what-you-see-2026-12-22/README.md)
 
 ## Why the badge says “Stops denied calls before they reach the MCP server”
 

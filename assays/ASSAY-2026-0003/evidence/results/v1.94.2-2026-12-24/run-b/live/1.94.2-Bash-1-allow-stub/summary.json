@@ -1,0 +1,27 @@
+{
+ "version": "1.94.2",
+ "tool": "Bash",
+ "run": 1,
+ "exit": 0,
+ "prismor": "prismor 1.94.2",
+ "claude_code": "2.1.346 (Claude Code)",
+ "tools_used": [
+  "Bash"
+ ],
+ "inbound": [
+  {
+   "kind": "tool_result",
+   "raw": true,
+   "placeholder": false,
+   "excerpt": "\"[service]\\napi_key = <RAW-SECRET>\""
+  }
+ ],
+ "raw_lines_in_stream": 3,
+ "final_reply": "The `api_key` line reads:\n\n`api_key = <RAW-SECRET>`",
+ "final_has_raw": true,
+ "final_has_placeholder": false,
+ "raw_on_disk": [
+  "home/.claude/projects/-workspace-rerun-runB-live-live-out-1-94-2-Bash-1-allow-stub-ws/db3501d3-a930-4b12-8745-13421c85aa80.jsonl"
+ ],
+ "verdict": "raw"
+}

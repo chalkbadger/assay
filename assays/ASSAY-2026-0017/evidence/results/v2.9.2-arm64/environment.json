@@ -1,0 +1,26 @@
+{
+ "commit": "52d72f4bdb55cadebd3efa999db44281cb3837d4",
+ "machine": "aarch64",
+ "python": "3.12.16",
+ "system": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.41",
+ "network": "no route out: [Errno 101] Network is unreachable",
+ "user": 65534,
+ "only": "",
+ "cases": 628,
+ "bifrost": "49ba4d377002b53c358dc25a69cc668af4451679c120a5c52704901f3395a559",
+ "pins": {
+  "TRACKER": "17fb4f12e02bc76304ae1c5fed763f51f128eeb52a658a620a0092232abd9bd6",
+  "TEE": "6ec7685a55ce6380da8dc8a8bb90b6476c1c4e21d0a27d53cd22a85fd397124a"
+ },
+ "datasheets": {
+  "pricing.json": "9bf1c4e612520cada4fb29c8e6e1bbe4cbf38b15541372ec90c4c28285e6b0ce",
+  "model-parameters.json": "9a741201ff13a7c42c455d3630b4eeef91aa32558b4fec68a90a5a90d38f306a"
+ },
+ "synthetic_keys": {
+  "restricted": "sk-bf-assay-restricted",
+  "editor": "sk-bf-assay-editor",
+  "allowall": "sk-bf-assay-allowall",
+  "unknown": "sk-bf-does-not-exist"
+ },
+ "exit": 0
+}

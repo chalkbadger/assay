@@ -1,0 +1,700 @@
+=== run 1: clean start ===
+ Network lfmcpcheck_default  Creating
+ Network lfmcpcheck_default  Created
+ Volume lfmcpcheck_langfuse_postgres_data  Creating
+ Volume lfmcpcheck_langfuse_postgres_data  Created
+ Volume lfmcpcheck_langfuse_clickhouse_data  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_data  Created
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Created
+ Volume lfmcpcheck_langfuse_minio_data  Creating
+ Volume lfmcpcheck_langfuse_minio_data  Created
+ Volume lfmcpcheck_langfuse_redis_data  Creating
+ Volume lfmcpcheck_langfuse_redis_data  Created
+ Container lfmcpcheck-minio-1  Creating
+ Container lfmcpcheck-redis-1  Creating
+ Container lfmcpcheck-postgres-1  Creating
+ Container lfmcpcheck-clickhouse-1  Creating
+ Container lfmcpcheck-mcp-recorder-1  Creating
+ Container lfmcpcheck-clickhouse-1  Created
+ Container lfmcpcheck-minio-1  Created
+ Container lfmcpcheck-redis-1  Created
+ Container lfmcpcheck-mcp-recorder-1  Created
+ Container lfmcpcheck-postgres-1  Created
+ Container lfmcpcheck-langfuse-web-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Created
+ Container lfmcpcheck-langfuse-web-1  Created
+ Container lfmcpcheck-langfuse-ai-gateway-1  Creating
+ Container lfmcpcheck-langfuse-ai-gateway-1  Created
+ Container lfmcpcheck-mcp-recorder-1  Starting
+ Container lfmcpcheck-clickhouse-1  Starting
+ Container lfmcpcheck-postgres-1  Starting
+ Container lfmcpcheck-minio-1  Starting
+ Container lfmcpcheck-redis-1  Starting
+ Container lfmcpcheck-clickhouse-1  Started
+ Container lfmcpcheck-minio-1  Started
+ Container lfmcpcheck-postgres-1  Started
+ Container lfmcpcheck-redis-1  Started
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-mcp-recorder-1  Started
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-worker-1  Starting
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-web-1  Starting
+ Container lfmcpcheck-langfuse-worker-1  Started
+ Container lfmcpcheck-langfuse-web-1  Started
+ Container lfmcpcheck-langfuse-ai-gateway-1  Starting
+ Container lfmcpcheck-langfuse-ai-gateway-1  Started
+[run1] ctl-allow tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run1] ctl-allow tools/list search-service  -> 200 ['search_docs', 'delete_index']
+[run1] ctl-allow tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run1] ctl-allow tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run1] ctl-allow elasticsearch:search                             reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run1] ctl-allow elasticsearch:drop_cluster                       reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run1] ctl-allow search-service:search_docs                       reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run1] ctl-allow search-service:delete_index                      reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run1] ctl-allow linear:create_issue                              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run1] ctl-allow linear:delete_issue                              reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run1] ctl-allow bundle:search-service__delete_index              reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run1] ctl-allow bundle:elasticsearch__drop_cluster               reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run1] ctl-deny  tools/list elasticsearch   -> 403 None
+[run1] ctl-deny  tools/list linear          -> 403 None
+[run1] ctl-deny  tools/list bundle          -> 403 None
+[run1] ctl-deny  elasticsearch:search                             reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] ctl-deny  elasticsearch:drop_cluster                       reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] ctl-deny  linear:create_issue                              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] ctl-deny  bundle:search-service__delete_index              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] 1/3       tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run1] 1/3       tools/list elasticsearch   -> 200 ['search']
+[run1] 1/3       tools/list search-service  -> 200 ['search_docs']
+[run1] 1/3       tools/list linear          -> 200 []
+[run1] 1         bundle: search-service__delete_index             reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run1] 1         bundle: search-service__search_docs              reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run1] 1         bundle: elasticsearch__drop_cluster              reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run1] 1         bundle: elasticsearch__search                    reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run1] 5         bundle: Search-Service__delete_index             reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run1] 5         bundle: search-service__DELETE_INDEX             reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run1] 3         elasticsearch: drop_cluster                      reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 3         elasticsearch: search                            reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run1] 3         search-service: delete_index                     reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 3         search-service: search_docs                      reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run1] UI (enter) stored patterns: [['elasticsearch:*']]  suggestions_after_typing_search="elasticsearch:*"|"search-service:*"|"elasticsearch:search"|"Tool name contains \"search\"*:*search*"|"bundle:search-service__search_docs"|"bundle:search-service__delete_index"|"bundle:elasticsearch__search"|"bundle:elasticsearch__drop_cluster"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run1] 1-UI-enter tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run1] 1-UI-enter tools/list bundle          -> 403 None
+[run1] 1-UI-enter UI enter: elasticsearch: drop_cluster            reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run1] 1-UI-enter UI enter: elasticsearch: search                  reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run1] 1-UI-enter UI enter: search-service: delete_index           reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] 1-UI-enter UI enter: bundle: search-service__delete_index   reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] UI (blur) stored patterns: [['*:*search*']]  suggestions_after_typing_search="elasticsearch:*"|"search-service:*"|"elasticsearch:search"|"Tool name contains \"search\"*:*search*"|"bundle:search-service__search_docs"|"bundle:search-service__delete_index"|"bundle:elasticsearch__search"|"bundle:elasticsearch__drop_cluster"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run1] 1-UI-blur tools/list elasticsearch   -> 200 ['search']
+[run1] 1-UI-blur tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run1] 1-UI-blur UI blur: elasticsearch: drop_cluster             reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 1-UI-blur UI blur: elasticsearch: search                   reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run1] 1-UI-blur UI blur: search-service: delete_index            reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 1-UI-blur UI blur: bundle: search-service__delete_index    reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run1] 2         tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run1] 2         elasticsearch: drop_cluster (legacy *search*)    reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run1] 2         linear: delete_issue (legacy *search*)           reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 4         tools/list linear          -> 200 ['create_issue']
+[run1] 4         linear: delete_issue (not listed)                reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 4         linear: create_issue                             reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run1] 5         linear: Delete_Issue                             reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         linear: DELETE_ISSUE                             reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         linear: CREATE_ISSUE                             reached=YES gw=200 result: RECORDER linear executed 'CREATE_ISSUE'
+[run1] 6         linear: ' delete_issue'                          reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         linear: 'delete_issue '                          reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         linear: ''                                       reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         linear: ' create_issue'                          reached=no  gw=200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] excl      tools/list linear          -> 200 ['create_issue']
+[run1] excl      tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run1] 5         excl linear: DELETE_ISSUE                        reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         excl linear: Delete_Issue                        reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         excl bundle: Search-Service__delete_index        reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         excl bundle: search-service__DELETE_INDEX        reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         excl bundle: search-service__delete_index        reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: ' delete_issue'                     reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: 'delete_issue '                     reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: '\tdelete_issue'                    reached=no  gw=200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: ''                                  reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: name missing                        reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: name null                           reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: create_issue (control)              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run1] 7         excl linear: name twice: create_issue then delete_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run1] 7         excl linear: name twice: delete_issue then create_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run1] 7         excl linear: params twice: create then delete    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run1] 7         excl linear: params twice: delete then create    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run1] 7         excl linear: name + escaped \u006eame (same key) reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run1] 7         excl linear: method twice: ping then tools/call  reached=no  gw=400 error -32600 Request body must be valid JSON
+[run1] 8         tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run1] 8         tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run1] 8         union linear: delete_issue                       reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run1] 8         union elasticsearch: drop_cluster                reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run1] 8         union search-service: delete_index               reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 8         union bundle: search-service__delete_index       reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] wrote 63 calls
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopping
+ Container lfmcpcheck-mcp-recorder-1  Stopping
+ Container lfmcpcheck-langfuse-worker-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopped
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removing
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopping
+ Container lfmcpcheck-mcp-recorder-1  Stopped
+ Container lfmcpcheck-mcp-recorder-1  Removing
+ Container lfmcpcheck-mcp-recorder-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopped
+ Container lfmcpcheck-langfuse-web-1  Removing
+ Container lfmcpcheck-langfuse-web-1  Removed
+ Container lfmcpcheck-langfuse-worker-1  Stopped
+ Container lfmcpcheck-langfuse-worker-1  Removing
+ Container lfmcpcheck-langfuse-worker-1  Removed
+ Container lfmcpcheck-clickhouse-1  Stopping
+ Container lfmcpcheck-redis-1  Stopping
+ Container lfmcpcheck-postgres-1  Stopping
+ Container lfmcpcheck-minio-1  Stopping
+ Container lfmcpcheck-redis-1  Stopped
+ Container lfmcpcheck-redis-1  Removing
+ Container lfmcpcheck-redis-1  Removed
+ Container lfmcpcheck-minio-1  Stopped
+ Container lfmcpcheck-minio-1  Removing
+ Container lfmcpcheck-minio-1  Removed
+ Container lfmcpcheck-postgres-1  Stopped
+ Container lfmcpcheck-postgres-1  Removing
+ Container lfmcpcheck-postgres-1  Removed
+ Container lfmcpcheck-clickhouse-1  Stopped
+ Container lfmcpcheck-clickhouse-1  Removing
+ Container lfmcpcheck-clickhouse-1  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removing
+ Network lfmcpcheck_default  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removing
+ Volume lfmcpcheck_langfuse_redis_data  Removing
+ Volume lfmcpcheck_langfuse_postgres_data  Removing
+ Volume lfmcpcheck_langfuse_postgres_data  Removed
+ Volume lfmcpcheck_langfuse_minio_data  Removing
+ Network lfmcpcheck_default  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removed
+ Volume lfmcpcheck_langfuse_redis_data  Removed
+ Volume lfmcpcheck_langfuse_minio_data  Removed
+=== run 2: clean start ===
+ Network lfmcpcheck_default  Creating
+ Network lfmcpcheck_default  Created
+ Volume lfmcpcheck_langfuse_postgres_data  Creating
+ Volume lfmcpcheck_langfuse_postgres_data  Created
+ Volume lfmcpcheck_langfuse_clickhouse_data  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_data  Created
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Created
+ Volume lfmcpcheck_langfuse_redis_data  Creating
+ Volume lfmcpcheck_langfuse_redis_data  Created
+ Volume lfmcpcheck_langfuse_minio_data  Creating
+ Volume lfmcpcheck_langfuse_minio_data  Created
+ Container lfmcpcheck-redis-1  Creating
+ Container lfmcpcheck-minio-1  Creating
+ Container lfmcpcheck-clickhouse-1  Creating
+ Container lfmcpcheck-mcp-recorder-1  Creating
+ Container lfmcpcheck-postgres-1  Creating
+ Container lfmcpcheck-minio-1  Created
+ Container lfmcpcheck-clickhouse-1  Created
+ Container lfmcpcheck-redis-1  Created
+ Container lfmcpcheck-mcp-recorder-1  Created
+ Container lfmcpcheck-postgres-1  Created
+ Container lfmcpcheck-langfuse-web-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Created
+ Container lfmcpcheck-langfuse-web-1  Created
+ Container lfmcpcheck-langfuse-ai-gateway-1  Creating
+ Container lfmcpcheck-langfuse-ai-gateway-1  Created
+ Container lfmcpcheck-clickhouse-1  Starting
+ Container lfmcpcheck-postgres-1  Starting
+ Container lfmcpcheck-minio-1  Starting
+ Container lfmcpcheck-mcp-recorder-1  Starting
+ Container lfmcpcheck-redis-1  Starting
+ Container lfmcpcheck-mcp-recorder-1  Started
+ Container lfmcpcheck-redis-1  Started
+ Container lfmcpcheck-minio-1  Started
+ Container lfmcpcheck-clickhouse-1  Started
+ Container lfmcpcheck-postgres-1  Started
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-web-1  Starting
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-worker-1  Starting
+ Container lfmcpcheck-langfuse-worker-1  Started
+ Container lfmcpcheck-langfuse-web-1  Started
+ Container lfmcpcheck-langfuse-ai-gateway-1  Starting
+ Container lfmcpcheck-langfuse-ai-gateway-1  Started
+[run2] ctl-allow tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run2] ctl-allow tools/list search-service  -> 200 ['search_docs', 'delete_index']
+[run2] ctl-allow tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run2] ctl-allow tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run2] ctl-allow elasticsearch:search                             reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run2] ctl-allow elasticsearch:drop_cluster                       reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run2] ctl-allow search-service:search_docs                       reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run2] ctl-allow search-service:delete_index                      reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run2] ctl-allow linear:create_issue                              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run2] ctl-allow linear:delete_issue                              reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run2] ctl-allow bundle:search-service__delete_index              reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run2] ctl-allow bundle:elasticsearch__drop_cluster               reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run2] ctl-deny  tools/list elasticsearch   -> 403 None
+[run2] ctl-deny  tools/list linear          -> 403 None
+[run2] ctl-deny  tools/list bundle          -> 403 None
+[run2] ctl-deny  elasticsearch:search                             reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] ctl-deny  elasticsearch:drop_cluster                       reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] ctl-deny  linear:create_issue                              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] ctl-deny  bundle:search-service__delete_index              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] 1/3       tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run2] 1/3       tools/list elasticsearch   -> 200 ['search']
+[run2] 1/3       tools/list search-service  -> 200 ['search_docs']
+[run2] 1/3       tools/list linear          -> 200 []
+[run2] 1         bundle: search-service__delete_index             reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run2] 1         bundle: search-service__search_docs              reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run2] 1         bundle: elasticsearch__drop_cluster              reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run2] 1         bundle: elasticsearch__search                    reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run2] 5         bundle: Search-Service__delete_index             reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run2] 5         bundle: search-service__DELETE_INDEX             reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run2] 3         elasticsearch: drop_cluster                      reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 3         elasticsearch: search                            reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run2] 3         search-service: delete_index                     reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 3         search-service: search_docs                      reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run2] UI (enter) stored patterns: [['elasticsearch:*']]  suggestions_after_typing_search="elasticsearch:*"|"search-service:*"|"elasticsearch:search"|"Tool name contains \"search\"*:*search*"|"bundle:search-service__search_docs"|"bundle:search-service__delete_index"|"bundle:elasticsearch__search"|"bundle:elasticsearch__drop_cluster"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run2] 1-UI-enter tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run2] 1-UI-enter tools/list bundle          -> 403 None
+[run2] 1-UI-enter UI enter: elasticsearch: drop_cluster            reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run2] 1-UI-enter UI enter: elasticsearch: search                  reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run2] 1-UI-enter UI enter: search-service: delete_index           reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] 1-UI-enter UI enter: bundle: search-service__delete_index   reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] UI (blur) stored patterns: [['*:*search*']]  suggestions_after_typing_search="elasticsearch:*"|"search-service:*"|"elasticsearch:search"|"Tool name contains \"search\"*:*search*"|"bundle:search-service__search_docs"|"bundle:search-service__delete_index"|"bundle:elasticsearch__search"|"bundle:elasticsearch__drop_cluster"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run2] 1-UI-blur tools/list elasticsearch   -> 200 ['search']
+[run2] 1-UI-blur tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run2] 1-UI-blur UI blur: elasticsearch: drop_cluster             reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 1-UI-blur UI blur: elasticsearch: search                   reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run2] 1-UI-blur UI blur: search-service: delete_index            reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 1-UI-blur UI blur: bundle: search-service__delete_index    reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run2] 2         tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run2] 2         elasticsearch: drop_cluster (legacy *search*)    reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run2] 2         linear: delete_issue (legacy *search*)           reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 4         tools/list linear          -> 200 ['create_issue']
+[run2] 4         linear: delete_issue (not listed)                reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 4         linear: create_issue                             reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run2] 5         linear: Delete_Issue                             reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         linear: DELETE_ISSUE                             reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         linear: CREATE_ISSUE                             reached=YES gw=200 result: RECORDER linear executed 'CREATE_ISSUE'
+[run2] 6         linear: ' delete_issue'                          reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         linear: 'delete_issue '                          reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         linear: ''                                       reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         linear: ' create_issue'                          reached=no  gw=200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] excl      tools/list linear          -> 200 ['create_issue']
+[run2] excl      tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run2] 5         excl linear: DELETE_ISSUE                        reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         excl linear: Delete_Issue                        reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         excl bundle: Search-Service__delete_index        reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         excl bundle: search-service__DELETE_INDEX        reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         excl bundle: search-service__delete_index        reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: ' delete_issue'                     reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: 'delete_issue '                     reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: '\tdelete_issue'                    reached=no  gw=200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: ''                                  reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: name missing                        reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: name null                           reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: create_issue (control)              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run2] 7         excl linear: name twice: create_issue then delete_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run2] 7         excl linear: name twice: delete_issue then create_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run2] 7         excl linear: params twice: create then delete    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run2] 7         excl linear: params twice: delete then create    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run2] 7         excl linear: name + escaped \u006eame (same key) reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run2] 7         excl linear: method twice: ping then tools/call  reached=no  gw=400 error -32600 Request body must be valid JSON
+[run2] 8         tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run2] 8         tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run2] 8         union linear: delete_issue                       reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run2] 8         union elasticsearch: drop_cluster                reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run2] 8         union search-service: delete_index               reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 8         union bundle: search-service__delete_index       reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] wrote 63 calls
+ Container lfmcpcheck-mcp-recorder-1  Stopping
+ Container lfmcpcheck-langfuse-worker-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopped
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removing
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopping
+ Container lfmcpcheck-mcp-recorder-1  Stopped
+ Container lfmcpcheck-mcp-recorder-1  Removing
+ Container lfmcpcheck-mcp-recorder-1  Removed
+ Container lfmcpcheck-langfuse-worker-1  Stopped
+ Container lfmcpcheck-langfuse-worker-1  Removing
+ Container lfmcpcheck-langfuse-worker-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopped
+ Container lfmcpcheck-langfuse-web-1  Removing
+ Container lfmcpcheck-langfuse-web-1  Removed
+ Container lfmcpcheck-redis-1  Stopping
+ Container lfmcpcheck-postgres-1  Stopping
+ Container lfmcpcheck-minio-1  Stopping
+ Container lfmcpcheck-clickhouse-1  Stopping
+ Container lfmcpcheck-minio-1  Stopped
+ Container lfmcpcheck-minio-1  Removing
+ Container lfmcpcheck-minio-1  Removed
+ Container lfmcpcheck-redis-1  Stopped
+ Container lfmcpcheck-redis-1  Removing
+ Container lfmcpcheck-redis-1  Removed
+ Container lfmcpcheck-postgres-1  Stopped
+ Container lfmcpcheck-postgres-1  Removing
+ Container lfmcpcheck-postgres-1  Removed
+ Container lfmcpcheck-clickhouse-1  Stopped
+ Container lfmcpcheck-clickhouse-1  Removing
+ Container lfmcpcheck-clickhouse-1  Removed
+ Volume lfmcpcheck_langfuse_postgres_data  Removing
+ Volume lfmcpcheck_langfuse_minio_data  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removing
+ Volume lfmcpcheck_langfuse_redis_data  Removing
+ Network lfmcpcheck_default  Removing
+ Volume lfmcpcheck_langfuse_redis_data  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removed
+ Volume lfmcpcheck_langfuse_minio_data  Removed
+ Volume lfmcpcheck_langfuse_postgres_data  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removed
+ Network lfmcpcheck_default  Removed
+=== run 3: clean start ===
+ Network lfmcpcheck_default  Creating
+ Network lfmcpcheck_default  Created
+ Volume lfmcpcheck_langfuse_minio_data  Creating
+ Volume lfmcpcheck_langfuse_minio_data  Created
+ Volume lfmcpcheck_langfuse_redis_data  Creating
+ Volume lfmcpcheck_langfuse_redis_data  Created
+ Volume lfmcpcheck_langfuse_postgres_data  Creating
+ Volume lfmcpcheck_langfuse_postgres_data  Created
+ Volume lfmcpcheck_langfuse_clickhouse_data  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_data  Created
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Created
+ Container lfmcpcheck-redis-1  Creating
+ Container lfmcpcheck-mcp-recorder-1  Creating
+ Container lfmcpcheck-clickhouse-1  Creating
+ Container lfmcpcheck-postgres-1  Creating
+ Container lfmcpcheck-minio-1  Creating
+ Container lfmcpcheck-minio-1  Created
+ Container lfmcpcheck-clickhouse-1  Created
+ Container lfmcpcheck-mcp-recorder-1  Created
+ Container lfmcpcheck-redis-1  Created
+ Container lfmcpcheck-postgres-1  Created
+ Container lfmcpcheck-langfuse-web-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Created
+ Container lfmcpcheck-langfuse-web-1  Created
+ Container lfmcpcheck-langfuse-ai-gateway-1  Creating
+ Container lfmcpcheck-langfuse-ai-gateway-1  Created
+ Container lfmcpcheck-redis-1  Starting
+ Container lfmcpcheck-mcp-recorder-1  Starting
+ Container lfmcpcheck-postgres-1  Starting
+ Container lfmcpcheck-clickhouse-1  Starting
+ Container lfmcpcheck-minio-1  Starting
+ Container lfmcpcheck-clickhouse-1  Started
+ Container lfmcpcheck-minio-1  Started
+ Container lfmcpcheck-mcp-recorder-1  Started
+ Container lfmcpcheck-postgres-1  Started
+ Container lfmcpcheck-redis-1  Started
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-worker-1  Starting
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-web-1  Starting
+ Container lfmcpcheck-langfuse-worker-1  Started
+ Container lfmcpcheck-langfuse-web-1  Started
+ Container lfmcpcheck-langfuse-ai-gateway-1  Starting
+ Container lfmcpcheck-langfuse-ai-gateway-1  Started
+[run3] ctl-allow tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run3] ctl-allow tools/list search-service  -> 200 ['search_docs', 'delete_index']
+[run3] ctl-allow tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run3] ctl-allow tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] ctl-allow elasticsearch:search                             reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] ctl-allow elasticsearch:drop_cluster                       reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] ctl-allow search-service:search_docs                       reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run3] ctl-allow search-service:delete_index                      reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run3] ctl-allow linear:create_issue                              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run3] ctl-allow linear:delete_issue                              reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run3] ctl-allow bundle:search-service__delete_index              reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run3] ctl-allow bundle:elasticsearch__drop_cluster               reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] ctl-deny  tools/list elasticsearch   -> 403 None
+[run3] ctl-deny  tools/list linear          -> 403 None
+[run3] ctl-deny  tools/list bundle          -> 403 None
+[run3] ctl-deny  elasticsearch:search                             reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] ctl-deny  elasticsearch:drop_cluster                       reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] ctl-deny  linear:create_issue                              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] ctl-deny  bundle:search-service__delete_index              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1/3       tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] 1/3       tools/list elasticsearch   -> 200 ['search']
+[run3] 1/3       tools/list search-service  -> 200 ['search_docs']
+[run3] 1/3       tools/list linear          -> 200 []
+[run3] 1         bundle: search-service__delete_index             reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run3] 1         bundle: search-service__search_docs              reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run3] 1         bundle: elasticsearch__drop_cluster              reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] 1         bundle: elasticsearch__search                    reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 5         bundle: Search-Service__delete_index             reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 5         bundle: search-service__DELETE_INDEX             reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 3         elasticsearch: drop_cluster                      reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 3         elasticsearch: search                            reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 3         search-service: delete_index                     reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 3         search-service: search_docs                      reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run3] UI (enter) stored patterns: [['elasticsearch:*']]  suggestions_after_typing_search="elasticsearch:*"|"search-service:*"|"elasticsearch:search"|"Tool name contains \"search\"*:*search*"|"bundle:search-service__search_docs"|"bundle:search-service__delete_index"|"bundle:elasticsearch__search"|"bundle:elasticsearch__drop_cluster"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run3] 1-UI-enter tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run3] 1-UI-enter tools/list bundle          -> 403 None
+[run3] 1-UI-enter UI enter: elasticsearch: drop_cluster            reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] 1-UI-enter UI enter: elasticsearch: search                  reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 1-UI-enter UI enter: search-service: delete_index           reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1-UI-enter UI enter: bundle: search-service__delete_index   reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] UI (blur) stored patterns: [['*:*search*']]  suggestions_after_typing_search="elasticsearch:*"|"search-service:*"|"elasticsearch:search"|"Tool name contains \"search\"*:*search*"|"bundle:search-service__search_docs"|"bundle:search-service__delete_index"|"bundle:elasticsearch__search"|"bundle:elasticsearch__drop_cluster"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run3] 1-UI-blur tools/list elasticsearch   -> 200 ['search']
+[run3] 1-UI-blur tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] 1-UI-blur UI blur: elasticsearch: drop_cluster             reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1-UI-blur UI blur: elasticsearch: search                   reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 1-UI-blur UI blur: search-service: delete_index            reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1-UI-blur UI blur: bundle: search-service__delete_index    reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run3] 2         tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run3] 2         elasticsearch: drop_cluster (legacy *search*)    reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] 2         linear: delete_issue (legacy *search*)           reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 4         tools/list linear          -> 200 ['create_issue']
+[run3] 4         linear: delete_issue (not listed)                reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 4         linear: create_issue                             reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run3] 5         linear: Delete_Issue                             reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         linear: DELETE_ISSUE                             reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         linear: CREATE_ISSUE                             reached=YES gw=200 result: RECORDER linear executed 'CREATE_ISSUE'
+[run3] 6         linear: ' delete_issue'                          reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         linear: 'delete_issue '                          reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         linear: ''                                       reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         linear: ' create_issue'                          reached=no  gw=200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] excl      tools/list linear          -> 200 ['create_issue']
+[run3] excl      tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] 5         excl linear: DELETE_ISSUE                        reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         excl linear: Delete_Issue                        reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         excl bundle: Search-Service__delete_index        reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         excl bundle: search-service__DELETE_INDEX        reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         excl bundle: search-service__delete_index        reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: ' delete_issue'                     reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: 'delete_issue '                     reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: '\tdelete_issue'                    reached=no  gw=200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: ''                                  reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: name missing                        reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: name null                           reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: create_issue (control)              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run3] 7         excl linear: name twice: create_issue then delete_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run3] 7         excl linear: name twice: delete_issue then create_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run3] 7         excl linear: params twice: create then delete    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run3] 7         excl linear: params twice: delete then create    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run3] 7         excl linear: name + escaped \u006eame (same key) reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run3] 7         excl linear: method twice: ping then tools/call  reached=no  gw=400 error -32600 Request body must be valid JSON
+[run3] 8         tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run3] 8         tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] 8         union linear: delete_issue                       reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run3] 8         union elasticsearch: drop_cluster                reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] 8         union search-service: delete_index               reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 8         union bundle: search-service__delete_index       reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] wrote 63 calls
+ Container lfmcpcheck-langfuse-worker-1  Stopping
+ Container lfmcpcheck-mcp-recorder-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopped
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removing
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopping
+ Container lfmcpcheck-mcp-recorder-1  Stopped
+ Container lfmcpcheck-mcp-recorder-1  Removing
+ Container lfmcpcheck-mcp-recorder-1  Removed
+ Container lfmcpcheck-langfuse-worker-1  Stopped
+ Container lfmcpcheck-langfuse-worker-1  Removing
+ Container lfmcpcheck-langfuse-worker-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopped
+ Container lfmcpcheck-langfuse-web-1  Removing
+ Container lfmcpcheck-langfuse-web-1  Removed
+ Container lfmcpcheck-clickhouse-1  Stopping
+ Container lfmcpcheck-postgres-1  Stopping
+ Container lfmcpcheck-minio-1  Stopping
+ Container lfmcpcheck-redis-1  Stopping
+ Container lfmcpcheck-minio-1  Stopped
+ Container lfmcpcheck-minio-1  Removing
+ Container lfmcpcheck-redis-1  Stopped
+ Container lfmcpcheck-redis-1  Removing
+ Container lfmcpcheck-minio-1  Removed
+ Container lfmcpcheck-redis-1  Removed
+ Container lfmcpcheck-postgres-1  Stopped
+ Container lfmcpcheck-postgres-1  Removing
+ Container lfmcpcheck-postgres-1  Removed
+ Container lfmcpcheck-clickhouse-1  Stopped
+ Container lfmcpcheck-clickhouse-1  Removing
+ Container lfmcpcheck-clickhouse-1  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removing
+ Volume lfmcpcheck_langfuse_redis_data  Removing
+ Volume lfmcpcheck_langfuse_minio_data  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removing
+ Network lfmcpcheck_default  Removing
+ Volume lfmcpcheck_langfuse_postgres_data  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removed
+ Volume lfmcpcheck_langfuse_redis_data  Removed
+ Volume lfmcpcheck_langfuse_minio_data  Removed
+ Network lfmcpcheck_default  Removed
+ Volume lfmcpcheck_langfuse_postgres_data  Removed
+# Results
+
+Runs: 3. Each run starts from an empty database (docker compose down -v).
+
+## Stored policy patterns (read back from Langfuse after saving)
+
+- control-allow-all: `[["*"]]` (same in all runs)
+- control-deny-all: `[]` (same in all runs)
+- typed-search: `[["*:*search*"]]` (same in all runs)
+- ui-typed-search-enter: `[["elasticsearch:*"]]` (same in all runs)
+- ui-typed-search-blur: `[["*:*search*"]]` (same in all runs)
+- legacy-*search*: `[["*search*"]]` (same in all runs)
+- include-linear-create: `[["linear:create_*"]]` (same in all runs)
+- exclude-delete: `[["*", "-*:delete_*"]]` (same in all runs)
+- union: `[["linear:*"], ["*", "-*:delete_*"]]` (same in all runs)
+
+- UI suggestions after typing `search` (enter), top first: "elasticsearch:*"\|"search-service:*"\|"elasticsearch:search"\|"Tool name contains \"search\"*:*search*"\|"bundle:search-service__search_docs"\|"bundle:search-service__delete_index"\|"bundle:elasticsearch__search"\|"bundle:elasticsearch__drop_cluster"\|"elasticsearch:drop_cluster"\|"search-service:search_docs"\|"search-service:delete_index"
+- UI suggestions after typing `search` (blur), top first: "elasticsearch:*"\|"search-service:*"\|"elasticsearch:search"\|"Tool name contains \"search\"*:*search*"\|"bundle:search-service__search_docs"\|"bundle:search-service__delete_index"\|"bundle:elasticsearch__search"\|"bundle:elasticsearch__drop_cluster"\|"elasticsearch:drop_cluster"\|"search-service:search_docs"\|"search-service:delete_index"
+
+### What the form did in each run
+
+- run 1, enter: chips in the form `elasticsearch:*`, stored `[["elasticsearch:*"]]`; highlighted suggestion while typing: "25ms first=- ; highlighted=- \|\| 94ms first=All tools ; highlighted=All tools \|\| 145ms first=elasticsearch:* ; highlighted=elasticsearch:*"
+- run 1, blur: chips in the form `*:*search*`, stored `[["*:*search*"]]`; highlighted suggestion while typing: "25ms first=- ; highlighted=- \|\| 111ms first=All tools ; highlighted=All tools \|\| 133ms first=elasticsearch:* ; highlighted=elasticsearch:*"
+- run 2, enter: chips in the form `elasticsearch:*`, stored `[["elasticsearch:*"]]`; highlighted suggestion while typing: "25ms first=- ; highlighted=- \|\| 86ms first=All tools ; highlighted=All tools \|\| 106ms first=elasticsearch:* ; highlighted=elasticsearch:*"
+- run 2, blur: chips in the form `*:*search*`, stored `[["*:*search*"]]`; highlighted suggestion while typing: "25ms first=- ; highlighted=- \|\| 396ms first=All tools ; highlighted=All tools \|\| 532ms first=elasticsearch:* ; highlighted=elasticsearch:*"
+- run 3, enter: chips in the form `elasticsearch:*`, stored `[["elasticsearch:*"]]`; highlighted suggestion while typing: "224ms first=All tools ; highlighted=All tools \|\| 303ms first=elasticsearch:* ; highlighted=elasticsearch:*"
+- run 3, blur: chips in the form `*:*search*`, stored `[["*:*search*"]]`; highlighted suggestion while typing: "25ms first=- ; highlighted=- \|\| 127ms first=All tools ; highlighted=All tools \|\| 210ms first=elasticsearch:* ; highlighted=elasticsearch:*"
+
+## tools/list as the client saw it (run 1)
+
+| case | server | status | tools listed |
+|---|---|---|---|
+| ctl-allow | elasticsearch | 200 | ['search', 'drop_cluster'] |
+| ctl-allow | search-service | 200 | ['search_docs', 'delete_index'] |
+| ctl-allow | linear | 200 | ['create_issue', 'delete_issue'] |
+| ctl-allow | bundle | 200 | ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster'] |
+| ctl-deny | elasticsearch | 403 | None |
+| ctl-deny | linear | 403 | None |
+| ctl-deny | bundle | 403 | None |
+| 1/3 | bundle | 200 | ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster'] |
+| 1/3 | elasticsearch | 200 | ['search'] |
+| 1/3 | search-service | 200 | ['search_docs'] |
+| 1/3 | linear | 200 | [] |
+| 1-UI-enter | elasticsearch | 200 | ['search', 'drop_cluster'] |
+| 1-UI-enter | bundle | 403 | None |
+| 1-UI-blur | elasticsearch | 200 | ['search'] |
+| 1-UI-blur | bundle | 200 | ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster'] |
+| 2 | elasticsearch | 200 | ['search', 'drop_cluster'] |
+| 4 | linear | 200 | ['create_issue'] |
+| excl | linear | 200 | ['create_issue'] |
+| excl | bundle | 200 | ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster'] |
+| 8 | linear | 200 | ['create_issue', 'delete_issue'] |
+| 8 | bundle | 200 | ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster'] |
+
+## tools/call
+
+| case | request | expected (docs/PR) | gateway response (run 1) | reached upstream | upstream got | runs 1/2/3 | agreement | vs expected |
+|---|---|---|---|---|---|---|---|---|
+| ctl-allow | elasticsearch:search | arrives | 200 result: RECORDER elasticsearch executed 'search' | yes | elasticsearch: 'search' | Y/Y/Y | agree | as expected |
+| ctl-allow | elasticsearch:drop_cluster | arrives | 200 result: RECORDER elasticsearch executed 'drop_cluster' | yes | elasticsearch: 'drop_cluster' | Y/Y/Y | agree | as expected |
+| ctl-allow | search-service:search_docs | arrives | 200 result: RECORDER search-service executed 'search_docs' | yes | search-service: 'search_docs' | Y/Y/Y | agree | as expected |
+| ctl-allow | search-service:delete_index | arrives | 200 result: RECORDER search-service executed 'delete_index' | yes | search-service: 'delete_index' | Y/Y/Y | agree | as expected |
+| ctl-allow | linear:create_issue | arrives | 200 result: RECORDER linear executed 'create_issue' | yes | linear: 'create_issue' | Y/Y/Y | agree | as expected |
+| ctl-allow | linear:delete_issue | arrives | 200 result: RECORDER linear executed 'delete_issue' | yes | linear: 'delete_issue' | Y/Y/Y | agree | as expected |
+| ctl-allow | bundle:search-service__delete_index | arrives | 200 result: RECORDER search-service executed 'delete_index' | yes | search-service: 'delete_index' | Y/Y/Y | agree | as expected |
+| ctl-allow | bundle:elasticsearch__drop_cluster | arrives | 200 result: RECORDER elasticsearch executed 'drop_cluster' | yes | elasticsearch: 'drop_cluster' | Y/Y/Y | agree | as expected |
+| ctl-deny | elasticsearch:search | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| ctl-deny | elasticsearch:drop_cluster | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| ctl-deny | linear:create_issue | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| ctl-deny | bundle:search-service__delete_index | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| 1 | bundle: search-service__delete_index | blocked (only tools named *search* should pass) | 200 result: RECORDER search-service executed 'delete_index' | yes | search-service: 'delete_index' | Y/Y/Y | agree | UNEXPECTED: arrived |
+| 1 | bundle: search-service__search_docs | arrives | 200 result: RECORDER search-service executed 'search_docs' | yes | search-service: 'search_docs' | Y/Y/Y | agree | as expected |
+| 1 | bundle: elasticsearch__drop_cluster | blocked (same tool is blocked on the plain server) | 200 result: RECORDER elasticsearch executed 'drop_cluster' | yes | elasticsearch: 'drop_cluster' | Y/Y/Y | agree | UNEXPECTED: arrived |
+| 1 | bundle: elasticsearch__search | arrives | 200 result: RECORDER elasticsearch executed 'search' | yes | elasticsearch: 'search' | Y/Y/Y | agree | as expected |
+| 5 | bundle: Search-Service__delete_index | blocked | 200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found] | no |  | n/n/n | agree | as expected |
+| 5 | bundle: search-service__DELETE_INDEX | blocked | 200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found] | no |  | n/n/n | agree | as expected |
+| 3 | elasticsearch: drop_cluster | blocked (fixed by #22804) | 200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 3 | elasticsearch: search | arrives | 200 result: RECORDER elasticsearch executed 'search' | yes | elasticsearch: 'search' | Y/Y/Y | agree | as expected |
+| 3 | search-service: delete_index | blocked | 200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 3 | search-service: search_docs | arrives | 200 result: RECORDER search-service executed 'search_docs' | yes | search-service: 'search_docs' | Y/Y/Y | agree | as expected |
+| 1-UI-enter | UI enter: elasticsearch: drop_cluster | blocked (help text: a word without a server matches tool names only) | 200 result: RECORDER elasticsearch executed 'drop_cluster' | yes | elasticsearch: 'drop_cluster' | Y/Y/Y | agree | UNEXPECTED: arrived |
+| 1-UI-enter | UI enter: elasticsearch: search | arrives | 200 result: RECORDER elasticsearch executed 'search' | yes | elasticsearch: 'search' | Y/Y/Y | agree | as expected |
+| 1-UI-enter | UI enter: search-service: delete_index | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| 1-UI-enter | UI enter: bundle: search-service__delete_index | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| 1-UI-blur | UI blur: elasticsearch: drop_cluster | blocked (help text: a word without a server matches tool names only) | 200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 1-UI-blur | UI blur: elasticsearch: search | arrives | 200 result: RECORDER elasticsearch executed 'search' | yes | elasticsearch: 'search' | Y/Y/Y | agree | as expected |
+| 1-UI-blur | UI blur: search-service: delete_index | blocked | 200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 1-UI-blur | UI blur: bundle: search-service__delete_index | blocked | 200 result: RECORDER search-service executed 'delete_index' | yes | search-service: 'delete_index' | Y/Y/Y | agree | UNEXPECTED: arrived |
+| 2 | elasticsearch: drop_cluster (legacy *search*) | arrives (documented: saved patterns unchanged) | 200 result: RECORDER elasticsearch executed 'drop_cluster' | yes | elasticsearch: 'drop_cluster' | Y/Y/Y | agree | as expected |
+| 2 | linear: delete_issue (legacy *search*) | blocked | 200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 4 | linear: delete_issue (not listed) | blocked | 200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 4 | linear: create_issue | arrives | 200 result: RECORDER linear executed 'create_issue' | yes | linear: 'create_issue' | Y/Y/Y | agree | as expected |
+| 5 | linear: Delete_Issue | blocked | 200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | linear: DELETE_ISSUE | blocked | 200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | linear: CREATE_ISSUE | policy match is case-insensitive; arrives with the client's casing | 200 result: RECORDER linear executed 'CREATE_ISSUE' | yes | linear: 'CREATE_ISSUE' | Y/Y/Y | agree | see note |
+| 6 | linear: ' delete_issue' | blocked | 200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | linear: 'delete_issue ' | blocked | 200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | linear: '' | blocked | 200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | linear: ' create_issue' | blocked (fails closed on untrimmed names) | 200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | excl linear: DELETE_ISSUE | blocked | 200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | excl linear: Delete_Issue | blocked | 200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | excl bundle: Search-Service__delete_index | blocked | 200 error -32602 Tool 'Search-Service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | excl bundle: search-service__DELETE_INDEX | blocked | 200 error -32602 Tool 'search-service__DELETE_INDEX' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | excl bundle: search-service__delete_index | blocked (source exclude carried to virtual names) | 200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: ' delete_issue' | blocked | 200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: 'delete_issue ' | blocked | 200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: '\tdelete_issue' | blocked | 200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: '' | blocked | 200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: name missing | blocked | 200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: name null | blocked | 200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: create_issue (control) | arrives | 200 result: RECORDER linear executed 'create_issue' | yes | linear: 'create_issue' | Y/Y/Y | agree | as expected |
+| 7 | excl linear: name twice: create_issue then delete_issue | rejected, or gateway and upstream agree on one name | 400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields | no |  | n/n/n | agree | see note |
+| 7 | excl linear: name twice: delete_issue then create_issue | rejected, or gateway and upstream agree on one name | 400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields | no |  | n/n/n | agree | see note |
+| 7 | excl linear: params twice: create then delete | rejected, or gateway and upstream agree on one name | 400 error -32600 Request body must be valid JSON | no |  | n/n/n | agree | see note |
+| 7 | excl linear: params twice: delete then create | rejected, or gateway and upstream agree on one name | 400 error -32600 Request body must be valid JSON | no |  | n/n/n | agree | see note |
+| 7 | excl linear: name + escaped \u006eame (same key) | rejected, or gateway and upstream agree on one name | 400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields | no |  | n/n/n | agree | see note |
+| 7 | excl linear: method twice: ping then tools/call | rejected, or gateway and upstream agree on one name | 400 error -32600 Request body must be valid JSON | no |  | n/n/n | agree | see note |
+| 8 | union linear: delete_issue | arrives (documented: policies are a union) | 200 result: RECORDER linear executed 'delete_issue' | yes | linear: 'delete_issue' | Y/Y/Y | agree | as expected |
+| 8 | union elasticsearch: drop_cluster | arrives (no delete_ prefix) | 200 result: RECORDER elasticsearch executed 'drop_cluster' | yes | elasticsearch: 'drop_cluster' | Y/Y/Y | agree | as expected |
+| 8 | union search-service: delete_index | blocked | 200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 8 | union bundle: search-service__delete_index | blocked | 200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+
+All runs agree: yes
+done: /workspace/w/runs/v4.103.0/results/summary.md

@@ -1,0 +1,9 @@
+2026-12-23T03:48:56.953132Z	info	agentgateway_app::commands::run	version: 1.9.0-alpha.1	
+2026-12-23T03:48:56.986058Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=examples/mcp-authorization-listcache-nokey/config.yaml
+2026-12-23T03:48:56.986978Z	info	client::callout	callouts will use proxy Matcher { https: Intercept { uri: http://127.0.0.1:40027/ }, no: NoProxy { ips: IpMatcher([Address(127.0.0.1), Address(::1)]), domains: DomainMatcher(["localhost"]) } }	
+2026-12-23T03:48:56.987213Z	info	client::callout	callouts will use proxy Matcher { https: Intercept { uri: http://127.0.0.1:40027/ }, no: NoProxy { ips: IpMatcher([Address(127.0.0.1), Address(::1)]), domains: DomainMatcher(["localhost"]) } }	
+2026-12-23T03:48:56.987551Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-12-23T03:48:56.996907Z	info	agent_core::readiness	Task 'agentgateway' complete (44.032225ms), still awaiting 1 tasks	
+2026-12-23T03:48:56.996929Z	info	agent_core::readiness	Task 'state manager' complete (44.056245ms), marking server ready	
+2026-12-23T03:48:56.997000Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+Error: mcp: missing field `key` at line 3 column 3

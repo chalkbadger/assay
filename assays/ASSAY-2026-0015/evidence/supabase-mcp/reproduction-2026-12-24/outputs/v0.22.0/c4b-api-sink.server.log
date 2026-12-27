@@ -1,0 +1,9 @@
+Supabase MCP server listening on http://127.0.0.1:3111/mcp
+[09:32:09] initialize                    assay-call-tool/0.0.1     (2025-11-25)  elicitation=absent
+[09:32:09] notifications/initialized     unknown                   (legacy)
+[09:32:09] unknown                       unknown                   (legacy)
+[09:32:09] tools/call apply_migration    unknown                   (legacy)  elicitation=absent
+[09:32:10] initialize                    assay-call-tool/0.0.1     (2025-11-25)  elicitation=absent
+[09:32:10] notifications/initialized     unknown                   (legacy)
+[09:32:10] unknown                       unknown                   (legacy)
+[09:32:10] tools/call apply_migration    unknown                   (legacy)  elicitation=absent
