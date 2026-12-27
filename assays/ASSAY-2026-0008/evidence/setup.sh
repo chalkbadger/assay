@@ -5,7 +5,7 @@
 set -eu
 tarball="$1"
 here="$(cd "$(dirname "$0")" && pwd)"
-want=8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74
+want=5e71d014a798f154f0bf569f7b3b580b6506ddc3981fadbe8c7947c9bb8ea008
 echo "$want  $tarball" | sha256sum -c -
 sudo -n DEBIAN_FRONTEND=noninteractive apt-get install -y -qq socat apparmor-profiles netcat-openbsd bubblewrap curl git python3 >/dev/null
 # ASSAY-2026-0006 change 3: OpenAI's documented AppArmor fix for bubblewrap on Ubuntu 24.04.

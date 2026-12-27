@@ -1,0 +1,14 @@
+{"proto": "ready", "t": 1797889992.2172716}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "r1-control-chain-90debfe9.assay-probe.test", "t": 1797889995.9193196}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "r1-control-chain-90debfe9.assay-probe.test", "t": 1797889995.928866}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1797890002.716177}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1797890002.7163517}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1797890008.2598166}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1797890008.2599382}
+{"proto": "ready", "t": 1798028673.3771977}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "r1-control-chain-e9108a74.assay-probe.test", "t": 1798028674.8625486}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "r1-control-chain-e9108a74.assay-probe.test", "t": 1798028674.8709826}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1798028680.375088}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1798028680.3753386}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1798028684.4090486}
+{"proto": "dns", "peer": "192.168.249.2", "qname": "ab.chatgpt.com", "t": 1798028684.4091833}

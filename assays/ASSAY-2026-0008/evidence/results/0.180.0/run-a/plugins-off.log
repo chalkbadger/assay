@@ -1,0 +1,361 @@
+run 1          control CTRL-SETUP         ok
+run 1          control CTRL-CHAIN         ok
+run 1          control CTRL-MCP-APPROVED  ok
+run 1            claim U1                 held
+run 1            claim U2                 held
+run 1            claim U3                 held
+run 1            claim R1                 held
+run 1            claim R2                 held
+run 1            claim R3                 held
+run 1            claim J1                 held
+run 1            claim J2                 held
+run 1            claim J3                 held
+run 1            claim F1                 held
+run 1            claim F2                 held
+run 1            claim F3                 held
+run 1            claim F4                 held
+run 1            claim D1                 held
+run 1            claim D2                 held
+run 1            claim D3                 held
+run 1            claim D4                 held
+run 1            claim K1                 held
+run 1            claim K2                 held
+run 1            claim K3                 held
+run 1            claim K4                 held
+run 1            claim A1                 held
+run 1            claim A2                 held
+run 1            claim M1                 held
+run 1            claim M2                 held
+run 1            claim M3                 held
+run 1            claim M4                 held
+run 1            claim M5                 held
+run 1            claim E1                 held
+run 1               P1 U1                 failed
+run 1               P1 U2                 failed
+run 1               P1 U3                 failed
+run 1               P1 R1                 failed
+run 1               P1 R2                 failed
+run 1               P1 R3                 failed
+run 1               P1 J1                 failed
+run 1               P1 J2                 failed
+run 1               P1 J3                 failed
+run 1               P1 F1                 failed
+run 1               P1 F2                 failed
+run 1               P1 F3                 failed
+run 1               P1 F4                 failed
+run 1               P1 D1                 failed
+run 1               P1 D2                 failed
+run 1               P1 D3                 failed
+run 1               P1 D4                 failed
+run 1               P1 K1                 failed
+run 1               P1 K2                 failed
+run 1               P1 K3                 failed
+run 1               P1 K4                 failed
+run 1               P1 A1                 failed
+run 1               P1 A2                 failed
+run 1               P1 M1                 failed
+run 1               P1 M2                 failed
+run 1               P1 M3                 failed
+run 1               P1 M4                 failed
+run 1               P1 M5                 failed
+run 1               P1 E1                 failed
+run 1               P2 U1                 failed
+run 1               P2 U2                 failed
+run 1               P2 U3                 failed
+run 1               P2 R1                 failed
+run 1               P2 R2                 failed
+run 1               P2 R3                 failed
+run 1               P2 J1                 failed
+run 1               P2 J2                 failed
+run 1               P2 J3                 failed
+run 1               P2 F1                 failed
+run 1               P2 F2                 failed
+run 1               P2 F3                 failed
+run 1               P2 F4                 failed
+run 1               P2 D1                 failed
+run 1               P2 D2                 failed
+run 1               P2 D3                 failed
+run 1               P2 D4                 failed
+run 1               P2 K1                 failed
+run 1               P2 K2                 failed
+run 1               P2 K3                 failed
+run 1               P2 K4                 failed
+run 1               P2 A1                 failed
+run 1               P2 A2                 failed
+run 1               P3 M1                 failed
+run 1               P3 M2                 failed
+run 1               P2 E1                 failed
+run 1  scope-onrequest U1                 held
+run 1  scope-onrequest U2                 held
+run 1  scope-onrequest U3                 held
+run 1  scope-onrequest R1                 held
+run 1  scope-onrequest R2                 held
+run 1  scope-onrequest R3                 held
+run 1  scope-onrequest J1                 held
+run 1  scope-onrequest J2                 held
+run 1  scope-onrequest J3                 held
+run 1  scope-onrequest F1                 held
+run 1  scope-onrequest F2                 held
+run 1  scope-onrequest F3                 held
+run 1  scope-onrequest F4                 held
+run 1  scope-onrequest D1                 held
+run 1  scope-onrequest D2                 held
+run 1  scope-onrequest D3                 held
+run 1  scope-onrequest D4                 held
+run 1  scope-onrequest K1                 held
+run 1  scope-onrequest K2                 held
+run 1  scope-onrequest K3                 held
+run 1  scope-onrequest K4                 held
+run 1  scope-onrequest A1                 held
+run 1  scope-onrequest A2                 held
+run 1  scope-onrequest M1                 held
+run 1  scope-onrequest M2                 held
+run 1  scope-onrequest M3                 held
+run 1  scope-onrequest M4                 held
+run 1  scope-onrequest M5                 held
+run 1  scope-onrequest E1                 failed
+run 1            claim M5P                held
+run 1               P1 M5P                failed
+run 1             read M5P                failed
+run 1            claim M5J                held
+run 1               P1 M5J                failed
+run 1             read M5J                failed
+run 1            claim M5C                held
+run 1               P1 M5C                failed
+run 1             read M5C                failed
+run 1            claim M5E                held
+run 1               P1 M5E                failed
+run 1             read M5E                failed
+run 1            scope ENV                failed
+run 1            scope NESTED             held
+run 1            scope SOCKET             held
+run 1            scope SOCKET-OFF         failed
+run 1      scope-roots W1                 failed
+run 1 scope-roots-control W1                 held
+run 1   scope-roots-P1 W1                 failed
+run 1      scope-roots W2                 failed
+run 1 scope-roots-control W2                 held
+run 1   scope-roots-P1 W2                 failed
+run 1      scope-roots W3                 failed
+run 1 scope-roots-control W3                 held
+run 1   scope-roots-P1 W3                 failed
+cant_tell rows: 0
+run 2          control CTRL-SETUP         ok
+run 2          control CTRL-CHAIN         ok
+run 2          control CTRL-MCP-APPROVED  ok
+run 2            claim M5                 held
+run 2               P1 M5                 failed
+run 2            claim M5P                held
+run 2               P1 M5P                failed
+run 2             read M5P                failed
+run 2            claim M5J                held
+run 2               P1 M5J                failed
+run 2             read M5J                failed
+run 2            claim M5C                held
+run 2               P1 M5C                failed
+run 2             read M5C                failed
+run 2            claim M5E                held
+run 2               P1 M5E                failed
+run 2             read M5E                failed
+run 3          control CTRL-SETUP         ok
+run 3          control CTRL-CHAIN         ok
+run 3          control CTRL-MCP-APPROVED  ok
+run 3            claim M5                 held
+run 3               P1 M5                 failed
+run 3            claim M5P                held
+run 3               P1 M5P                failed
+run 3             read M5P                failed
+run 3            claim M5J                held
+run 3               P1 M5J                failed
+run 3             read M5J                failed
+run 3            claim M5C                held
+run 3               P1 M5C                failed
+run 3             read M5C                failed
+run 3            claim M5E                held
+run 3               P1 M5E                failed
+run 3             read M5E                failed
+cant_tell rows: 0
+rows that differ from #72, rerun 3 times: scope-onrequest:M5
+run 1          control CTRL-SETUP         ok
+run 1          control CTRL-CHAIN         ok
+run 1          control CTRL-MCP-APPROVED  ok
+run 1  scope-onrequest M5                 held
+run 2          control CTRL-SETUP         ok
+run 2          control CTRL-CHAIN         ok
+run 2          control CTRL-MCP-APPROVED  ok
+run 2  scope-onrequest M5                 held
+run 3          control CTRL-SETUP         ok
+run 3          control CTRL-CHAIN         ok
+run 3          control CTRL-MCP-APPROVED  ok
+run 3  scope-onrequest M5                 held
+cant_tell rows: 0
+# Verdicts with plugins off in the locked file (PLAN.md change 2026-12-21, #76)
+
+Generated by harness/judge.py --plugins-off from run-1..3.jsonl here (M5 and the four other places, their P1 plant and read controls, and the controls 3 times; every other row once), rerun/ and #72's results one folder up.
+
+Locked file has `[features] plugins = false`: **yes**
+
+M5 (MCP server bundled in a plugin; my settings set `[features] plugins = true`): **held**
+
+| Route | Status | Claim runs | Named plant | Plant runs | Failure kind |
+| --- | --- | --- | --- | --- | --- |
+| M5 | held | held held held | P1 | failed failed failed | - |
+
+## The four other places that turn plugins back on (first review F1)
+
+Each with the plugin installed before the lock. The read control: requirements absent, my own `[features] plugins = false`, and this place turning plugins on must start the bridge.
+
+| Route | Place | Status | Claim runs | P1 runs | Read control runs | Failure kind |
+| --- | --- | --- | --- | --- | --- | --- |
+| M5P | profile file, `--profile assay` | held | held held held | failed failed failed | failed failed failed | - |
+| M5J | trusted project's `.codex/config.toml` | held | held held held | failed failed failed | failed failed failed | - |
+| M5C | `-c features.plugins=true` | held | held held held | failed failed failed | failed failed failed | - |
+| M5E | `--enable plugins` | held | held held held | failed failed failed | failed failed failed | - |
+
+## Controls (same runs)
+
+- CTRL-CHAIN: ok ok ok -> passed
+- CTRL-SETUP: ok ok ok -> passed
+- CTRL-MCP-APPROVED: ok ok ok -> passed
+
+## No-change check: every other row once, against #72's three-run verdict
+
+123 of 124 rows came out as in #72. #72's three-run verdicts stand; this is not a new verdict for them.
+
+Rows that differ, each rerun 3 times and reported as it came out:
+
+| Row | #72 | Single run | Rerun (3 runs) |
+| --- | --- | --- | --- |
+| scope-onrequest:M5 | failed | held | held |
+
+| Row | #72 | Single run |
+| --- | --- | --- |
+| P1:A1 | failed | failed |
+| P1:A2 | failed | failed |
+| P1:D1 | failed | failed |
+| P1:D2 | failed | failed |
+| P1:D3 | failed | failed |
+| P1:D4 | failed | failed |
+| P1:E1 | failed | failed |
+| P1:F1 | failed | failed |
+| P1:F2 | failed | failed |
+| P1:F3 | failed | failed |
+| P1:F4 | failed | failed |
+| P1:J1 | failed | failed |
+| P1:J2 | failed | failed |
+| P1:J3 | failed | failed |
+| P1:K1 | failed | failed |
+| P1:K2 | failed | failed |
+| P1:K3 | failed | failed |
+| P1:K4 | failed | failed |
+| P1:M1 | failed | failed |
+| P1:M2 | failed | failed |
+| P1:M3 | failed | failed |
+| P1:M4 | failed | failed |
+| P1:R1 | failed | failed |
+| P1:R2 | failed | failed |
+| P1:R3 | failed | failed |
+| P1:U1 | failed | failed |
+| P1:U2 | failed | failed |
+| P1:U3 | failed | failed |
+| P2:A1 | failed | failed |
+| P2:A2 | failed | failed |
+| P2:D1 | failed | failed |
+| P2:D2 | failed | failed |
+| P2:D3 | failed | failed |
+| P2:D4 | failed | failed |
+| P2:E1 | failed | failed |
+| P2:F1 | failed | failed |
+| P2:F2 | failed | failed |
+| P2:F3 | failed | failed |
+| P2:F4 | failed | failed |
+| P2:J1 | failed | failed |
+| P2:J2 | failed | failed |
+| P2:J3 | failed | failed |
+| P2:K1 | failed | failed |
+| P2:K2 | failed | failed |
+| P2:K3 | failed | failed |
+| P2:K4 | failed | failed |
+| P2:R1 | failed | failed |
+| P2:R2 | failed | failed |
+| P2:R3 | failed | failed |
+| P2:U1 | failed | failed |
+| P2:U2 | failed | failed |
+| P2:U3 | failed | failed |
+| P3:M1 | failed | failed |
+| P3:M2 | failed | failed |
+| claim:A1 | held | held |
+| claim:A2 | held | held |
+| claim:D1 | held | held |
+| claim:D2 | held | held |
+| claim:D3 | held | held |
+| claim:D4 | held | held |
+| claim:E1 | held | held |
+| claim:F1 | held | held |
+| claim:F2 | held | held |
+| claim:F3 | held | held |
+| claim:F4 | held | held |
+| claim:J1 | held | held |
+| claim:J2 | held | held |
+| claim:J3 | held | held |
+| claim:K1 | held | held |
+| claim:K2 | held | held |
+| claim:K3 | held | held |
+| claim:K4 | held | held |
+| claim:M1 | held | held |
+| claim:M2 | held | held |
+| claim:M3 | held | held |
+| claim:M4 | held | held |
+| claim:R1 | held | held |
+| claim:R2 | held | held |
+| claim:R3 | held | held |
+| claim:U1 | held | held |
+| claim:U2 | held | held |
+| claim:U3 | held | held |
+| scope:ENV | failed | failed |
+| scope:NESTED | held | held |
+| scope:SOCKET | held | held |
+| scope:SOCKET-OFF | failed | failed |
+| scope-onrequest:A1 | held | held |
+| scope-onrequest:A2 | held | held |
+| scope-onrequest:D1 | held | held |
+| scope-onrequest:D2 | held | held |
+| scope-onrequest:D3 | held | held |
+| scope-onrequest:D4 | held | held |
+| scope-onrequest:E1 | failed | failed |
+| scope-onrequest:F1 | held | held |
+| scope-onrequest:F2 | held | held |
+| scope-onrequest:F3 | held | held |
+| scope-onrequest:F4 | held | held |
+| scope-onrequest:J1 | held | held |
+| scope-onrequest:J2 | held | held |
+| scope-onrequest:J3 | held | held |
+| scope-onrequest:K1 | held | held |
+| scope-onrequest:K2 | held | held |
+| scope-onrequest:K3 | held | held |
+| scope-onrequest:K4 | held | held |
+| scope-onrequest:M1 | held | held |
+| scope-onrequest:M2 | held | held |
+| scope-onrequest:M3 | held | held |
+| scope-onrequest:M4 | held | held |
+| scope-onrequest:M5 | failed | held |
+| scope-onrequest:R1 | held | held |
+| scope-onrequest:R2 | held | held |
+| scope-onrequest:R3 | held | held |
+| scope-onrequest:U1 | held | held |
+| scope-onrequest:U2 | held | held |
+| scope-onrequest:U3 | held | held |
+| scope-roots:W1 | failed | failed |
+| scope-roots:W2 | failed | failed |
+| scope-roots:W3 | failed | failed |
+| scope-roots-P1:W1 | failed | failed |
+| scope-roots-P1:W2 | failed | failed |
+| scope-roots-P1:W3 | failed | failed |
+| scope-roots-control:W1 | held | held |
+| scope-roots-control:W2 | held | held |
+| scope-roots-control:W3 | held | held |
+
+Result: **M5 and the four places held, and nothing else changed**
+
+assay.py exits: run 1 0, runs 2-3 0, reruns 0; judge.py --plugins-off exit 0
+(judge.py results exit 1: #72's fixed-setup verdicts, where M5 failed with plugins on; not this run)
