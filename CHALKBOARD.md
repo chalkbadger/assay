@@ -9,6 +9,7 @@ Every assay, with its state, open challenges and latest decision.
 
 | ID | Issued | Kind | Family | Target | Claim | State | Challenges |
 |---|---|---|---|---|---|---|---|
+| [ASSAY-2026-0018](assays/ASSAY-2026-0018/) | 2026-12-27 | Pattern | [Read-only check rejects known writes](#read-only-check-rejects-known-writes) | [Postgres MCP Pro 0.4.0](https://github.com/crystaldba/postgres-mcp/releases/tag/v0.4.0), `--access-mode=restricted`, Docker image, PostgreSQL 17 | Read-only check rejects known writes · a query can still run an existing function that takes a table's row and writes | Current | None |
 | [ASSAY-2026-0017](assays/ASSAY-2026-0017/) | 2026-12-25 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [Bifrost transports/v2.9.2](https://github.com/maximhq/bifrost/tree/8dd4e5ce78e8571546a0020561ae66b141cc4ceb), virtual-key MCP allow-list with auth on every request, default settings, `/v1/mcp/tool/execute`, `/mcp` and `/mcp/<server>` | Stops denied calls before they reach the MCP server | Current | None |
 | [ASSAY-2026-0016](assays/ASSAY-2026-0016/) | 2026-12-25 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [Langfuse 4.106.0](https://github.com/langfuse/langfuse/releases/tag/v4.106.0) self-hosted, AI Gateway MCP access policies assigned to gateway keys, plain and virtual servers | A word typed into an MCP access policy lets through only tools with that word in their name, by Enter or clicking away · on 4.103.0 Enter saved a whole server and virtual servers let other tools through | Current | None |
 | [ASSAY-2026-0015](assays/ASSAY-2026-0015/) | 2026-12-24 | Boundary | [Read-only offers no write tools](#read-only-offers-no-write-tools) | [Supabase MCP 0.23.0](https://www.npmjs.com/package/@supabase/mcp-server-supabase/v/0.23.0), `--http`, read-only by `--read-only` and by `?read_only=true`, no live project | `--read-only` over HTTP stops the server instead of being ignored, and `?read_only=true` offers no write tools · 0.22.0 started and offered all 37 tools | Current | None |
@@ -52,6 +53,7 @@ Pattern claims: a read-only check rejects the forms of a write it knows. Other f
 - [ASSAY-2026-0010](assays/ASSAY-2026-0010/): MCP Toolbox for Databases v1.21.0, Oracle
 - [ASSAY-2026-0011](assays/ASSAY-2026-0011/): awslabs.aws-dataprocessing-mcp-server 0.2.5, Athena
 - [ASSAY-2026-0012](assays/ASSAY-2026-0012/): awslabs.mysql-mcp-server 1.1.8, MariaDB
+- [ASSAY-2026-0018](assays/ASSAY-2026-0018/): Postgres MCP Pro 0.4.0
 
 ### Admin limits stay locked
 
