@@ -29,8 +29,6 @@ Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 
 ## Where the control ends
 
-Findings about other parts of Prismor, which this badge doesn't cover, are held back under private notice to the maker.
-
 - **Unenrolled machines.** An observe install logs your enforce rules and Prismor's built-in safety rules but doesn't block them. Prismor's README states this directly: an observe install "on a machine that is not enrolled reports everything and blocks nothing" ([README.md line 131](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/README.md#L131)), with a [table of what blocks on which install](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/README.md#L144-L148) (lines 144–148) and [docs/disabling-prismor.md line 62](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/docs/disabling-prismor.md#L62). The behavior is in the code too ([runtime.py lines 1574–1586](https://github.com/PrismorSec/prismor/blob/7aaca31e03f6b7b8112f1871730c7166b94f4eff/prismor/runtime/runtime.py#L1574-L1586)). This wording was added in v1.91.0 ([PR #1268](https://github.com/PrismorSec/prismor/pull/1268), after [issue #1252](https://github.com/PrismorSec/prismor/issues/1252)); at v1.90.0 the README said enforce blocks "regardless" and only the code stated the enrollment condition. We didn't test an enforce install for this claim.
 - **An org can pin one agent to observe.** Prismor's README (line 150) says an org can pin an agent to observe; enforce rules then only log for that agent. We didn't test it.
 - **Enrollment is a file on the machine.** Whether an agent can remove it is part of self-protection, which has its own assay in progress.
