@@ -47,3 +47,6 @@
 "/assays/ASSAY-2026-0017/":
   description: "Give your agent a Bifrost virtual key that may search an issue tracker but not edit it, and its edit never reaches the tracker, even when the agent calls the tool directly by name. A key that may edit gets the same edit through."
   image: "/assets/cards/ASSAY-2026-0017.png"
+"/assays/ASSAY-2026-0018/":
+  description: "With Postgres MCP Pro 0.4.0 in restricted mode, an agent's inserts, deletes, table changes and attempts to leave read-only were rejected, and the database stayed the same."
+  image: "/assets/cards/ASSAY-2026-0018.png"
