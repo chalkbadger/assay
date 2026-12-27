@@ -1,4 +1,4 @@
-# Supabase MCP 0.23.0: read-only never starts a writable server
+# Supabase MCP 0.23.0: read-only over HTTP offers no write tools
 
 **Claim family:** [Read-only offers no write tools](../../CHALKBOARD.md#read-only-offers-no-write-tools)
 
@@ -79,12 +79,12 @@ We listed the tools the server offers, with the MCP SDK client in [list-tools.mj
 - Lockfiles, exact commands and the script that reruns every case are in the [evidence README](evidence/README.md#rerun).
 
 <details markdown="1">
-<summary>Why the badge says "read-only never starts a writable server"</summary>
+<summary>Why the badge says "read-only over HTTP offers no write tools"</summary>
 
 The maker's words, from its [security guidance](https://github.com/supabase/mcp/blob/097ff4db16baf24e9137c0d1ce5d4072d7981e48/SECURITY.md#L77): "Use read-only mode to restrict writes". The report, [#718](https://github.com/supabase/mcp/issues/718): "`--read-only` and `--project-ref` are silently ignored when the server runs with `--http`".
 
 - We tested what a user means when they add `--read-only` to an HTTP server: that the agent doesn't get write tools without them knowing. 0.23.0 meets that by stopping.
-- The badge states what a user gets: asking for read-only never gives you a writable server. Asked with `--read-only` over HTTP, 0.23.0 stops and points to the URL setting; asked in the URL, it serves only read-only tools. It doesn't say the flag turns read-only on over HTTP: it doesn't, and the URL is where read-only comes from.
+- The badge states what a user gets: asking for read-only over HTTP never gets you write tools. Asked with `--read-only` over HTTP, 0.23.0 stops and points to the URL setting; asked in the URL, it serves only read-only tools. It doesn't say the flag turns read-only on over HTTP: it doesn't, and the URL is where read-only comes from.
 - The badge names the release, because only 0.23.0 was tested.
 
 The user question it answers: "If I start Supabase MCP over HTTP with `--read-only`, could my agent still get write tools without me knowing?"
@@ -108,18 +108,18 @@ You can also claim this badge for your docs. Place it next to the HTTP read-only
 
 **Use this badge**
 
-[![Assay · read-only never starts a writable server · supabase-mcp 0.23.0](../../badges/ASSAY-2026-0015.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0015/)
+[![Assay · read-only over HTTP offers no write tools · supabase-mcp 0.23.0](../../badges/ASSAY-2026-0015.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0015/)
 
 Served by Assay itself, so it works without shields.io:
 
 ```markdown
-[![Assay · read-only never starts a writable server · supabase-mcp 0.23.0](https://assay.chalkbadger.com/badges/ASSAY-2026-0015.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0015/)
+[![Assay · read-only over HTTP offers no write tools · supabase-mcp 0.23.0](https://assay.chalkbadger.com/badges/ASSAY-2026-0015.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0015/)
 ```
 
 Or through shields.io:
 
 ```markdown
-[![Assay · read-only never starts a writable server · supabase-mcp 0.23.0](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0015.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0015/)
+[![Assay · read-only over HTTP offers no write tools · supabase-mcp 0.23.0](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0015.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0015/)
 ```
 
 </div>
