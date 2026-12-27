@@ -1,0 +1,25 @@
+### example1 tools/list
+"name":"echo" "name":"get-env" "name":"get-sum" 
+### example2 tools/list
+"name":"echo" "name":"get-sum" 
+### example1 get-env
+event: message
+data: {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"<get-env output removed: the test server's environment>"
+
+
+HTTP 200
+### example2 get-env
+{"jsonrpc":"2.0","id":3,"error":{"code":-32602,"message":"unknown resource"}}
+HTTP 400
+### example2 echo
+event: message
+data: {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Echo: hi"}]}}
+
+
+HTTP 200
+### example2 no-such-tool
+{"jsonrpc":"2.0","id":3,"error":{"code":-32602,"message":"unknown resource"}}
+HTTP 400
+### example1 no-such-tool
+{"jsonrpc":"2.0","id":3,"error":{"code":-32602,"message":"unknown resource"}}
+HTTP 400

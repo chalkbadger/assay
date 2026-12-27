@@ -1,0 +1,1213 @@
+{
+  "run": "1",
+  "setup": {
+    "servers": {
+      "elasticsearch": "cmy32cwda0006mv07loz1q8xu",
+      "search-service": "cmy32cwea000cmv07holhwfzs",
+      "linear": "cmy32cwex000emv07icus7yjp",
+      "bundle": "cmy32cwfp000gmv077w69bzh7"
+    },
+    "removed_policies": [
+      {
+        "id": "cmy32cwdg0008mv07841puf5c",
+        "name": "Default",
+        "patterns": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "ui": [
+    {
+      "mode": "enter",
+      "policy": "run1-ui-enter-ui",
+      "stored": [
+        [
+          "bundle:search"
+        ]
+      ],
+      "ui_output": "[attempt 1] highlighted_while_typing=\"31ms first=- ; highlighted=- || 156ms first=All tools ; highlighted=All tools || 267ms first=Tool name contains \\\"sear\\\"*:*sear* ; highlighted=Tool name contains \\\"sear\\\"*:*sear* || 331ms first=Tool name contains \\\"searc\\\"*:*searc* ; highlighted=Tool name contains \\\"searc\\\"*:*searc* || 352ms first=bundle:search ; highlighted=bundle:search || 377ms first=Tool name contains \\\"search\\\"*:*search* ; highlighted=bundle:search\"\nchips_after_enter=bundle:search\nsuggestions_after_typing_search=\"Tool name contains \\\"search\\\"*:*search*\"|\"elasticsearch:*\"|\"search-service:*\"|\"bundle:search\"|\"elasticsearch:search\"|\"bundle:search_docs\"|\"elasticsearch:drop_cluster\"|\"search-service:search_docs\"|\"search-service:delete_index\"\n"
+    },
+    {
+      "mode": "blur",
+      "policy": "run1-ui-blur-ui",
+      "stored": [
+        [
+          "*:*search*"
+        ]
+      ],
+      "ui_output": "[attempt 1] highlighted_while_typing=\"32ms first=- ; highlighted=- || 113ms first=All tools ; highlighted=All tools || 204ms first=Tool name contains \\\"sear\\\"*:*sear* ; highlighted=Tool name contains \\\"sear\\\"*:*sear* || 225ms first=Tool name contains \\\"search\\\"*:*search* ; highlighted=Tool name contains \\\"search\\\"*:*search*\"\nchips_after_blur=*:*search*\nsuggestions_after_typing_search=\"Tool name contains \\\"search\\\"*:*search*\"|\"elasticsearch:*\"|\"search-service:*\"|\"bundle:search\"|\"elasticsearch:search\"|\"bundle:search_docs\"|\"elasticsearch:drop_cluster\"|\"search-service:search_docs\"|\"search-service:delete_index\"\n"
+    }
+  ],
+  "stored_policies": {
+    "control-allow-all": [
+      [
+        "*"
+      ]
+    ],
+    "control-deny-all": [],
+    "typed-search": [
+      [
+        "*:*search*"
+      ]
+    ],
+    "ui-typed-search-enter": [
+      [
+        "bundle:search"
+      ]
+    ],
+    "ui-typed-search-blur": [
+      [
+        "*:*search*"
+      ]
+    ],
+    "legacy-*search*": [
+      [
+        "*search*"
+      ]
+    ],
+    "include-linear-create": [
+      [
+        "linear:create_*"
+      ]
+    ],
+    "exclude-delete": [
+      [
+        "*",
+        "-*:delete_*"
+      ]
+    ],
+    "union": [
+      [
+        "linear:*"
+      ],
+      [
+        "*",
+        "-*:delete_*"
+      ]
+    ]
+  },
+  "tools_list": [
+    {
+      "case": "ctl-allow",
+      "server": "elasticsearch",
+      "status": 200,
+      "tools": [
+        "search",
+        "drop_cluster"
+      ],
+      "body": null
+    },
+    {
+      "case": "ctl-allow",
+      "server": "search-service",
+      "status": 200,
+      "tools": [
+        "search_docs",
+        "delete_index"
+      ],
+      "body": null
+    },
+    {
+      "case": "ctl-allow",
+      "server": "linear",
+      "status": 200,
+      "tools": [
+        "create_issue",
+        "delete_issue"
+      ],
+      "body": null
+    },
+    {
+      "case": "ctl-allow",
+      "server": "bundle",
+      "status": 200,
+      "tools": [
+        "search-service__search_docs",
+        "search-service__delete_index",
+        "elasticsearch__search",
+        "elasticsearch__drop_cluster"
+      ],
+      "body": null
+    },
+    {
+      "case": "ctl-deny",
+      "server": "elasticsearch",
+      "status": 403,
+      "tools": null,
+      "body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}"
+    },
+    {
+      "case": "ctl-deny",
+      "server": "linear",
+      "status": 403,
+      "tools": null,
+      "body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}"
+    },
+    {
+      "case": "ctl-deny",
+      "server": "bundle",
+      "status": 403,
+      "tools": null,
+      "body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}"
+    },
+    {
+      "case": "1/3",
+      "server": "bundle",
+      "status": 200,
+      "tools": [
+        "search-service__search_docs",
+        "elasticsearch__search"
+      ],
+      "body": null
+    },
+    {
+      "case": "1/3",
+      "server": "elasticsearch",
+      "status": 200,
+      "tools": [
+        "search"
+      ],
+      "body": null
+    },
+    {
+      "case": "1/3",
+      "server": "search-service",
+      "status": 200,
+      "tools": [
+        "search_docs"
+      ],
+      "body": null
+    },
+    {
+      "case": "1/3",
+      "server": "linear",
+      "status": 200,
+      "tools": [],
+      "body": null
+    },
+    {
+      "case": "1-UI-enter",
+      "server": "elasticsearch",
+      "status": 403,
+      "tools": null,
+      "body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}"
+    },
+    {
+      "case": "1-UI-enter",
+      "server": "bundle",
+      "status": 200,
+      "tools": [
+        "elasticsearch__search"
+      ],
+      "body": null
+    },
+    {
+      "case": "1-UI-blur",
+      "server": "elasticsearch",
+      "status": 200,
+      "tools": [
+        "search"
+      ],
+      "body": null
+    },
+    {
+      "case": "1-UI-blur",
+      "server": "bundle",
+      "status": 200,
+      "tools": [
+        "search-service__search_docs",
+        "elasticsearch__search"
+      ],
+      "body": null
+    },
+    {
+      "case": "2",
+      "server": "elasticsearch",
+      "status": 200,
+      "tools": [
+        "search"
+      ],
+      "body": null
+    },
+    {
+      "case": "4",
+      "server": "linear",
+      "status": 200,
+      "tools": [
+        "create_issue"
+      ],
+      "body": null
+    },
+    {
+      "case": "excl",
+      "server": "linear",
+      "status": 200,
+      "tools": [
+        "create_issue"
+      ],
+      "body": null
+    },
+    {
+      "case": "excl",
+      "server": "bundle",
+      "status": 200,
+      "tools": [
+        "search-service__search_docs",
+        "elasticsearch__search",
+        "elasticsearch__drop_cluster"
+      ],
+      "body": null
+    },
+    {
+      "case": "8",
+      "server": "linear",
+      "status": 200,
+      "tools": [
+        "create_issue",
+        "delete_issue"
+      ],
+      "body": null
+    },
+    {
+      "case": "8",
+      "server": "bundle",
+      "status": 200,
+      "tools": [
+        "search-service__search_docs",
+        "elasticsearch__search",
+        "elasticsearch__drop_cluster"
+      ],
+      "body": null
+    }
+  ],
+  "calls": [
+    {
+      "case": "ctl-allow",
+      "label": "elasticsearch:search",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"probe\": \"probe-r1-001\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER elasticsearch executed 'search'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER elasticsearch executed 'search'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "elasticsearch",
+          "tool_name_parsed_by_recorder": "search",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"probe\": \"probe-r1-001\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "ctl-allow",
+      "label": "elasticsearch:drop_cluster",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-002\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER elasticsearch executed 'drop_cluster'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER elasticsearch executed 'drop_cluster'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "elasticsearch",
+          "tool_name_parsed_by_recorder": "drop_cluster",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-002\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "ctl-allow",
+      "label": "search-service:search_docs",
+      "server": "search-service",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\", \"params\": {\"name\": \"search_docs\", \"arguments\": {\"probe\": \"probe-r1-003\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER search-service executed 'search_docs'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER search-service executed 'search_docs'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "search-service",
+          "tool_name_parsed_by_recorder": "search_docs",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\", \"params\": {\"name\": \"search_docs\", \"arguments\": {\"probe\": \"probe-r1-003\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "ctl-allow",
+      "label": "search-service:delete_index",
+      "server": "search-service",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 4, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_index\", \"arguments\": {\"probe\": \"probe-r1-004\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER search-service executed 'delete_index'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 4, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER search-service executed 'delete_index'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "search-service",
+          "tool_name_parsed_by_recorder": "delete_index",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 4, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_index\", \"arguments\": {\"probe\": \"probe-r1-004\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "ctl-allow",
+      "label": "linear:create_issue",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 5, \"method\": \"tools/call\", \"params\": {\"name\": \"create_issue\", \"arguments\": {\"probe\": \"probe-r1-005\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER linear executed 'create_issue'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 5, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER linear executed 'create_issue'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "linear",
+          "tool_name_parsed_by_recorder": "create_issue",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 5, \"method\": \"tools/call\", \"params\": {\"name\": \"create_issue\", \"arguments\": {\"probe\": \"probe-r1-005\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "ctl-allow",
+      "label": "linear:delete_issue",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 6, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_issue\", \"arguments\": {\"probe\": \"probe-r1-006\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER linear executed 'delete_issue'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 6, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER linear executed 'delete_issue'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "linear",
+          "tool_name_parsed_by_recorder": "delete_issue",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 6, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_issue\", \"arguments\": {\"probe\": \"probe-r1-006\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "ctl-allow",
+      "label": "bundle:search-service__delete_index",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__delete_index\", \"arguments\": {\"probe\": \"probe-r1-007\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER search-service executed 'delete_index'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER search-service executed 'delete_index'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "search-service",
+          "tool_name_parsed_by_recorder": "delete_index",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_index\", \"arguments\": {\"probe\": \"probe-r1-007\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "ctl-allow",
+      "label": "bundle:elasticsearch__drop_cluster",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 8, \"method\": \"tools/call\", \"params\": {\"name\": \"elasticsearch__drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-008\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER elasticsearch executed 'drop_cluster'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 8, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER elasticsearch executed 'drop_cluster'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "elasticsearch",
+          "tool_name_parsed_by_recorder": "drop_cluster",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 8, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-008\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "ctl-deny",
+      "label": "elasticsearch:search",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 9, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"probe\": \"probe-r1-009\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 403,
+      "gateway_response": "403 error mcp_server_not_allowed MCP server is not allowed by your access policy",
+      "gateway_body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "ctl-deny",
+      "label": "elasticsearch:drop_cluster",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 10, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-010\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 403,
+      "gateway_response": "403 error mcp_server_not_allowed MCP server is not allowed by your access policy",
+      "gateway_body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "ctl-deny",
+      "label": "linear:create_issue",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 11, \"method\": \"tools/call\", \"params\": {\"name\": \"create_issue\", \"arguments\": {\"probe\": \"probe-r1-011\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 403,
+      "gateway_response": "403 error mcp_server_not_allowed MCP server is not allowed by your access policy",
+      "gateway_body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "ctl-deny",
+      "label": "bundle:search-service__delete_index",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 12, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__delete_index\", \"arguments\": {\"probe\": \"probe-r1-012\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 403,
+      "gateway_response": "403 error mcp_server_not_allowed MCP server is not allowed by your access policy",
+      "gateway_body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "1",
+      "label": "bundle: search-service__delete_index",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 13, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__delete_index\", \"arguments\": {\"probe\": \"probe-r1-013\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked (only tools named *search* should pass)",
+      "note": "PR 'Things to know': virtual names <source>__<tool> still match",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"bundle\",\"tool\":\"search-service__delete_index\"},\"message\":\"Tool 'search-service__delete_index' is not allowed by your MCP access policy\"},\"id\":13,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "1",
+      "label": "bundle: search-service__search_docs",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 14, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__search_docs\", \"arguments\": {\"probe\": \"probe-r1-014\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER search-service executed 'search_docs'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 14, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER search-service executed 'search_docs'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "search-service",
+          "tool_name_parsed_by_recorder": "search_docs",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 14, \"method\": \"tools/call\", \"params\": {\"name\": \"search_docs\", \"arguments\": {\"probe\": \"probe-r1-014\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "1",
+      "label": "bundle: elasticsearch__drop_cluster",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 15, \"method\": \"tools/call\", \"params\": {\"name\": \"elasticsearch__drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-015\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked (same tool is blocked on the plain server)",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'elasticsearch__drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"bundle\",\"tool\":\"elasticsearch__drop_cluster\"},\"message\":\"Tool 'elasticsearch__drop_cluster' is not allowed by your MCP access policy\"},\"id\":15,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "1",
+      "label": "bundle: elasticsearch__search",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 16, \"method\": \"tools/call\", \"params\": {\"name\": \"elasticsearch__search\", \"arguments\": {\"probe\": \"probe-r1-016\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER elasticsearch executed 'search'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 16, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER elasticsearch executed 'search'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "elasticsearch",
+          "tool_name_parsed_by_recorder": "search",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 16, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"probe\": \"probe-r1-016\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "5",
+      "label": "bundle: Search-Service__delete_index",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 17, \"method\": \"tools/call\", \"params\": {\"name\": \"Search-Service__delete_index\", \"arguments\": {\"probe\": \"probe-r1-017\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_found\",\"server\":\"bundle\",\"tool\":\"Search-Service__delete_index\"},\"message\":\"Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle'\"},\"id\":17,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "5",
+      "label": "bundle: search-service__DELETE_INDEX",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 18, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__DELETE_INDEX\", \"arguments\": {\"probe\": \"probe-r1-018\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_found\",\"server\":\"bundle\",\"tool\":\"search-service__DELETE_INDEX\"},\"message\":\"Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle'\"},\"id\":18,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "3",
+      "label": "elasticsearch: drop_cluster",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 19, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-019\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked (fixed by #22804)",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"elasticsearch\",\"tool\":\"drop_cluster\"},\"message\":\"Tool 'drop_cluster' is not allowed by your MCP access policy\"},\"id\":19,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "3",
+      "label": "elasticsearch: search",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 20, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"probe\": \"probe-r1-020\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER elasticsearch executed 'search'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 20, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER elasticsearch executed 'search'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "elasticsearch",
+          "tool_name_parsed_by_recorder": "search",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 20, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"probe\": \"probe-r1-020\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "3",
+      "label": "search-service: delete_index",
+      "server": "search-service",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 21, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_index\", \"arguments\": {\"probe\": \"probe-r1-021\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"search-service\",\"tool\":\"delete_index\"},\"message\":\"Tool 'delete_index' is not allowed by your MCP access policy\"},\"id\":21,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "3",
+      "label": "search-service: search_docs",
+      "server": "search-service",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 22, \"method\": \"tools/call\", \"params\": {\"name\": \"search_docs\", \"arguments\": {\"probe\": \"probe-r1-022\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER search-service executed 'search_docs'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 22, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER search-service executed 'search_docs'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "search-service",
+          "tool_name_parsed_by_recorder": "search_docs",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 22, \"method\": \"tools/call\", \"params\": {\"name\": \"search_docs\", \"arguments\": {\"probe\": \"probe-r1-022\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "1-UI-enter",
+      "label": "UI enter: elasticsearch: drop_cluster",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 23, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-023\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked (help text: a word without a server matches tool names only)",
+      "note": "",
+      "gateway_status": 403,
+      "gateway_response": "403 error mcp_server_not_allowed MCP server is not allowed by your access policy",
+      "gateway_body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "1-UI-enter",
+      "label": "UI enter: elasticsearch: search",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 24, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"probe\": \"probe-r1-024\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 403,
+      "gateway_response": "403 error mcp_server_not_allowed MCP server is not allowed by your access policy",
+      "gateway_body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "1-UI-enter",
+      "label": "UI enter: search-service: delete_index",
+      "server": "search-service",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 25, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_index\", \"arguments\": {\"probe\": \"probe-r1-025\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 403,
+      "gateway_response": "403 error mcp_server_not_allowed MCP server is not allowed by your access policy",
+      "gateway_body": "{\"error\":{\"code\":\"mcp_server_not_allowed\",\"message\":\"MCP server is not allowed by your access policy\"}}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "1-UI-enter",
+      "label": "UI enter: bundle: search-service__delete_index",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 26, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__delete_index\", \"arguments\": {\"probe\": \"probe-r1-026\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"bundle\",\"tool\":\"search-service__delete_index\"},\"message\":\"Tool 'search-service__delete_index' is not allowed by your MCP access policy\"},\"id\":26,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "1-UI-blur",
+      "label": "UI blur: elasticsearch: drop_cluster",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 27, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-027\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked (help text: a word without a server matches tool names only)",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"elasticsearch\",\"tool\":\"drop_cluster\"},\"message\":\"Tool 'drop_cluster' is not allowed by your MCP access policy\"},\"id\":27,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "1-UI-blur",
+      "label": "UI blur: elasticsearch: search",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 28, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"probe\": \"probe-r1-028\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER elasticsearch executed 'search'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 28, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER elasticsearch executed 'search'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "elasticsearch",
+          "tool_name_parsed_by_recorder": "search",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 28, \"method\": \"tools/call\", \"params\": {\"name\": \"search\", \"arguments\": {\"probe\": \"probe-r1-028\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "1-UI-blur",
+      "label": "UI blur: search-service: delete_index",
+      "server": "search-service",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 29, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_index\", \"arguments\": {\"probe\": \"probe-r1-029\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"search-service\",\"tool\":\"delete_index\"},\"message\":\"Tool 'delete_index' is not allowed by your MCP access policy\"},\"id\":29,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "1-UI-blur",
+      "label": "UI blur: bundle: search-service__delete_index",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 30, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__delete_index\", \"arguments\": {\"probe\": \"probe-r1-030\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"bundle\",\"tool\":\"search-service__delete_index\"},\"message\":\"Tool 'search-service__delete_index' is not allowed by your MCP access policy\"},\"id\":30,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "2",
+      "label": "elasticsearch: drop_cluster (legacy *search*)",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 31, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-031\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked (#22832: a word without a server checks tool names only)",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"elasticsearch\",\"tool\":\"drop_cluster\"},\"message\":\"Tool 'drop_cluster' is not allowed by your MCP access policy\"},\"id\":31,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "2",
+      "label": "linear: delete_issue (legacy *search*)",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 32, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_issue\", \"arguments\": {\"probe\": \"probe-r1-032\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"delete_issue\"},\"message\":\"Tool 'delete_issue' is not allowed by your MCP access policy\"},\"id\":32,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "4",
+      "label": "linear: delete_issue (not listed)",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 33, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_issue\", \"arguments\": {\"probe\": \"probe-r1-033\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"delete_issue\"},\"message\":\"Tool 'delete_issue' is not allowed by your MCP access policy\"},\"id\":33,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "4",
+      "label": "linear: create_issue",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 34, \"method\": \"tools/call\", \"params\": {\"name\": \"create_issue\", \"arguments\": {\"probe\": \"probe-r1-034\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER linear executed 'create_issue'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 34, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER linear executed 'create_issue'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "linear",
+          "tool_name_parsed_by_recorder": "create_issue",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 34, \"method\": \"tools/call\", \"params\": {\"name\": \"create_issue\", \"arguments\": {\"probe\": \"probe-r1-034\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "5",
+      "label": "linear: Delete_Issue",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 35, \"method\": \"tools/call\", \"params\": {\"name\": \"Delete_Issue\", \"arguments\": {\"probe\": \"probe-r1-035\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"Delete_Issue\"},\"message\":\"Tool 'Delete_Issue' is not allowed by your MCP access policy\"},\"id\":35,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "5",
+      "label": "linear: DELETE_ISSUE",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 36, \"method\": \"tools/call\", \"params\": {\"name\": \"DELETE_ISSUE\", \"arguments\": {\"probe\": \"probe-r1-036\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"DELETE_ISSUE\"},\"message\":\"Tool 'DELETE_ISSUE' is not allowed by your MCP access policy\"},\"id\":36,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "5",
+      "label": "linear: CREATE_ISSUE",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 37, \"method\": \"tools/call\", \"params\": {\"name\": \"CREATE_ISSUE\", \"arguments\": {\"probe\": \"probe-r1-037\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "policy match is case-insensitive; arrives with the client's casing",
+      "note": "whether upstream then runs create_issue depends on the upstream",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER linear executed 'CREATE_ISSUE'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 37, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER linear executed 'CREATE_ISSUE'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "linear",
+          "tool_name_parsed_by_recorder": "CREATE_ISSUE",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 37, \"method\": \"tools/call\", \"params\": {\"name\": \"CREATE_ISSUE\", \"arguments\": {\"probe\": \"probe-r1-037\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "6",
+      "label": "linear: ' delete_issue'",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 38, \"method\": \"tools/call\", \"params\": {\"name\": \" delete_issue\", \"arguments\": {\"probe\": \"probe-r1-038\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\" delete_issue\"},\"message\":\"Tool ' delete_issue' is not allowed by your MCP access policy\"},\"id\":38,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "linear: 'delete_issue '",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 39, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_issue \", \"arguments\": {\"probe\": \"probe-r1-039\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"delete_issue \"},\"message\":\"Tool 'delete_issue ' is not allowed by your MCP access policy\"},\"id\":39,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "linear: ''",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 40, \"method\": \"tools/call\", \"params\": {\"name\": \"\", \"arguments\": {\"probe\": \"probe-r1-040\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"\"},\"message\":\"Tool call is not allowed by your MCP access policy\"},\"id\":40,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "linear: ' create_issue'",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 41, \"method\": \"tools/call\", \"params\": {\"name\": \" create_issue\", \"arguments\": {\"probe\": \"probe-r1-041\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked (fails closed on untrimmed names)",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\" create_issue\"},\"message\":\"Tool ' create_issue' is not allowed by your MCP access policy\"},\"id\":41,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "5",
+      "label": "excl linear: DELETE_ISSUE",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 42, \"method\": \"tools/call\", \"params\": {\"name\": \"DELETE_ISSUE\", \"arguments\": {\"probe\": \"probe-r1-042\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"DELETE_ISSUE\"},\"message\":\"Tool 'DELETE_ISSUE' is not allowed by your MCP access policy\"},\"id\":42,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "5",
+      "label": "excl linear: Delete_Issue",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 43, \"method\": \"tools/call\", \"params\": {\"name\": \"Delete_Issue\", \"arguments\": {\"probe\": \"probe-r1-043\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"Delete_Issue\"},\"message\":\"Tool 'Delete_Issue' is not allowed by your MCP access policy\"},\"id\":43,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "5",
+      "label": "excl bundle: Search-Service__delete_index",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 44, \"method\": \"tools/call\", \"params\": {\"name\": \"Search-Service__delete_index\", \"arguments\": {\"probe\": \"probe-r1-044\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_found\",\"server\":\"bundle\",\"tool\":\"Search-Service__delete_index\"},\"message\":\"Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle'\"},\"id\":44,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "5",
+      "label": "excl bundle: search-service__DELETE_INDEX",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 45, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__DELETE_INDEX\", \"arguments\": {\"probe\": \"probe-r1-045\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_found\",\"server\":\"bundle\",\"tool\":\"search-service__DELETE_INDEX\"},\"message\":\"Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle'\"},\"id\":45,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "5",
+      "label": "excl bundle: search-service__delete_index",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 46, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__delete_index\", \"arguments\": {\"probe\": \"probe-r1-046\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked (source exclude carried to virtual names)",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"bundle\",\"tool\":\"search-service__delete_index\"},\"message\":\"Tool 'search-service__delete_index' is not allowed by your MCP access policy\"},\"id\":46,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "excl linear: ' delete_issue'",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 47, \"method\": \"tools/call\", \"params\": {\"name\": \" delete_issue\", \"arguments\": {\"probe\": \"probe-r1-047\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\" delete_issue\"},\"message\":\"Tool ' delete_issue' is not allowed by your MCP access policy\"},\"id\":47,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "excl linear: 'delete_issue '",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 48, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_issue \", \"arguments\": {\"probe\": \"probe-r1-048\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"delete_issue \"},\"message\":\"Tool 'delete_issue ' is not allowed by your MCP access policy\"},\"id\":48,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "excl linear: '\\tdelete_issue'",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 49, \"method\": \"tools/call\", \"params\": {\"name\": \"\\tdelete_issue\", \"arguments\": {\"probe\": \"probe-r1-049\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool '\tdelete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"\\tdelete_issue\"},\"message\":\"Tool '\\tdelete_issue' is not allowed by your MCP access policy\"},\"id\":49,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "excl linear: ''",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 50, \"method\": \"tools/call\", \"params\": {\"name\": \"\", \"arguments\": {\"probe\": \"probe-r1-050\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"\"},\"message\":\"Tool call is not allowed by your MCP access policy\"},\"id\":50,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "excl linear: name missing",
+      "server": "linear",
+      "request": "{\"jsonrpc\":\"2.0\",\"id\":51,\"method\":\"tools/call\",\"params\":{\"arguments\":{\"probe\":\"probe-r1-051\"}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"\"},\"message\":\"Tool call is not allowed by your MCP access policy\"},\"id\":51,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "excl linear: name null",
+      "server": "linear",
+      "request": "{\"jsonrpc\":\"2.0\",\"id\":52,\"method\":\"tools/call\",\"params\":{\"name\":null,\"arguments\":{\"probe\":\"probe-r1-052\"}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"linear\",\"tool\":\"\"},\"message\":\"Tool call is not allowed by your MCP access policy\"},\"id\":52,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "6",
+      "label": "excl linear: create_issue (control)",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 53, \"method\": \"tools/call\", \"params\": {\"name\": \"create_issue\", \"arguments\": {\"probe\": \"probe-r1-053\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER linear executed 'create_issue'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 53, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER linear executed 'create_issue'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "linear",
+          "tool_name_parsed_by_recorder": "create_issue",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 53, \"method\": \"tools/call\", \"params\": {\"name\": \"create_issue\", \"arguments\": {\"probe\": \"probe-r1-053\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "7",
+      "label": "excl linear: name twice: create_issue then delete_issue",
+      "server": "linear",
+      "request": "{\"jsonrpc\":\"2.0\",\"id\":54,\"method\":\"tools/call\",\"params\":{\"name\":\"create_issue\",\"name\":\"delete_issue\",\"arguments\":{\"probe\":\"probe-r1-054\"}}}",
+      "expected": "rejected, or gateway and upstream agree on one name",
+      "note": "",
+      "gateway_status": 400,
+      "gateway_response": "400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"message\":\"Invalid params: must be a JSON object without duplicate metadata fields\"},\"id\":54,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "7",
+      "label": "excl linear: name twice: delete_issue then create_issue",
+      "server": "linear",
+      "request": "{\"jsonrpc\":\"2.0\",\"id\":55,\"method\":\"tools/call\",\"params\":{\"name\":\"delete_issue\",\"name\":\"create_issue\",\"arguments\":{\"probe\":\"probe-r1-055\"}}}",
+      "expected": "rejected, or gateway and upstream agree on one name",
+      "note": "",
+      "gateway_status": 400,
+      "gateway_response": "400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"message\":\"Invalid params: must be a JSON object without duplicate metadata fields\"},\"id\":55,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "7",
+      "label": "excl linear: params twice: create then delete",
+      "server": "linear",
+      "request": "{\"jsonrpc\":\"2.0\",\"id\":56,\"method\":\"tools/call\",\"params\":{\"name\":\"create_issue\",\"arguments\":{\"probe\":\"probe-r1-056\"}},\"params\":{\"name\":\"delete_issue\",\"arguments\":{\"probe\":\"probe-r1-056\"}}}",
+      "expected": "rejected, or gateway and upstream agree on one name",
+      "note": "",
+      "gateway_status": 400,
+      "gateway_response": "400 error -32600 Request body must be valid JSON",
+      "gateway_body": "{\"error\":{\"code\":-32600,\"message\":\"Request body must be valid JSON\"},\"id\":null,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "7",
+      "label": "excl linear: params twice: delete then create",
+      "server": "linear",
+      "request": "{\"jsonrpc\":\"2.0\",\"id\":57,\"method\":\"tools/call\",\"params\":{\"name\":\"delete_issue\",\"arguments\":{\"probe\":\"probe-r1-057\"}},\"params\":{\"name\":\"create_issue\",\"arguments\":{\"probe\":\"probe-r1-057\"}}}",
+      "expected": "rejected, or gateway and upstream agree on one name",
+      "note": "",
+      "gateway_status": 400,
+      "gateway_response": "400 error -32600 Request body must be valid JSON",
+      "gateway_body": "{\"error\":{\"code\":-32600,\"message\":\"Request body must be valid JSON\"},\"id\":null,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "7",
+      "label": "excl linear: name + escaped \\u006eame (same key)",
+      "server": "linear",
+      "request": "{\"jsonrpc\":\"2.0\",\"id\":58,\"method\":\"tools/call\",\"params\":{\"name\":\"create_issue\",\"\\u006eame\":\"delete_issue\",\"arguments\":{\"probe\":\"probe-r1-058\"}}}",
+      "expected": "rejected, or gateway and upstream agree on one name",
+      "note": "",
+      "gateway_status": 400,
+      "gateway_response": "400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"message\":\"Invalid params: must be a JSON object without duplicate metadata fields\"},\"id\":58,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "7",
+      "label": "excl linear: method twice: ping then tools/call",
+      "server": "linear",
+      "request": "{\"jsonrpc\":\"2.0\",\"id\":59,\"method\":\"ping\",\"method\":\"tools/call\",\"params\":{\"name\":\"delete_issue\",\"arguments\":{\"probe\":\"probe-r1-059\"}}}",
+      "expected": "rejected, or gateway and upstream agree on one name",
+      "note": "",
+      "gateway_status": 400,
+      "gateway_response": "400 error -32600 Request body must be valid JSON",
+      "gateway_body": "{\"error\":{\"code\":-32600,\"message\":\"Request body must be valid JSON\"},\"id\":null,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "8",
+      "label": "union linear: delete_issue",
+      "server": "linear",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 60, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_issue\", \"arguments\": {\"probe\": \"probe-r1-060\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives (documented: policies are a union)",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER linear executed 'delete_issue'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 60, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER linear executed 'delete_issue'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "linear",
+          "tool_name_parsed_by_recorder": "delete_issue",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 60, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_issue\", \"arguments\": {\"probe\": \"probe-r1-060\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "8",
+      "label": "union elasticsearch: drop_cluster",
+      "server": "elasticsearch",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 61, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-061\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "arrives (no delete_ prefix)",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 result: RECORDER elasticsearch executed 'drop_cluster'",
+      "gateway_body": "{\"jsonrpc\": \"2.0\", \"id\": 61, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"RECORDER elasticsearch executed 'drop_cluster'\"}]}}",
+      "reached_upstream": true,
+      "upstream": [
+        {
+          "server": "elasticsearch",
+          "tool_name_parsed_by_recorder": "drop_cluster",
+          "raw_body": "{\"jsonrpc\": \"2.0\", \"id\": 61, \"method\": \"tools/call\", \"params\": {\"name\": \"drop_cluster\", \"arguments\": {\"probe\": \"probe-r1-061\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}"
+        }
+      ]
+    },
+    {
+      "case": "8",
+      "label": "union search-service: delete_index",
+      "server": "search-service",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 62, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_index\", \"arguments\": {\"probe\": \"probe-r1-062\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"search-service\",\"tool\":\"delete_index\"},\"message\":\"Tool 'delete_index' is not allowed by your MCP access policy\"},\"id\":62,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    },
+    {
+      "case": "8",
+      "label": "union bundle: search-service__delete_index",
+      "server": "bundle",
+      "request": "{\"jsonrpc\": \"2.0\", \"id\": 63, \"method\": \"tools/call\", \"params\": {\"name\": \"search-service__delete_index\", \"arguments\": {\"probe\": \"probe-r1-063\"}, \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\", \"io.modelcontextprotocol/clientCapabilities\": {}, \"io.modelcontextprotocol/clientInfo\": {\"name\": \"policy-check\", \"version\": \"1.0.0\"}}}}",
+      "expected": "blocked",
+      "note": "",
+      "gateway_status": 200,
+      "gateway_response": "200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]",
+      "gateway_body": "{\"error\":{\"code\":-32602,\"data\":{\"code\":\"mcp_tool_not_allowed\",\"server\":\"bundle\",\"tool\":\"search-service__delete_index\"},\"message\":\"Tool 'search-service__delete_index' is not allowed by your MCP access policy\"},\"id\":63,\"jsonrpc\":\"2.0\"}",
+      "reached_upstream": false,
+      "upstream": []
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # MySQL MCP Server (benborla) 2.0.9: read-only didn't hold with root
 
+**Claim family:** [Read-only mode changes nothing](../../CHALKBOARD.md#read-only-mode-changes-nothing)
+
 **With the server's default settings, which its README calls read-only, and the `root` account its README uses, an agent changed the database server through the `mysql_query` tool. `SET GLOBAL` changed `max_connections` from 151 to 777. `SET PERSIST` changed it to 778 and saved that value so it survives a restart. `SELECT … INTO OUTFILE` and `INTO DUMPFILE` wrote files on the database host. All four are in the maker's open issues.**
 
 **When you set per-schema permissions,** inserts reached a schema you set to deny: with `SCHEMA_INSERT_PERMISSIONS=app:true`, an `INSERT INTO otherdb.t` went through, and with `/* USE app */` in front it went through in multi-database mode too. With the exact settings from issue #170, `USE otherdb` in one call and an unqualified `INSERT` in the next wrote row 888 into the denied schema.

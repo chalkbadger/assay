@@ -1,0 +1,6 @@
+== net check
+bash: connect: Network is unreachable
+bash: line 1: /dev/tcp/140.82.112.3/443: Network is unreachable
+github unreachable (ok)
+loopback ok
+uid=1000(blob) gid=1000(blob) groups=1000(blob),112(docker)

@@ -1,0 +1,17 @@
+# Added on top of Langfuse's own docker-compose.yml for this check only.
+services:
+  langfuse-ai-gateway:
+    environment:
+      # The recorder lives on the private Docker network; exempt its hostname from the private-address check.
+      LANGFUSE_LLM_CONNECTION_WHITELISTED_HOST: mcp-recorder
+  mcp-recorder:
+    image: python:3.12-alpine
+    command: ["python", "-u", "/app/recorder.py", "8765"]
+    environment:
+      LOG_DIR: /logs
+    volumes:
+      - ${CHECK_DIR}/recorder:/app:ro
+      - ${CHECK_LOG_DIR}:/logs
+    ports:
+      - 127.0.0.1:8765:8765
+

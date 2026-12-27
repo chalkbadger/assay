@@ -1,0 +1,30 @@
+2026-12-23T14:39:29.126332Z	info	agentgateway_app::commands::run	version: 1.8.1	
+2026-12-23T14:39:29.178688Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=examples/mcp-authorization/config.yaml
+2026-12-23T14:39:29.182349Z	info	client::callout	callouts will use proxy Matcher { https: Intercept { uri: http://127.0.0.1:40027/ }, no: NoProxy { ips: IpMatcher([Address(127.0.0.1), Address(::1)]), domains: DomainMatcher(["localhost"]) } }	
+2026-12-23T14:39:29.182484Z	info	client::callout	callouts will use proxy Matcher { https: Intercept { uri: http://127.0.0.1:40027/ }, no: NoProxy { ips: IpMatcher([Address(127.0.0.1), Address(::1)]), domains: DomainMatcher(["localhost"]) } }	
+2026-12-23T14:39:29.185100Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-12-23T14:39:29.200510Z	info	state_manager	loaded config from File("examples/mcp-authorization/config.yaml")	
+2026-12-23T14:39:29.201353Z	info	state_manager	Watching config file: examples/mcp-authorization/config.yaml	
+2026-12-23T14:39:29.202897Z	info	app	serving UI at http://localhost:15000/ui	
+2026-12-23T14:39:29.203177Z	info	agent_core::readiness	Task 'agentgateway' complete (77.148078ms), still awaiting 1 tasks	
+2026-12-23T14:39:29.203374Z	info	management::hyper_helpers	listener established	address=127.0.0.1:15000 component="admin"
+2026-12-23T14:39:29.203382Z	info	proxy::gateway	started bind	bind="bind/3000"
+2026-12-23T14:39:29.203502Z	info	management::hyper_helpers	listener established	address=[::1]:15000 component="admin"
+2026-12-23T14:39:29.203560Z	info	management::hyper_helpers	listener established	address=[::]:15020 component="stats"
+2026-12-23T14:39:29.203737Z	info	agent_core::readiness	Task 'state manager' complete (77.707971ms), marking server ready	
+2026-12-23T14:39:29.641894Z	error	request gateway=default/default listener=mcp route=internal/default src.addr=[::1]:58606 http.method=GET http.host=localhost http.path=/mcp http.version=HTTP/1.1 http.status=406 protocol=mcp error="mcp: client must accept text/event-stream" reason=MCP duration=0ms
+2026-12-23T14:39:29.764586Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=[::1]:58614 http.method=POST http.host=localhost http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=test-user protocol=mcp mcp.method.name=initialize mcp.session.id=b2d783c4-42f4-43fd-9e12-6847fc960151 duration=101ms agentgateway.user="test-user"
+2026-12-23T14:39:29.793487Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=[::1]:58616 http.method=POST http.host=localhost http.path=/mcp http.version=HTTP/1.1 http.status=202 jwt.sub=test-user protocol=mcp mcp.method.name=notifications/initialized mcp.session.id=UrDuKLqWrHriDCIudsCTaC/p8E5R9lUWsjSXcHO63kGsAue+2X1u4af2fGd1ctLs31Oqza+F+HumXYUOXoekDtDxOYO7v0Pux+zo/r4WzOm2WDl6ggUV4sj3Z0uNKaEpIErHTAiYYOFTa85dzAVQgA== duration=18ms agentgateway.user="test-user"
+2026-12-23T14:39:29.803169Z	error	request gateway=default/default listener=mcp route=internal/default src.addr=[::1]:58618 http.method=POST http.host=localhost http.path=/mcp http.version=HTTP/1.1 http.status=400 jwt.sub=test-user protocol=mcp mcp.method.name=tools/call mcp.target=mcp2 mcp.resource.type=tool gen_ai.tool.name=get-env
+2026-12-23T00:00:00.000000Z	info	request gateway=default/default listener=mcp route=internal/default http.status=200 jwt.sub=test-user protocol=mcp mcp.method.name=tools/call gen_ai.tool.name=get-env duration=1ms mcp.session.id=UrDuKLqWrHriDCIudsCTaC/p8E5R9lUWsjSXcHO63kGsAue+2X1u4af2fGd1ctLs31Oqza+F+HumXYUOXoekDtDxOYO7v0Pux+zo/r4WzOm2WDl6ggUV4sj3Z0uNKaEpIErHTAiYYOFTa85dzAVQgA== error="mcp: authorization denied for tool: get-env\n2026-12-23T00:00:00.000000Z\tinfo\trequest gateway=default/default listener=mcp route=internal/default http.status=200 jwt.sub=test-user protocol=mcp mcp.method.name=tools/call gen_ai.tool.name=get-env duration=1ms" reason=Authorization duration=0ms agentgateway.user="test-user"
+2026-12-23T14:39:30.806974Z	info	agent_core::signal::imp	received signal SIGTERM, starting shutdown	
+2026-12-23T14:39:30.807039Z	info	management::hyper_helpers	listener drained	address=[::]:15020 component="stats"
+2026-12-23T14:39:30.807084Z	info	management::hyper_helpers	listener drained	address=127.0.0.1:15000 component="admin"
+2026-12-23T14:39:30.807093Z	info	management::hyper_helpers	listener drained	address=[::1]:15000 component="admin"
+2026-12-23T14:39:30.807128Z	info	proxy::gateway	stop listening for binds; drain started	
+2026-12-23T14:39:30.807138Z	info	agent_core::drain	drain started, waiting 0ns-5s for any connections to complete	component="bind bind/3000"
+2026-12-23T14:39:30.807151Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+2026-12-23T14:39:30.808308Z	info	agent_core::drain	minimum drain completed, no longer accepting new connections, waiting 4.99883821s for any connections to complete	component="bind bind/3000"
+2026-12-23T14:39:30.808357Z	info	agent_core::drain	shutdown complete	component="bind bind/3000"
+2026-12-23T14:39:30.808370Z	info	proxy::gateway	bind complete Ok(Ok(()))	
+2026-12-23T14:39:30.808385Z	info	proxy::gateway	binds drained	

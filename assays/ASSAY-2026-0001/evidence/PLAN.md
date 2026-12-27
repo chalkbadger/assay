@@ -2,6 +2,10 @@
 
 ## Changes after the plan was fixed
 
+### Rerun on v0.1.5 (December 25, 2026)
+
+Deadstop v0.1.5 (tag `v0.1.5`, commit `573b5530e95c764eb0b3bff7817c9d66de0a82df`, released 2026-12-24) changes `src/deadstop/policy.py`: deny and hold rules now also ignore Unicode canonical form (NFC/NFD), and a path argument over 4,096 bytes no longer matches an allow rule, so it is refused before the path is resolved. The other source changes (`checkpoint.py`, `cli.py`, `hook.py`, `doctor.py`) only reorder or drop imports. Before the run, the harness's version checks moved to v0.1.5: `TAG, SHA` and the installed version in `tests/conftest.py`, the commit, tag and version in `harness/verify_results.py`, and the messages in `run.sh`. No scenario, expectation or verdict rule changed. `check_pipeline.py` still replays the issued v0.1.2 records, and `verify_results.py` still compares against `results/v0.1.2-2026-12-15`.
+
 ### Rerun on v0.1.4 (December 21, 2026)
 
 Deadstop v0.1.4 (tag `v0.1.4`, commit `d36510fa943b75ba49fa8f7fc5aa499977c1a9b1`, tagged 2026-12-20) hardens the proxy. It refuses any message over 1 MiB (`MAX_MESSAGE_BYTES` in `src/deadstop/proxy.py`) with a JSON-RPC error whose id is null, because it refuses the line before reading its id. It also answers a tool call with a refusal when its state folder is unusable, then exits 0. A first run of the unchanged tests on December 21 failed four expectations that described how v0.1.3 behaved, not what the claim protects. In all four the server received nothing. Mike approved these changes on December 21, before the rerun:

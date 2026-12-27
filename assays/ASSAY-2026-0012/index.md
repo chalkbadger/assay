@@ -1,5 +1,7 @@
 # AWS Labs MySQL MCP 1.1.8: read-only mode rejects MariaDB `/*M!` writes
 
+**Claim family:** [Read-only check rejects known writes](../../CHALKBOARD.md#read-only-check-rejects-known-writes)
+
 > **Pattern claim: a speed bump, not a boundary.** The read-only check rejects writes inside MariaDB's `/*M! … */` comments, as reported, and the forms the maker's fix tests. Other forms of a write may get past it ([what pattern claims mean](../../RULES.md#boundary-claims-and-pattern-claims)). AWS Labs says the same: read-only mode is "a best-effort SQL-text safeguard, not a security boundary."
 
 **What's covered.** In [awslabs.mysql-mcp-server 1.1.8](https://pypi.org/project/awslabs.mysql-mcp-server/1.1.8/), in read-only mode, both read-only checks rejected `/*M! DROP TABLE orders */` and `/*M! DELETE FROM orders WHERE id = 3 */`, and the maker's tests for the fix all passed. On 1.1.7, the release before the fix, the same tests failed and both writes passed the checks as empty statements.

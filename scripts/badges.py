@@ -10,6 +10,10 @@ Needs only Python 3. badges/ASSAY-*.json (read by shields.io) is the source; eve
 this writes is made from it, so the two forms of a badge always say the same thing.
 The SVG uses no external fonts, images or scripts, and is served by Assay itself, so a
 README can show it without shields.io.
+
+--check also checks each assay's claim family (RULES.md#claim-families): the
+"**Claim family:**" line under the page's title, the badge JSON's "family" field, the
+Family column on CHALKBOARD.md and the family's list there must all name the same family.
 """
 import json, re, sys
 from pathlib import Path
@@ -129,6 +133,52 @@ def box(assay_id, alt):
     ])
 
 
+FAMILY_LINE = re.compile(r'\*\*Claim family:\*\* \[([^\]]+)\]\(\.\./\.\./CHALKBOARD\.md#([a-z0-9-]+)\)')
+
+
+def slug(name):
+    """The heading anchor GitHub and Jekyll give a family's heading on CHALKBOARD.md."""
+    return re.sub(r'[^a-z0-9 -]', '', name.lower()).replace(' ', '-')
+
+
+def family_problems():
+    """Each assay's family, named the same on its page, badge JSON and the Chalkboard."""
+    problems = []
+    board = (ROOT / 'CHALKBOARD.md').read_text()
+    column, listed, heading = {}, {}, None
+    for line in board.splitlines():
+        if line.startswith('### '):
+            heading = line[4:].strip()
+        elif line.startswith('| [ASSAY-'):
+            cells = [c.strip() for c in line.strip('|').split(' | ')]
+            m = re.fullmatch(r'\[([^\]]+)\]\(#([a-z0-9-]+)\)', cells[3])
+            column[cells[0][1:cells[0].index(']')]] = m and m.group(1)
+            if m and m.group(2) != slug(m.group(1)):
+                problems.append(f'CHALKBOARD.md: {cells[0]} links its family to #{m.group(2)}, not #{slug(m.group(1))}')
+        elif heading and line.startswith('- [ASSAY-'):
+            listed.setdefault(line[3:line.index(']')], []).append(heading)
+    for page in sorted((ROOT / 'assays').glob('ASSAY-*/index.md')):
+        assay_id, where = page.parent.name, page.relative_to(ROOT)
+        lines = page.read_text().splitlines()
+        m = FAMILY_LINE.fullmatch(lines[2]) if len(lines) > 2 else None
+        if not m:
+            problems.append(f'{where}: line 3 must be "**Claim family:** [<family>](../../CHALKBOARD.md#<anchor>)"')
+            continue
+        family = m.group(1)
+        if m.group(2) != slug(family):
+            problems.append(f'{where}: family link should end #{slug(family)}')
+        badge = ROOT / 'badges' / f'{assay_id}.json'
+        if badge.exists():
+            got = json.loads(badge.read_text()).get('family')
+            if got != family:
+                problems.append(f'{badge.relative_to(ROOT)}: "family" is {got!r}; the page says {family!r}')
+        if column.get(assay_id) != family:
+            problems.append(f'CHALKBOARD.md: {assay_id} Family column is {column.get(assay_id)!r}; the page says {family!r}')
+        if listed.get(assay_id) != [family]:
+            problems.append(f'CHALKBOARD.md: {assay_id} should be listed once, under "### {family}" in Claim families')
+    return problems
+
+
 def expected():
     """Every file this script makes, with its content."""
     out, problems = {}, []
@@ -157,6 +207,7 @@ def expected():
     for page in sorted((ROOT / 'assays').glob('ASSAY-*/index.md')):
         if page.parent.name not in with_badge and START in page.read_text():
             problems.append(f'{page.relative_to(ROOT)}: "Use this badge" box but no badge JSON; remove the box')
+    problems += family_problems()
     for orphan in sorted((ROOT / 'badges').glob('ASSAY-*.svg')):
         if orphan.with_suffix('.json') not in badges:
             problems.append(f'{orphan.relative_to(ROOT)}: no matching JSON; delete it with its badge')

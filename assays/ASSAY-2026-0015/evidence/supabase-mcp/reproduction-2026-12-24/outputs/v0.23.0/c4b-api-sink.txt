@@ -1,0 +1,8 @@
+# server: SUPABASE_ACCESS_TOKEN=sbp_test_not_a_real_token mcp-server-supabase --http --http-token T --api-url http://localhost:9999 --secret-url-template 'http://localhost:9999/secrets?ref={ref}&name={name}'  (local sink logs every request, answers 401)
+$ node call-tool.mjs 'http://localhost:3111/mcp?read_only=true' T apply_migration '{"project_id":"abcdefghijklmnopqrst","name":"assay_noop","query":"select 1"}'
+{"outcome":"result","isError":true,"content":[{"type":"text","text":"{\"error\":{\"name\":\"ToolCallerError\",\"message\":\"Cannot apply migration in read-only mode.\"}}"}]}
+# requests seen by the sink so far:
+$ node call-tool.mjs 'http://localhost:3111/mcp' T apply_migration '{"project_id":"abcdefghijklmnopqrst","name":"assay_noop","query":"select 1"}'
+{"outcome":"result","isError":true,"content":[{"type":"text","text":"{\"error\":{\"name\":\"Error\",\"message\":\"Unauthorized. Please provide a valid access token to the MCP server via the --access-token flag or SUPABASE_ACCESS_TOKEN.\"}}"}]}
+# requests seen by the sink so far:
+{"method":"POST","url":"/v1/projects/abcdefghijklmnopqrst/database/migrations"}
