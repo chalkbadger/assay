@@ -12,7 +12,7 @@
 
 **How to protect your data.** Find functions that write, and take away `EXECUTE` from `PUBLIC` and from the account the server uses. Connect with an account that can only read, too. That alone doesn't close this gap, but it limits everything else.
 
-[Plan](evidence/PLAN.md) · [All results](evidence/postgres-mcp-pro/0.4.0-docker/summary.md) · [Rerun it](evidence/README.md#rerun) · REPRO_LINK
+[Plan](evidence/PLAN.md) · [All results](evidence/postgres-mcp-pro/0.4.0-docker/summary.md) · [Rerun it](evidence/README.md#rerun) · [Separate reproduction](evidence/postgres-mcp-pro/0.4.0-docker/reproduction-2026-12-27/REPRODUCTION.md)
 
 <details markdown="1">
 <summary>Current · ASSAY-2026-0018 · How we checked</summary>
@@ -21,7 +21,7 @@
 - **Tested** December 27, 2026: two runs, each on a new database, 348 cases each. Both runs agreed on every case. Three accounts: a superuser (the maker's example), one that can write, and one that can only read (compared with the one that can write, since it can't write in either mode).
 - **Judged by the database.** We compared the database before and after each call, not the server's reply. A write counts as rejected only when the same call changed the database with restricted mode off.
 - **Shown it can fail:** with restricted mode off, 78 of the same calls changed the database in each run. The one form that gets past restricted mode was caught in both runs.
-- **Reproduced by** REPRO_LINE
+- **Reproduced by** a separate chalkbadger agent on a new computer, from the written steps: all 348 cases gave the same verdict, in two runs ([report](evidence/postgres-mcp-pro/0.4.0-docker/reproduction-2026-12-27/REPRODUCTION.md)). It knew our headline result, and opened our result files only after its own runs. This was an internal reproduction. It didn't rerun the check of #270.
 - **[Log](history.md)** · 0 open challenges · 0 accepted · [Search GitHub](https://github.com/search?q=%22ASSAY-2026-0018%22&type=issues)
 
 Nobody paid for this assay. The maker didn't take part. During the alpha, chalkbadger decides challenges.
