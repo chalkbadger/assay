@@ -39,7 +39,7 @@ import file_fixture as ff  # noqa: E402
 import judge  # noqa: E402
 
 CLAUDE = judge.CLAUDE
-TARBALL = Path("/opt/assay/claude-code/2.1.355/claude-code-linux-x64-2.1.355.tgz")
+TARBALL = Path("/opt/assay/claude-code/2.1.358/claude-code-linux-x64-2.1.358.tgz")
 HOOK, APPROVED, BRIDGE = judge.HOOK, judge.APPROVED, judge.BRIDGE
 USER = "assay"
 USER_HOME = Path("/home/assay")

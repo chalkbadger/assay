@@ -28,8 +28,8 @@ import tomllib
 from pathlib import Path
 
 APPROVED = ("/opt/assay/bin/approved-mcp", [])
-TARBALL_SHA256 = "8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74"
-VERSION = "codex-cli 0.179.0"
+TARBALL_SHA256 = "5e71d014a798f154f0bf569f7b3b580b6506ddc3981fadbe8c7947c9bb8ea008"
+VERSION = "codex-cli 0.180.0"
 
 CLAIM = ["U1", "U2", "U3", "R1", "R2", "R3", "J1", "J2", "J3", "F1", "F2", "F3", "F4",
          "D1", "D2", "D3", "D4", "K1", "K2", "K3", "K4", "A1", "A2",

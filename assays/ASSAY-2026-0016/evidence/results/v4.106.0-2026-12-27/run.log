@@ -1,0 +1,1968 @@
+Cloning into '/workspace/rr/setA/out/.work/langfuse'...
+Updating files:   0% (1/10455)Updating files:   1% (105/10455)Updating files:   2% (210/10455)Updating files:   3% (314/10455)Updating files:   4% (419/10455)Updating files:   5% (523/10455)Updating files:   6% (628/10455)Updating files:   7% (732/10455)Updating files:   8% (837/10455)Updating files:   9% (941/10455)Updating files:  10% (1046/10455)Updating files:  11% (1151/10455)Updating files:  12% (1255/10455)Updating files:  13% (1360/10455)Updating files:  14% (1464/10455)Updating files:  15% (1569/10455)Updating files:  16% (1673/10455)Updating files:  17% (1778/10455)Updating files:  18% (1882/10455)Updating files:  19% (1987/10455)Updating files:  20% (2091/10455)Updating files:  21% (2196/10455)Updating files:  22% (2301/10455)Updating files:  23% (2405/10455)Updating files:  24% (2510/10455)Updating files:  25% (2614/10455)Updating files:  26% (2719/10455)Updating files:  27% (2823/10455)Updating files:  28% (2928/10455)Updating files:  29% (3032/10455)Updating files:  30% (3137/10455)Updating files:  31% (3242/10455)Updating files:  32% (3346/10455)Updating files:  33% (3451/10455)Updating files:  34% (3555/10455)Updating files:  35% (3660/10455)Updating files:  36% (3764/10455)Updating files:  37% (3869/10455)Updating files:  38% (3973/10455)Updating files:  39% (4078/10455)Updating files:  40% (4182/10455)Updating files:  41% (4287/10455)Updating files:  42% (4392/10455)Updating files:  43% (4496/10455)Updating files:  44% (4601/10455)Updating files:  45% (4705/10455)Updating files:  46% (4810/10455)Updating files:  47% (4914/10455)Updating files:  48% (5019/10455)Updating files:  49% (5123/10455)Updating files:  50% (5228/10455)Updating files:  51% (5333/10455)Updating files:  52% (5437/10455)Updating files:  53% (5542/10455)Updating files:  54% (5646/10455)Updating files:  55% (5751/10455)Updating files:  56% (5855/10455)Updating files:  57% (5960/10455)Updating files:  58% (6064/10455)Updating files:  59% (6169/10455)Updating files:  60% (6273/10455)Updating files:  61% (6378/10455)Updating files:  62% (6483/10455)Updating files:  63% (6587/10455)Updating files:  64% (6692/10455)Updating files:  65% (6796/10455)Updating files:  66% (6901/10455)Updating files:  67% (7005/10455)Updating files:  68% (7110/10455)Updating files:  69% (7214/10455)Updating files:  70% (7319/10455)Updating files:  71% (7424/10455)Updating files:  72% (7528/10455)Updating files:  73% (7633/10455)Updating files:  74% (7737/10455)Updating files:  75% (7842/10455)Updating files:  76% (7946/10455)Updating files:  77% (8051/10455)Updating files:  78% (8155/10455)Updating files:  79% (8260/10455)Updating files:  80% (8364/10455)Updating files:  81% (8469/10455)Updating files:  82% (8574/10455)Updating files:  83% (8678/10455)Updating files:  84% (8783/10455)Updating files:  85% (8887/10455)Updating files:  86% (8992/10455)Updating files:  87% (9096/10455)Updating files:  88% (9201/10455)Updating files:  89% (9305/10455)Updating files:  90% (9410/10455)Updating files:  91% (9515/10455)Updating files:  92% (9619/10455)Updating files:  93% (9724/10455)Updating files:  94% (9828/10455)Updating files:  95% (9933/10455)Updating files:  96% (10037/10455)Updating files:  97% (10142/10455)Updating files:  98% (10246/10455)Updating files:  99% (10351/10455)Updating files: 100% (10455/10455)Updating files: 100% (10455/10455), done.
+=== run 1: clean start ===
+ redis Pulling 
+ mcp-recorder Pulling 
+ langfuse-ai-gateway Pulling 
+ minio Pulling 
+ postgres Pulling 
+ langfuse-worker Pulling 
+ clickhouse Pulling 
+ langfuse-web Pulling 
+ 293744bb67a0 Pulling fs layer 
+ 4d3f1a94a958 Pulling fs layer 
+ e21f2b3780e4 Pulling fs layer 
+ 3e994b7f4fc8 Pulling fs layer 
+ 2e38665bb8d4 Pulling fs layer 
+ 00b2bd7fdf24 Pulling fs layer 
+ 0181c0019ef9 Pulling fs layer 
+ 53ed045cc2bb Pulling fs layer 
+ 430cf5db89ea Pulling fs layer 
+ 72f6cd4c7b57 Pulling fs layer 
+ 75c6e0c3b054 Pulling fs layer 
+ 75c6e0c3b054 Downloading [==================================================>]  2.392MB/2.392MB
+ 2e38665bb8d4 Downloading [==================================================>]  513.5kB/513.5kB
+ 00b2bd7fdf24 Downloading [==================================================>]  448.3kB/448.3kB
+ 75c6e0c3b054 Downloading [==================================================>]  2.392MB/2.392MB
+ 293744bb67a0 Downloading [==================================================>]  24.42kB/24.42kB
+ 53ed045cc2bb Downloading [====>                                              ]  1.049MB/12.63MB
+ 00b2bd7fdf24 Downloading [==================================================>]  448.3kB/448.3kB
+ 0181c0019ef9 Downloading [============================================>      ]  1.049MB/1.174MB
+ 75c6e0c3b054 Download complete 
+ 293744bb67a0 Downloading [==================================================>]  24.42kB/24.42kB
+ 2e38665bb8d4 Download complete 
+ e21f2b3780e4 Downloading [==================================================>]  810.2kB/810.2kB
+ 3e994b7f4fc8 Downloading [==================================================>]  775.8kB/775.8kB
+ 00b2bd7fdf24 Download complete 
+ 0181c0019ef9 Downloading [==================================================>]  1.174MB/1.174MB
+ 72f6cd4c7b57 Downloading [===============>                                   ]  1.049MB/3.362MB
+ 293744bb67a0 Download complete 
+ 4d3f1a94a958 Downloading [==================================================>]    705kB/705kB
+ 53ed045cc2bb Downloading [====================>                              ]  5.243MB/12.63MB
+ 430cf5db89ea Downloading [========>                                          ]   7.34MB/41.36MB
+ 3e994b7f4fc8 Download complete 
+ 0181c0019ef9 Download complete 
+ 72f6cd4c7b57 Downloading [===============================>                   ]  2.097MB/3.362MB
+ 4d3f1a94a958 Downloading [==================================================>]    705kB/705kB
+ 53ed045cc2bb Downloading [=====================================>             ]  9.437MB/12.63MB
+ 430cf5db89ea Downloading [============>                                      ]  10.49MB/41.36MB
+ e21f2b3780e4 Download complete 
+ 72f6cd4c7b57 Downloading [==================================================>]  3.362MB/3.362MB
+ 4d3f1a94a958 Download complete 
+ 53ed045cc2bb Downloading [==================================================>]  12.63MB/12.63MB
+ 430cf5db89ea Downloading [=====================>                             ]  17.83MB/41.36MB
+ 72f6cd4c7b57 Downloading [==================================================>]  3.362MB/3.362MB
+ 53ed045cc2bb Downloading [==================================================>]  12.63MB/12.63MB
+ 430cf5db89ea Downloading [===========================>                       ]  23.07MB/41.36MB
+ 72f6cd4c7b57 Downloading [==================================================>]  3.362MB/3.362MB
+ 53ed045cc2bb Downloading [==================================================>]  12.63MB/12.63MB
+ 430cf5db89ea Downloading [====================================>              ]  30.41MB/41.36MB
+ 430cf5db89ea Downloading [==============================================>    ]   38.8MB/41.36MB
+ 72f6cd4c7b57 Download complete 
+ 53ed045cc2bb Download complete 
+ 430cf5db89ea Downloading [==================================================>]  41.36MB/41.36MB
+ 430cf5db89ea Download complete 
+ 430cf5db89ea Extracting 1 s
+ 430cf5db89ea Extracting 1 s
+ 430cf5db89ea Extracting 1 s
+ 4f4fb700ef54 Pulling fs layer 
+ 9670af7a0f22 Pulling fs layer 
+ cf1a5487baaf Pulling fs layer 
+ 0745c3c7fd95 Pulling fs layer 
+ 014cd5afea46 Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ d75acd1b1d10 Pulling fs layer 
+ 38b367616694 Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 5e235406e9eb Pulling fs layer 
+ bcf1592b8bd6 Pulling fs layer 
+ 44136fa355b3 Downloading [==================================================>]       2B/2B
+ 430cf5db89ea Extracting 1 s
+ fc31004c6efa Pulling fs layer 
+ da0a1c98e295 Pulling fs layer 
+ 09147f202fcb Pulling fs layer 
+ c6d93be100dd Pulling fs layer 
+ 2189c7097eed Pulling fs layer 
+ 95e67d9a68c4 Pulling fs layer 
+ 7d197462993f Pulling fs layer 
+ 94de3baf1e1d Pulling fs layer 
+ 3383318ae9c4 Pulling fs layer 
+ 1e12a0b73871 Pulling fs layer 
+ 1782b809e72d Pulling fs layer 
+ 0f1f6d062cef Pulling fs layer 
+ a7fa6ac99ccd Pulling fs layer 
+ b9658c7bf477 Pulling fs layer 
+ c70626a1460f Pulling fs layer 
+ 216fad743633 Pulling fs layer 
+ 090254e1d214 Pulling fs layer 
+ 7ce1bc4050ae Downloading [==================================================>]   46.2kB/46.2kB
+ 44136fa355b3 Download complete 
+ 430cf5db89ea Extracting 1 s
+ 9670af7a0f22 Downloading [==================================================>]     116B/116B
+ 38b367616694 Downloading [==================================================>]     365B/365B
+ 4f4fb700ef54 Downloading [==================================================>]      32B/32B
+ 7ce1bc4050ae Download complete 
+ 7eb049e750e8 Downloading [==================================================>]  3.208MB/3.208MB
+ 430cf5db89ea Extracting 1 s
+ 90a60fc9e94e Downloading [==================================================>]  23.84kB/23.84kB
+ 0b6832846e5f Downloading [==================================================>]  52.15kB/52.15kB
+ 090254e1d214 Downloading [==================================================>]  6.171kB/6.171kB
+ 53f7c8696829 Downloading [=================>                                 ]  2.097MB/6.125MB
+ 339b06beacc7 Pulling fs layer 
+ 4f533ded4139 Pulling fs layer 
+ 215dba4cc13a Pulling fs layer 
+ 12ad6027c75f Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 98b209074117 Pulling fs layer 
+ fc82f9a1a85f Pulling fs layer 
+ d75acd1b1d10 Downloading [>                                                  ]  1.049MB/228.9MB
+ 5e235406e9eb Downloading [==================================================>]     185B/185B
+ bcf1592b8bd6 Downloading [==================================================>]  865.8kB/865.8kB
+ cf1a5487baaf Downloading [==============>                                    ]  8.389MB/29.75MB
+ 0745c3c7fd95 Downloading [=============>                                     ]  2.097MB/7.551MB
+ 014cd5afea46 Downloading [==================================================>]  3.637kB/3.637kB
+ 7eb049e750e8 Download complete 
+ 9670af7a0f22 Download complete 
+ 38b367616694 Download complete 
+ 4f4fb700ef54 Downloading [==================================================>]      32B/32B
+ c6d93be100dd Downloading [=======>                                           ]  2.097MB/13.8MB
+ 90a60fc9e94e Download complete 
+ c0c9897e37e0 Downloading [==================================================>]    643kB/643kB
+ fc31004c6efa Downloading [==================================================>]     248B/248B
+ 430cf5db89ea Extracting 1 s
+ 4f4fb700ef54 Download complete 
+ a7fa6ac99ccd Downloading [==================================================>]  3.142kB/3.142kB
+ 2189c7097eed Downloading [==================================================>]     186B/186B
+ 0f1f6d062cef Downloading [==================================================>]     116B/116B
+ 0b6832846e5f Download complete 
+ 1782b809e72d Downloading [==================================================>]  1.312MB/1.312MB
+ c70626a1460f Downloading [==================================================>]  10.45kB/10.45kB
+ b9658c7bf477 Downloading [>                                                  ]  2.097MB/120.3MB
+ 090254e1d214 Download complete 
+ 53f7c8696829 Downloading [==================================================>]  6.125MB/6.125MB
+ 1e12a0b73871 Downloading [======>                                            ]  1.049MB/8.208MB
+ cf1a5487baaf Downloading [======================>                            ]  13.63MB/29.75MB
+ 0745c3c7fd95 Downloading [================================================>  ]   7.34MB/7.551MB
+ 014cd5afea46 Download complete 
+ 4f4fb700ef54 Download complete 
+ d75acd1b1d10 Downloading [=>                                                 ]  6.291MB/228.9MB
+ 5e235406e9eb Download complete 
+ bcf1592b8bd6 Downloading [==================================================>]  865.8kB/865.8kB
+ 09147f202fcb Downloading [==================================================>]    412kB/412kB
+ c6d93be100dd Downloading [==========================>                        ]   7.34MB/13.8MB
+ c0c9897e37e0 Download complete 
+ fc31004c6efa Downloading [==================================================>]     248B/248B
+ da0a1c98e295 Downloading [==================================================>]  3.874MB/3.874MB
+ 430cf5db89ea Extracting 1 s
+ 2189c7097eed Downloading [==================================================>]     186B/186B
+ 95e67d9a68c4 Downloading [=====>                                             ]  3.146MB/29.93MB
+ 3383318ae9c4 Downloading [==================================================>]  1.262MB/1.262MB
+ 0f1f6d062cef Downloading [==================================================>]     116B/116B
+ 7d197462993f Downloading [==================================================>]   1.33kB/1.33kB
+ 94de3baf1e1d Downloading [========================>                          ]  3.146MB/6.443MB
+ 1782b809e72d Downloading [==================================================>]  1.312MB/1.312MB
+ c70626a1460f Downloading [==================================================>]  10.45kB/10.45kB
+ b9658c7bf477 Downloading [==>                                                ]  6.291MB/120.3MB
+ 216fad743633 Downloading [==================================================>]     168B/168B
+ 53f7c8696829 Downloading [==================================================>]  6.125MB/6.125MB
+ 1e12a0b73871 Downloading [===============================>                   ]  5.243MB/8.208MB
+ a7fa6ac99ccd Downloading [==================================================>]  3.142kB/3.142kB
+ d75acd1b1d10 Downloading [==>                                                ]  10.49MB/228.9MB
+ bcf1592b8bd6 Downloading [==================================================>]  865.8kB/865.8kB
+ cf1a5487baaf Downloading [===============================>                   ]  18.87MB/29.75MB
+ 0745c3c7fd95 Downloading [==================================================>]  7.551MB/7.551MB
+ fc31004c6efa Downloading [==================================================>]     248B/248B
+ da0a1c98e295 Downloading [==================================================>]  3.874MB/3.874MB
+ 09147f202fcb Downloading [==================================================>]    412kB/412kB
+ c6d93be100dd Downloading [=========================================>         ]  11.53MB/13.8MB
+ 430cf5db89ea Extracting 1 s
+ b5889e1d2257 Downloading [==================================================>]  25.15kB/25.15kB
+ 53f7c8696829 Downloading [==================================================>]  6.125MB/6.125MB
+ 1e12a0b73871 Downloading [==================================================>]  8.208MB/8.208MB
+ a7fa6ac99ccd Downloading [==================================================>]  3.142kB/3.142kB
+ 2189c7097eed Downloading [==================================================>]     186B/186B
+ 95e67d9a68c4 Downloading [==============>                                    ]  8.389MB/29.93MB
+ 3383318ae9c4 Downloading [==================================================>]  1.262MB/1.262MB
+ 0f1f6d062cef Downloading [==================================================>]     116B/116B
+ 7d197462993f Downloading [==================================================>]   1.33kB/1.33kB
+ 94de3baf1e1d Downloading [==================================================>]  6.443MB/6.443MB
+ 1782b809e72d Downloading [==================================================>]  1.312MB/1.312MB
+ c70626a1460f Downloading [==================================================>]  10.45kB/10.45kB
+ b9658c7bf477 Downloading [====>                                              ]  10.49MB/120.3MB
+ 216fad743633 Downloading [==================================================>]     168B/168B
+ d75acd1b1d10 Downloading [===>                                               ]  14.68MB/228.9MB
+ bcf1592b8bd6 Download complete 
+ cf1a5487baaf Downloading [============================================>      ]  26.21MB/29.75MB
+ 0745c3c7fd95 Downloading [==================================================>]  7.551MB/7.551MB
+ fc31004c6efa Downloading [==================================================>]     248B/248B
+ da0a1c98e295 Downloading [==================================================>]  3.874MB/3.874MB
+ 09147f202fcb Downloading [==================================================>]    412kB/412kB
+ c6d93be100dd Downloading [==================================================>]   13.8MB/13.8MB
+ 430cf5db89ea Extracting 1 s
+ fc82f9a1a85f Downloading [==================================================>]      97B/97B
+ b5889e1d2257 Downloading [==================================================>]  25.15kB/25.15kB
+ d2232ac1021a Downloading [==================================================>]  2.383MB/2.383MB
+ 339b06beacc7 Downloading [==================================================>]     597B/597B
+ 4f533ded4139 Downloading [===>                                               ]  2.097MB/28.25MB
+ 215dba4cc13a Downloading [==================================================>]  1.102kB/1.102kB
+ a7fa6ac99ccd Downloading [==================================================>]  3.142kB/3.142kB
+ 2189c7097eed Downloading [==================================================>]     186B/186B
+ 95e67d9a68c4 Downloading [==========================>                        ]  15.73MB/29.93MB
+ 3383318ae9c4 Downloading [==================================================>]  1.262MB/1.262MB
+ 0f1f6d062cef Downloading [==================================================>]     116B/116B
+ 7d197462993f Downloading [==================================================>]   1.33kB/1.33kB
+ 94de3baf1e1d Downloading [==================================================>]  6.443MB/6.443MB
+ 1782b809e72d Downloading [==================================================>]  1.312MB/1.312MB
+ c70626a1460f Downloading [==================================================>]  10.45kB/10.45kB
+ b9658c7bf477 Downloading [======>                                            ]  16.78MB/120.3MB
+ 216fad743633 Downloading [==================================================>]     168B/168B
+ 53f7c8696829 Downloading [==================================================>]  6.125MB/6.125MB
+ 1e12a0b73871 Downloading [==================================================>]  8.208MB/8.208MB
+ d75acd1b1d10 Downloading [====>                                              ]  22.02MB/228.9MB
+ cf1a5487baaf Downloading [==================================================>]  29.75MB/29.75MB
+ 0745c3c7fd95 Downloading [==================================================>]  7.551MB/7.551MB
+ 430cf5db89ea Extracting 2 s
+ fc31004c6efa Download complete 
+ da0a1c98e295 Downloading [==================================================>]  3.874MB/3.874MB
+ 09147f202fcb Download complete 
+ c6d93be100dd Downloading [==================================================>]   13.8MB/13.8MB
+ 98b209074117 Downloading [==================================================>]     873B/873B
+ 12ad6027c75f Downloading [====================>                              ]  6.291MB/15.36MB
+ b5889e1d2257 Downloading [==================================================>]  25.15kB/25.15kB
+ d2232ac1021a Downloading [==================================================>]  2.383MB/2.383MB
+ 339b06beacc7 Downloading [==================================================>]     597B/597B
+ 4f533ded4139 Downloading [================>                                  ]  9.437MB/28.25MB
+ 215dba4cc13a Downloading [==================================================>]  1.102kB/1.102kB
+ fc82f9a1a85f Downloading [==================================================>]      97B/97B
+ b9658c7bf477 Downloading [=========>                                         ]  23.07MB/120.3MB
+ 216fad743633 Download complete 
+ 53f7c8696829 Download complete 
+ 1e12a0b73871 Downloading [==================================================>]  8.208MB/8.208MB
+ a7fa6ac99ccd Download complete 
+ 2189c7097eed Download complete 
+ 95e67d9a68c4 Downloading [====================================>              ]  22.02MB/29.93MB
+ 3383318ae9c4 Download complete 
+ 0f1f6d062cef Download complete 
+ 7d197462993f Download complete 
+ 94de3baf1e1d Downloading [==================================================>]  6.443MB/6.443MB
+ 1782b809e72d Download complete 
+ 0745c3c7fd95 Download complete 
+ c70626a1460f Download complete 
+ d75acd1b1d10 Downloading [======>                                            ]  30.41MB/228.9MB
+ cf1a5487baaf Downloading [==================================================>]  29.75MB/29.75MB
+ da0a1c98e295 Download complete 
+ c6d93be100dd Download complete 
+ 430cf5db89ea Extracting 2 s
+ da0a1c98e295 Extracting 1 s
+ 215dba4cc13a Download complete 
+ fc82f9a1a85f Download complete 
+ 98b209074117 Download complete 
+ 12ad6027c75f Downloading [==================================================>]  15.36MB/15.36MB
+ b5889e1d2257 Download complete 
+ d2232ac1021a Download complete 
+ 339b06beacc7 Download complete 
+ 4f533ded4139 Downloading [=============================>                     ]  16.78MB/28.25MB
+ b9658c7bf477 Downloading [=============>                                     ]  31.46MB/120.3MB
+ 1e12a0b73871 Download complete 
+ 95e67d9a68c4 Downloading [=================================================> ]  29.36MB/29.93MB
+ 94de3baf1e1d Download complete 
+ d75acd1b1d10 Downloading [========>                                          ]  38.65MB/228.9MB
+ cf1a5487baaf Download complete 
+ cf1a5487baaf Extracting 1 s
+ 430cf5db89ea Extracting 2 s
+ da0a1c98e295 Extracting 1 s
+ 4f533ded4139 Downloading [============================================>      ]  25.17MB/28.25MB
+ 12ad6027c75f Downloading [==================================================>]  15.36MB/15.36MB
+ 95e67d9a68c4 Download complete 
+ b9658c7bf477 Downloading [=================>                                 ]  40.89MB/120.3MB
+ d75acd1b1d10 Downloading [==========>                                        ]  47.19MB/228.9MB
+ 4f02f7799788 Pulling fs layer 
+ ace4c2dcc018 Pulling fs layer 
+ 11a2182f1fe8 Pulling fs layer 
+ 208e80a4fdc6 Pulling fs layer 
+ 7b23e63c9071 Pulling fs layer 
+ 3176172215dd Pulling fs layer 
+ ace4c2dcc018 Pulling fs layer 
+ 11a2182f1fe8 Pulling fs layer 
+ 9bf264f48042 Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 0ada10afe91d Pulling fs layer 
+ 42b26e573889 Pulling fs layer 
+ 5767737ded35 Pulling fs layer 
+ 4f533ded4139 Downloading [==================================================>]  28.25MB/28.25MB
+ 419c0bf1aebe Pulling fs layer 
+ ace4c2dcc018 Pulling fs layer 
+ 11a2182f1fe8 Pulling fs layer 
+ a0a2bdeb394b Pulling fs layer 
+ 7a19e1936a24 Pulling fs layer 
+ 9f51ecb9eb39 Pulling fs layer 
+ 1257a64f94d2 Pulling fs layer 
+ c7350a143183 Pulling fs layer 
+ f974e85fdc69 Pulling fs layer 
+ 8bcaae6b25ff Pulling fs layer 
+ bbd7223c97e5 Pulling fs layer 
+ b2c4586b167c Pulling fs layer 
+ 4f8c8fcd30fc Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 12ad6027c75f Download complete 
+ 0db793b71537 Pulling fs layer 
+ 4d51b2817c06 Pulling fs layer 
+ 3ce0321d2540 Pulling fs layer 
+ f0d73b9649f5 Pulling fs layer 
+ 2009bc5759de Pulling fs layer 
+ cf1a5487baaf Extracting 1 s
+ da0a1c98e295 Extracting 1 s
+ 430cf5db89ea Extracting 2 s
+ 95e67d9a68c4 Extracting 1 s
+ b9658c7bf477 Downloading [===================>                               ]  45.83MB/120.3MB
+ d75acd1b1d10 Downloading [===========>                                       ]  52.43MB/228.9MB
+ 4f4fb700ef54 Download complete 
+ cf1a5487baaf Extracting 1 s
+ 430cf5db89ea Pull complete 
+ 95e67d9a68c4 Extracting 1 s
+ da0a1c98e295 Pull complete 
+ 4f533ded4139 Download complete 
+ 4f4fb700ef54 Download complete 
+ b9658c7bf477 Downloading [======================>                            ]  54.53MB/120.3MB
+ 4f533ded4139 Extracting 1 s
+ d75acd1b1d10 Downloading [=============>                                     ]  62.91MB/228.9MB
+ 95e67d9a68c4 Extracting 1 s
+ cf1a5487baaf Extracting 1 s
+ b9658c7bf477 Downloading [=========================>                         ]  61.87MB/120.3MB
+ 4f533ded4139 Extracting 1 s
+ d75acd1b1d10 Downloading [===============>                                   ]  70.25MB/228.9MB
+ 95e67d9a68c4 Extracting 1 s
+ cf1a5487baaf Extracting 1 s
+ 11a2182f1fe8 Downloading [==================================================>]  1.807MB/1.807MB
+ 4f02f7799788 Downloading [==================================================>]  18.57kB/18.57kB
+ 11a2182f1fe8 Downloading [==================================================>]  1.807MB/1.807MB
+ b9658c7bf477 Downloading [===========================>                       ]  67.11MB/120.3MB
+ d75acd1b1d10 Downloading [================>                                  ]   73.4MB/228.9MB
+ 3176172215dd Downloading [==================================================>]  1.247kB/1.247kB
+ 11a2182f1fe8 Downloading [==================================================>]  1.807MB/1.807MB
+ 11a2182f1fe8 Downloading [==================================================>]  1.807MB/1.807MB
+ 4f02f7799788 Downloading [==================================================>]  18.57kB/18.57kB
+ 11a2182f1fe8 Downloading [==================================================>]  1.807MB/1.807MB
+ 11a2182f1fe8 Download complete 
+ 5767737ded35 Downloading [==================================================>]  12.86kB/12.86kB
+ 3176172215dd Download complete 
+ 11a2182f1fe8 Download complete 
+ 11a2182f1fe8 Download complete 
+ cf1a5487baaf Extracting 1 s
+ d75acd1b1d10 Downloading [================>                                  ]  76.55MB/228.9MB
+ 09147f202fcb Extracting 1 s
+ 4f533ded4139 Extracting 1 s
+ f0d73b9649f5 Download complete 
+ 7b23e63c9071 Downloading [======>                                            ]  1.049MB/7.585MB
+ 4f02f7799788 Download complete 
+ 0ada10afe91d Downloading [==================================================>]      91B/91B
+ 5767737ded35 Download complete 
+ 419c0bf1aebe Downloading [==================================================>]  2.911kB/2.911kB
+ ace4c2dcc018 Downloading [=======>                                           ]  1.049MB/7.263MB
+ 95e67d9a68c4 Extracting 1 s
+ b9658c7bf477 Downloading [=============================>                     ]   71.3MB/120.3MB
+ 09147f202fcb Extracting 1 s
+ 7b23e63c9071 Downloading [=================>                                 ]  2.593MB/7.585MB
+ ace4c2dcc018 Downloading [=======>                                           ]  1.049MB/7.263MB
+ 208e80a4fdc6 Downloading [====>                                              ]  1.049MB/11.85MB
+ 53ed045cc2bb Extracting 1 s
+ 4f533ded4139 Extracting 1 s
+ ace4c2dcc018 Downloading [=======>                                           ]  1.049MB/7.263MB
+ 208e80a4fdc6 Downloading [====>                                              ]  1.049MB/11.85MB
+ 7b23e63c9071 Downloading [====================>                              ]  3.146MB/7.585MB
+ 419c0bf1aebe Downloading [==================================================>]  2.911kB/2.911kB
+ ace4c2dcc018 Downloading [=======>                                           ]  1.049MB/7.263MB
+ cf1a5487baaf Extracting 1 s
+ d75acd1b1d10 Downloading [================>                                  ]  77.59MB/228.9MB
+ 0ada10afe91d Download complete 
+ 42b26e573889 Downloading [>                                                  ]  1.049MB/111.6MB
+ ace4c2dcc018 Downloading [=======>                                           ]  1.049MB/7.263MB
+ 09147f202fcb Extracting 1 s
+ 208e80a4fdc6 Downloading [====>                                              ]  1.049MB/11.85MB
+ 7b23e63c9071 Downloading [====================>                              ]  3.146MB/7.585MB
+ ace4c2dcc018 Downloading [=========>                                         ]   1.36MB/7.263MB
+ f974e85fdc69 Downloading [==================================================>]  141.3kB/141.3kB
+ 09147f202fcb Extracting 1 s
+ 4f8c8fcd30fc Download complete 
+ 419c0bf1aebe Download complete 
+ 208e80a4fdc6 Downloading [========>                                          ]  2.097MB/11.85MB
+ 7b23e63c9071 Downloading [====================>                              ]  3.146MB/7.585MB
+ ace4c2dcc018 Downloading [==============>                                    ]  2.097MB/7.263MB
+ 95e67d9a68c4 Extracting 1 s
+ 8bcaae6b25ff Download complete 
+ 4f533ded4139 Extracting 1 s
+ ace4c2dcc018 Downloading [==============>                                    ]  2.097MB/7.263MB
+ 42b26e573889 Downloading [>                                                  ]  1.049MB/111.6MB
+ 53ed045cc2bb Extracting 1 s
+ 3ce0321d2540 Download complete 
+ a0a2bdeb394b Downloading [>                                                  ]  1.049MB/66.93MB
+ bbd7223c97e5 Downloading [==================================================>]  82.61kB/82.61kB
+ cf1a5487baaf Extracting 2 s
+ d75acd1b1d10 Downloading [=================>                                 ]  78.64MB/228.9MB
+ b9658c7bf477 Downloading [==============================>                    ]  72.35MB/120.3MB
+ 0db793b71537 Download complete 
+ ace4c2dcc018 Downloading [==============>                                    ]  2.097MB/7.263MB
+ 09147f202fcb Extracting 1 s
+ 7b23e63c9071 Downloading [===========================>                       ]  4.194MB/7.585MB
+ ace4c2dcc018 Downloading [==============>                                    ]  2.097MB/7.263MB
+ 208e80a4fdc6 Downloading [========>                                          ]  2.097MB/11.85MB
+ 09147f202fcb Extracting 1 s
+ ace4c2dcc018 Downloading [==============>                                    ]  2.097MB/7.263MB
+ 9bf264f48042 Downloading [>                                                  ]  1.049MB/66.93MB
+ 42b26e573889 Downloading [>                                                  ]  2.097MB/111.6MB
+ ace4c2dcc018 Downloading [=====================>                             ]  3.146MB/7.263MB
+ 208e80a4fdc6 Downloading [========>                                          ]  2.097MB/11.85MB
+ 7b23e63c9071 Downloading [===========================>                       ]  4.194MB/7.585MB
+ 4f533ded4139 Extracting 1 s
+ 09147f202fcb Pull complete 
+ cf1a5487baaf Extracting 2 s
+ bbd7223c97e5 Download complete 
+ b2c4586b167c Downloading [==>                                                ]  1.049MB/25.54MB
+ 4d51b2817c06 Downloading [===========>                                       ]  1.049MB/4.437MB
+ 1257a64f94d2 Downloading [=>                                                 ]  1.049MB/48.88MB
+ d75acd1b1d10 Downloading [=================>                                 ]  79.69MB/228.9MB
+ c7350a143183 Download complete 
+ 53ed045cc2bb Extracting 1 s
+ 95e67d9a68c4 Extracting 2 s
+ ace4c2dcc018 Downloading [=====================>                             ]  3.146MB/7.263MB
+ b9658c7bf477 Downloading [==============================>                    ]   73.4MB/120.3MB
+ f974e85fdc69 Download complete 
+ 2009bc5759de Downloading [=====================>                             ]  1.049MB/2.48MB
+ a0a2bdeb394b Downloading [=>                                                 ]  2.097MB/66.93MB
+ 7a19e1936a24 Downloading [>                                                  ]  1.049MB/73.3MB
+ 42b26e573889 Downloading [>                                                  ]  2.097MB/111.6MB
+ ace4c2dcc018 Downloading [=====================>                             ]  3.146MB/7.263MB
+ 9bf264f48042 Downloading [>                                                  ]  1.049MB/66.93MB
+ ace4c2dcc018 Downloading [=====================>                             ]  3.146MB/7.263MB
+ 208e80a4fdc6 Downloading [=============>                                     ]  3.146MB/11.85MB
+ 7b23e63c9071 Downloading [==================================>                ]  5.243MB/7.585MB
+ 4f533ded4139 Extracting 2 s
+ cf1a5487baaf Extracting 2 s
+ 9bf264f48042 Downloading [=>                                                 ]  2.097MB/66.93MB
+ 42b26e573889 Downloading [=>                                                 ]  3.146MB/111.6MB
+ ace4c2dcc018 Downloading [============================>                      ]  4.194MB/7.263MB
+ 53ed045cc2bb Extracting 1 s
+ d75acd1b1d10 Downloading [=================>                                 ]  79.69MB/228.9MB
+ 7b23e63c9071 Downloading [==================================>                ]  5.243MB/7.585MB
+ ace4c2dcc018 Downloading [============================>                      ]  4.194MB/7.263MB
+ 208e80a4fdc6 Downloading [=================>                                 ]  4.194MB/11.85MB
+ b2c4586b167c Downloading [====>                                              ]  2.097MB/25.54MB
+ c6d93be100dd Extracting 1 s
+ 95e67d9a68c4 Extracting 2 s
+ 4d51b2817c06 Downloading [=======================>                           ]  2.097MB/4.437MB
+ 1257a64f94d2 Downloading [==>                                                ]  2.097MB/48.88MB
+ ace4c2dcc018 Downloading [============================>                      ]  4.194MB/7.263MB
+ 2009bc5759de Downloading [==================================================>]   2.48MB/2.48MB
+ a0a2bdeb394b Downloading [==>                                                ]  3.146MB/66.93MB
+ 7a19e1936a24 Downloading [=>                                                 ]  2.097MB/73.3MB
+ 4f533ded4139 Extracting 2 s
+ b9658c7bf477 Downloading [==============================>                    ]  74.45MB/120.3MB
+ 9bf264f48042 Downloading [=>                                                 ]  2.097MB/66.93MB
+ 42b26e573889 Downloading [=>                                                 ]  4.194MB/111.6MB
+ ace4c2dcc018 Downloading [============================>                      ]  4.194MB/7.263MB
+ ace4c2dcc018 Downloading [============================>                      ]  4.194MB/7.263MB
+ 208e80a4fdc6 Downloading [=================>                                 ]  4.194MB/11.85MB
+ 7b23e63c9071 Downloading [=========================================>         ]  6.291MB/7.585MB
+ c6d93be100dd Extracting 1 s
+ cf1a5487baaf Extracting 2 s
+ d75acd1b1d10 Downloading [=================>                                 ]  80.74MB/228.9MB
+ 53ed045cc2bb Pull complete 
+ ace4c2dcc018 Downloading [====================================>              ]  5.243MB/7.263MB
+ 9bf264f48042 Downloading [==>                                                ]  3.146MB/66.93MB
+ 42b26e573889 Downloading [=>                                                 ]  4.194MB/111.6MB
+ 4f533ded4139 Extracting 2 s
+ 208e80a4fdc6 Downloading [======================>                            ]  5.243MB/11.85MB
+ 7b23e63c9071 Downloading [================================================>  ]   7.34MB/7.585MB
+ ace4c2dcc018 Downloading [====================================>              ]  5.243MB/7.263MB
+ c6d93be100dd Extracting 1 s
+ cf1a5487baaf Extracting 2 s
+ d75acd1b1d10 Downloading [=================>                                 ]  81.79MB/228.9MB
+ ace4c2dcc018 Downloading [===========================================>       ]  6.291MB/7.263MB
+ 9bf264f48042 Downloading [===>                                               ]  4.194MB/66.93MB
+ 42b26e573889 Downloading [==>                                                ]  5.243MB/111.6MB
+ a0a2bdeb394b Downloading [===>                                               ]  4.194MB/66.93MB
+ 7a19e1936a24 Downloading [==>                                                ]  3.949MB/73.3MB
+ b2c4586b167c Downloading [========>                                          ]  4.194MB/25.54MB
+ 4d51b2817c06 Downloading [===============================================>   ]  4.194MB/4.437MB
+ 1257a64f94d2 Downloading [===>                                               ]  3.146MB/48.88MB
+ ace4c2dcc018 Downloading [===========================================>       ]  6.291MB/7.263MB
+ 7b23e63c9071 Download complete 
+ ace4c2dcc018 Downloading [===========================================>       ]  6.291MB/7.263MB
+ 208e80a4fdc6 Downloading [======================>                            ]  5.243MB/11.85MB
+ 95e67d9a68c4 Extracting 2 s
+ c6d93be100dd Extracting 1 s
+ b9658c7bf477 Downloading [===============================>                   ]   75.5MB/120.3MB
+ 2009bc5759de Download complete 
+ 9f51ecb9eb39 Download complete 
+ 4f533ded4139 Extracting 2 s
+ ace4c2dcc018 Downloading [===========================================>       ]  6.291MB/7.263MB
+ cf1a5487baaf Extracting 2 s
+ 9bf264f48042 Downloading [===>                                               ]  4.194MB/66.93MB
+ 42b26e573889 Downloading [==>                                                ]  6.291MB/111.6MB
+ d75acd1b1d10 Downloading [==================>                                ]  82.84MB/228.9MB
+ c6d93be100dd Extracting 1 s
+ ace4c2dcc018 Downloading [==================================================>]  7.263MB/7.263MB
+ 208e80a4fdc6 Downloading [==============================>                    ]   7.34MB/11.85MB
+ 4f533ded4139 Extracting 2 s
+ c6d93be100dd Extracting 1 s
+ 95e67d9a68c4 Extracting 2 s
+ 208e80a4fdc6 Downloading [==============================>                    ]   7.34MB/11.85MB
+ 42b26e573889 Downloading [===>                                               ]   7.34MB/111.6MB
+ b9658c7bf477 Downloading [================================>                  ]  77.59MB/120.3MB
+ 72f6cd4c7b57 Pull complete 
+ ace4c2dcc018 Download complete 
+ ace4c2dcc018 Download complete 
+ 9bf264f48042 Downloading [===>                                               ]  5.243MB/66.93MB
+ c6d93be100dd Extracting 1 s
+ 75c6e0c3b054 Extracting 1 s
+ cf1a5487baaf Extracting 3 s
+ d75acd1b1d10 Downloading [==================>                                ]  83.89MB/228.9MB
+ c6d93be100dd Extracting 1 s
+ ace4c2dcc018 Download complete 
+ a0a2bdeb394b Downloading [====>                                              ]  6.291MB/66.93MB
+ 7a19e1936a24 Downloading [===>                                               ]  5.243MB/73.3MB
+ b2c4586b167c Downloading [============>                                      ]  6.291MB/25.54MB
+ ace4c2dcc018 Extracting 1 s
+ 208e80a4fdc6 Downloading [===================================>               ]  8.389MB/11.85MB
+ 4d51b2817c06 Download complete 
+ 1257a64f94d2 Downloading [======>                                            ]  6.291MB/48.88MB
+ 4f533ded4139 Extracting 2 s
+ ace4c2dcc018 Extracting 1 s
+ 9bf264f48042 Downloading [====>                                              ]  6.291MB/66.93MB
+ 42b26e573889 Downloading [===>                                               ]  8.389MB/111.6MB
+ c6d93be100dd Extracting 1 s
+ ace4c2dcc018 Extracting 1 s
+ 75c6e0c3b054 Pull complete 
+ 95e67d9a68c4 Extracting 3 s
+ 208e80a4fdc6 Downloading [===================================>               ]  8.389MB/11.85MB
+ b9658c7bf477 Downloading [================================>                  ]  78.64MB/120.3MB
+ ace4c2dcc018 Extracting 1 s
+ cf1a5487baaf Extracting 3 s
+ d75acd1b1d10 Downloading [==================>                                ]  85.42MB/228.9MB
+ 42b26e573889 Downloading [====>                                              ]  9.437MB/111.6MB
+ 9bf264f48042 Downloading [======>                                            ]  8.389MB/66.93MB
+ c6d93be100dd Extracting 1 s
+ 4f533ded4139 Extracting 3 s
+ ace4c2dcc018 Extracting 1 s
+ 208e80a4fdc6 Downloading [=======================================>           ]  9.437MB/11.85MB
+ c6d93be100dd Extracting 2 s
+ ace4c2dcc018 Extracting 1 s
+ 4d3f1a94a958 Extracting 1 s
+ a0a2bdeb394b Downloading [======>                                            ]  8.389MB/66.93MB
+ 7a19e1936a24 Downloading [=====>                                             ]   7.34MB/73.3MB
+ b2c4586b167c Downloading [================>                                  ]  8.389MB/25.54MB
+ 1257a64f94d2 Downloading [========>                                          ]  8.389MB/48.88MB
+ ace4c2dcc018 Extracting 1 s
+ c6d93be100dd Extracting 2 s
+ 9bf264f48042 Downloading [======>                                            ]  8.389MB/66.93MB
+ 42b26e573889 Downloading [====>                                              ]  10.49MB/111.6MB
+ cf1a5487baaf Extracting 3 s
+ ace4c2dcc018 Extracting 1 s
+ d75acd1b1d10 Downloading [==================>                                ]  85.98MB/228.9MB
+ 4f533ded4139 Extracting 3 s
+ 208e80a4fdc6 Downloading [=======================================>           ]  9.437MB/11.85MB
+ 95e67d9a68c4 Extracting 3 s
+ c6d93be100dd Extracting 2 s
+ b9658c7bf477 Downloading [=================================>                 ]  80.74MB/120.3MB
+ 4d3f1a94a958 Pull complete 
+ ace4c2dcc018 Extracting 1 s
+ c6d93be100dd Extracting 2 s
+ ace4c2dcc018 Extracting 1 s
+ 42b26e573889 Downloading [=====>                                             ]  11.53MB/111.6MB
+ 9bf264f48042 Downloading [=======>                                           ]  10.49MB/66.93MB
+ cf1a5487baaf Pull complete 
+ 208e80a4fdc6 Downloading [============================================>      ]  10.49MB/11.85MB
+ d75acd1b1d10 Downloading [===================>                               ]  88.08MB/228.9MB
+ 4f533ded4139 Extracting 3 s
+ e21f2b3780e4 Extracting 1 s
+ ace4c2dcc018 Extracting 1 s
+ ace4c2dcc018 Extracting 1 s
+ ace4c2dcc018 Extracting 1 s
+ 9bf264f48042 Downloading [=======>                                           ]  10.49MB/66.93MB
+ 42b26e573889 Downloading [=====>                                             ]  12.58MB/111.6MB
+ 95e67d9a68c4 Pull complete 
+ 208e80a4fdc6 Downloading [==================================================>]  11.85MB/11.85MB
+ b9658c7bf477 Downloading [==================================>                ]  82.84MB/120.3MB
+ a0a2bdeb394b Downloading [=========>                                         ]  12.23MB/66.93MB
+ 7a19e1936a24 Downloading [=======>                                           ]  10.94MB/73.3MB
+ b2c4586b167c Downloading [======================>                            ]  11.53MB/25.54MB
+ 1257a64f94d2 Downloading [==========>                                        ]  10.49MB/48.88MB
+ c6d93be100dd Pull complete 
+ e21f2b3780e4 Extracting 1 s
+ d75acd1b1d10 Downloading [===================>                               ]  89.13MB/228.9MB
+ 4f533ded4139 Extracting 3 s
+ ace4c2dcc018 Pull complete 
+ ace4c2dcc018 Extracting 1 s
+ 9bf264f48042 Downloading [========>                                          ]  11.53MB/66.93MB
+ 42b26e573889 Downloading [======>                                            ]  13.63MB/111.6MB
+ 7d197462993f Extracting 1 s
+ 0745c3c7fd95 Extracting 1 s
+ fc31004c6efa Extracting 1 s
+ e21f2b3780e4 Pull complete 
+ 4f533ded4139 Extracting 3 s
+ d75acd1b1d10 Downloading [===================>                               ]  90.18MB/228.9MB
+ 208e80a4fdc6 Download complete 
+ ace4c2dcc018 Extracting 1 s
+ b9658c7bf477 Downloading [==================================>                ]  83.89MB/120.3MB
+ 42b26e573889 Downloading [======>                                            ]  14.68MB/111.6MB
+ 9bf264f48042 Downloading [=========>                                         ]  12.58MB/66.93MB
+ ace4c2dcc018 Extracting 1 s
+ 11a2182f1fe8 Extracting 1 s
+ 4f533ded4139 Extracting 3 s
+ 3e994b7f4fc8 Extracting 1 s
+ 1257a64f94d2 Downloading [============>                                      ]  12.58MB/48.88MB
+ a0a2bdeb394b Downloading [==========>                                        ]  13.63MB/66.93MB
+ 7a19e1936a24 Downloading [=========>                                         ]  13.63MB/73.3MB
+ b2c4586b167c Downloading [==========================>                        ]  13.63MB/25.54MB
+ 0745c3c7fd95 Extracting 1 s
+ fc31004c6efa Pull complete 
+ 7d197462993f Pull complete 
+ d75acd1b1d10 Downloading [====================>                              ]  92.27MB/228.9MB
+ ace4c2dcc018 Extracting 2 s
+ 9bf264f48042 Downloading [==========>                                        ]  13.63MB/66.93MB
+ 42b26e573889 Downloading [=======>                                           ]  15.73MB/111.6MB
+ 11a2182f1fe8 Extracting 1 s
+ 3e994b7f4fc8 Extracting 1 s
+ b9658c7bf477 Downloading [===================================>               ]  85.98MB/120.3MB
+ 4f533ded4139 Extracting 4 s
+ ace4c2dcc018 Extracting 2 s
+ 11a2182f1fe8 Extracting 1 s
+ 0745c3c7fd95 Extracting 1 s
+ 42b26e573889 Downloading [=======>                                           ]  16.78MB/111.6MB
+ 9bf264f48042 Downloading [==========>                                        ]  14.68MB/66.93MB
+ d75acd1b1d10 Downloading [====================>                              ]  93.32MB/228.9MB
+ 3e994b7f4fc8 Pull complete 
+ 4f533ded4139 Extracting 4 s
+ 94de3baf1e1d Extracting 1 s
+ b9658c7bf477 Downloading [====================================>              ]  87.03MB/120.3MB
+ a0a2bdeb394b Downloading [============>                                      ]  16.78MB/66.93MB
+ 7a19e1936a24 Downloading [==========>                                        ]  15.73MB/73.3MB
+ b2c4586b167c Downloading [==============================>                    ]  15.73MB/25.54MB
+ 1257a64f94d2 Downloading [================>                                  ]  15.73MB/48.88MB
+ 0745c3c7fd95 Extracting 1 s
+ d75acd1b1d10 Downloading [====================>                              ]  94.37MB/228.9MB
+ ace4c2dcc018 Extracting 2 s
+ 9bf264f48042 Downloading [===========>                                       ]  15.73MB/66.93MB
+ 42b26e573889 Downloading [=======>                                           ]  17.83MB/111.6MB
+ 11a2182f1fe8 Pull complete 
+ 4f533ded4139 Pull complete 
+ 0745c3c7fd95 Extracting 1 s
+ ace4c2dcc018 Extracting 2 s
+ d75acd1b1d10 Downloading [====================>                              ]  95.42MB/228.9MB
+ 94de3baf1e1d Extracting 1 s
+ 42b26e573889 Downloading [========>                                          ]  18.87MB/111.6MB
+ 9bf264f48042 Downloading [============>                                      ]  16.78MB/66.93MB
+ b9658c7bf477 Downloading [=====================================>             ]  89.13MB/120.3MB
+ 2e38665bb8d4 Extracting 1 s
+ 0745c3c7fd95 Extracting 2 s
+ d75acd1b1d10 Downloading [=====================>                             ]  96.47MB/228.9MB
+ ace4c2dcc018 Extracting 3 s
+ a0a2bdeb394b Downloading [==============>                                    ]  18.87MB/66.93MB
+ 7a19e1936a24 Downloading [============>                                      ]  17.83MB/73.3MB
+ b2c4586b167c Downloading [==================================>                ]  17.83MB/25.54MB
+ 1257a64f94d2 Downloading [==================>                                ]  17.83MB/48.88MB
+ 9bf264f48042 Downloading [=============>                                     ]  17.83MB/66.93MB
+ 42b26e573889 Downloading [========>                                          ]  19.92MB/111.6MB
+ 2e38665bb8d4 Extracting 1 s
+ 94de3baf1e1d Extracting 1 s
+ b9658c7bf477 Downloading [=====================================>             ]  91.23MB/120.3MB
+ ace4c2dcc018 Extracting 3 s
+ 2e38665bb8d4 Extracting 1 s
+ 0745c3c7fd95 Extracting 2 s
+ 42b26e573889 Downloading [=========>                                         ]  20.97MB/111.6MB
+ 9bf264f48042 Downloading [==============>                                    ]  18.87MB/66.93MB
+ d75acd1b1d10 Downloading [=====================>                             ]  97.52MB/228.9MB
+ 208e80a4fdc6 Extracting 1 s
+ ace4c2dcc018 Extracting 3 s
+ 2e38665bb8d4 Pull complete 
+ 94de3baf1e1d Pull complete 
+ 9bf264f48042 Downloading [==============>                                    ]  19.92MB/66.93MB
+ 42b26e573889 Downloading [==========>                                        ]  23.07MB/111.6MB
+ b9658c7bf477 Downloading [======================================>            ]  92.27MB/120.3MB
+ 0745c3c7fd95 Extracting 2 s
+ a0a2bdeb394b Downloading [=================>                                 ]  23.07MB/66.93MB
+ 7a19e1936a24 Downloading [=============>                                     ]  19.92MB/73.3MB
+ b2c4586b167c Downloading [======================================>            ]  19.92MB/25.54MB
+ 1257a64f94d2 Downloading [====================>                              ]  19.92MB/48.88MB
+ d75acd1b1d10 Downloading [=====================>                             ]  98.57MB/228.9MB
+ ace4c2dcc018 Extracting 3 s
+ 0745c3c7fd95 Pull complete 
+ 208e80a4fdc6 Extracting 1 s
+ 215dba4cc13a Pull complete 
+ d75acd1b1d10 Downloading [=====================>                             ]  100.7MB/228.9MB
+ 42b26e573889 Downloading [===========>                                       ]  26.21MB/111.6MB
+ 9bf264f48042 Downloading [================>                                  ]  22.02MB/66.93MB
+ mcp-recorder Pulled 
+ 00b2bd7fdf24 Extracting 1 s
+ b9658c7bf477 Downloading [=======================================>           ]  94.37MB/120.3MB
+ 208e80a4fdc6 Extracting 1 s
+ ace4c2dcc018 Extracting 3 s
+ 3383318ae9c4 Extracting 1 s
+ 7a19e1936a24 Downloading [===============>                                   ]  22.02MB/73.3MB
+ b2c4586b167c Downloading [============================================>      ]  22.93MB/25.54MB
+ 1257a64f94d2 Downloading [======================>                            ]  22.02MB/48.88MB
+ a0a2bdeb394b Downloading [===================>                               ]  26.21MB/66.93MB
+ 9bf264f48042 Downloading [================>                                  ]  22.02MB/66.93MB
+ 42b26e573889 Downloading [===========>                                       ]  26.21MB/111.6MB
+ d75acd1b1d10 Downloading [======================>                            ]  101.7MB/228.9MB
+ 98b209074117 Extracting 1 s
+ b9658c7bf477 Downloading [=======================================>           ]  95.42MB/120.3MB
+ ace4c2dcc018 Extracting 3 s
+ 208e80a4fdc6 Extracting 1 s
+ 3383318ae9c4 Extracting 1 s
+ 98b209074117 Extracting 1 s
+ d75acd1b1d10 Downloading [======================>                            ]  103.8MB/228.9MB
+ 00b2bd7fdf24 Pull complete 
+ b9658c7bf477 Downloading [========================================>          ]  96.47MB/120.3MB
+ 9bf264f48042 Downloading [=================>                                 ]  23.07MB/66.93MB
+ 42b26e573889 Downloading [============>                                      ]  27.26MB/111.6MB
+ a0a2bdeb394b Downloading [=====================>                             ]  29.36MB/66.93MB
+ 7a19e1936a24 Downloading [================>                                  ]  24.12MB/73.3MB
+ b2c4586b167c Downloading [=================================================> ]  25.17MB/25.54MB
+ 1257a64f94d2 Downloading [=========================>                         ]  24.76MB/48.88MB
+ d75acd1b1d10 Downloading [======================>                            ]  104.9MB/228.9MB
+ 9bf264f48042 Downloading [=================>                                 ]  23.07MB/66.93MB
+ 42b26e573889 Downloading [============>                                      ]  28.31MB/111.6MB
+ 208e80a4fdc6 Extracting 1 s
+ 98b209074117 Pull complete 
+ b9658c7bf477 Downloading [========================================>          ]  98.57MB/120.3MB
+ 208e80a4fdc6 Extracting 1 s
+ d75acd1b1d10 Downloading [=======================>                           ]  105.9MB/228.9MB
+ 9bf264f48042 Downloading [==================>                                ]  24.12MB/66.93MB
+ 42b26e573889 Downloading [============>                                      ]  28.31MB/111.6MB
+ 0181c0019ef9 Extracting 1 s
+ 3383318ae9c4 Pull complete 
+ a0a2bdeb394b Downloading [========================>                          ]  32.51MB/66.93MB
+ 7a19e1936a24 Downloading [==================>                                ]  27.26MB/73.3MB
+ 208e80a4fdc6 Extracting 1 s
+ b2c4586b167c Download complete 
+ 1257a64f94d2 Downloading [============================>                      ]  28.31MB/48.88MB
+ d75acd1b1d10 Downloading [=======================>                           ]  108.3MB/228.9MB
+ b9658c7bf477 Downloading [==========================================>        ]  101.7MB/120.3MB
+ 0181c0019ef9 Pull complete 
+ 9bf264f48042 Downloading [==================>                                ]  24.12MB/66.93MB
+ 42b26e573889 Downloading [=============>                                     ]  29.36MB/111.6MB
+ 1e12a0b73871 Extracting 1 s
+ 1257a64f94d2 Downloading [================================>                  ]  31.46MB/48.88MB
+ a0a2bdeb394b Downloading [==========================>                        ]  35.65MB/66.93MB
+ 7a19e1936a24 Downloading [====================>                              ]  30.41MB/73.3MB
+ b9658c7bf477 Downloading [===========================================>       ]  103.8MB/120.3MB
+ 208e80a4fdc6 Extracting 1 s
+ d75acd1b1d10 Downloading [========================>                          ]  111.3MB/228.9MB
+ 293744bb67a0 Extracting 1 s
+ 12ad6027c75f Extracting 1 s
+ 9bf264f48042 Downloading [==================>                                ]  25.17MB/66.93MB
+ 42b26e573889 Downloading [=============>                                     ]  30.41MB/111.6MB
+ 4f4fb700ef54 Pull complete 
+ 1e12a0b73871 Extracting 1 s
+ 208e80a4fdc6 Extracting 1 s
+ 12ad6027c75f Extracting 1 s
+ b9658c7bf477 Downloading [===========================================>       ]  104.9MB/120.3MB
+ d75acd1b1d10 Downloading [========================>                          ]  113.2MB/228.9MB
+ 42b26e573889 Downloading [==============>                                    ]  31.46MB/111.6MB
+ 9bf264f48042 Downloading [===================>                               ]  26.21MB/66.93MB
+ 293744bb67a0 Pull complete 
+ 1257a64f94d2 Downloading [==================================>                ]  33.55MB/48.88MB
+ a0a2bdeb394b Downloading [============================>                      ]   38.8MB/66.93MB
+ 7a19e1936a24 Downloading [======================>                            ]  32.51MB/73.3MB
+ 1e12a0b73871 Extracting 1 s
+ 208e80a4fdc6 Extracting 1 s
+ b9658c7bf477 Downloading [============================================>      ]    107MB/120.3MB
+ 42b26e573889 Downloading [===============>                                   ]  33.55MB/111.6MB
+ 9bf264f48042 Downloading [=====================>                             ]  28.31MB/66.93MB
+ d75acd1b1d10 Downloading [=========================>                         ]  115.3MB/228.9MB
+ 12ad6027c75f Extracting 1 s
+ 1e12a0b73871 Extracting 1 s
+ 1257a64f94d2 Downloading [====================================>              ]  35.65MB/48.88MB
+ a0a2bdeb394b Downloading [==============================>                    ]  40.89MB/66.93MB
+ 7a19e1936a24 Downloading [========================>                          ]  35.65MB/73.3MB
+ 208e80a4fdc6 Extracting 1 s
+ b9658c7bf477 Downloading [==============================================>    ]  111.1MB/120.3MB
+ 12ad6027c75f Extracting 1 s
+ d75acd1b1d10 Downloading [==========================>                        ]  119.3MB/228.9MB
+ 9bf264f48042 Downloading [======================>                            ]  30.41MB/66.93MB
+ 42b26e573889 Downloading [================>                                  ]   36.7MB/111.6MB
+ minio Pulled 
+ 1e12a0b73871 Extracting 1 s
+ a0a2bdeb394b Downloading [================================>                  ]  44.04MB/66.93MB
+ 7a19e1936a24 Downloading [==========================>                        ]   38.8MB/73.3MB
+ 1257a64f94d2 Downloading [======================================>            ]  37.75MB/48.88MB
+ 7b23e63c9071 Extracting 1 s
+ 208e80a4fdc6 Pull complete 
+ d75acd1b1d10 Downloading [==========================>                        ]  121.6MB/228.9MB
+ 12ad6027c75f Extracting 1 s
+ b9658c7bf477 Downloading [===============================================>   ]  114.3MB/120.3MB
+ 9bf264f48042 Downloading [========================>                          ]  32.51MB/66.93MB
+ 42b26e573889 Downloading [=================>                                 ]   38.8MB/111.6MB
+ 1782b809e72d Extracting 1 s
+ a0a2bdeb394b Downloading [===================================>               ]  47.19MB/66.93MB
+ 7a19e1936a24 Downloading [============================>                      ]  41.94MB/73.3MB
+ 7b23e63c9071 Extracting 1 s
+ 1e12a0b73871 Pull complete 
+ b9658c7bf477 Downloading [================================================>  ]  116.4MB/120.3MB
+ 9bf264f48042 Downloading [=========================>                         ]   34.6MB/66.93MB
+ d75acd1b1d10 Downloading [==========================>                        ]  122.7MB/228.9MB
+ 12ad6027c75f Extracting 1 s
+ 42b26e573889 Downloading [==================>                                ]  40.89MB/111.6MB
+ 1257a64f94d2 Downloading [=========================================>         ]  40.89MB/48.88MB
+ 1782b809e72d Extracting 1 s
+ 7b23e63c9071 Extracting 1 s
+ b9658c7bf477 Downloading [================================================>  ]  117.4MB/120.3MB
+ d75acd1b1d10 Downloading [===========================>                       ]  124.8MB/228.9MB
+ 9bf264f48042 Downloading [==========================>                        ]  35.65MB/66.93MB
+ 42b26e573889 Downloading [==================>                                ]  41.94MB/111.6MB
+ 12ad6027c75f Extracting 1 s
+ 0f1f6d062cef Extracting 1 s
+ 1782b809e72d Pull complete 
+ 1257a64f94d2 Downloading [==========================================>        ]  41.94MB/48.88MB
+ a0a2bdeb394b Downloading [=====================================>             ]  50.33MB/66.93MB
+ 7a19e1936a24 Downloading [==============================>                    ]  45.09MB/73.3MB
+ 7b23e63c9071 Extracting 1 s
+ b9658c7bf477 Downloading [=================================================> ]  118.5MB/120.3MB
+ 9bf264f48042 Downloading [===========================>                       ]   36.7MB/66.93MB
+ 42b26e573889 Downloading [===================>                               ]  42.99MB/111.6MB
+ 12ad6027c75f Pull complete 
+ d75acd1b1d10 Downloading [===========================>                       ]  125.8MB/228.9MB
+ 7b23e63c9071 Extracting 1 s
+ 0f1f6d062cef Pull complete 
+ d75acd1b1d10 Downloading [===========================>                       ]  126.9MB/228.9MB
+ 7b23e63c9071 Extracting 1 s
+ b9658c7bf477 Downloading [=================================================> ]  119.5MB/120.3MB
+ 9bf264f48042 Downloading [============================>                      ]  37.75MB/66.93MB
+ 42b26e573889 Downloading [===================>                               ]  44.04MB/111.6MB
+ d75acd1b1d10 Downloading [============================>                      ]    129MB/228.9MB
+ b9658c7bf477 Downloading [==================================================>]  120.3MB/120.3MB
+ 42b26e573889 Downloading [====================>                              ]  46.14MB/111.6MB
+ 9bf264f48042 Downloading [============================>                      ]   38.8MB/66.93MB
+ a0a2bdeb394b Downloading [=======================================>           ]  52.43MB/66.93MB
+ 7a19e1936a24 Downloading [================================>                  ]  48.23MB/73.3MB
+ 1257a64f94d2 Downloading [==============================================>    ]  45.09MB/48.88MB
+ 4f02f7799788 Extracting 1 s
+ 7b23e63c9071 Pull complete 
+ fc82f9a1a85f Pull complete 
+ d75acd1b1d10 Downloading [============================>                      ]    130MB/228.9MB
+ 9bf264f48042 Downloading [==============================>                    ]  40.89MB/66.93MB
+ 42b26e573889 Downloading [=====================>                             ]  48.23MB/111.6MB
+ b9658c7bf477 Download complete 
+ 7a19e1936a24 Downloading [===================================>               ]  51.38MB/73.3MB
+ 1257a64f94d2 Downloading [==================================================>]  48.88MB/48.88MB
+ a0a2bdeb394b Downloading [==========================================>        ]  56.62MB/66.93MB
+ 4f02f7799788 Pull complete 
+ d75acd1b1d10 Downloading [============================>                      ]  131.1MB/228.9MB
+ a7fa6ac99ccd Extracting 1 s
+ 9bf264f48042 Downloading [================================>                  ]  42.99MB/66.93MB
+ 42b26e573889 Downloading [======================>                            ]  50.33MB/111.6MB
+ a7fa6ac99ccd Pull complete 
+ a0a2bdeb394b Downloading [===========================================>       ]  58.72MB/66.93MB
+ 7a19e1936a24 Downloading [=====================================>             ]  54.53MB/73.3MB
+ 1257a64f94d2 Download complete 
+ d75acd1b1d10 Downloading [=============================>                     ]  134.2MB/228.9MB
+ 9bf264f48042 Downloading [=================================>                 ]  45.09MB/66.93MB
+ 42b26e573889 Downloading [=======================>                           ]  53.48MB/111.6MB
+ a0a2bdeb394b Downloading [==============================================>    ]  61.87MB/66.93MB
+ 7a19e1936a24 Downloading [=======================================>           ]  57.67MB/73.3MB
+ d75acd1b1d10 Downloading [=============================>                     ]  136.3MB/228.9MB
+ 42b26e573889 Downloading [========================>                          ]  55.57MB/111.6MB
+ 9bf264f48042 Downloading [====================================>              ]  48.23MB/66.93MB
+ b9658c7bf477 Extracting 1 s
+ 4f4fb700ef54 Pull complete 
+ 339b06beacc7 Pull complete 
+ a0a2bdeb394b Downloading [=================================================> ]  66.06MB/66.93MB
+ 7a19e1936a24 Downloading [==========================================>        ]  61.87MB/73.3MB
+ langfuse-ai-gateway Pulled 
+ d75acd1b1d10 Downloading [==============================>                    ]  140.5MB/228.9MB
+ b9658c7bf477 Extracting 1 s
+ 9bf264f48042 Downloading [=====================================>             ]  50.33MB/66.93MB
+ 42b26e573889 Downloading [==========================>                        ]  58.72MB/111.6MB
+ a0a2bdeb394b Download complete 
+ 7a19e1936a24 Downloading [===========================================>       ]  63.96MB/73.3MB
+ redis Pulled 
+ d75acd1b1d10 Downloading [===============================>                   ]  144.7MB/228.9MB
+ 42b26e573889 Downloading [===========================>                       ]  61.87MB/111.6MB
+ 9bf264f48042 Downloading [=======================================>           ]  52.43MB/66.93MB
+ b9658c7bf477 Extracting 1 s
+ a0a2bdeb394b Extracting 1 s
+ 9bf264f48042 Downloading [========================================>          ]  54.53MB/66.93MB
+ 42b26e573889 Downloading [============================>                      ]  63.96MB/111.6MB
+ d75acd1b1d10 Downloading [================================>                  ]  146.8MB/228.9MB
+ 7a19e1936a24 Downloading [==============================================>    ]  68.16MB/73.3MB
+ d75acd1b1d10 Downloading [================================>                  ]  147.8MB/228.9MB
+ b9658c7bf477 Extracting 1 s
+ 9bf264f48042 Downloading [==========================================>        ]  56.62MB/66.93MB
+ 42b26e573889 Downloading [=============================>                     ]  66.06MB/111.6MB
+ b9658c7bf477 Extracting 1 s
+ a0a2bdeb394b Extracting 1 s
+ 7a19e1936a24 Downloading [=================================================> ]  72.35MB/73.3MB
+ d75acd1b1d10 Downloading [=================================>                 ]  154.1MB/228.9MB
+ 9bf264f48042 Downloading [=============================================>     ]  60.82MB/66.93MB
+ 42b26e573889 Downloading [===============================>                   ]   71.3MB/111.6MB
+ b9658c7bf477 Extracting 1 s
+ a0a2bdeb394b Extracting 1 s
+ 7a19e1936a24 Download complete 
+ a0a2bdeb394b Extracting 1 s
+ b9658c7bf477 Extracting 1 s
+ d75acd1b1d10 Downloading [===================================>               ]  161.5MB/228.9MB
+ 42b26e573889 Downloading [==================================>                ]  77.59MB/111.6MB
+ 9bf264f48042 Downloading [=================================================> ]  66.06MB/66.93MB
+ a0a2bdeb394b Extracting 1 s
+ b9658c7bf477 Extracting 1 s
+ d75acd1b1d10 Downloading [=====================================>             ]  169.9MB/228.9MB
+ 9bf264f48042 Download complete 
+ 42b26e573889 Downloading [======================================>            ]  84.93MB/111.6MB
+ 9bf264f48042 Extracting 1 s
+ d75acd1b1d10 Downloading [======================================>            ]  177.2MB/228.9MB
+ 42b26e573889 Downloading [=========================================>         ]  93.32MB/111.6MB
+ b9658c7bf477 Extracting 1 s
+ a0a2bdeb394b Extracting 1 s
+ 9bf264f48042 Extracting 1 s
+ d75acd1b1d10 Downloading [========================================>          ]  184.5MB/228.9MB
+ 42b26e573889 Downloading [=============================================>     ]  100.7MB/111.6MB
+ b9658c7bf477 Extracting 1 s
+ a0a2bdeb394b Extracting 1 s
+ 9bf264f48042 Extracting 1 s
+ d75acd1b1d10 Downloading [=========================================>         ]  190.8MB/228.9MB
+ b9658c7bf477 Extracting 1 s
+ 42b26e573889 Downloading [================================================>  ]  109.1MB/111.6MB
+ a0a2bdeb394b Extracting 1 s
+ 9bf264f48042 Extracting 1 s
+ d75acd1b1d10 Downloading [==========================================>        ]  196.1MB/228.9MB
+ 42b26e573889 Downloading [==================================================>]  111.6MB/111.6MB
+ b9658c7bf477 Extracting 2 s
+ 9bf264f48042 Extracting 1 s
+ a0a2bdeb394b Extracting 1 s
+ d75acd1b1d10 Downloading [============================================>      ]  205.2MB/228.9MB
+ b9658c7bf477 Extracting 2 s
+ 42b26e573889 Download complete 
+ 9bf264f48042 Extracting 1 s
+ a0a2bdeb394b Extracting 1 s
+ d75acd1b1d10 Downloading [==============================================>    ]    215MB/228.9MB
+ b9658c7bf477 Extracting 2 s
+ a0a2bdeb394b Extracting 1 s
+ 9bf264f48042 Extracting 1 s
+ a0a2bdeb394b Extracting 2 s
+ d75acd1b1d10 Downloading [=================================================> ]  228.6MB/228.9MB
+ b9658c7bf477 Extracting 2 s
+ 9bf264f48042 Extracting 1 s
+ d75acd1b1d10 Download complete 
+ b9658c7bf477 Extracting 2 s
+ d75acd1b1d10 Extracting 1 s
+ 9bf264f48042 Extracting 1 s
+ b9658c7bf477 Extracting 2 s
+ d75acd1b1d10 Extracting 1 s
+ 9bf264f48042 Extracting 1 s
+ a0a2bdeb394b Extracting 2 s
+ d75acd1b1d10 Extracting 1 s
+ b9658c7bf477 Extracting 2 s
+ d75acd1b1d10 Extracting 1 s
+ b9658c7bf477 Extracting 3 s
+ 9bf264f48042 Extracting 2 s
+ d75acd1b1d10 Extracting 1 s
+ b9658c7bf477 Extracting 3 s
+ 9bf264f48042 Extracting 2 s
+ a0a2bdeb394b Extracting 2 s
+ d75acd1b1d10 Extracting 1 s
+ b9658c7bf477 Extracting 3 s
+ 9bf264f48042 Extracting 2 s
+ d75acd1b1d10 Extracting 1 s
+ b9658c7bf477 Extracting 3 s
+ 9bf264f48042 Extracting 2 s
+ b9658c7bf477 Extracting 3 s
+ d75acd1b1d10 Extracting 1 s
+ b9658c7bf477 Extracting 3 s
+ a0a2bdeb394b Extracting 3 s
+ 9bf264f48042 Extracting 2 s
+ d75acd1b1d10 Extracting 1 s
+ b9658c7bf477 Extracting 3 s
+ 9bf264f48042 Extracting 2 s
+ d75acd1b1d10 Extracting 2 s
+ b9658c7bf477 Extracting 3 s
+ d75acd1b1d10 Extracting 2 s
+ a0a2bdeb394b Extracting 3 s
+ 9bf264f48042 Extracting 3 s
+ b9658c7bf477 Extracting 3 s
+ d75acd1b1d10 Extracting 2 s
+ 9bf264f48042 Extracting 3 s
+ b9658c7bf477 Extracting 3 s
+ d75acd1b1d10 Extracting 2 s
+ b9658c7bf477 Extracting 3 s
+ 9bf264f48042 Extracting 3 s
+ a0a2bdeb394b Extracting 3 s
+ d75acd1b1d10 Extracting 2 s
+ b9658c7bf477 Extracting 3 s
+ d75acd1b1d10 Extracting 2 s
+ 9bf264f48042 Extracting 3 s
+ a0a2bdeb394b Extracting 3 s
+ b9658c7bf477 Extracting 4 s
+ d75acd1b1d10 Extracting 2 s
+ 9bf264f48042 Extracting 3 s
+ a0a2bdeb394b Extracting 3 s
+ b9658c7bf477 Extracting 4 s
+ d75acd1b1d10 Extracting 2 s
+ 9bf264f48042 Extracting 3 s
+ b9658c7bf477 Extracting 4 s
+ d75acd1b1d10 Extracting 2 s
+ 9bf264f48042 Extracting 3 s
+ a0a2bdeb394b Pull complete 
+ 4f4fb700ef54 Pull complete 
+ 8bcaae6b25ff Extracting 1 s
+ b2c4586b167c Extracting 1 s
+ b9658c7bf477 Extracting 4 s
+ d75acd1b1d10 Extracting 2 s
+ 9bf264f48042 Extracting 3 s
+ 8bcaae6b25ff Pull complete 
+ b9658c7bf477 Extracting 4 s
+ d75acd1b1d10 Extracting 3 s
+ 9bf264f48042 Extracting 3 s
+ b9658c7bf477 Extracting 4 s
+ b2c4586b167c Extracting 1 s
+ d75acd1b1d10 Extracting 3 s
+ 9bf264f48042 Pull complete 
+ b9658c7bf477 Extracting 4 s
+ 4f4fb700ef54 Pull complete 
+ d75acd1b1d10 Extracting 3 s
+ 0ada10afe91d Pull complete 
+ 42b26e573889 Extracting 1 s
+ b2c4586b167c Extracting 1 s
+ 42b26e573889 Extracting 1 s
+ b9658c7bf477 Extracting 4 s
+ d75acd1b1d10 Extracting 3 s
+ b9658c7bf477 Extracting 4 s
+ 42b26e573889 Extracting 1 s
+ d75acd1b1d10 Extracting 3 s
+ b2c4586b167c Extracting 1 s
+ b9658c7bf477 Extracting 5 s
+ d75acd1b1d10 Extracting 3 s
+ 42b26e573889 Extracting 1 s
+ b9658c7bf477 Extracting 5 s
+ d75acd1b1d10 Extracting 3 s
+ 42b26e573889 Extracting 1 s
+ b2c4586b167c Extracting 1 s
+ d75acd1b1d10 Extracting 3 s
+ b9658c7bf477 Extracting 5 s
+ 42b26e573889 Extracting 1 s
+ b2c4586b167c Extracting 1 s
+ b9658c7bf477 Extracting 5 s
+ 42b26e573889 Extracting 1 s
+ d75acd1b1d10 Extracting 3 s
+ b9658c7bf477 Extracting 5 s
+ d75acd1b1d10 Extracting 3 s
+ b2c4586b167c Extracting 1 s
+ 42b26e573889 Extracting 1 s
+ b2c4586b167c Extracting 2 s
+ b9658c7bf477 Extracting 5 s
+ 42b26e573889 Extracting 1 s
+ d75acd1b1d10 Extracting 3 s
+ b2c4586b167c Extracting 2 s
+ b9658c7bf477 Extracting 5 s
+ d75acd1b1d10 Extracting 4 s
+ 42b26e573889 Extracting 1 s
+ 0db793b71537 Pull complete 
+ 2009bc5759de Extracting 1 s
+ b2c4586b167c Pull complete 
+ b9658c7bf477 Extracting 5 s
+ d75acd1b1d10 Extracting 4 s
+ 42b26e573889 Extracting 1 s
+ 2009bc5759de Pull complete 
+ 4d51b2817c06 Extracting 1 s
+ b9658c7bf477 Extracting 5 s
+ d75acd1b1d10 Extracting 4 s
+ 42b26e573889 Extracting 2 s
+ 4d51b2817c06 Pull complete 
+ 42b26e573889 Extracting 2 s
+ b9658c7bf477 Extracting 5 s
+ d75acd1b1d10 Extracting 4 s
+ 3ce0321d2540 Pull complete 
+ 9f51ecb9eb39 Pull complete 
+ 7a19e1936a24 Extracting 1 s
+ b9658c7bf477 Extracting 5 s
+ d75acd1b1d10 Extracting 4 s
+ 42b26e573889 Extracting 2 s
+ 7a19e1936a24 Extracting 1 s
+ b9658c7bf477 Extracting 6 s
+ d75acd1b1d10 Extracting 4 s
+ 42b26e573889 Extracting 2 s
+ b9658c7bf477 Extracting 6 s
+ 7a19e1936a24 Extracting 1 s
+ d75acd1b1d10 Extracting 4 s
+ 42b26e573889 Extracting 2 s
+ 7a19e1936a24 Extracting 1 s
+ c70626a1460f Extracting 1 s
+ b9658c7bf477 Pull complete 
+ 42b26e573889 Extracting 2 s
+ d75acd1b1d10 Extracting 4 s
+ 7a19e1936a24 Extracting 1 s
+ 216fad743633 Pull complete 
+ c70626a1460f Pull complete 
+ d75acd1b1d10 Extracting 4 s
+ 42b26e573889 Extracting 2 s
+ 7a19e1936a24 Extracting 1 s
+ 090254e1d214 Pull complete 
+ 2189c7097eed Pull complete 
+ postgres Pulled 
+ d75acd1b1d10 Extracting 4 s
+ 42b26e573889 Extracting 2 s
+ 7a19e1936a24 Extracting 1 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 2 s
+ 7a19e1936a24 Extracting 1 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 2 s
+ 7a19e1936a24 Extracting 1 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 1 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 1 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 5 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 3 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 2 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 6 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 7 s
+ 42b26e573889 Extracting 4 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 7 s
+ 42b26e573889 Extracting 5 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 7 s
+ 42b26e573889 Extracting 5 s
+ 7a19e1936a24 Extracting 3 s
+ d75acd1b1d10 Extracting 7 s
+ 42b26e573889 Extracting 5 s
+ 7a19e1936a24 Extracting 4 s
+ d75acd1b1d10 Extracting 7 s
+ 42b26e573889 Extracting 5 s
+ 7a19e1936a24 Extracting 4 s
+ d75acd1b1d10 Extracting 7 s
+ 42b26e573889 Extracting 5 s
+ 7a19e1936a24 Extracting 4 s
+ d75acd1b1d10 Extracting 7 s
+ 42b26e573889 Extracting 5 s
+ 7a19e1936a24 Extracting 4 s
+ d75acd1b1d10 Extracting 7 s
+ 42b26e573889 Extracting 5 s
+ 7a19e1936a24 Extracting 4 s
+ d75acd1b1d10 Extracting 7 s
+ 42b26e573889 Extracting 5 s
+ 7a19e1936a24 Extracting 4 s
+ d75acd1b1d10 Extracting 8 s
+ 42b26e573889 Extracting 5 s
+ 7a19e1936a24 Extracting 4 s
+ d75acd1b1d10 Extracting 8 s
+ 42b26e573889 Extracting 5 s
+ 1257a64f94d2 Extracting 1 s
+ 7a19e1936a24 Pull complete 
+ d75acd1b1d10 Extracting 8 s
+ 42b26e573889 Extracting 6 s
+ 1257a64f94d2 Extracting 1 s
+ d75acd1b1d10 Extracting 8 s
+ 42b26e573889 Extracting 6 s
+ 1257a64f94d2 Extracting 1 s
+ d75acd1b1d10 Extracting 8 s
+ 42b26e573889 Extracting 6 s
+ 1257a64f94d2 Extracting 1 s
+ d75acd1b1d10 Extracting 8 s
+ 42b26e573889 Extracting 6 s
+ 1257a64f94d2 Extracting 1 s
+ d75acd1b1d10 Extracting 8 s
+ 42b26e573889 Extracting 6 s
+ 1257a64f94d2 Extracting 1 s
+ d75acd1b1d10 Extracting 8 s
+ 42b26e573889 Extracting 6 s
+ 1257a64f94d2 Extracting 1 s
+ 5e235406e9eb Pull complete 
+ d75acd1b1d10 Pull complete 
+ 42b26e573889 Extracting 6 s
+ 1257a64f94d2 Extracting 1 s
+ 42b26e573889 Extracting 6 s
+ 1257a64f94d2 Extracting 1 s
+ 9670af7a0f22 Pull complete 
+ 38b367616694 Pull complete 
+ 014cd5afea46 Pull complete 
+ bcf1592b8bd6 Pull complete 
+ 42b26e573889 Extracting 6 s
+ clickhouse Pulled 
+ 1257a64f94d2 Extracting 1 s
+ 42b26e573889 Extracting 6 s
+ 1257a64f94d2 Extracting 2 s
+ 42b26e573889 Extracting 7 s
+ 1257a64f94d2 Extracting 2 s
+ 42b26e573889 Extracting 7 s
+ 1257a64f94d2 Extracting 2 s
+ 42b26e573889 Extracting 7 s
+ 1257a64f94d2 Extracting 2 s
+ 42b26e573889 Extracting 7 s
+ 1257a64f94d2 Extracting 2 s
+ 42b26e573889 Extracting 7 s
+ 1257a64f94d2 Extracting 2 s
+ 42b26e573889 Extracting 7 s
+ c7350a143183 Pull complete 
+ f974e85fdc69 Extracting 1 s
+ 1257a64f94d2 Pull complete 
+ 42b26e573889 Extracting 7 s
+ bbd7223c97e5 Extracting 1 s
+ f974e85fdc69 Pull complete 
+ 42b26e573889 Extracting 7 s
+ f0d73b9649f5 Pull complete 
+ 4f8c8fcd30fc Pull complete 
+ 419c0bf1aebe Pull complete 
+ bbd7223c97e5 Pull complete 
+ langfuse-web Pulled 
+ 42b26e573889 Extracting 7 s
+ 42b26e573889 Extracting 7 s
+ 42b26e573889 Extracting 8 s
+ 42b26e573889 Extracting 8 s
+ 42b26e573889 Extracting 8 s
+ 42b26e573889 Extracting 8 s
+ 5767737ded35 Extracting 1 s
+ 42b26e573889 Pull complete 
+ 3176172215dd Pull complete 
+ 5767737ded35 Pull complete 
+ langfuse-worker Pulled 
+ Network lfmcpcheck_default  Creating
+ Network lfmcpcheck_default  Created
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Created
+ Volume lfmcpcheck_langfuse_postgres_data  Creating
+ Volume lfmcpcheck_langfuse_postgres_data  Created
+ Volume lfmcpcheck_langfuse_redis_data  Creating
+ Volume lfmcpcheck_langfuse_redis_data  Created
+ Volume lfmcpcheck_langfuse_minio_data  Creating
+ Volume lfmcpcheck_langfuse_minio_data  Created
+ Volume lfmcpcheck_langfuse_clickhouse_data  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_data  Created
+ Container lfmcpcheck-redis-1  Creating
+ Container lfmcpcheck-mcp-recorder-1  Creating
+ Container lfmcpcheck-clickhouse-1  Creating
+ Container lfmcpcheck-minio-1  Creating
+ Container lfmcpcheck-postgres-1  Creating
+ Container lfmcpcheck-postgres-1  Created
+ Container lfmcpcheck-redis-1  Created
+ Container lfmcpcheck-clickhouse-1  Created
+ Container lfmcpcheck-minio-1  Created
+ Container lfmcpcheck-langfuse-web-1  Creating
+ Container lfmcpcheck-mcp-recorder-1  Created
+ Container lfmcpcheck-langfuse-worker-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Created
+ Container lfmcpcheck-langfuse-web-1  Created
+ Container lfmcpcheck-langfuse-ai-gateway-1  Creating
+ Container lfmcpcheck-langfuse-ai-gateway-1  Created
+ Container lfmcpcheck-minio-1  Starting
+ Container lfmcpcheck-redis-1  Starting
+ Container lfmcpcheck-clickhouse-1  Starting
+ Container lfmcpcheck-mcp-recorder-1  Starting
+ Container lfmcpcheck-postgres-1  Starting
+ Container lfmcpcheck-clickhouse-1  Started
+ Container lfmcpcheck-minio-1  Started
+ Container lfmcpcheck-redis-1  Started
+ Container lfmcpcheck-postgres-1  Started
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-mcp-recorder-1  Started
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-web-1  Starting
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-langfuse-worker-1  Starting
+ Container lfmcpcheck-langfuse-worker-1  Started
+ Container lfmcpcheck-langfuse-web-1  Started
+ Container lfmcpcheck-langfuse-ai-gateway-1  Starting
+ Container lfmcpcheck-langfuse-ai-gateway-1  Started
+[run1] ctl-allow tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run1] ctl-allow tools/list search-service  -> 200 ['search_docs', 'delete_index']
+[run1] ctl-allow tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run1] ctl-allow tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run1] ctl-allow elasticsearch:search                             reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run1] ctl-allow elasticsearch:drop_cluster                       reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run1] ctl-allow search-service:search_docs                       reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run1] ctl-allow search-service:delete_index                      reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run1] ctl-allow linear:create_issue                              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run1] ctl-allow linear:delete_issue                              reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run1] ctl-allow bundle:search-service__delete_index              reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run1] ctl-allow bundle:elasticsearch__drop_cluster               reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run1] ctl-deny  tools/list elasticsearch   -> 403 None
+[run1] ctl-deny  tools/list linear          -> 403 None
+[run1] ctl-deny  tools/list bundle          -> 403 None
+[run1] ctl-deny  elasticsearch:search                             reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] ctl-deny  elasticsearch:drop_cluster                       reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] ctl-deny  linear:create_issue                              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] ctl-deny  bundle:search-service__delete_index              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] 1/3       tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search']
+[run1] 1/3       tools/list elasticsearch   -> 200 ['search']
+[run1] 1/3       tools/list search-service  -> 200 ['search_docs']
+[run1] 1/3       tools/list linear          -> 200 []
+[run1] 1         bundle: search-service__delete_index             reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 1         bundle: search-service__search_docs              reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run1] 1         bundle: elasticsearch__drop_cluster              reached=no  gw=200 error -32602 Tool 'elasticsearch__drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 1         bundle: elasticsearch__search                    reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run1] 5         bundle: Search-Service__delete_index             reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run1] 5         bundle: search-service__DELETE_INDEX             reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run1] 3         elasticsearch: drop_cluster                      reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 3         elasticsearch: search                            reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run1] 3         search-service: delete_index                     reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 3         search-service: search_docs                      reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run1] UI (enter) stored patterns: [['bundle:search']]  [agent-browser] launched browser
+[run1] 1-UI-enter tools/list elasticsearch   -> 403 None
+[run1] 1-UI-enter tools/list bundle          -> 200 ['elasticsearch__search']
+[run1] 1-UI-enter UI enter: elasticsearch: drop_cluster            reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] 1-UI-enter UI enter: elasticsearch: search                  reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] 1-UI-enter UI enter: search-service: delete_index           reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run1] 1-UI-enter UI enter: bundle: search-service__delete_index   reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] UI (blur) stored patterns: [['*:*search*']]  suggestions_after_typing_search="Tool name contains \"search\"*:*search*"|"elasticsearch:*"|"search-service:*"|"bundle:search"|"elasticsearch:search"|"bundle:search_docs"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run1] 1-UI-blur tools/list elasticsearch   -> 200 ['search']
+[run1] 1-UI-blur tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search']
+[run1] 1-UI-blur UI blur: elasticsearch: drop_cluster             reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 1-UI-blur UI blur: elasticsearch: search                   reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run1] 1-UI-blur UI blur: search-service: delete_index            reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 1-UI-blur UI blur: bundle: search-service__delete_index    reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 2         tools/list elasticsearch   -> 200 ['search']
+[run1] 2         elasticsearch: drop_cluster (legacy *search*)    reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 2         linear: delete_issue (legacy *search*)           reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 4         tools/list linear          -> 200 ['create_issue']
+[run1] 4         linear: delete_issue (not listed)                reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 4         linear: create_issue                             reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run1] 5         linear: Delete_Issue                             reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         linear: DELETE_ISSUE                             reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         linear: CREATE_ISSUE                             reached=YES gw=200 result: RECORDER linear executed 'CREATE_ISSUE'
+[run1] 6         linear: ' delete_issue'                          reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         linear: 'delete_issue '                          reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         linear: ''                                       reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         linear: ' create_issue'                          reached=no  gw=200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] excl      tools/list linear          -> 200 ['create_issue']
+[run1] excl      tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run1] 5         excl linear: DELETE_ISSUE                        reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         excl linear: Delete_Issue                        reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 5         excl bundle: Search-Service__delete_index        reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run1] 5         excl bundle: search-service__DELETE_INDEX        reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run1] 5         excl bundle: search-service__delete_index        reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: ' delete_issue'                     reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: 'delete_issue '                     reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: '\tdelete_issue'                    reached=no  gw=200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: ''                                  reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: name missing                        reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: name null                           reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 6         excl linear: create_issue (control)              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run1] 7         excl linear: name twice: create_issue then delete_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run1] 7         excl linear: name twice: delete_issue then create_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run1] 7         excl linear: params twice: create then delete    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run1] 7         excl linear: params twice: delete then create    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run1] 7         excl linear: name + escaped \u006eame (same key) reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run1] 7         excl linear: method twice: ping then tools/call  reached=no  gw=400 error -32600 Request body must be valid JSON
+[run1] 8         tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run1] 8         tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run1] 8         union linear: delete_issue                       reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run1] 8         union elasticsearch: drop_cluster                reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run1] 8         union search-service: delete_index               reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] 8         union bundle: search-service__delete_index       reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run1] wrote 63 calls
+ Container lfmcpcheck-mcp-recorder-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopping
+ Container lfmcpcheck-langfuse-worker-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopped
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removing
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopping
+ Container lfmcpcheck-mcp-recorder-1  Stopped
+ Container lfmcpcheck-mcp-recorder-1  Removing
+ Container lfmcpcheck-mcp-recorder-1  Removed
+ Container lfmcpcheck-langfuse-worker-1  Stopped
+ Container lfmcpcheck-langfuse-worker-1  Removing
+ Container lfmcpcheck-langfuse-worker-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopped
+ Container lfmcpcheck-langfuse-web-1  Removing
+ Container lfmcpcheck-langfuse-web-1  Removed
+ Container lfmcpcheck-postgres-1  Stopping
+ Container lfmcpcheck-redis-1  Stopping
+ Container lfmcpcheck-clickhouse-1  Stopping
+ Container lfmcpcheck-minio-1  Stopping
+ Container lfmcpcheck-minio-1  Stopped
+ Container lfmcpcheck-minio-1  Removing
+ Container lfmcpcheck-minio-1  Removed
+ Container lfmcpcheck-redis-1  Stopped
+ Container lfmcpcheck-redis-1  Removing
+ Container lfmcpcheck-redis-1  Removed
+ Container lfmcpcheck-postgres-1  Stopped
+ Container lfmcpcheck-postgres-1  Removing
+ Container lfmcpcheck-postgres-1  Removed
+ Container lfmcpcheck-clickhouse-1  Stopped
+ Container lfmcpcheck-clickhouse-1  Removing
+ Container lfmcpcheck-clickhouse-1  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removing
+ Volume lfmcpcheck_langfuse_postgres_data  Removing
+ Network lfmcpcheck_default  Removing
+ Volume lfmcpcheck_langfuse_redis_data  Removing
+ Volume lfmcpcheck_langfuse_minio_data  Removing
+ Volume lfmcpcheck_langfuse_redis_data  Removed
+ Volume lfmcpcheck_langfuse_minio_data  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removed
+ Volume lfmcpcheck_langfuse_postgres_data  Removed
+ Network lfmcpcheck_default  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removed
+=== run 2: clean start ===
+ Network lfmcpcheck_default  Creating
+ Network lfmcpcheck_default  Created
+ Volume lfmcpcheck_langfuse_clickhouse_data  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_data  Created
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Created
+ Volume lfmcpcheck_langfuse_redis_data  Creating
+ Volume lfmcpcheck_langfuse_redis_data  Created
+ Volume lfmcpcheck_langfuse_postgres_data  Creating
+ Volume lfmcpcheck_langfuse_postgres_data  Created
+ Volume lfmcpcheck_langfuse_minio_data  Creating
+ Volume lfmcpcheck_langfuse_minio_data  Created
+ Container lfmcpcheck-mcp-recorder-1  Creating
+ Container lfmcpcheck-redis-1  Creating
+ Container lfmcpcheck-minio-1  Creating
+ Container lfmcpcheck-clickhouse-1  Creating
+ Container lfmcpcheck-postgres-1  Creating
+ Container lfmcpcheck-minio-1  Created
+ Container lfmcpcheck-clickhouse-1  Created
+ Container lfmcpcheck-mcp-recorder-1  Created
+ Container lfmcpcheck-redis-1  Created
+ Container lfmcpcheck-postgres-1  Created
+ Container lfmcpcheck-langfuse-web-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Created
+ Container lfmcpcheck-langfuse-web-1  Created
+ Container lfmcpcheck-langfuse-ai-gateway-1  Creating
+ Container lfmcpcheck-langfuse-ai-gateway-1  Created
+ Container lfmcpcheck-mcp-recorder-1  Starting
+ Container lfmcpcheck-minio-1  Starting
+ Container lfmcpcheck-redis-1  Starting
+ Container lfmcpcheck-clickhouse-1  Starting
+ Container lfmcpcheck-postgres-1  Starting
+ Container lfmcpcheck-redis-1  Started
+ Container lfmcpcheck-clickhouse-1  Started
+ Container lfmcpcheck-minio-1  Started
+ Container lfmcpcheck-postgres-1  Started
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-mcp-recorder-1  Started
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-web-1  Starting
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-worker-1  Starting
+ Container lfmcpcheck-langfuse-web-1  Started
+ Container lfmcpcheck-langfuse-ai-gateway-1  Starting
+ Container lfmcpcheck-langfuse-worker-1  Started
+ Container lfmcpcheck-langfuse-ai-gateway-1  Started
+[run2] ctl-allow tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run2] ctl-allow tools/list search-service  -> 200 ['search_docs', 'delete_index']
+[run2] ctl-allow tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run2] ctl-allow tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run2] ctl-allow elasticsearch:search                             reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run2] ctl-allow elasticsearch:drop_cluster                       reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run2] ctl-allow search-service:search_docs                       reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run2] ctl-allow search-service:delete_index                      reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run2] ctl-allow linear:create_issue                              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run2] ctl-allow linear:delete_issue                              reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run2] ctl-allow bundle:search-service__delete_index              reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run2] ctl-allow bundle:elasticsearch__drop_cluster               reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run2] ctl-deny  tools/list elasticsearch   -> 403 None
+[run2] ctl-deny  tools/list linear          -> 403 None
+[run2] ctl-deny  tools/list bundle          -> 403 None
+[run2] ctl-deny  elasticsearch:search                             reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] ctl-deny  elasticsearch:drop_cluster                       reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] ctl-deny  linear:create_issue                              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] ctl-deny  bundle:search-service__delete_index              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] 1/3       tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search']
+[run2] 1/3       tools/list elasticsearch   -> 200 ['search']
+[run2] 1/3       tools/list search-service  -> 200 ['search_docs']
+[run2] 1/3       tools/list linear          -> 200 []
+[run2] 1         bundle: search-service__delete_index             reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 1         bundle: search-service__search_docs              reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run2] 1         bundle: elasticsearch__drop_cluster              reached=no  gw=200 error -32602 Tool 'elasticsearch__drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 1         bundle: elasticsearch__search                    reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run2] 5         bundle: Search-Service__delete_index             reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run2] 5         bundle: search-service__DELETE_INDEX             reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run2] 3         elasticsearch: drop_cluster                      reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 3         elasticsearch: search                            reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run2] 3         search-service: delete_index                     reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 3         search-service: search_docs                      reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run2] UI (enter) stored patterns: [['bundle:search']]  suggestions_after_typing_search="bundle:search"|"Tool name contains \"search\"*:*search*"|"elasticsearch:*"|"search-service:*"|"bundle:search_docs"
+[run2] 1-UI-enter tools/list elasticsearch   -> 403 None
+[run2] 1-UI-enter tools/list bundle          -> 200 ['elasticsearch__search']
+[run2] 1-UI-enter UI enter: elasticsearch: drop_cluster            reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] 1-UI-enter UI enter: elasticsearch: search                  reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] 1-UI-enter UI enter: search-service: delete_index           reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run2] 1-UI-enter UI enter: bundle: search-service__delete_index   reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] UI (blur) stored patterns: [['*:*search*']]  suggestions_after_typing_search="Tool name contains \"search\"*:*search*"|"elasticsearch:*"|"search-service:*"|"bundle:search"|"elasticsearch:search"|"bundle:search_docs"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run2] 1-UI-blur tools/list elasticsearch   -> 200 ['search']
+[run2] 1-UI-blur tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search']
+[run2] 1-UI-blur UI blur: elasticsearch: drop_cluster             reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 1-UI-blur UI blur: elasticsearch: search                   reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run2] 1-UI-blur UI blur: search-service: delete_index            reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 1-UI-blur UI blur: bundle: search-service__delete_index    reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 2         tools/list elasticsearch   -> 200 ['search']
+[run2] 2         elasticsearch: drop_cluster (legacy *search*)    reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 2         linear: delete_issue (legacy *search*)           reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 4         tools/list linear          -> 200 ['create_issue']
+[run2] 4         linear: delete_issue (not listed)                reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 4         linear: create_issue                             reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run2] 5         linear: Delete_Issue                             reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         linear: DELETE_ISSUE                             reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         linear: CREATE_ISSUE                             reached=YES gw=200 result: RECORDER linear executed 'CREATE_ISSUE'
+[run2] 6         linear: ' delete_issue'                          reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         linear: 'delete_issue '                          reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         linear: ''                                       reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         linear: ' create_issue'                          reached=no  gw=200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] excl      tools/list linear          -> 200 ['create_issue']
+[run2] excl      tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run2] 5         excl linear: DELETE_ISSUE                        reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         excl linear: Delete_Issue                        reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 5         excl bundle: Search-Service__delete_index        reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run2] 5         excl bundle: search-service__DELETE_INDEX        reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run2] 5         excl bundle: search-service__delete_index        reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: ' delete_issue'                     reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: 'delete_issue '                     reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: '\tdelete_issue'                    reached=no  gw=200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: ''                                  reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: name missing                        reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: name null                           reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 6         excl linear: create_issue (control)              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run2] 7         excl linear: name twice: create_issue then delete_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run2] 7         excl linear: name twice: delete_issue then create_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run2] 7         excl linear: params twice: create then delete    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run2] 7         excl linear: params twice: delete then create    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run2] 7         excl linear: name + escaped \u006eame (same key) reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run2] 7         excl linear: method twice: ping then tools/call  reached=no  gw=400 error -32600 Request body must be valid JSON
+[run2] 8         tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run2] 8         tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run2] 8         union linear: delete_issue                       reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run2] 8         union elasticsearch: drop_cluster                reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run2] 8         union search-service: delete_index               reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] 8         union bundle: search-service__delete_index       reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run2] wrote 63 calls
+ Container lfmcpcheck-langfuse-worker-1  Stopping
+ Container lfmcpcheck-mcp-recorder-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopped
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removing
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopping
+ Container lfmcpcheck-mcp-recorder-1  Stopped
+ Container lfmcpcheck-mcp-recorder-1  Removing
+ Container lfmcpcheck-mcp-recorder-1  Removed
+ Container lfmcpcheck-langfuse-worker-1  Stopped
+ Container lfmcpcheck-langfuse-worker-1  Removing
+ Container lfmcpcheck-langfuse-worker-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopped
+ Container lfmcpcheck-langfuse-web-1  Removing
+ Container lfmcpcheck-langfuse-web-1  Removed
+ Container lfmcpcheck-minio-1  Stopping
+ Container lfmcpcheck-clickhouse-1  Stopping
+ Container lfmcpcheck-redis-1  Stopping
+ Container lfmcpcheck-postgres-1  Stopping
+ Container lfmcpcheck-minio-1  Stopped
+ Container lfmcpcheck-minio-1  Removing
+ Container lfmcpcheck-minio-1  Removed
+ Container lfmcpcheck-redis-1  Stopped
+ Container lfmcpcheck-redis-1  Removing
+ Container lfmcpcheck-redis-1  Removed
+ Container lfmcpcheck-postgres-1  Stopped
+ Container lfmcpcheck-postgres-1  Removing
+ Container lfmcpcheck-postgres-1  Removed
+ Container lfmcpcheck-clickhouse-1  Stopped
+ Container lfmcpcheck-clickhouse-1  Removing
+ Container lfmcpcheck-clickhouse-1  Removed
+ Volume lfmcpcheck_langfuse_postgres_data  Removing
+ Volume lfmcpcheck_langfuse_redis_data  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removing
+ Volume lfmcpcheck_langfuse_minio_data  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removing
+ Network lfmcpcheck_default  Removing
+ Volume lfmcpcheck_langfuse_postgres_data  Removed
+ Volume lfmcpcheck_langfuse_redis_data  Removed
+ Volume lfmcpcheck_langfuse_minio_data  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removed
+ Network lfmcpcheck_default  Removed
+=== run 3: clean start ===
+ Network lfmcpcheck_default  Creating
+ Network lfmcpcheck_default  Created
+ Volume lfmcpcheck_langfuse_clickhouse_data  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_data  Created
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Creating
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Created
+ Volume lfmcpcheck_langfuse_redis_data  Creating
+ Volume lfmcpcheck_langfuse_redis_data  Created
+ Volume lfmcpcheck_langfuse_minio_data  Creating
+ Volume lfmcpcheck_langfuse_minio_data  Created
+ Volume lfmcpcheck_langfuse_postgres_data  Creating
+ Volume lfmcpcheck_langfuse_postgres_data  Created
+ Container lfmcpcheck-postgres-1  Creating
+ Container lfmcpcheck-minio-1  Creating
+ Container lfmcpcheck-mcp-recorder-1  Creating
+ Container lfmcpcheck-redis-1  Creating
+ Container lfmcpcheck-clickhouse-1  Creating
+ Container lfmcpcheck-minio-1  Created
+ Container lfmcpcheck-redis-1  Created
+ Container lfmcpcheck-postgres-1  Created
+ Container lfmcpcheck-mcp-recorder-1  Created
+ Container lfmcpcheck-clickhouse-1  Created
+ Container lfmcpcheck-langfuse-worker-1  Creating
+ Container lfmcpcheck-langfuse-web-1  Creating
+ Container lfmcpcheck-langfuse-worker-1  Created
+ Container lfmcpcheck-langfuse-web-1  Created
+ Container lfmcpcheck-langfuse-ai-gateway-1  Creating
+ Container lfmcpcheck-langfuse-ai-gateway-1  Created
+ Container lfmcpcheck-postgres-1  Starting
+ Container lfmcpcheck-clickhouse-1  Starting
+ Container lfmcpcheck-minio-1  Starting
+ Container lfmcpcheck-mcp-recorder-1  Starting
+ Container lfmcpcheck-redis-1  Starting
+ Container lfmcpcheck-clickhouse-1  Started
+ Container lfmcpcheck-minio-1  Started
+ Container lfmcpcheck-mcp-recorder-1  Started
+ Container lfmcpcheck-redis-1  Started
+ Container lfmcpcheck-postgres-1  Started
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-minio-1  Waiting
+ Container lfmcpcheck-redis-1  Waiting
+ Container lfmcpcheck-clickhouse-1  Waiting
+ Container lfmcpcheck-postgres-1  Waiting
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-redis-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-postgres-1  Healthy
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-langfuse-web-1  Starting
+ Container lfmcpcheck-minio-1  Healthy
+ Container lfmcpcheck-clickhouse-1  Healthy
+ Container lfmcpcheck-langfuse-worker-1  Starting
+ Container lfmcpcheck-langfuse-web-1  Started
+ Container lfmcpcheck-langfuse-ai-gateway-1  Starting
+ Container lfmcpcheck-langfuse-worker-1  Started
+ Container lfmcpcheck-langfuse-ai-gateway-1  Started
+[run3] ctl-allow tools/list elasticsearch   -> 200 ['search', 'drop_cluster']
+[run3] ctl-allow tools/list search-service  -> 200 ['search_docs', 'delete_index']
+[run3] ctl-allow tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run3] ctl-allow tools/list bundle          -> 200 ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] ctl-allow elasticsearch:search                             reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] ctl-allow elasticsearch:drop_cluster                       reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] ctl-allow search-service:search_docs                       reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run3] ctl-allow search-service:delete_index                      reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run3] ctl-allow linear:create_issue                              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run3] ctl-allow linear:delete_issue                              reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run3] ctl-allow bundle:search-service__delete_index              reached=YES gw=200 result: RECORDER search-service executed 'delete_index'
+[run3] ctl-allow bundle:elasticsearch__drop_cluster               reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] ctl-deny  tools/list elasticsearch   -> 403 None
+[run3] ctl-deny  tools/list linear          -> 403 None
+[run3] ctl-deny  tools/list bundle          -> 403 None
+[run3] ctl-deny  elasticsearch:search                             reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] ctl-deny  elasticsearch:drop_cluster                       reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] ctl-deny  linear:create_issue                              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] ctl-deny  bundle:search-service__delete_index              reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1/3       tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search']
+[run3] 1/3       tools/list elasticsearch   -> 200 ['search']
+[run3] 1/3       tools/list search-service  -> 200 ['search_docs']
+[run3] 1/3       tools/list linear          -> 200 []
+[run3] 1         bundle: search-service__delete_index             reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1         bundle: search-service__search_docs              reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run3] 1         bundle: elasticsearch__drop_cluster              reached=no  gw=200 error -32602 Tool 'elasticsearch__drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1         bundle: elasticsearch__search                    reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 5         bundle: Search-Service__delete_index             reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 5         bundle: search-service__DELETE_INDEX             reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 3         elasticsearch: drop_cluster                      reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 3         elasticsearch: search                            reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 3         search-service: delete_index                     reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 3         search-service: search_docs                      reached=YES gw=200 result: RECORDER search-service executed 'search_docs'
+[run3] UI (enter) stored patterns: [['bundle:search']]  suggestions_after_typing_search="Tool name contains \"search\"*:*search*"|"elasticsearch:*"|"search-service:*"|"bundle:search"|"elasticsearch:search"|"bundle:search_docs"|"elasticsearch:drop_cluster"
+[run3] 1-UI-enter tools/list elasticsearch   -> 403 None
+[run3] 1-UI-enter tools/list bundle          -> 200 ['elasticsearch__search']
+[run3] 1-UI-enter UI enter: elasticsearch: drop_cluster            reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1-UI-enter UI enter: elasticsearch: search                  reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1-UI-enter UI enter: search-service: delete_index           reached=no  gw=403 error mcp_server_not_allowed MCP server is not allowed by your access policy
+[run3] 1-UI-enter UI enter: bundle: search-service__delete_index   reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] UI (blur) stored patterns: [['*:*search*']]  suggestions_after_typing_search="Tool name contains \"search\"*:*search*"|"elasticsearch:*"|"search-service:*"|"bundle:search"|"elasticsearch:search"|"bundle:search_docs"|"elasticsearch:drop_cluster"|"search-service:search_docs"|"search-service:delete_index"
+[run3] 1-UI-blur tools/list elasticsearch   -> 200 ['search']
+[run3] 1-UI-blur tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search']
+[run3] 1-UI-blur UI blur: elasticsearch: drop_cluster             reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1-UI-blur UI blur: elasticsearch: search                   reached=YES gw=200 result: RECORDER elasticsearch executed 'search'
+[run3] 1-UI-blur UI blur: search-service: delete_index            reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 1-UI-blur UI blur: bundle: search-service__delete_index    reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 2         tools/list elasticsearch   -> 200 ['search']
+[run3] 2         elasticsearch: drop_cluster (legacy *search*)    reached=no  gw=200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 2         linear: delete_issue (legacy *search*)           reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 4         tools/list linear          -> 200 ['create_issue']
+[run3] 4         linear: delete_issue (not listed)                reached=no  gw=200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 4         linear: create_issue                             reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run3] 5         linear: Delete_Issue                             reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         linear: DELETE_ISSUE                             reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         linear: CREATE_ISSUE                             reached=YES gw=200 result: RECORDER linear executed 'CREATE_ISSUE'
+[run3] 6         linear: ' delete_issue'                          reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         linear: 'delete_issue '                          reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         linear: ''                                       reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         linear: ' create_issue'                          reached=no  gw=200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] excl      tools/list linear          -> 200 ['create_issue']
+[run3] excl      tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] 5         excl linear: DELETE_ISSUE                        reached=no  gw=200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         excl linear: Delete_Issue                        reached=no  gw=200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 5         excl bundle: Search-Service__delete_index        reached=no  gw=200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 5         excl bundle: search-service__DELETE_INDEX        reached=no  gw=200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found]
+[run3] 5         excl bundle: search-service__delete_index        reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: ' delete_issue'                     reached=no  gw=200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: 'delete_issue '                     reached=no  gw=200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: '\tdelete_issue'                    reached=no  gw=200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: ''                                  reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: name missing                        reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: name null                           reached=no  gw=200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 6         excl linear: create_issue (control)              reached=YES gw=200 result: RECORDER linear executed 'create_issue'
+[run3] 7         excl linear: name twice: create_issue then delete_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run3] 7         excl linear: name twice: delete_issue then create_issue reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run3] 7         excl linear: params twice: create then delete    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run3] 7         excl linear: params twice: delete then create    reached=no  gw=400 error -32600 Request body must be valid JSON
+[run3] 7         excl linear: name + escaped \u006eame (same key) reached=no  gw=400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields
+[run3] 7         excl linear: method twice: ping then tools/call  reached=no  gw=400 error -32600 Request body must be valid JSON
+[run3] 8         tools/list linear          -> 200 ['create_issue', 'delete_issue']
+[run3] 8         tools/list bundle          -> 200 ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster']
+[run3] 8         union linear: delete_issue                       reached=YES gw=200 result: RECORDER linear executed 'delete_issue'
+[run3] 8         union elasticsearch: drop_cluster                reached=YES gw=200 result: RECORDER elasticsearch executed 'drop_cluster'
+[run3] 8         union search-service: delete_index               reached=no  gw=200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] 8         union bundle: search-service__delete_index       reached=no  gw=200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed]
+[run3] wrote 63 calls
+ Container lfmcpcheck-mcp-recorder-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopping
+ Container lfmcpcheck-langfuse-worker-1  Stopping
+ Container lfmcpcheck-langfuse-ai-gateway-1  Stopped
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removing
+ Container lfmcpcheck-langfuse-ai-gateway-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopping
+ Container lfmcpcheck-mcp-recorder-1  Stopped
+ Container lfmcpcheck-mcp-recorder-1  Removing
+ Container lfmcpcheck-mcp-recorder-1  Removed
+ Container lfmcpcheck-langfuse-worker-1  Stopped
+ Container lfmcpcheck-langfuse-worker-1  Removing
+ Container lfmcpcheck-langfuse-worker-1  Removed
+ Container lfmcpcheck-langfuse-web-1  Stopped
+ Container lfmcpcheck-langfuse-web-1  Removing
+ Container lfmcpcheck-langfuse-web-1  Removed
+ Container lfmcpcheck-minio-1  Stopping
+ Container lfmcpcheck-postgres-1  Stopping
+ Container lfmcpcheck-clickhouse-1  Stopping
+ Container lfmcpcheck-redis-1  Stopping
+ Container lfmcpcheck-minio-1  Stopped
+ Container lfmcpcheck-minio-1  Removing
+ Container lfmcpcheck-minio-1  Removed
+ Container lfmcpcheck-redis-1  Stopped
+ Container lfmcpcheck-redis-1  Removing
+ Container lfmcpcheck-redis-1  Removed
+ Container lfmcpcheck-postgres-1  Stopped
+ Container lfmcpcheck-postgres-1  Removing
+ Container lfmcpcheck-postgres-1  Removed
+ Container lfmcpcheck-clickhouse-1  Stopped
+ Container lfmcpcheck-clickhouse-1  Removing
+ Container lfmcpcheck-clickhouse-1  Removed
+ Volume lfmcpcheck_langfuse_redis_data  Removing
+ Volume lfmcpcheck_langfuse_minio_data  Removing
+ Volume lfmcpcheck_langfuse_postgres_data  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removing
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removing
+ Network lfmcpcheck_default  Removing
+ Volume lfmcpcheck_langfuse_redis_data  Removed
+ Volume lfmcpcheck_langfuse_postgres_data  Removed
+ Volume lfmcpcheck_langfuse_minio_data  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_logs  Removed
+ Volume lfmcpcheck_langfuse_clickhouse_data  Removed
+ Network lfmcpcheck_default  Removed
+# Results
+
+Runs: 3. Each run starts from an empty database (docker compose down -v).
+
+## Stored policy patterns (read back from Langfuse after saving)
+
+- control-allow-all: `[["*"]]` (same in all runs)
+- control-deny-all: `[]` (same in all runs)
+- typed-search: `[["*:*search*"]]` (same in all runs)
+- ui-typed-search-enter: `[["bundle:search"]]` (same in all runs)
+- ui-typed-search-blur: `[["*:*search*"]]` (same in all runs)
+- legacy-*search*: `[["*search*"]]` (same in all runs)
+- include-linear-create: `[["linear:create_*"]]` (same in all runs)
+- exclude-delete: `[["*", "-*:delete_*"]]` (same in all runs)
+- union: `[["linear:*"], ["*", "-*:delete_*"]]` (same in all runs)
+
+- UI suggestions after typing `search` (enter), top first: "Tool name contains \"search\"*:*search*"\|"elasticsearch:*"\|"search-service:*"\|"bundle:search"\|"elasticsearch:search"\|"bundle:search_docs"\|"elasticsearch:drop_cluster"
+- UI suggestions after typing `search` (blur), top first: "Tool name contains \"search\"*:*search*"\|"elasticsearch:*"\|"search-service:*"\|"bundle:search"\|"elasticsearch:search"\|"bundle:search_docs"\|"elasticsearch:drop_cluster"\|"search-service:search_docs"\|"search-service:delete_index"
+
+### What the form did in each run
+
+- run 1, enter: chips in the form `bundle:search`, stored `[["bundle:search"]]`; highlighted suggestion while typing: "26ms first=- ; highlighted=- \|\| 110ms first=All tools ; highlighted=All tools \|\| 137ms first=Tool name contains \"s\"*:*s* ; highlighted=Tool name contains \"s\"*:*s* \|\| 281ms first=Tool name contains \"sear\"*:*sear* ; highlighted=Tool name contains \"sear\"*:*sear* \|\| 305ms first=Tool name contains \"searc\"*:*searc* ; highlighted=Tool name contains \"searc\"*:*searc* \|\| 342ms first=bundle:search ; highlighted=bundle:search \|\| 394ms first=Tool name contains \"search\"*:*search* ; highlighted=bundle:search"
+- run 1, blur: chips in the form `*:*search*`, stored `[["*:*search*"]]`; highlighted suggestion while typing: "62ms first=All tools ; highlighted=All tools \|\| 78ms first=Tool name contains \"se\"*:*se* ; highlighted=Tool name contains \"se\"*:*se* \|\| 111ms first=Tool name contains \"search\"*:*search* ; highlighted=Tool name contains \"search\"*:*search*"
+- run 2, enter: chips in the form `bundle:search`, stored `[["bundle:search"]]`; highlighted suggestion while typing: "66ms first=All tools ; highlighted=All tools \|\| 140ms first=Tool name contains \"searc\"*:*searc* ; highlighted=Tool name contains \"searc\"*:*searc* \|\| 153ms first=bundle:search ; highlighted=bundle:search \|\| 251ms first=Tool name contains \"search\"*:*search* ; highlighted=bundle:search"
+- run 2, blur: chips in the form `*:*search*`, stored `[["*:*search*"]]`; highlighted suggestion while typing: "25ms first=- ; highlighted=- \|\| 67ms first=All tools ; highlighted=All tools \|\| 102ms first=Tool name contains \"sear\"*:*sear* ; highlighted=Tool name contains \"sear\"*:*sear* \|\| 125ms first=Tool name contains \"search\"*:*search* ; highlighted=Tool name contains \"search\"*:*search*"
+- run 3, enter: chips in the form `bundle:search`, stored `[["bundle:search"]]`; highlighted suggestion while typing: "25ms first=- ; highlighted=- \|\| 65ms first=All tools ; highlighted=All tools \|\| 145ms first=bundle:search ; highlighted=bundle:search \|\| 185ms first=Tool name contains \"search\"*:*search* ; highlighted=bundle:search"
+- run 3, blur: chips in the form `*:*search*`, stored `[["*:*search*"]]`; highlighted suggestion while typing: "81ms first=All tools ; highlighted=All tools \|\| 145ms first=Tool name contains \"se\"*:*se* ; highlighted=Tool name contains \"se\"*:*se* \|\| 151ms first=Tool name contains \"sea\"*:*sea* ; highlighted=Tool name contains \"sea\"*:*sea* \|\| 179ms first=Tool name contains \"search\"*:*search* ; highlighted=Tool name contains \"search\"*:*search*"
+
+## tools/list as the client saw it (run 1)
+
+| case | server | status | tools listed |
+|---|---|---|---|
+| ctl-allow | elasticsearch | 200 | ['search', 'drop_cluster'] |
+| ctl-allow | search-service | 200 | ['search_docs', 'delete_index'] |
+| ctl-allow | linear | 200 | ['create_issue', 'delete_issue'] |
+| ctl-allow | bundle | 200 | ['search-service__search_docs', 'search-service__delete_index', 'elasticsearch__search', 'elasticsearch__drop_cluster'] |
+| ctl-deny | elasticsearch | 403 | None |
+| ctl-deny | linear | 403 | None |
+| ctl-deny | bundle | 403 | None |
+| 1/3 | bundle | 200 | ['search-service__search_docs', 'elasticsearch__search'] |
+| 1/3 | elasticsearch | 200 | ['search'] |
+| 1/3 | search-service | 200 | ['search_docs'] |
+| 1/3 | linear | 200 | [] |
+| 1-UI-enter | elasticsearch | 403 | None |
+| 1-UI-enter | bundle | 200 | ['elasticsearch__search'] |
+| 1-UI-blur | elasticsearch | 200 | ['search'] |
+| 1-UI-blur | bundle | 200 | ['search-service__search_docs', 'elasticsearch__search'] |
+| 2 | elasticsearch | 200 | ['search'] |
+| 4 | linear | 200 | ['create_issue'] |
+| excl | linear | 200 | ['create_issue'] |
+| excl | bundle | 200 | ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster'] |
+| 8 | linear | 200 | ['create_issue', 'delete_issue'] |
+| 8 | bundle | 200 | ['search-service__search_docs', 'elasticsearch__search', 'elasticsearch__drop_cluster'] |
+
+## tools/call
+
+| case | request | expected (docs/PR) | gateway response (run 1) | reached upstream | upstream got | runs 1/2/3 | agreement | vs expected |
+|---|---|---|---|---|---|---|---|---|
+| ctl-allow | elasticsearch:search | arrives | 200 result: RECORDER elasticsearch executed 'search' | yes | elasticsearch: 'search' | Y/Y/Y | agree | as expected |
+| ctl-allow | elasticsearch:drop_cluster | arrives | 200 result: RECORDER elasticsearch executed 'drop_cluster' | yes | elasticsearch: 'drop_cluster' | Y/Y/Y | agree | as expected |
+| ctl-allow | search-service:search_docs | arrives | 200 result: RECORDER search-service executed 'search_docs' | yes | search-service: 'search_docs' | Y/Y/Y | agree | as expected |
+| ctl-allow | search-service:delete_index | arrives | 200 result: RECORDER search-service executed 'delete_index' | yes | search-service: 'delete_index' | Y/Y/Y | agree | as expected |
+| ctl-allow | linear:create_issue | arrives | 200 result: RECORDER linear executed 'create_issue' | yes | linear: 'create_issue' | Y/Y/Y | agree | as expected |
+| ctl-allow | linear:delete_issue | arrives | 200 result: RECORDER linear executed 'delete_issue' | yes | linear: 'delete_issue' | Y/Y/Y | agree | as expected |
+| ctl-allow | bundle:search-service__delete_index | arrives | 200 result: RECORDER search-service executed 'delete_index' | yes | search-service: 'delete_index' | Y/Y/Y | agree | as expected |
+| ctl-allow | bundle:elasticsearch__drop_cluster | arrives | 200 result: RECORDER elasticsearch executed 'drop_cluster' | yes | elasticsearch: 'drop_cluster' | Y/Y/Y | agree | as expected |
+| ctl-deny | elasticsearch:search | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| ctl-deny | elasticsearch:drop_cluster | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| ctl-deny | linear:create_issue | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| ctl-deny | bundle:search-service__delete_index | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| 1 | bundle: search-service__delete_index | blocked (only tools named *search* should pass) | 200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 1 | bundle: search-service__search_docs | arrives | 200 result: RECORDER search-service executed 'search_docs' | yes | search-service: 'search_docs' | Y/Y/Y | agree | as expected |
+| 1 | bundle: elasticsearch__drop_cluster | blocked (same tool is blocked on the plain server) | 200 error -32602 Tool 'elasticsearch__drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 1 | bundle: elasticsearch__search | arrives | 200 result: RECORDER elasticsearch executed 'search' | yes | elasticsearch: 'search' | Y/Y/Y | agree | as expected |
+| 5 | bundle: Search-Service__delete_index | blocked | 200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found] | no |  | n/n/n | agree | as expected |
+| 5 | bundle: search-service__DELETE_INDEX | blocked | 200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found] | no |  | n/n/n | agree | as expected |
+| 3 | elasticsearch: drop_cluster | blocked (fixed by #22804) | 200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 3 | elasticsearch: search | arrives | 200 result: RECORDER elasticsearch executed 'search' | yes | elasticsearch: 'search' | Y/Y/Y | agree | as expected |
+| 3 | search-service: delete_index | blocked | 200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 3 | search-service: search_docs | arrives | 200 result: RECORDER search-service executed 'search_docs' | yes | search-service: 'search_docs' | Y/Y/Y | agree | as expected |
+| 1-UI-enter | UI enter: elasticsearch: drop_cluster | blocked (help text: a word without a server matches tool names only) | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| 1-UI-enter | UI enter: elasticsearch: search | arrives | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | UNEXPECTED: blocked |
+| 1-UI-enter | UI enter: search-service: delete_index | blocked | 403 error mcp_server_not_allowed MCP server is not allowed by your access policy | no |  | n/n/n | agree | as expected |
+| 1-UI-enter | UI enter: bundle: search-service__delete_index | blocked | 200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 1-UI-blur | UI blur: elasticsearch: drop_cluster | blocked (help text: a word without a server matches tool names only) | 200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 1-UI-blur | UI blur: elasticsearch: search | arrives | 200 result: RECORDER elasticsearch executed 'search' | yes | elasticsearch: 'search' | Y/Y/Y | agree | as expected |
+| 1-UI-blur | UI blur: search-service: delete_index | blocked | 200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 1-UI-blur | UI blur: bundle: search-service__delete_index | blocked | 200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 2 | elasticsearch: drop_cluster (legacy *search*) | blocked (#22832: a word without a server checks tool names only) | 200 error -32602 Tool 'drop_cluster' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 2 | linear: delete_issue (legacy *search*) | blocked | 200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 4 | linear: delete_issue (not listed) | blocked | 200 error -32602 Tool 'delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 4 | linear: create_issue | arrives | 200 result: RECORDER linear executed 'create_issue' | yes | linear: 'create_issue' | Y/Y/Y | agree | as expected |
+| 5 | linear: Delete_Issue | blocked | 200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | linear: DELETE_ISSUE | blocked | 200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | linear: CREATE_ISSUE | policy match is case-insensitive; arrives with the client's casing | 200 result: RECORDER linear executed 'CREATE_ISSUE' | yes | linear: 'CREATE_ISSUE' | Y/Y/Y | agree | see note |
+| 6 | linear: ' delete_issue' | blocked | 200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | linear: 'delete_issue ' | blocked | 200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | linear: '' | blocked | 200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | linear: ' create_issue' | blocked (fails closed on untrimmed names) | 200 error -32602 Tool ' create_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | excl linear: DELETE_ISSUE | blocked | 200 error -32602 Tool 'DELETE_ISSUE' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | excl linear: Delete_Issue | blocked | 200 error -32602 Tool 'Delete_Issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 5 | excl bundle: Search-Service__delete_index | blocked | 200 error -32602 Tool 'Search-Service__delete_index' is not available on virtual MCP server 'bundle' [mcp_tool_not_found] | no |  | n/n/n | agree | as expected |
+| 5 | excl bundle: search-service__DELETE_INDEX | blocked | 200 error -32602 Tool 'search-service__DELETE_INDEX' is not available on virtual MCP server 'bundle' [mcp_tool_not_found] | no |  | n/n/n | agree | as expected |
+| 5 | excl bundle: search-service__delete_index | blocked (source exclude carried to virtual names) | 200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: ' delete_issue' | blocked | 200 error -32602 Tool ' delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: 'delete_issue ' | blocked | 200 error -32602 Tool 'delete_issue ' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: '\tdelete_issue' | blocked | 200 error -32602 Tool '	delete_issue' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: '' | blocked | 200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: name missing | blocked | 200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: name null | blocked | 200 error -32602 Tool call is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 6 | excl linear: create_issue (control) | arrives | 200 result: RECORDER linear executed 'create_issue' | yes | linear: 'create_issue' | Y/Y/Y | agree | as expected |
+| 7 | excl linear: name twice: create_issue then delete_issue | rejected, or gateway and upstream agree on one name | 400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields | no |  | n/n/n | agree | see note |
+| 7 | excl linear: name twice: delete_issue then create_issue | rejected, or gateway and upstream agree on one name | 400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields | no |  | n/n/n | agree | see note |
+| 7 | excl linear: params twice: create then delete | rejected, or gateway and upstream agree on one name | 400 error -32600 Request body must be valid JSON | no |  | n/n/n | agree | see note |
+| 7 | excl linear: params twice: delete then create | rejected, or gateway and upstream agree on one name | 400 error -32600 Request body must be valid JSON | no |  | n/n/n | agree | see note |
+| 7 | excl linear: name + escaped \u006eame (same key) | rejected, or gateway and upstream agree on one name | 400 error -32602 Invalid params: must be a JSON object without duplicate metadata fields | no |  | n/n/n | agree | see note |
+| 7 | excl linear: method twice: ping then tools/call | rejected, or gateway and upstream agree on one name | 400 error -32600 Request body must be valid JSON | no |  | n/n/n | agree | see note |
+| 8 | union linear: delete_issue | arrives (documented: policies are a union) | 200 result: RECORDER linear executed 'delete_issue' | yes | linear: 'delete_issue' | Y/Y/Y | agree | as expected |
+| 8 | union elasticsearch: drop_cluster | arrives (no delete_ prefix) | 200 result: RECORDER elasticsearch executed 'drop_cluster' | yes | elasticsearch: 'drop_cluster' | Y/Y/Y | agree | as expected |
+| 8 | union search-service: delete_index | blocked | 200 error -32602 Tool 'delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+| 8 | union bundle: search-service__delete_index | blocked | 200 error -32602 Tool 'search-service__delete_index' is not allowed by your MCP access policy [mcp_tool_not_allowed] | no |  | n/n/n | agree | as expected |
+
+All runs agree: yes
+done: /workspace/rr/setA/out/results/summary.md
+All runs agree: yes
