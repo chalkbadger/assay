@@ -1,0 +1,37 @@
+./claude-code-linux-x64-2.1.358.tgz: OK
+
+Running kernel seems to be up-to-date.
+
+Services to be restarted:
+ systemctl restart blob-audio.service
+ systemctl restart blob-browser.service
+ systemctl restart blob-computer-use.service
+ systemctl restart blob-desktop.service
+ systemctl restart blob-host.service
+ systemctl restart blob-proxy-router.service
+ systemctl restart containerd.service
+ systemctl restart cron.service
+ systemctl restart guestd.service
+ systemctl restart packagekit.service
+ systemctl restart polkit.service
+ systemctl restart systemd-journald.service
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart systemd-networkd.service
+ systemctl restart systemd-resolved.service
+ systemctl restart systemd-timesyncd.service
+ systemctl restart systemd-udevd.service
+ systemctl restart unbound.service
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart docker.service
+ systemctl restart systemd-logind.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+/tmp/tmp.VxvyCGjjEH/package/claude: OK
+2.1.358 (Claude Code)
+setup.sh exit 0
