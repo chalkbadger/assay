@@ -10,6 +10,7 @@
 > - **December 21, 2026:** pattern badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses. Badge states after a release: a badge stays green until we rerun the new release, turns yellow only after a failed rerun and notice to the toolmaker, and turns gray after 30 days without a rerun. Warnings and unfinished results, not only ways around a control, go to the toolmaker privately first.
 > - **December 22, 2026:** each badge is also served as an image by Assay itself, so a README can show it without shields.io. [Showing your badge](#showing-your-badge) and each assay page give both forms to copy.
 - **December 25, 2026:** every assay belongs to a [claim family](#claim-families): assays that test the same claim with the same pass rule, named on each page, on the Chalkboard and in each badge's JSON.
+> - **December 27, 2026:** a held-back finding stops a badge only when it undermines what the badge says. See [Publishing](#publishing).
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -158,6 +159,7 @@ The badge is short, so where it sits tells readers what it covers.
 - **We publish what held once our own checks pass:** the plan was fixed first, every test was shown it can fail, and a second run matched. The toolmaker's agreement isn't required. An assay is our independent result.
 - **We tell the toolmaker when it's published,** with the link, and invite them to respond, rerun, or challenge. Their reply goes in the log whenever it comes.
 - **Warnings and unfinished results stay private at first.** A way around a tool's control, a warning about a tool, or a result we haven't finished checking goes to the toolmaker under their disclosure policy, or with 14 days' notice when they have none, before it appears on any page. The assay page says when a finding is held back.
+- **A held-back finding stops a badge only when it undermines what the badge says,** read the way a user would read it. Otherwise the badge can stand, and its page says a finding is held back.
 - **Review runs both ways.** Toolmakers often find problems in our tools while we test theirs. Those findings get the same treatment: an issue, a fix, and credit.
 
 ## Challenges

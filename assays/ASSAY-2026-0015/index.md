@@ -11,6 +11,8 @@
 - `--project-ref` over HTTP. The same fix makes the server refuse it too; we didn't test that.
 - What the 23 read-only tools do. They include `execute_sql` and `run_notebook`, and we didn't run them against a project.
 
+One finding this badge doesn't cover is held back under private notice to the maker.
+
 **Why we ran it.** People run the Supabase MCP server over HTTP and add `--read-only` so their agent can look at a project without changing it. [@Heman10x-NGU reported](https://github.com/supabase/mcp/issues/718) that over HTTP the flag was silently ignored. We wanted to know whether the fixed release closes that gap.
 
 We installed [`@supabase/mcp-server-supabase` 0.23.0](https://www.npmjs.com/package/@supabase/mcp-server-supabase/v/0.23.0) from npm and started it with `--http --read-only`, three times. Each time it stopped with an error that points to the URL setting. Then we started it with `--http` and connected with `?read_only=true`: three times, it offered 23 tools and none of the 10 write tools. On 0.22.0, the same `--http --read-only` start ran with no warning and offered all 37 tools, including `apply_migration`, `create_project` and `delete_branch`.
