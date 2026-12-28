@@ -53,3 +53,9 @@
 "/assays/ASSAY-2026-0019/":
   description: "Turn on read-only in GitHub's MCP server v2.4.2, run on your own computer, and your agent gets only tools labelled read-only. No tool call sent GitHub a write: not the 59 tools it offers, not a write tool called by name, and not write tools asked for in --tools. This held however you turn read-only on, over stdio and HTTP, against a stand-in for GitHub that records every request."
   image: "/assets/cards/ASSAY-2026-0019.png"
+"/assays/ASSAY-2026-0020/":
+  description: "Start the Filesystem MCP server 2.6.0 with --read-only, and your agent gets only tools that read. It isn't offered any tool that writes, a write tool called by name is refused, and nothing in the folders it serves changes. This held over stdio and HTTP, in both protocol versions, with folders given on the command line or by the client."
+  image: "/assets/cards/ASSAY-2026-0020.png"
+"/assays/ASSAY-2026-0021/":
+  description: "Start the Filesystem MCP server 2.6.0 with --read-only-dir <folder>, and your agent can't change anything in that folder through the server, while it can still write in your other folders. Writes, edits, new folders, moves, copies in and deletes inside it were all refused, whether the agent named the folder directly, through a symlink, by another path spelling, by a look-alike Unicode name, by moving its parent, or while someone renamed folders under the server as it worked."
+  image: "/assets/cards/ASSAY-2026-0021.png"
