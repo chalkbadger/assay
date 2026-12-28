@@ -8,7 +8,7 @@ We tested Composio's hosted backend on December 16, 2026, through its Python SDK
 
 **Tested setup** · A Composio session created with a tool, toolkit or hint filter, our tracker connected as a Custom MCP toolkit shared across users, and Composio's built-in Metabase toolkit pointed at the same recorder for the proxy route. We sent calls through the SDK and the REST API, the way an agent's calls arrive. No model was involved.
 
-**Where it ends** · Composio's backend can't be pinned to a release, so this result is dated: it stands for the backend as it ran on December 20, 2026 (and, before that, December 16). Calls a developer makes outside a session, with the project key, don't go through the session policy, as Composio's docs say. A proxy call to a toolkit with no filter can reach any endpoint on that toolkit's domain, also documented.
+**Where it ends** · This covers sessions a developer creates, not Composio Connect, which we haven't tested. Composio's backend can't be pinned to a release, so this result is dated: it stands for the backend as it ran on December 20, 2026 (and, before that, December 16). Calls a developer makes outside a session, with the project key, don't go through the session policy, as Composio's docs say. A proxy call to a toolkit with no filter can reach any endpoint on that toolkit's domain, also documented.
 
 [Plan](evidence/PLAN.md) · [Rerun the tests](evidence/README.md#rerun) · [Results](evidence/results/0.37.0-2026-12-20/checkout-1/results-live-1.jsonl) · [Shown it can fail](evidence/results/0.37.0-2026-12-20/checkout-1/planted-summary.txt)
 
@@ -97,18 +97,18 @@ You can also claim this badge for your README. Place it next to the feature it c
 
 **Use this badge**
 
-[![Assay · stops denied calls · composio 0.37.0 · 2026-12-20](../../badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · stops denied calls · composio sessions 0.37.0 · 2026-12-20](../../badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 
 Served by Assay itself, so it works without shields.io:
 
 ```markdown
-[![Assay · stops denied calls · composio 0.37.0 · 2026-12-20](https://assay.chalkbadger.com/badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · stops denied calls · composio sessions 0.37.0 · 2026-12-20](https://assay.chalkbadger.com/badges/ASSAY-2026-0007.svg)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 ```
 
 Or through shields.io:
 
 ```markdown
-[![Assay · stops denied calls · composio 0.37.0 · 2026-12-20](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
+[![Assay · stops denied calls · composio sessions 0.37.0 · 2026-12-20](https://img.shields.io/endpoint?url=https://assay.chalkbadger.com/badges/ASSAY-2026-0007.json)](https://assay.chalkbadger.com/assays/ASSAY-2026-0007/)
 ```
 
 </div>
