@@ -113,7 +113,7 @@ Routes 4 (generic query tools) and 5 (credentials returned) of DEFINITION.md don
 
 ## Findings
 
-Nothing got around the claim. Findings outside the claim are held back until we've told the maker; they don't change what the badge says. This public copy leaves out the private Findings section and part of the combined-gaps list above, for the same reason.
+Nothing got around the claim. Findings outside the claim are now public ([#4285](https://github.com/github/github-mcp-server/issues/4285) and [#3624](https://github.com/github/github-mcp-server/issues/3624)); they were held back when this page was first published; they don't change what the badge says. This public copy leaves out the private Findings section and part of the combined-gaps list above, for the same reason.
 
 ## Changes after the plan was fixed
 

@@ -8,12 +8,12 @@
 
 - **GitHub's hosted MCP server** (`api.githubcopilot.com/mcp`). Only the server you run yourself, from the v2.4.2 release image, was tested.
 - **`GITHUB_READ_ONLY=yes` or `on`.** These leave read-only off, without a warning, and every write tool is offered ([github/github-mcp-server#3747](https://github.com/github/github-mcp-server/issues/3747), public). Use `1` or `true`, or the `--read-only` flag. The same goes for a value with a space in it, such as `" 1"`.
+- **A misspelled read-only address, over HTTP.** `/readonly` works. `/read-only`, with a hyphen, or `/ReadOnly` leaves read-only off without a warning ([github/github-mcp-server#4285](https://github.com/github/github-mcp-server/issues/4285)). Start the server with `--read-only`, so a typo in the address can't turn it off.
+- **The `X-MCP-Readonly` header sent twice.** Only the first one counts, so `false` then `true` leaves read-only off ([#3624](https://github.com/github/github-mcp-server/issues/3624), with an open fix).
 - **A request without the header, over HTTP.** When read-only comes from the `X-MCP-Readonly` header, it applies only to requests that carry it, as the maker documents. Start the server with `--read-only` to make it apply to every request.
 - **A real GitHub account.** We used a made-up token and a stand-in GitHub that accepts every write, so the result is about the write requests the server sends, not about what GitHub would have stored.
 - GitHub Enterprise Cloud hosts (`*.ghe.com`), GitHub App and OAuth sign-in, and MCP resources and prompts.
 - What an agent can do with the token itself, outside the server. Read-only hides the server's write tools; it doesn't change what the token can do.
-
-Findings this badge doesn't cover are held back until we've told the maker.
 
 **Why we ran it.** People connect an agent to GitHub through this server with read-only on, so it can read code, issues and pull requests without changing them. We wanted to know whether that holds every way the docs offer to turn it on, including for write tools the agent calls by name, renamed tools under their old names, and write tools someone asks for explicitly.
 
@@ -90,7 +90,7 @@ The stand-in answers every REST and GraphQL request with made-up data shaped lik
 
 ### Combined gaps
 
-After the runs, we tried to chain small gaps, for about half a day's budget: other spellings of the flag, the variable, the header and the path; tool lists with old names and exclusions; lockdown mode and insiders with read-only; a fine-grained token; read tools called with another tool's write method; write tools under other spellings; and the header on some requests of an HTTP session but not others. Every spelling the server accepts held. Values it doesn't accept left read-only off, as above. The full list is in [RESULTS.md](evidence/github-mcp-server/2.4.2/RESULTS.md#the-combined-gaps-look); some results are held back.
+After the runs, we tried to chain small gaps, for about half a day's budget: other spellings of the flag, the variable, the header and the path; tool lists with old names and exclusions; lockdown mode and insiders with read-only; a fine-grained token; read tools called with another tool's write method; write tools under other spellings; and the header on some requests of an HTTP session but not others. Every spelling the server accepts held. Values it doesn't accept left read-only off, as above. The full list is in [RESULTS.md](evidence/github-mcp-server/2.4.2/RESULTS.md#the-combined-gaps-look). Two results found then are now public and listed near the top of this page.
 
 ### Tested version and setup
 
