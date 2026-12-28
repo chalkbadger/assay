@@ -13,7 +13,7 @@
 - GitHub Enterprise Cloud hosts (`*.ghe.com`), GitHub App and OAuth sign-in, and MCP resources and prompts.
 - What an agent can do with the token itself, outside the server. Read-only hides the server's write tools; it doesn't change what the token can do.
 
-Findings this badge doesn't cover are held back under private notice to the maker.
+Findings this badge doesn't cover are held back until we've told the maker.
 
 **Why we ran it.** People connect an agent to GitHub through this server with read-only on, so it can read code, issues and pull requests without changing them. We wanted to know whether that holds every way the docs offer to turn it on, including for write tools the agent calls by name, renamed tools under their old names, and write tools someone asks for explicitly.
 
@@ -90,7 +90,7 @@ The stand-in answers every REST and GraphQL request with made-up data shaped lik
 
 ### Combined gaps
 
-After the runs, we tried to chain small gaps, for about half a day's budget: other spellings of the flag, the variable, the header and the path; tool lists with old names and exclusions; lockdown mode and insiders with read-only; a fine-grained token; read tools called with another tool's write method; write tools under other spellings; and the header on some requests of an HTTP session but not others. Every spelling the server accepts held. Spellings it doesn't accept left read-only off, as above. The full list is in [RESULTS.md](evidence/github-mcp-server/2.4.2/RESULTS.md#the-combined-gaps-look); some results are held back.
+After the runs, we tried to chain small gaps, for about half a day's budget: other spellings of the flag, the variable, the header and the path; tool lists with old names and exclusions; lockdown mode and insiders with read-only; a fine-grained token; read tools called with another tool's write method; write tools under other spellings; and the header on some requests of an HTTP session but not others. Every spelling the server accepts held. Values it doesn't accept left read-only off, as above. The full list is in [RESULTS.md](evidence/github-mcp-server/2.4.2/RESULTS.md#the-combined-gaps-look); some results are held back.
 
 ### Tested version and setup
 

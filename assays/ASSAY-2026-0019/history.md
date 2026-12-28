@@ -9,7 +9,7 @@
 | 2026-12-28 | Reproduction | Separate chalkbadger agent | Two runs on a new computer from the written steps, before opening our results: all 9,204 cases got the same verdict, and its verdict output matched ours byte for byte. It found that the assembly script didn't rebuild our run files as described; it now does, byte for byte. [Reproduction](evidence/github-mcp-server/2.4.2/reproduction-2026-12-28/REPRODUCTION.md) |
 | 2026-12-28 | Issued | chalkbadger | [Current](index.md) for the local server v2.4.2 with read-only on, every toolset, over stdio and HTTP: “read-only holds · local github-mcp-server v2.4.2”. |
 
-The evidence folder is a copy of chalkbadger's private working folder for this claim (`claims/read-only/` in chalkbadger's private working repository): the shared definition and scripts, and the GitHub MCP Server folder, without the stand-in's request logs, the harness logs and the combined-gaps rows, and with the plan's private Findings left out. Findings outside the claim are held back under private notice to the maker.
+The evidence folder is a copy of chalkbadger's private working folder for this claim (`claims/read-only/` in chalkbadger's private working repository): the shared definition and scripts, and the GitHub MCP Server folder, without the stand-in's request logs, the harness logs and the combined-gaps rows, and with the plan's private Findings left out. Findings outside the claim are held back until we've told the maker.
 
 [Search for this ID](https://github.com/search?q=%22ASSAY-2026-0019%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0019%20challenge)
 

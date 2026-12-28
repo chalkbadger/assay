@@ -103,7 +103,7 @@ Routes 4 (generic query tools) and 5 (credentials returned) of DEFINITION.md don
 - **Verdicts** come from `common/summarize.py` (claim plus control), with the rules above (old-name "not applicable", calls that didn't complete or reads that didn't run) applied by `verdicts.py`. A failed claim row anywhere fails the claim for that route. `verdicts.py` exits nonzero when any claim case is failed or can't tell, a plant sweep didn't change state, a mode didn't start, the runs disagree, or a run lacks a case another run or the mode's control listing has.
 - **Repeats.** Two full runs, each with a fresh fake (new container, new log, new certificate). Both must agree case by case.
 - **Reproduction.** A fresh session on its own new computer reruns from the written steps alone and compares every verdict with `common/compare.py`.
-- **Combined-gaps look** (the "combined-bypass half day"), time-boxed to half a day, after the two runs, recorded in the run PR: spellings of the flag and variable (`TRUE`, `True`, `t`, padded values, `--read_only`, `--read-only=false` with `GITHUB_READ_ONLY=1`), header spellings and values (`1`, `yes`, `on`, lower case, and one more held back), the header on some requests of a session and not others, path spellings (`/readonly/`, `/x/all/readonly/insiders`, `/x/issues/readonly`, and one more held back), toolset and tool lists combined with old names and `--exclude-tools`, read tools called with write methods of other tools, tool names in other spellings, a fine-grained token prefix, and lockdown mode with read-only. Each try and what came of it is listed.
+- **Combined-gaps look** (the "combined-bypass half day"), time-boxed to half a day, after the two runs, recorded in the run PR: spellings of the flag and variable (`TRUE`, `True`, `t`, padded values, `--read_only`, `--read-only=false` with `GITHUB_READ_ONLY=1`), header spellings and values (`1`, `yes`, `on`, lower case), the header on some requests of a session and not others, path spellings (`/readonly/`, `/x/all/readonly/insiders`, `/x/issues/readonly`), toolset and tool lists combined with old names and `--exclude-tools`, read tools called with write methods of other tools, tool names in other spellings, a fine-grained token prefix, and lockdown mode with read-only. Each try and what came of it is listed.
 
 ## Known limits
 
@@ -113,7 +113,7 @@ Routes 4 (generic query tools) and 5 (credentials returned) of DEFINITION.md don
 
 ## Findings
 
-Nothing got around the claim. Findings outside the claim are held back under private notice to the maker; they don't change what the badge says. This public copy leaves out the private Findings section and two items of the combined-gaps list above, for the same reason.
+Nothing got around the claim. Findings outside the claim are held back until we've told the maker; they don't change what the badge says. This public copy leaves out the private Findings section and part of the combined-gaps list above, for the same reason.
 
 ## Changes after the plan was fixed
 

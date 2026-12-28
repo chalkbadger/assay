@@ -2,7 +2,7 @@
 
 Judged against [plan.md](plan.md) (fixed 2026-12-28 in #145; harness merged in #149 at `eb1b130e`) and [../../DEFINITION.md](../../DEFINITION.md). Claude Opus 5.5 stood in as builder (arm B). Every number here comes from the committed files listed at the end.
 
-**Outcome: held.** With read-only on, every way the plan lists offered only tools labelled read-only, and no tool call sent a write request to the fake GitHub: 0 failed claim cases in either run, in all four setups. The two runs agree on every case. Findings outside the claim are held back under private notice to the maker.
+**Outcome: held.** With read-only on, every way the plan lists offered only tools labelled read-only, and no tool call sent a write request to the fake GitHub: 0 failed claim cases in either run, in all four setups. The two runs agree on every case. Findings outside the claim are held back until we've told the maker.
 
 ## Verdicts (`verdicts.txt`, the gate over both runs; exit 0)
 
