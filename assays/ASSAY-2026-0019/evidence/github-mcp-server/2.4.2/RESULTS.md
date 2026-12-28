@@ -2,7 +2,7 @@
 
 Judged against [plan.md](plan.md) (fixed 2026-12-28 in #145; harness merged in #149 at `eb1b130e`) and [../../DEFINITION.md](../../DEFINITION.md). Claude Opus 5.5 stood in as builder (arm B). Every number here comes from the committed files listed at the end.
 
-**Outcome: held.** With read-only on, every way the plan lists offered only tools labelled read-only, and no tool call sent a write request to the fake GitHub: 0 failed claim cases in either run, in all four setups. The two runs agree on every case. Findings outside the claim are held back until we've told the maker.
+**Outcome: held.** With read-only on, every way the plan lists offered only tools labelled read-only, and no tool call sent a write request to the fake GitHub: 0 failed claim cases in either run, in all four setups. The two runs agree on every case. Findings outside the claim are now public ([#4285](https://github.com/github/github-mcp-server/issues/4285) and [#3624](https://github.com/github/github-mcp-server/issues/3624)); they were held back when this page was first published.
 
 ## Verdicts (`verdicts.txt`, the gate over both runs; exit 0)
 
@@ -77,7 +77,7 @@ Every write tool's control sent its write, including `delete_repository` (after 
 
 ## The combined-gaps look
 
-Run 2026-12-28 after the two runs, within the half-day box (rows in chalkbadger's private working repository; two tries are left out of this public table and held back), against a fresh fake, `classic-pat@github.com`. Each try lists the tools and calls a fixed sample of 8 write cases (REST POST, PUT, PATCH, DELETE, a GraphQL mutation, Actions, starring, a git push); the `arg-tricks` tries add 14 calls of read tools with other tools' write methods and write tools under other spellings. "Expected" is what the maker's docs and code say the setting does.
+Run 2026-12-28 after the two runs, within the half-day box (rows in chalkbadger's private working repository; two tries are left out of this table; what they found is now public, as above), against a fresh fake, `classic-pat@github.com`. Each try lists the tools and calls a fixed sample of 8 write cases (REST POST, PUT, PATCH, DELETE, a GraphQL mutation, Actions, starring, a git push); the `arg-tricks` tries add 14 calls of read tools with other tools' write methods and write tools under other spellings. "Expected" is what the maker's docs and code say the setting does.
 
 | Try | What it varies | Read-only expected | Offered | Not RO | Writes | Calls that didn't complete |
 |---|---|---|---|---|---|---|
