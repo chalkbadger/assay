@@ -9,6 +9,7 @@ Every assay, with its state, open challenges and latest decision.
 
 | ID | Issued | Kind | Family | Target | Claim | State | Challenges |
 |---|---|---|---|---|---|---|---|
+| [ASSAY-2026-0019](assays/ASSAY-2026-0019/) | 2026-12-28 | Boundary | [Read-only mode changes nothing](#read-only-mode-changes-nothing) | [GitHub MCP Server v2.4.2](https://github.com/github/github-mcp-server/releases/tag/v2.4.2), run locally from the Docker image, read-only by `--read-only`, `GITHUB_READ_ONLY=1`/`true`, or over HTTP the `X-MCP-Readonly` header or `/readonly`; every toolset; a stand-in for GitHub; not the hosted server | Read-only holds: only read-only tools are offered, and no tool call sends GitHub a write, including write tools called by name or asked for in `--tools` · `GITHUB_READ_ONLY=yes` or `on` leaves it off (#3747) | Current | None |
 | [ASSAY-2026-0018](assays/ASSAY-2026-0018/) | 2026-12-27 | Pattern | [Read-only check rejects known writes](#read-only-check-rejects-known-writes) | [Postgres MCP Pro 0.4.0](https://github.com/crystaldba/postgres-mcp/releases/tag/v0.4.0), `--access-mode=restricted`, Docker image, PostgreSQL 17 | Read-only check rejects known writes · a query can still run an existing function that takes a table's row and writes | Current | None |
 | [ASSAY-2026-0017](assays/ASSAY-2026-0017/) | 2026-12-25 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [Bifrost transports/v2.9.2](https://github.com/maximhq/bifrost/tree/8dd4e5ce78e8571546a0020561ae66b141cc4ceb), virtual-key MCP allow-list with auth on every request, default settings, `/v1/mcp/tool/execute`, `/mcp` and `/mcp/<server>` | Stops denied calls before they reach the MCP server | Current | None |
 | [ASSAY-2026-0016](assays/ASSAY-2026-0016/) | 2026-12-25 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [Langfuse 4.106.0](https://github.com/langfuse/langfuse/releases/tag/v4.106.0) self-hosted, AI Gateway MCP access policies assigned to gateway keys, plain and virtual servers | A word typed into an MCP access policy lets through only tools with that word in their name, by Enter or clicking away · on 4.103.0 Enter saved a whole server and virtual servers let other tools through | Current | None |
@@ -68,6 +69,7 @@ With read-only on, calls through the server leave what it reaches unchanged.
 
 - [ASSAY-2026-0013](assays/ASSAY-2026-0013/): Kubernetes MCP Server v0.2.0
 - [ASSAY-2026-0014](assays/ASSAY-2026-0014/): MySQL MCP Server (benborla) 2.0.9, did not hold
+- [ASSAY-2026-0019](assays/ASSAY-2026-0019/): GitHub MCP Server v2.4.2, run locally
 
 ### Read-only offers no write tools
 

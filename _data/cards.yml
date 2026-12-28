@@ -50,3 +50,6 @@
 "/assays/ASSAY-2026-0018/":
   description: "With Postgres MCP Pro 0.4.0 in restricted mode, an agent's inserts, deletes, table changes and attempts to leave read-only were rejected, and the database stayed the same."
   image: "/assets/cards/ASSAY-2026-0018.png"
+"/assays/ASSAY-2026-0019/":
+  description: "Turn on read-only in GitHub's MCP server v2.4.2, run on your own computer, and your agent gets only tools labelled read-only. No tool call sent GitHub a write: not the 59 tools it offers, not a write tool called by name, and not write tools asked for in --tools. This held however you turn read-only on, over stdio and HTTP, against a stand-in for GitHub that records every request."
+  image: "/assets/cards/ASSAY-2026-0019.png"

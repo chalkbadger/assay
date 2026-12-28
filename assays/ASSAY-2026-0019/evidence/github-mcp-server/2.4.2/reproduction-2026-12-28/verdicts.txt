@@ -1,0 +1,8 @@
+Runs: [1, 2]. Cases: 9204.
+  control   control: changed: 938
+  control   control: no change: 1508
+  hidden    held: 2058
+  menu      held: 2736
+  old-name  n/a (old name not callable): 775
+Not held / not changed: 0
+Completeness problems: 0
