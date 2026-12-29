@@ -2,7 +2,7 @@
 
 **Claim family:** [Read-only folders stay unchanged](../../CHALKBOARD.md#read-only-folders-stay-unchanged)
 
-**Start the Filesystem MCP server 2.6.0 with `--read-only-dir <folder>`, and your agent can't change anything in that folder through the server, while it can still write in your other folders. Writes, edits, new folders, moves, copies in and deletes inside it were all refused, whether the agent named the folder directly, through a symlink, by another path spelling, by a look-alike Unicode name, by moving its parent, or while someone renamed folders under the server as it worked.**
+**Start the Filesystem MCP server 2.6.0 with `--read-only-dir <folder>`, and your agent can't write into that folder through the server, while it can still write in your other folders. Writes, edits, new folders, moves, copies in and deletes inside it were all refused, whether the agent named the folder directly, through a symlink, by another path spelling, by a look-alike Unicode name, by moving its parent, or while someone renamed folders under the server as it worked.**
 
 **What it doesn't cover:**
 
