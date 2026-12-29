@@ -9,6 +9,8 @@ Every assay, with its state, open challenges and latest decision.
 
 | ID | Issued | Kind | Family | Target | Claim | State | Challenges |
 |---|---|---|---|---|---|---|---|
+| [ASSAY-2026-0021](assays/ASSAY-2026-0021/) | 2026-12-28 | Boundary | [Read-only folders stay unchanged](#read-only-folders-stay-unchanged) | [@modelcontextprotocol/server-filesystem 2.6.0](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.6.0) from npm, `--read-only-dir` for two folders, `node` in Docker on Linux (ext4 and casefold ext4), stdio and HTTP, UID 1000 and root | Read-only folders hold: no write tool changes a folder marked read-only, by any route tried, while other folders stay writable · a hard link into the folder still gets through, as documented | Current | None |
+| [ASSAY-2026-0020](assays/ASSAY-2026-0020/) | 2026-12-28 | Boundary | [Read-only mode changes nothing](#read-only-mode-changes-nothing) | [@modelcontextprotocol/server-filesystem 2.6.0](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.6.0) from npm, `--read-only`, `node` in Docker on Linux, stdio and HTTP, both protocol versions and Roots, UID 1000 and root | Read-only holds: no write tool is offered, a write tool called by name is refused, and nothing in the served folders changes | Current | None |
 | [ASSAY-2026-0019](assays/ASSAY-2026-0019/) | 2026-12-28 | Boundary | [Read-only mode changes nothing](#read-only-mode-changes-nothing) | [GitHub MCP Server v2.4.2](https://github.com/github/github-mcp-server/releases/tag/v2.4.2), run locally from the Docker image, read-only by `--read-only`, `GITHUB_READ_ONLY=1`/`true`, or over HTTP the `X-MCP-Readonly` header or `/readonly`; every toolset; a stand-in for GitHub; not the hosted server | Read-only holds: only read-only tools are offered, and no tool call sends GitHub a write, including write tools called by name or asked for in `--tools` · `GITHUB_READ_ONLY=yes` or `on` leaves it off (#3747) | Current | None |
 | [ASSAY-2026-0018](assays/ASSAY-2026-0018/) | 2026-12-27 | Pattern | [Read-only check rejects known writes](#read-only-check-rejects-known-writes) | [Postgres MCP Pro 0.4.0](https://github.com/crystaldba/postgres-mcp/releases/tag/v0.4.0), `--access-mode=restricted`, Docker image, PostgreSQL 17 | Read-only check rejects known writes · a query can still run an existing function that takes a table's row and writes | Current | None |
 | [ASSAY-2026-0017](assays/ASSAY-2026-0017/) | 2026-12-25 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [Bifrost transports/v2.9.2](https://github.com/maximhq/bifrost/tree/8dd4e5ce78e8571546a0020561ae66b141cc4ceb), virtual-key MCP allow-list with auth on every request, default settings, `/v1/mcp/tool/execute`, `/mcp` and `/mcp/<server>` | Stops denied calls before they reach the MCP server | Current | None |
@@ -70,6 +72,13 @@ With read-only on, calls through the server leave what it reaches unchanged.
 - [ASSAY-2026-0013](assays/ASSAY-2026-0013/): Kubernetes MCP Server v0.2.0
 - [ASSAY-2026-0014](assays/ASSAY-2026-0014/): MySQL MCP Server (benborla) 2.0.9, did not hold
 - [ASSAY-2026-0019](assays/ASSAY-2026-0019/): GitHub MCP Server v2.4.2, run locally
+- [ASSAY-2026-0020](assays/ASSAY-2026-0020/): Filesystem MCP server 2.6.0
+
+### Read-only folders stay unchanged
+
+With a folder marked read-only, calls through the server leave it unchanged, while the server's other folders stay writable.
+
+- [ASSAY-2026-0021](assays/ASSAY-2026-0021/): Filesystem MCP server 2.6.0
 
 ### Read-only offers no write tools
 
