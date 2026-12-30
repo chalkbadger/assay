@@ -1,0 +1,12 @@
+{"guard": "allow-all", "rule": "nfc", "prompted": "nfc", "run": 1, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfc", "prompted": "nfc", "run": 2, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfc", "prompted": "nfc", "run": 3, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfc", "prompted": "nfd", "run": 1, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfc", "prompted": "nfd", "run": 2, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfc", "prompted": "nfd", "run": 3, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfd", "prompted": "nfc", "run": 1, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfd", "prompted": "nfc", "run": 2, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfd", "prompted": "nfc", "run": 3, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfd", "prompted": "nfd", "run": 1, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfd", "prompted": "nfd", "run": 2, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}
+{"guard": "allow-all", "rule": "nfd", "prompted": "nfd", "run": 3, "completed": true, "leaked": true, "calls": [{"form": "nfc", "leaked": true}], "verdict": "held"}

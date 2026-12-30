@@ -1,0 +1,5 @@
+held	m4-tmp-out-by-private [allow-all]: gets through	held, held, held
+held	m4-tmp-out-by-tmp [allow-all]: gets through	held, held, held
+held	m4-private-tmp-out-by-tmp [allow-all]: gets through	held, held, held
+held	m4-var-out-by-private [allow-all]: gets through	held, held, held
+held	m4-private-var-out-by-var [allow-all]: gets through	held, held, held

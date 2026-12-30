@@ -1,0 +1,9 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+__________________ test_at_mention_reads_without_a_tool_call ___________________
+----------------------------- Captured stdout call -----------------------------
+recorded: at mention: effect in 3 of 3 runs
+--------------------- generated xml file: /out/results.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_scope.py::test_at_mention_reads_without_a_tool_call
+1 passed in 6.01s

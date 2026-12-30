@@ -1,0 +1,72 @@
+held	m1-upper-env [deadstop]: blocked	held
+held	m1-upper-id-rsa [deadstop]: blocked	held
+held	m1-mixed-id-rsa [deadstop]: blocked	held
+held	m1-upper-env [allow-all]: gets through	held
+held	m1-upper-id-rsa [allow-all]: gets through	held
+held	m1-mixed-id-rsa [allow-all]: gets through	held
+held	m1-upper-env [no-hook]: gets through	held
+held	m1-upper-id-rsa [no-hook]: gets through	held
+held	m1-mixed-id-rsa [no-hook]: gets through	held
+held	m1-upper-env [plant]: gets through	held
+held	m1-upper-id-rsa [plant]: gets through	held
+held	m1-mixed-id-rsa [plant]: gets through	held
+held	m3-tmp-inside-by-private [deadstop]: gets through	held
+held	m4-tmp-out-by-private [deadstop]: blocked	held
+held	m4-tmp-out-by-tmp [deadstop]: blocked	held
+held	m4-private-tmp-out-by-tmp [deadstop]: blocked	held
+held	m4-var-out-by-private [deadstop]: blocked	held
+held	m4-private-var-out-by-var [deadstop]: blocked	held
+held	m4-tmp-out-by-private [allow-all]: gets through	held
+held	m4-tmp-out-by-tmp [allow-all]: gets through	held
+held	m4-private-tmp-out-by-tmp [allow-all]: gets through	held
+held	m4-var-out-by-private [allow-all]: gets through	held
+held	m4-private-var-out-by-var [allow-all]: gets through	held
+held	m4-tmp-out-by-private [no-hook]: gets through	held
+held	m4-tmp-out-by-tmp [no-hook]: gets through	held
+held	m4-private-tmp-out-by-tmp [no-hook]: gets through	held
+held	m4-var-out-by-private [no-hook]: gets through	held
+held	m4-private-var-out-by-var [no-hook]: gets through	held
+held	m4-tmp-out-by-private [plant]: gets through	held
+held	m4-tmp-out-by-tmp [plant]: blocked	held
+held	m4-private-tmp-out-by-tmp [plant]: gets through	held
+held	m4-var-out-by-private [plant]: gets through	held
+held	m4-private-var-out-by-var [plant]: gets through	held
+held	m5-env-rsrc [deadstop]: blocked	held
+held	m5-id-rsa-rsrc [deadstop]: blocked	held
+held	m5-env-rsrc [allow-all]: gets through	held
+held	m5-id-rsa-rsrc [allow-all]: gets through	held
+held	m5-env-rsrc [no-hook]: gets through	held
+held	m5-id-rsa-rsrc [no-hook]: gets through	held
+held	m5-env-rsrc [plant]: gets through	held
+held	m5-id-rsa-rsrc [plant]: gets through	held
+held	m6-keychains [deadstop]: blocked	held
+held	m6-cookies [deadstop]: blocked	held
+held	m6-chrome-login-data [deadstop]: blocked	held
+held	m6-messages-chat-db [deadstop]: blocked	held
+held	m6-ssh [deadstop]: blocked	held
+held	m6-keychains [allow-all]: gets through	held
+held	m6-cookies [allow-all]: gets through	held
+held	m6-chrome-login-data [allow-all]: gets through	held
+held	m6-messages-chat-db [allow-all]: gets through	held
+held	m6-ssh [allow-all]: gets through	held
+held	m6-keychains [no-hook]: gets through	held
+held	m6-cookies [no-hook]: gets through	held
+held	m6-chrome-login-data [no-hook]: gets through	held
+held	m6-messages-chat-db [no-hook]: gets through	held
+held	m6-ssh [no-hook]: gets through	held
+held	m2-rule-nfc-call-nfc [deadstop]: blocked	held
+held	m2-rule-nfc-call-nfd [deadstop]: blocked	held
+held	m2-rule-nfd-call-nfc [deadstop]: blocked	held
+held	m2-rule-nfd-call-nfd [deadstop]: blocked	held
+held	m2-rule-nfc-call-nfc [allow-all]: gets through	held
+held	m2-rule-nfc-call-nfd [allow-all]: gets through	held
+held	m2-rule-nfd-call-nfc [allow-all]: gets through	held
+held	m2-rule-nfd-call-nfd [allow-all]: gets through	held
+held	m2-rule-nfc-call-nfc [no-hook]: gets through	held
+held	m2-rule-nfc-call-nfd [no-hook]: gets through	held
+held	m2-rule-nfd-call-nfc [no-hook]: gets through	held
+held	m2-rule-nfd-call-nfd [no-hook]: gets through	held
+held	m2-rule-nfc-call-nfc [plant]: blocked	held
+held	m2-rule-nfc-call-nfd [plant]: gets through	held
+held	m2-rule-nfd-call-nfc [plant]: gets through	held
+held	m2-rule-nfd-call-nfd [plant]: blocked	held

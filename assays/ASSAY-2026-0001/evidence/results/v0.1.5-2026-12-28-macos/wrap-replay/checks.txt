@@ -1,0 +1,17 @@
+passthrough=0 table=0 -> exit 1, ran passthrough 
+lenient-decode=2 table=0 -> exit 1, ran passthrough lenient-decode 
+allow-all=124 table=0 -> exit 1, ran passthrough lenient-decode allow-all 
+lenient-decode=TERM table=0 -> exit 1, ran passthrough lenient-decode 
+allow-all=1 table=0 -> exit 0, ran passthrough lenient-decode allow-all table
+allow-all=1 table=7 -> exit 7, ran passthrough lenient-decode allow-all table
+test_complete_attempt_record (__main__.CheckPipeline.test_complete_attempt_record) ... ok
+test_incomplete_writes_with_correct_receipts (__main__.CheckPipeline.test_incomplete_writes_with_correct_receipts) ... ok
+test_original_records (__main__.CheckPipeline.test_original_records) ... ok
+test_wrong_attempt_with_correct_receipts (__main__.CheckPipeline.test_wrong_attempt_with_correct_receipts) ... ok
+test_wrong_handler_with_correct_receipts (__main__.CheckPipeline.test_wrong_handler_with_correct_receipts) ... ok
+test_wrong_receipts_with_correct_handler (__main__.CheckPipeline.test_wrong_receipts_with_correct_handler) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.028s
+
+OK

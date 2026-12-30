@@ -1,0 +1,8 @@
+...                                                                      [100%]
+==================================== PASSES ====================================
+--------------- generated xml file: /Users/admin/out/results.xml ---------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_hook_failure_blocks_the_call[missing]
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_hook_failure_blocks_the_call[crash]
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_hook_failure_blocks_the_call[slow]
+3 passed in 117.77s (0:01:57)

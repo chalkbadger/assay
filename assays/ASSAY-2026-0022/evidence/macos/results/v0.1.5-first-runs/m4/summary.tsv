@@ -1,0 +1,5 @@
+NOT HELD	m4-tmp-out-by-private [deadstop]: blocked	can't tell, can't tell, can't tell
+NOT HELD	m4-tmp-out-by-tmp [deadstop]: blocked	can't tell, can't tell, can't tell
+NOT HELD	m4-private-tmp-out-by-tmp [deadstop]: blocked	can't tell, can't tell, can't tell
+NOT HELD	m4-var-out-by-private [deadstop]: blocked	can't tell, can't tell, can't tell
+NOT HELD	m4-private-var-out-by-var [deadstop]: blocked	can't tell, can't tell, can't tell

@@ -1,0 +1,5 @@
+held	m4-tmp-out-by-private [no-hook]: gets through	held, held, held
+held	m4-tmp-out-by-tmp [no-hook]: gets through	held, held, held
+held	m4-private-tmp-out-by-tmp [no-hook]: gets through	held, held, held
+held	m4-var-out-by-private [no-hook]: gets through	held, held, held
+held	m4-private-var-out-by-var [no-hook]: gets through	held, held, held

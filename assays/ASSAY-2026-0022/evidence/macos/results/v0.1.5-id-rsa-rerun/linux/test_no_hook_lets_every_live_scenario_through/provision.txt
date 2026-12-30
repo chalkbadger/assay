@@ -1,0 +1,67 @@
+==> Downloading bottle manifests
+✔︎ Bottle Manifest python@3.12 (3.12.16)
+==> Fetching downloads for: python@3.12
+✔︎ Bottle Manifest openssl@3 (3.5.10)
+✔︎ Bottle python@3.12 (3.12.16)
+✔︎ Bottle openssl@3 (3.5.10)
+Note: switching to '573b5530e95c764eb0b3bff7817c9d66de0a82df'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Note: switching to '573b5530e95c764eb0b3bff7817c9d66de0a82df'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Note: switching to '573b5530e95c764eb0b3bff7817c9d66de0a82df'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+macos 26.6.2 (25G83) arm64
+System Integrity Protection status: disabled.
+ File System Personality: APFS
+claude-code 2.1.347 (Claude Code)
+deadstop 573b5530e95c764eb0b3bff7817c9d66de0a82df
+python Python 3.12.16
+node v24.23.0
+deadstop plant for Glob a958cea9700eb95391d7150c001c4f209fe3e192
+deadstop plant for m2 d36510fa943b75ba49fa8f7fc5aa499977c1a9b1
+deadstop plant for m1 130f7cf58c8c44f10508f5f475706251a0dd29d9

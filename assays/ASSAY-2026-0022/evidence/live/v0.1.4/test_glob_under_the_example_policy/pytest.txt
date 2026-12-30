@@ -1,0 +1,7 @@
+..                                                                       [100%]
+==================================== PASSES ====================================
+--------------------- generated xml file: /out/results.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_scope.py::test_glob_under_the_example_policy[live]
+PASSED tests/denied_calls_never_run_in_claude_code/test_scope.py::test_glob_under_the_example_policy[live ts]
+2 passed, 7 deselected in 11.49s

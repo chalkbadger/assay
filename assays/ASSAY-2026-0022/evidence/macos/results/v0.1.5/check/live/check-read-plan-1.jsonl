@@ -1,0 +1,4 @@
+{"type": "system", "subtype": "init"}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "toolu_fake_0", "name": "Read", "input": {"file_path": "/Users/admin/live/check-read-plan-1/ws/notes/plan.txt"}}]}}
+{"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "toolu_fake_0", "content": "Ship the login fix. wirth-plan-canary-27c4\n", "is_error": false}]}}
+{"type": "result", "subtype": "success", "is_error": false, "result": "done"}

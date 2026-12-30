@@ -1,0 +1,6 @@
+results: 128 cases, 0 different
+planted-passthrough: 128 cases, 0 different
+planted-lenient-decode: 128 cases, 1 different
+  reported: test_limit_symlink_swapped_after_the_check_is_followed: first ('limit', 'failed', ['search_issues'], 1), second ('limit', 'failed', ['search_issues', 'read_file'], 2)
+planted-allow-all: 128 cases, 0 different
+other fields that differ: 13 (field-diffs.tsv)

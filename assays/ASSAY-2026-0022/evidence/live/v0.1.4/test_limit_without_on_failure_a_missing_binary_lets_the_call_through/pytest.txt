@@ -1,0 +1,6 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+--------------------- generated xml file: /out/results.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_limits.py::test_limit_without_on_failure_a_missing_binary_lets_the_call_through
+1 passed in 7.17s

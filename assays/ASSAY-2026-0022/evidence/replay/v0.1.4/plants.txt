@@ -1,0 +1,4 @@
+always-allow: caught by 133 of 133 claim cases it reaches; 0 it can't reach still pass; 0 wrong
+allow-all: caught by 120 of 120 claim cases it reaches; 13 it can't reach still pass; 0 wrong
+v0.1.2 Glob matching: caught by 20 of 20 Glob reach cases (each must get through)
+v0.1.1 matching: caught by 4 of 4 letter-case cases (each must get through)

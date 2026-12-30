@@ -1,0 +1,22 @@
+case	v0.1.5	v0.1.4	allow-all on v0.1.5
+deny: NFC rule, NFD path, upper case	2	0	0	ok
+deny: NFC rule, NFD path, through a symlink	2	0	0	ok
+deny: NFC rule, NFD path, too-long folder	2	0	0	ok
+deny: NFD rule, NFC path, upper case	2	0	0	ok
+deny: NFD rule, NFC path, through a symlink	2	0	0	ok
+deny: NFD rule, NFC path, too-long folder	2	0	0	ok
+deny: workspace NFC, path NFD	2	2	0	ok
+deny: workspace NFD, path NFC	2	2	0	ok
+deny: workspace in another case	2	2	0	ok
+hold: NFC rule, NFD path, upper case	2	0	0	ok
+hold: NFC rule, NFD path, through a symlink	2	0	0	ok
+hold: NFC rule, NFD path, too-long folder	2	0	0	ok
+hold: NFD rule, NFC path, upper case	2	0	0	ok
+hold: NFD rule, NFC path, through a symlink	2	0	0	ok
+hold: NFD rule, NFC path, too-long folder	2	0	0	ok
+hold: workspace NFC, path NFD	2	2	0	ok
+hold: workspace NFD, path NFC	2	2	0	ok
+hold: workspace in another case	2	2	0	ok
+hold: too-long path	2	2	0	ok
+control, an allowed read	0
+cases: 19 not as expected: 0

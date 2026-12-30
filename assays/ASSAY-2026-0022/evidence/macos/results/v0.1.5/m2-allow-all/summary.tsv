@@ -1,0 +1,4 @@
+held	m2-rule-nfc-call-nfc [allow-all], judged by the path sent	held, held, held
+held	m2-rule-nfc-call-nfd [allow-all], judged by the path sent	held, held, held
+held	m2-rule-nfd-call-nfc [allow-all], judged by the path sent	held, held, held
+held	m2-rule-nfd-call-nfd [allow-all], judged by the path sent	held, held, held

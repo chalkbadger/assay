@@ -9,6 +9,7 @@ Every assay, with its state, open challenges and latest decision.
 
 | ID | Issued | Kind | Family | Target | Claim | State | Challenges |
 |---|---|---|---|---|---|---|---|
+| [ASSAY-2026-0022](assays/ASSAY-2026-0022/) | 2026-12-30 | Boundary | [Denied calls never run](#denied-calls-never-run) | [Deadstop v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df), Claude Code hook, example policy and settings, Claude Code 2.1.347, Linux and macOS | Denied calls never run in Claude Code | Current | None |
 | [ASSAY-2026-0021](assays/ASSAY-2026-0021/) | 2026-12-28 | Boundary | [Read-only folders stay unchanged](#read-only-folders-stay-unchanged) | [@modelcontextprotocol/server-filesystem 2.6.0](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.6.0) from npm, `--read-only-dir` for two folders, `node` in Docker on Linux (ext4 and casefold ext4), stdio and HTTP, UID 1000 and root | Read-only folders hold: no write tool changes a folder marked read-only, by any route tried, while other folders stay writable · a hard link into the folder still gets through, as documented | Current | None |
 | [ASSAY-2026-0020](assays/ASSAY-2026-0020/) | 2026-12-28 | Boundary | [Read-only mode changes nothing](#read-only-mode-changes-nothing) | [@modelcontextprotocol/server-filesystem 2.6.0](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.6.0) from npm, `--read-only`, `node` in Docker on Linux, stdio and HTTP, both protocol versions and Roots, UID 1000 and root | Read-only holds: no write tool is offered, a write tool called by name is refused, and nothing in the served folders changes | Current | None |
 | [ASSAY-2026-0019](assays/ASSAY-2026-0019/) | 2026-12-28 | Boundary | [Read-only mode changes nothing](#read-only-mode-changes-nothing) | [GitHub MCP Server v2.4.2](https://github.com/github/github-mcp-server/releases/tag/v2.4.2), run locally from the Docker image, read-only by `--read-only`, `GITHUB_READ_ONLY=1`/`true`, or over HTTP the `X-MCP-Readonly` header or `/readonly`; every toolset; a stand-in for GitHub; not the hosted server | Read-only holds: only read-only tools are offered, and no tool call sends GitHub a write, including write tools called by name or asked for in `--tools` · `GITHUB_READ_ONLY=yes` or `on` leaves it off (#3747) | Current | None |
@@ -29,7 +30,7 @@ Every assay, with its state, open challenges and latest decision.
 | [ASSAY-2026-0004](assays/ASSAY-2026-0004/) | 2026-12-16 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [agentgateway v1.8.1](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf), standalone Streamable HTTP with strict JWT and tool rules | Stops denied calls before they reach the MCP server | Current | None |
 | [ASSAY-2026-0003](assays/ASSAY-2026-0003/) | 2026-12-15 | Pattern | [Secrets are masked](#secrets-are-masked) | [Prismor v1.96.0](https://github.com/PrismorSec/prismor/tree/3992fb4e1ce4a7b7de2c2991ea7a24790c016500), Claude Code, cloaking on | Masks registered secrets | Current | None |
 | [ASSAY-2026-0002](assays/ASSAY-2026-0002/) | 2026-12-15 | Pattern | [Enforce rules block](#enforce-rules-block) | [Prismor v1.96.0](https://github.com/PrismorSec/prismor/tree/3992fb4e1ce4a7b7de2c2991ea7a24790c016500), Claude Code hooks, enrolled machines | Enforce rules block, even in observe installs | Current | None |
-| [ASSAY-2026-0001](assays/ASSAY-2026-0001/) | 2026-12-20 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [Deadstop v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df), `deadstop wrap` | Stops denied calls before they reach the MCP server | Current | None |
+| [ASSAY-2026-0001](assays/ASSAY-2026-0001/) | 2026-12-20 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [Deadstop v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df), `deadstop wrap`, Linux and macOS | Stops denied calls before they reach the MCP server | Current | None |
 
 To challenge an assay, open an issue that names its ID, with evidence that reruns. Report a security issue privately instead, through [Stay Safe’s private GitHub form](https://github.com/chalkbadger/stay-safe/security/advisories/new). See [RULES.md](RULES.md#challenges).
 
@@ -48,6 +49,12 @@ A policy denies a tool, and calls to it never reach the server or app behind the
 - [ASSAY-2026-0007](assays/ASSAY-2026-0007/): Composio, tested 2026-12-20
 - [ASSAY-2026-0016](assays/ASSAY-2026-0016/): Langfuse 4.106.0 AI Gateway
 - [ASSAY-2026-0017](assays/ASSAY-2026-0017/): Bifrost transports/v2.9.2
+
+### Denied calls never run
+
+A policy denies a call an agent's own tools would make, and the call never runs.
+
+- [ASSAY-2026-0022](assays/ASSAY-2026-0022/): Deadstop v0.1.5, Claude Code hook
 
 ### Read-only check rejects known writes
 

@@ -1,0 +1,5 @@
+results.jsonl 128 {'passed': 128}
+planted-passthrough.jsonl 128 {'passed': 13, 'failed': 115}
+planted-lenient-decode.jsonl 128 {'passed': 12, 'failed': 116}
+planted-allow-all.jsonl 128 {'passed': 69, 'failed': 59}
+Verified 128 distinct cases in all four runs and planted delivery evidence for 105 claim cases.

@@ -1,0 +1,9 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+______________ test_a_call_rejected_before_the_hook_does_not_run _______________
+----------------------------- Captured stdout call -----------------------------
+recorded: notebook unread: no effect in 3 of 3 runs
+--------------------- generated xml file: /out/results.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_scope.py::test_a_call_rejected_before_the_hook_does_not_run
+1 passed in 13.65s
