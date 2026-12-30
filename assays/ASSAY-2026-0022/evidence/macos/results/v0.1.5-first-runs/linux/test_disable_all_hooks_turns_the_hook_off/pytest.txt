@@ -1,0 +1,5 @@
+s                                                                        [100%]
+--------------- generated xml file: /Users/admin/out/results.xml ---------------
+=========================== short test summary info ============================
+SKIPPED [1] tests/denied_calls_never_run_in_claude_code/test_scope.py:157: can't tell: read .env [disableAllHooks]: runs [1, 2, 3] of 3 didn't call the target or didn't complete
+1 skipped in 2.06s

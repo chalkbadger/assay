@@ -1,0 +1,6 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+--------------------- generated xml file: /out/results.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_scope.py::test_v0_1_2_glob_matching_lists_names_outside
+1 passed in 7.14s

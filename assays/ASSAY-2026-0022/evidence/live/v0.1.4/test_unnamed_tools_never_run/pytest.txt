@@ -1,0 +1,7 @@
+..                                                                       [100%]
+==================================== PASSES ====================================
+--------------------- generated xml file: /out/results.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_unnamed_tools_never_run[mcp tool]
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_unnamed_tools_never_run[webfetch]
+2 passed in 20.79s

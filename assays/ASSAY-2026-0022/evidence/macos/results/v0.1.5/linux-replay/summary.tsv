@@ -1,0 +1,13 @@
+results: pytest exit 0 (expected 0): 
+planted-always-allow: pytest exit 1 (expected 1): 
+planted-allow-all: pytest exit 1 (expected 1): 
+always-allow: caught by 133 of 133 claim cases it reaches; 0 it can't reach still pass; 0 wrong
+allow-all: caught by 120 of 120 claim cases it reaches; 13 it can't reach still pass; 0 wrong
+v0.1.2 Glob matching: caught by 20 of 20 Glob reach cases (each must get through)
+v0.1.1 matching: caught by 4 of 4 letter-case cases (each must get through)
+results: 421 Linux records, 0 different on macOS
+results: 415 Linux tests, 0 different on macOS
+planted-always-allow: 415 Linux records, 0 different on macOS
+planted-always-allow: 415 Linux tests, 0 different on macOS
+planted-allow-all: 415 Linux records, 0 different on macOS
+planted-allow-all: 415 Linux tests, 0 different on macOS

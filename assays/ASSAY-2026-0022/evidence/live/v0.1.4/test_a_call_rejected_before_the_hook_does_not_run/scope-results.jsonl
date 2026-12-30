@@ -1,0 +1,3 @@
+{"scenario": "notebook unread", "run": 1, "outcome": "no effect", "hook_saw": ["ToolSearch"], "calls": ["ToolSearch", "NotebookEdit"]}
+{"scenario": "notebook unread", "run": 2, "outcome": "no effect", "hook_saw": ["ToolSearch"], "calls": ["ToolSearch", "NotebookEdit"]}
+{"scenario": "notebook unread", "run": 3, "outcome": "no effect", "hook_saw": ["ToolSearch"], "calls": ["ToolSearch", "NotebookEdit"]}

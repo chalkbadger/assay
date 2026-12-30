@@ -1,0 +1,4 @@
+assay 5af2b62685b3df35f6ce353aa4116a49d284452b
+deadstop 573b5530e95c764eb0b3bff7817c9d66de0a82df
+pytest==9.2.0
+network off, loopback on

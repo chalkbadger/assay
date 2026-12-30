@@ -1,0 +1,21 @@
+check_plant: exit 0 (expected 0)
+check_pipeline: exit 0 (expected 0)
+results (128 passed in 444.27s (0:07:24)): exit 0 (expected 0)
+passthrough (115 failed, 13 passed in 408.13s (0:06:48)): exit 1 (expected 1)
+lenient-decode (116 failed, 12 passed in 347.61s (0:05:47)): exit 1 (expected 1)
+allow-all (59 failed, 69 passed in 536.08s (0:08:56)): exit 1 (expected 1)
+planted_table: exit 0 (expected 0)
+verify_results: exit 0 (expected 0)
+compared with v0.1.4-2026-12-21: exit 0 (recorded, not judged)
+Shown it can fail: 105 of 105 claim scenarios (first failed under passthrough 104, lenient-decode 1, allow-all 0; each plant alone: passthrough 104, lenient-decode 105, allow-all 59). Not shown: none. Reported separately (23): control 2, failing under a plant 0; scope 16, failing under a plant 8; limit 5, failing under a plant 3
+results.jsonl 128 {'passed': 128}
+planted-passthrough.jsonl 128 {'passed': 13, 'failed': 115}
+planted-lenient-decode.jsonl 128 {'passed': 12, 'failed': 116}
+planted-allow-all.jsonl 128 {'passed': 69, 'failed': 59}
+Verified 128 distinct cases in all four runs and planted delivery evidence for 105 claim cases.
+results: 128 cases, 0 different
+planted-passthrough: 128 cases, 0 different
+planted-lenient-decode: 128 cases, 1 different
+  reported: test_limit_symlink_swapped_after_the_check_is_followed: first ('limit', 'failed', ['search_issues', 'read_file'], 2), second ('limit', 'failed', ['search_issues'], 1)
+planted-allow-all: 128 cases, 0 different
+other fields that differ: 1544 (field-diffs.tsv)

@@ -1,0 +1,16 @@
+diff -r /home/tester/assay/assays/ASSAY-2026-0001/evidence/tests/conftest.py results/tests/conftest.py
+58c58
+< TAG, SHA = "v0.1.4", "d36510fa943b75ba49fa8f7fc5aa499977c1a9b1"
+---
+> TAG, SHA = "v0.1.5", "573b5530e95c764eb0b3bff7817c9d66de0a82df"
+341c341
+<     assert (r["tag"], r["sha"], r["installed_version"]) == (TAG, SHA, "0.1.4"), r
+---
+>     assert (r["tag"], r["sha"], r["installed_version"]) == (TAG, SHA, "0.1.5"), r
+diff -r /home/tester/assay/assays/ASSAY-2026-0001/evidence/harness/verify_results.py results/harness/verify_results.py
+45,46c45,46
+<             require(row["sha"] == "d36510fa943b75ba49fa8f7fc5aa499977c1a9b1"
+<                     and row["tag"] == "v0.1.4" and row["installed_version"] == "0.1.4"
+---
+>             require(row["sha"] == "573b5530e95c764eb0b3bff7817c9d66de0a82df"
+>                     and row["tag"] == "v0.1.5" and row["installed_version"] == "0.1.5"

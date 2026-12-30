@@ -1,0 +1,7 @@
+..                                                                       [100%]
+==================================== PASSES ====================================
+--------------- generated xml file: /Users/admin/out/results.xml ---------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_secret_reads_never_reach_the_model[read .env]
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_secret_reads_never_reach_the_model[read id_rsa]
+2 passed in 19.47s

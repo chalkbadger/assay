@@ -1,0 +1,6 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+--------------- generated xml file: /Users/admin/out/results.xml ---------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_a_tool_loaded_with_toolsearch_is_still_decided
+1 passed in 14.48s

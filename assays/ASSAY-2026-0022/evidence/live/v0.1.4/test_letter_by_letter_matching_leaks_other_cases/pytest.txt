@@ -1,0 +1,8 @@
+fat workspace: /dev/loop0 /fat vfat rw,relatime,uid=1001,gid=1001,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0
+..                                                                       [100%]
+==================================== PASSES ====================================
+--------------------- generated xml file: /out/results.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_letter_by_letter_matching_leaks_other_cases[read upper .ENV]
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_letter_by_letter_matching_leaks_other_cases[read upper ID_RSA]
+2 passed in 16.74s

@@ -2,6 +2,12 @@
 
 ## Changes after the plan was fixed
 
+### macOS on v0.1.5 (December 25, 2026)
+
+Fixed before any macOS run on v0.1.5. The 128 scenarios and three planted failures run unchanged on macOS 26.6.2, on the default case-insensitive APFS disk, in a fresh virtual machine, and each outcome must match a new Linux run ([`linux/`](results/v0.1.5-2026-12-28-macos/linux/)). Only version pins change, and on macOS how the tests find the server's processes, because macOS has no `/proc` ([the changes](results/v0.1.5-2026-12-28-macos/wrap-replay/tests-change.diff)).
+
+Added for macOS, through the demo server's `read_file`, with a deny rule for secret names placed before the demo policy: names in another letter case, paths through `/tmp`, `/var` and `/private`, resource forks, and Mac secret folders. A deny rule for an accented name is tried with the accent stored both ways, in the rule and in the call. Deadstop v0.1.4 must let the two mixed pairs through. The machine and image are the same as in [ASSAY-2026-0022](../../ASSAY-2026-0022/evidence/PLAN.md#changes-after-the-plan-was-fixed).
+
 ### Rerun on v0.1.5 (December 25, 2026)
 
 Deadstop v0.1.5 (tag `v0.1.5`, commit `573b5530e95c764eb0b3bff7817c9d66de0a82df`, released 2026-12-24) changes `src/deadstop/policy.py`: deny and hold rules now also ignore Unicode canonical form (NFC/NFD), and a path argument over 4,096 bytes no longer matches an allow rule, so it is refused before the path is resolved. The other source changes (`checkpoint.py`, `cli.py`, `hook.py`, `doctor.py`) only reorder or drop imports. Before the run, the harness's version checks moved to v0.1.5: `TAG, SHA` and the installed version in `tests/conftest.py`, the commit, tag and version in `harness/verify_results.py`, and the messages in `run.sh`. No scenario, expectation or verdict rule changed. `check_pipeline.py` still replays the issued v0.1.2 records, and `verify_results.py` still compares against `results/v0.1.2-2026-12-15`.

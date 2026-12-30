@@ -1,0 +1,6 @@
+2026-12-29T08:16:59Z
+harness c3a451b0db4b6d4cfc8bf728783569a5d95f8242
+deadstop v0.1.5 573b5530e95c764eb0b3bff7817c9d66de0a82df
+plan on main at 03675ac9eb37f940d23b936e017cd9a95b6727b0
+linux results: not used
+token: deadstop-assay token created December 23, 2026

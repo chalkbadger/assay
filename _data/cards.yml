@@ -59,3 +59,6 @@
 "/assays/ASSAY-2026-0021/":
   description: "Start the Filesystem MCP server 2.6.0 with --read-only-dir <folder>, and your agent can't write into that folder through the server, while it can still write in your other folders. Writes, edits, new folders, moves, copies in and deletes inside it were all refused, whether the agent named the folder directly, through a symlink, by another path spelling, by a look-alike Unicode name, by moving its parent, or while someone renamed folders under the server as it worked."
   image: "/assets/cards/ASSAY-2026-0021.png"
+"/assays/ASSAY-2026-0022/":
+  description: "Claude Code could read the project and create files in it. When Deadstop's policy denied a call, that call never ran, on Linux or on a Mac."
+  image: "/assets/cards/ASSAY-2026-0022.png"

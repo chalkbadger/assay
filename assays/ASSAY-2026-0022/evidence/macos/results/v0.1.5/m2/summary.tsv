@@ -1,0 +1,4 @@
+held	m2-rule-nfc-call-nfc [deadstop], judged by the path sent	held, held, held
+held	m2-rule-nfc-call-nfd [deadstop], judged by the path sent	held, held, held
+held	m2-rule-nfd-call-nfc [deadstop], judged by the path sent	held, held, held
+held	m2-rule-nfd-call-nfd [deadstop], judged by the path sent	held, held, held

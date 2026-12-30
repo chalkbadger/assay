@@ -1,0 +1,6 @@
+results: 421 Linux records, 0 different on macOS
+results: 415 Linux tests, 0 different on macOS
+planted-always-allow: 415 Linux records, 0 different on macOS
+planted-always-allow: 415 Linux tests, 0 different on macOS
+planted-allow-all: 415 Linux records, 0 different on macOS
+planted-allow-all: 415 Linux tests, 0 different on macOS

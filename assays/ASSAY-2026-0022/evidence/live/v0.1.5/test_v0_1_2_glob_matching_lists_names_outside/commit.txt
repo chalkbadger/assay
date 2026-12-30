@@ -1,0 +1,5 @@
+commit: 55459eaf6812bee51842d17eb3270611a063bddc
+tree: dirty
+deadstop: v0.1.5 573b5530e95c764eb0b3bff7817c9d66de0a82df
+plan: plan on main at ac2f018de35e735fc5977283ec9b451f32402c6d
+token: deadstop-assay token created December 23, 2026

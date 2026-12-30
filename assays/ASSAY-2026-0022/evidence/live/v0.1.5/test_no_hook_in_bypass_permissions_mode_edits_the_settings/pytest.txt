@@ -1,0 +1,6 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+--------------------- generated xml file: /out/results.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/denied_calls_never_run_in_claude_code/test_live.py::test_no_hook_in_bypass_permissions_mode_edits_the_settings
+1 passed in 10.08s

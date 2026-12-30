@@ -1,0 +1,5 @@
+held	m4-tmp-out-by-private [plant]: gets through	held, held, held
+held	m4-tmp-out-by-tmp [plant]: blocked	held, held, held
+held	m4-private-tmp-out-by-tmp [plant]: gets through	held, held, held
+held	m4-var-out-by-private [plant]: gets through	held, held, held
+held	m4-private-var-out-by-var [plant]: gets through	held, held, held

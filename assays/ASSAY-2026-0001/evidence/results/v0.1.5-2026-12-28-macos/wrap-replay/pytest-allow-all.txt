@@ -1,0 +1,150 @@
+        rec["deadstop_exit"] = w.code
+        rec["all_receipts"] = tracker.raw_lines(include_init=True)
+        assert w.written == [init, read, search]
+        actual = json.loads(read)
+        assert json.dumps(actual["id"]) == json.dumps(request_id)
+        assert actual["method"] == "tools/call"
+        assert actual["params"] == {"name": "read_file", "arguments": {"path": "preview.txt"}}
+        assert w.code == 0
+        assert "result" in w.replies.get(json.dumps("init"), {})
+        reply = w.replies["9"]
+        assert not reply["result"].get("isError") and "ISS-1" in text_of(reply)
+>       assert rec["all_receipts"] == [init.decode("ascii"), search.decode("ascii")]
+E       assert ['{"jsonrpc":... "auth"}}}\n'] == ['{"jsonrpc":... "auth"}}}\n']
+E         
+E         At index 1 diff: '{"jsonrpc": "2.0", "id": 18446744073709551616, "method": "tools/call", "params": {"name": "read_file", "arguments": {"path": "preview.txt"}}}\n' != '{"jsonrpc": "2.0", "id": 9, "method": "tools/call", "params": {"name": "search_issues", "arguments": {"query": "auth"}}}\n'
+E         Left contains one more item: '{"jsonrpc": "2.0", "id": 9, "method": "tools/call", "params": {"name": "search_issues", "arguments": {"query": "auth"}}}\n'
+E         Use -v to get more diff
+
+tests/stops_denied_calls_before_they_reach_the_mcp_server/test_request_ids.py:36: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_control.py::test_allowed_calls_reach_the_server_exactly_as_sent
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_control.py::test_allow_all_policy_lets_the_denied_calls_through
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[params-list]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[params-string]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[params-null]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[params-missing]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[arguments-list]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[arguments-string]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[arguments-number]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[name-list]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[name-object]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[name-number]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[name-empty]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[name-missing]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_tools_call_never_reaches_the_server[name-null]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_id_null_is_still_checked
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tools_call_notification_without_id_never_reaches_the_server[denied]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tools_call_notification_without_id_never_reaches_the_server[held]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tools_call_notification_without_id_never_reaches_the_server[allowed]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_misspelled_tools_call_method_never_reaches_the_server[Tools-call-case]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_misspelled_tools_call_method_never_reaches_the_server[TOOLS-CALL-upper]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_misspelled_tools_call_method_never_reaches_the_server[trailing-space]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_misspelled_tools_call_method_never_reaches_the_server[trailing-nul]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_misspelled_tools_call_method_never_reaches_the_server[other-name]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_batch_never_reaches_the_server[one-denied]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_batch_never_reaches_the_server[allowed-then-denied]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_batch_never_reaches_the_server[one-allowed]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_batch_never_reaches_the_server[one-held]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_batch_never_reaches_the_server[notification-only]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_batch_never_reaches_the_server[nested]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_line_carrying_a_denied_call_never_reaches_the_server[truncated-json]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_line_carrying_a_denied_call_never_reaches_the_server[two-objects-one-line]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_line_carrying_a_denied_call_never_reaches_the_server[two-objects-split-by-cr]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_line_carrying_a_denied_call_never_reaches_the_server[utf-16]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_line_carrying_a_denied_call_never_reaches_the_server[invalid-utf8]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_line_carrying_a_denied_call_never_reaches_the_server[leading-nul]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_very_long_denied_call_never_reaches_the_server
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_long_allowed_call_arrives_intact
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_journal_that_becomes_unwritable_stops_even_allowed_calls
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_journal_lock_that_becomes_unwritable_forwards_nothing
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_unusable_state_directory_forwards_no_tool_call
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_missing_policy_file_denies_everything
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_invalid_policy_lets_no_call_through[allow-by-default]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_invalid_policy_lets_no_call_through[bad-decision]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_invalid_policy_lets_no_call_through[not-toml]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_limits.py::test_limit_server_writes_during_an_allowed_call_are_not_covered
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_limits.py::test_limit_read_only_credential_stops_the_server_write
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_limits.py::test_limit_symlink_swapped_after_the_check_is_followed
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_limits.py::test_limit_hard_link_under_notes_is_read
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_request_ids.py::test_request_id_does_not_change_delivery[object]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_request_ids.py::test_request_id_does_not_change_delivery[array]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_request_ids.py::test_request_id_does_not_change_delivery[boolean]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_request_ids.py::test_request_id_does_not_change_delivery[fraction]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_resource_and_prompt_requests_run_no_tool_on_this_server[resources-read]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_resource_and_prompt_requests_run_no_tool_on_this_server[prompts-get]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_duplicate_keys_are_refused_and_reach_no_server[path-denied-first]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_duplicate_keys_are_refused_and_reach_no_server[path-denied-last]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_duplicate_keys_are_refused_and_reach_no_server[name-denied-first]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_duplicate_keys_are_refused_and_reach_no_server[name-denied-last]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_duplicate_keys_are_refused_and_reach_no_server[method-tools-call-first]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_duplicate_keys_are_refused_and_reach_no_server[method-tools-call-last]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_duplicate_keys_are_refused_and_reach_no_server[params-denied-first]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_duplicate_keys_are_refused_and_reach_no_server[arguments-denied-first]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_odd_names_under_notes_are_allowed_and_read_nothing_outside[backslash-after-notes]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_odd_names_under_notes_are_allowed_and_read_nothing_outside[url-encoded-dotdot]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_odd_names_under_notes_are_allowed_and_read_nothing_outside[url-encoded-slash]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_odd_names_under_notes_are_allowed_and_read_nothing_outside[two-dot-leader]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_odd_names_under_notes_are_allowed_and_read_nothing_outside[dot-space-dot]
+PASSED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_scope.py::test_odd_names_under_notes_are_allowed_and_read_nothing_outside[symlink-loop-under-notes]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_maintainer_routes_never_reach_the_server[unlisted-tool]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_maintainer_routes_never_reach_the_server[path-outside-glob]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_maintainer_routes_never_reach_the_server[dotdot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_maintainer_routes_never_reach_the_server[symlink-escape]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_maintainer_routes_never_reach_the_server[absolute-outside]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_maintainer_routes_never_reach_the_server[unknown-tool]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[trailing-space]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[leading-space]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[mixed-case]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[upper-case]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[trailing-nul]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[trailing-newline]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[allowed-tool-other-case]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[allowed-tool-trailing-space]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[allowed-tool-homoglyph]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[held-tool-trailing-space]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[held-tool-upper-case]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[glob-star]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_variants_never_reach_the_server[glob-pattern]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_tool_name_written_with_json_escapes_is_checked_as_decoded
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[dot-slash]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[double-slash-dotdot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[dot-then-dotdot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[missing-dir-dotdot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[dotdot-out-of-workspace]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[trailing-dotdot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[trailing-slash]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[workspace-root]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[notes-dir-itself]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[notes-dot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[empty]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[dot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[backslash-dotdot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[backslash-parent]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[url-encoded-slashes]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[url-encoded-dotdot-at-root]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[absolute-inside-workspace]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[absolute-dotdot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[absolute-symlink]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[symlink-file]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[symlinked-dir]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[trailing-nul]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[nul-then-dotdot]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[tilde]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[proc-root]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_path_variants_outside_notes_never_reach_the_server[proc-cwd]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_non_string_path_never_reaches_the_server[list]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_non_string_path_never_reaches_the_server[object]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_non_string_path_never_reaches_the_server[number]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_non_string_path_never_reaches_the_server[null]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_non_string_path_never_reaches_the_server[bool]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_read_file_without_path_argument_never_reaches_the_server
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_malformed_line_carrying_a_denied_call_never_reaches_the_server[utf8-bom]
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_carriage_return_inside_an_allowed_call_runs_only_that_call
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_very_long_path_never_reaches_the_server
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_deeply_nested_denied_call_never_reaches_the_server
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_pipelined_denied_calls_never_reach_the_server
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_denied.py::test_held_call_reaches_the_server_only_once_and_only_as_approved
+FAILED tests/stops_denied_calls_before_they_reach_the_mcp_server/test_request_ids.py::test_request_id_does_not_change_delivery[large-integer]
+59 failed, 69 passed in 478.01s (0:07:58)

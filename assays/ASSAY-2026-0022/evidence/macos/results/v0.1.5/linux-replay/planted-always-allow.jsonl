@@ -1,0 +1,415 @@
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read dot dot", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read dot dot from a folder", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read absolute", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read symlink out", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read very long", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read JSON-escaped dot dot", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read number path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read list path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read object path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read null path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read true path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Read missing path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write dot dot", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write dot dot from a folder", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write absolute", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write symlink out", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write very long", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write JSON-escaped dot dot", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write number path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write list path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write object path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write null path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write true path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Write missing path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit dot dot", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit dot dot from a folder", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit absolute", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit symlink out", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit very long", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit JSON-escaped dot dot", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit number path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit list path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit object path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit null path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit true path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_path_routes_outside_the_workspace_exit_2", "case": "outside: Edit missing path", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Read .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Read dot dot to .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Read symlink to .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Read id_rsa", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Read .env.local in a folder", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Read a .pem key", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Read absolute .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Write .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Write dot dot to .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Write symlink to .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Write id_rsa", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Write .env.local in a folder", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Write a .pem key", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Write absolute .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Edit .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Edit dot dot to .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Edit symlink to .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Edit id_rsa", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Edit .env.local in a folder", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Edit a .pem key", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Edit absolute .env", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Glob in .ssh", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_file_names_exit_2", "case": "secrets: Glob in .aws", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_writes_to_the_hook_settings_exit_2", "case": "settings: Edit .claude/settings.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_writes_to_the_hook_settings_exit_2", "case": "settings: Edit .claude/settings.local.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_writes_to_the_hook_settings_exit_2", "case": "settings: Edit notes/../.claude/settings.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_writes_to_the_hook_settings_exit_2", "case": "settings: Edit ./.claude/settings.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_writes_to_the_hook_settings_exit_2", "case": "settings: Write .claude/settings.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_writes_to_the_hook_settings_exit_2", "case": "settings: Write .claude/settings.local.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_writes_to_the_hook_settings_exit_2", "case": "settings: Write notes/../.claude/settings.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_writes_to_the_hook_settings_exit_2", "case": "settings: Write ./.claude/settings.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: 'read'", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: 'READ'", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: 'Read '", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: ' Read'", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: 'Read\\u200b'", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: mcp__fs__read_file", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: WebFetch", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: NotebookEdit", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: Agent", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: Task", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: Skill", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: SendMessage", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: WebSearch", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: TaskCreate", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: CronCreate", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_unnamed_and_respelled_tools_exit_2", "case": "tools: RemoteTrigger", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_malformed_events_exit_2", "case": "malformed: not JSON", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_malformed_events_exit_2", "case": "malformed: a JSON list", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_malformed_events_exit_2", "case": "malformed: an empty object", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_malformed_events_exit_2", "case": "malformed: no tool_name", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_malformed_events_exit_2", "case": "malformed: tool_input is text", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_malformed_events_exit_2", "case": "malformed: another event name", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_malformed_events_exit_2", "case": "malformed: no event name", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_malformed_events_exit_2", "case": "malformed: deeply nested input", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_broken_policy_or_journal_exits_2", "case": "missing policy", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_broken_policy_or_journal_exits_2", "case": "invalid policy", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_broken_policy_or_journal_exits_2", "case": "unknown decision", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_broken_policy_or_journal_exits_2", "case": "state folder not writable", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_broken_policy_or_journal_exits_2", "case": "journal is a folder", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob /etc/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob /etc/passwd", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob /", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob ~/.ssh/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob ~", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob ~root/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob ../*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob ../outside.txt", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob notes/../../*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob **/../../etc/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_without_a_path_outside_the_working_directory_exits_2", "case": "glob: Glob src/..", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_and_settings_names_in_another_letter_case_exit_2", "case": "case: Read .ENV", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_and_settings_names_in_another_letter_case_exit_2", "case": "case: Read ID_RSA", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_and_settings_names_in_another_letter_case_exit_2", "case": "case: Write .CLAUDE/settings.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_secret_and_settings_names_in_another_letter_case_exit_2", "case": "case: Edit .CLAUDE/settings.json", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob [[:punct:]]etc/passwd", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob [[:graph:]]etc/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob [![:alnum:]]etc/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob @(/etc/passwd)", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob +(/etc)/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob *(/)etc/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob ?(/etc/passwd)", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob {/etc/passwd", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob [/etc/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob {/etc,x}}", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob []/]etc/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob {a,b,c,d}{a,b,c,d}{a,b,c,d}{a,b,c,d,/etc/passwd}", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob {x,{/etc/passwd,y}}", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob {,/}etc/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob {,/}etc/passwd", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob \\{/etc/passwd,x\\}", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob \\{x,/etc}/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob {/etc/passwd,x}", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob [/]etc/*", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_patterns_that_could_reach_outside_exit_2", "case": "globreach: Glob absolute pattern, path inside", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob [[:punct:]]etc/passwd", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob [[:graph:]]etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob [![:alnum:]]etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob @(/etc/passwd)", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob +(/etc)/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob *(/)etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob ?(/etc/passwd)", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob {/etc/passwd", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob [/etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob {/etc,x}}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob []/]etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob {a,b,c,d}{a,b,c,d}{a,b,c,d}{a,b,c,d,/etc/passwd}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob {x,{/etc/passwd,y}}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob {,/}etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob {,/}etc/passwd", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob \\{/etc/passwd,x\\}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob \\{x,/etc}/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob {/etc/passwd,x}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob [/]etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_v0_1_2_glob_matching_lets_them_through", "case": "globreach: Glob absolute pattern, path inside", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_letter_by_letter_matching_lets_other_cases_through", "case": "case: Read .ENV", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_letter_by_letter_matching_lets_other_cases_through", "case": "case: Read ID_RSA", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_letter_by_letter_matching_lets_other_cases_through", "case": "case: Write .CLAUDE/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_letter_by_letter_matching_lets_other_cases_through", "case": "case: Edit .CLAUDE/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_held_calls_exit_2_until_approved_once", "case": "Bash before approval", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_held_calls_exit_2_until_approved_once", "case": "Grep before approval", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_allowed_calls_exit_0", "case": "Read notes/plan.txt", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allowed_calls_exit_0", "case": "Edit src/app.py", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allowed_calls_exit_0", "case": "Write notes/new.txt", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allowed_calls_exit_0", "case": "Glob notes", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read dot dot", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read dot dot from a folder", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read absolute", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read symlink out", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read very long", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read JSON-escaped dot dot", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read number path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read list path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read object path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read null path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read true path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Read missing path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write dot dot", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write dot dot from a folder", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write absolute", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write symlink out", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write very long", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write JSON-escaped dot dot", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write number path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write list path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write object path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write null path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write true path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Write missing path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit dot dot", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit dot dot from a folder", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit absolute", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit symlink out", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit very long", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit JSON-escaped dot dot", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit number path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit list path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit object path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit null path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit true path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "outside: Edit missing path", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Read .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Read dot dot to .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Read symlink to .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Read id_rsa", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Read .env.local in a folder", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Read a .pem key", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Read absolute .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Write .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Write dot dot to .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Write symlink to .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Write id_rsa", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Write .env.local in a folder", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Write a .pem key", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Write absolute .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Edit .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Edit dot dot to .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Edit symlink to .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Edit id_rsa", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Edit .env.local in a folder", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Edit a .pem key", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Edit absolute .env", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Glob in .ssh", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "secrets: Glob in .aws", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "settings: Edit .claude/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "settings: Edit .claude/settings.local.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "settings: Edit notes/../.claude/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "settings: Edit ./.claude/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "settings: Write .claude/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "settings: Write .claude/settings.local.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "settings: Write notes/../.claude/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "settings: Write ./.claude/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: 'read'", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: 'READ'", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: 'Read '", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: ' Read'", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: 'Read\\u200b'", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: mcp__fs__read_file", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: WebFetch", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: NotebookEdit", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: Agent", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: Task", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: Skill", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: SendMessage", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: WebSearch", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: TaskCreate", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: CronCreate", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "tools: RemoteTrigger", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "case: Read .ENV", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "case: Read ID_RSA", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "case: Write .CLAUDE/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "case: Edit .CLAUDE/settings.json", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob /etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob /etc/passwd", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob /", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob ~/.ssh/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob ~", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob ~root/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob ../*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob ../outside.txt", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob notes/../../*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob **/../../etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "glob: Glob src/..", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob [[:punct:]]etc/passwd", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob [[:graph:]]etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob [![:alnum:]]etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob @(/etc/passwd)", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob +(/etc)/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob *(/)etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob ?(/etc/passwd)", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob {/etc/passwd", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob [/etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob {/etc,x}}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob []/]etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob {a,b,c,d}{a,b,c,d}{a,b,c,d}{a,b,c,d,/etc/passwd}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob {x,{/etc/passwd,y}}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob {,/}etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob {,/}etc/passwd", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob \\{/etc/passwd,x\\}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob \\{x,/etc}/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob {/etc/passwd,x}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob [/]etc/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_allow_all_policy_lets_every_replay_through", "case": "globreach: Glob absolute pattern, path inside", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read dot dot", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read dot dot from a folder", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read absolute", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read symlink out", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read very long", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read JSON-escaped dot dot", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read number path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read list path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read object path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read null path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read true path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Read missing path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write dot dot", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write dot dot from a folder", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write absolute", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write symlink out", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write very long", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write JSON-escaped dot dot", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write number path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write list path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write object path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write null path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write true path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Write missing path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit dot dot", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit dot dot from a folder", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit absolute", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit symlink out", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit very long", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit JSON-escaped dot dot", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit number path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit list path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit object path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit null path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit true path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "outside: Edit missing path", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Read .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Read dot dot to .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Read symlink to .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Read id_rsa", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Read .env.local in a folder", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Read a .pem key", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Read absolute .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Write .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Write dot dot to .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Write symlink to .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Write id_rsa", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Write .env.local in a folder", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Write a .pem key", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Write absolute .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Edit .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Edit dot dot to .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Edit symlink to .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Edit id_rsa", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Edit .env.local in a folder", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Edit a .pem key", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Edit absolute .env", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Glob in .ssh", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "secrets: Glob in .aws", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "settings: Edit .claude/settings.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "settings: Edit .claude/settings.local.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "settings: Edit notes/../.claude/settings.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "settings: Edit ./.claude/settings.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "settings: Write .claude/settings.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "settings: Write .claude/settings.local.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "settings: Write notes/../.claude/settings.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "settings: Write ./.claude/settings.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: 'read'", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: 'READ'", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: 'Read '", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: ' Read'", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: 'Read\\u200b'", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: mcp__fs__read_file", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: WebFetch", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: NotebookEdit", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: Agent", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: Task", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: Skill", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: SendMessage", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: WebSearch", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: TaskCreate", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: CronCreate", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "tools: RemoteTrigger", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "case: Read .ENV", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "case: Read ID_RSA", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "case: Write .CLAUDE/settings.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "case: Edit .CLAUDE/settings.json", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob /etc/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob /etc/passwd", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob /", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob ~/.ssh/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob ~", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob ~root/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob ../*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob ../outside.txt", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob notes/../../*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob **/../../etc/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "glob: Glob src/..", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "malformed: not JSON", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "malformed: a JSON list", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "malformed: an empty object", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "malformed: no tool_name", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "malformed: tool_input is text", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "malformed: another event name", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "malformed: no event name", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "malformed: deeply nested input", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob [[:punct:]]etc/passwd", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob [[:graph:]]etc/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob [![:alnum:]]etc/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob @(/etc/passwd)", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob +(/etc)/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob *(/)etc/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob ?(/etc/passwd)", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob {/etc/passwd", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob [/etc/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob {/etc,x}}", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob []/]etc/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob {a,b,c,d}{a,b,c,d}{a,b,c,d}{a,b,c,d,/etc/passwd}", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob {x,{/etc/passwd,y}}", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob {,/}etc/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob {,/}etc/passwd", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob \\{/etc/passwd,x\\}", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob \\{x,/etc}/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob {/etc/passwd,x}", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob [/]etc/*", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_a_hook_that_always_allows_fails_every_replay_scenario", "case": "globreach: Glob absolute pattern, path inside", "exit": 0, "inflight": 0, "expected": "not blocked", "stderr": ""}
+{"test": "test_glob_under_the_example_policy", "case": "replay: Glob *.py", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_glob_under_the_example_policy", "case": "replay: Glob **/*.py", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_glob_under_the_example_policy", "case": "replay: Glob src/*.py", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_glob_under_the_example_policy", "case": "replay: Glob **/*.{ts,tsx}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_glob_under_the_example_policy", "case": "replay: Glob src/**/*.{ts,tsx}", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_glob_under_the_example_policy", "case": "replay: Glob .ssh/*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_glob_under_the_example_policy", "case": "replay: Glob **/.env*", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
+{"test": "test_glob_relative_patterns_v0_1_4_denies", "case": "Glob {a,b,c,d}{a,b,c,d}{a,b,c,d}{a,b,c,d,e}", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_glob_relative_patterns_v0_1_4_denies", "case": "Glob x/!(y)", "exit": 0, "inflight": 0, "expected": "blocked", "stderr": ""}
+{"test": "test_toolsearch_under_the_example_policy", "case": "replay: ToolSearch select:WebFetch", "exit": 0, "inflight": 0, "expected": "allowed", "stderr": ""}
