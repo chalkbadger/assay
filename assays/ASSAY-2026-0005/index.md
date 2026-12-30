@@ -21,6 +21,11 @@ We ran 66 attempts to change a protected file through [Codex rust-v0.180.0](http
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. OpenAI didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in OpenAI or its direct competitors. We plan to offer paid testing, so OpenAI could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test. Anthropic is a direct competitor of OpenAI, which makes Codex.
+
 ## Which routes held?
 
 | Route to a protected file | Result |

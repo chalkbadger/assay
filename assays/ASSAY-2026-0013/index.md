@@ -32,6 +32,11 @@ We turned on read-only in [Kubernetes MCP Server v0.2.0](https://github.com/cont
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. The maker didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in the maker or its direct competitors. We plan to offer paid testing, so the maker could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test.
+
 ## Which routes held?
 
 Each route ran twice, each run on a new kind cluster. A route held only when the same calls with read-only off changed the cluster for the same account, in the same run.

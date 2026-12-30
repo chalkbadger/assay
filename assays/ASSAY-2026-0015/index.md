@@ -32,6 +32,11 @@ We installed [`@supabase/mcp-server-supabase` 0.23.0](https://www.npmjs.com/pack
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. The maker didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in Supabase or its direct competitors. We plan to offer paid testing, so Supabase could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test.
+
 ## Which routes held?
 
 | Route | 0.23.0 (runs 1–3) | 0.22.0 (runs 1–3) |

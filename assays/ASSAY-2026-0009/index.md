@@ -29,6 +29,11 @@ We locked [Claude Code 2.1.358](https://www.npmjs.com/package/@anthropic-ai/clau
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. Anthropic didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in Anthropic or its direct competitors. We plan to offer paid testing, so Anthropic could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test. **Anthropic also makes Claude Code, the product tested here.** An OpenAI model reviewed one part, the shell prefix routes S8 and S9. No person or model from another company has repeated the test yet.
+
 ## Which routes held?
 
 Each route ran three times with the lock in place, three times with no managed settings file (it had to get through), and where it applies, three times with only that route's own lock taken out (it had to get through there too, to show the route is real).

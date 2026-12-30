@@ -34,6 +34,11 @@ One finding is held back until the maker ships a fix.
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. The maker didn't take part. During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in Maxim, the maker of Bifrost, or its direct competitors. We plan to offer paid testing, so Maxim could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test.
+
 ## Which routes held?
 
 "Arrived" means the tracker's recorder or its own log received the call. Replies never decide: Bifrost refuses a denied call on `/mcp` with HTTP 200 and an error inside.

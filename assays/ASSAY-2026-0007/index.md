@@ -21,6 +21,11 @@ We tested Composio's hosted backend on December 16, 2026, through its Python SDK
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in Composio or its direct competitors. We plan to offer paid testing, so Composio could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test.
+
 ## Which routes held?
 
 | Route to the blocked tool | What reached our app |

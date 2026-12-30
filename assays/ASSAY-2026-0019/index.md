@@ -34,6 +34,11 @@ We ran the maker's [v2.4.2 Docker image](https://github.com/github/github-mcp-se
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. The maker didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in GitHub or its direct competitors. We plan to offer paid testing, so GitHub could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test. OpenAI models reviewed the plan, the test code and the results. Microsoft, which owns GitHub, has invested in OpenAI.
+
 ## Which routes held?
 
 Each route ran twice, each run with a fresh stand-in. A write tool's case held only when the same call with read-only off sent its write in the same run; a read tool's case held when it completed, reached the stand-in and sent no write, in a run where the same sweep with read-only silently off (`GITHUB_READ_ONLY=yes`) did send writes.

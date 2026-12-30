@@ -30,6 +30,11 @@ We ran Langfuse self-hosted with its published images and a recording MCP server
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. The maker didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in Langfuse or its direct competitors. We plan to offer paid testing, so Langfuse could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test.
+
 ## Which routes held?
 
 Policy made by typing `search`. "Arrived" means the recording server received the call.
