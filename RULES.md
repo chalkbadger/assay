@@ -221,7 +221,7 @@ This policy applies to every assay first published after December 30, 2026. The 
 - Nobody paid for them.
 - chalkbadger's founder and their household hold no shares in the makers or their direct competitors. Broad index funds aren't counted. We're confirming the same for an outside contributor, who worked on ASSAY-2026-0017.
 - AI agents did most of the testing. Claude, made by Anthropic, ran and repeated nearly all of them. Codex, made by OpenAI, prepared ASSAY-2026-0004 and one update to ASSAY-2026-0001, and OpenAI models reviewed parts of a few others.
-- Our Claude Code test, ASSAY-2026-0009, was run and repeated by Claude. It doesn't meet the AI models rule above until a person or a model from another company repeats it.
+- Our Claude Code test, ASSAY-2026-0009, was run and repeated by Claude. Gemini, made by Google, repeated it on December 30, 2026 and matched every result, so it now meets the AI models rule above.
 - We plan to offer paid testing, and the makers of these tools could become customers.
 
 ## What an assay never says
