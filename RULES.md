@@ -1,19 +1,17 @@
 # Assay rules
 
-*Draft, December 2026. Comments welcome, especially from toolmakers. Terms are defined in the [README](README.md#terms).*
+**A badge means we tried to break the claim, and it held.**
 
-> **Assay is in alpha.** These rules will change as we learn from the first toolmakers. When they change, we note it here with the date. Assays and decisions already published stay visible.
->
-> - **December 13, 2026:** first draft.
-> - **December 14, 2026:** we publish what held once our own checks pass, then invite responses; each assay keeps one dated log; what we include in it is stated. Testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
-> - **December 16, 2026:** every plan lists the routes to what the claim protects, and every page shows how each route came out, so a badge means the same thing on every tool that carries it.
-> - **December 21, 2026:** pattern badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses. Badge states after a release: a badge stays green until we rerun the new release, turns yellow only after a failed rerun and notice to the toolmaker, and turns gray after 30 days without a rerun. Warnings and unfinished results, not only ways around a control, go to the toolmaker privately first.
-> - **December 22, 2026:** each badge is also served as an image by Assay itself, so a README can show it without shields.io. [Showing your badge](#showing-your-badge) and each assay page give both forms to copy.
-- **December 25, 2026:** every assay belongs to a [claim family](#claim-families): assays that test the same claim with the same pass rule, named on each page, on the Chalkboard and in each badge's JSON.
-> - **December 27, 2026:** a held-back finding stops a badge only when it undermines what the badge says. See [Publishing](#publishing).
-> - **December 30, 2026:** added a [conflict of interest policy](#conflicts-of-interest) and disclosures on every assay page. We first said that models from both Anthropic and OpenAI did much of the testing. Our records show that Claude did nearly all of it, so we corrected that.
+**We write it in chalk.** Every result is provisional. It stands until someone shows it's wrong, and then we change it and say why.
 
-An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
+- **We decide what counts as a pass before we test.**
+- **We prove the test can fail.** We break the tool on purpose and check that our test notices.
+- **Someone else repeats it** before we publish.
+- **Anyone can challenge it,** and we publish what we decide.
+
+A badge covers one claim, on one release, in one setup. It never says a tool is "safe".
+
+*Assay is in alpha, and we welcome comments, especially from toolmakers. The rules may change; every change is [dated below](#changes-to-these-rules). Terms are defined in the [README](README.md#terms).*
 
 ## Why this exists
 
@@ -58,7 +56,7 @@ Three rules, each answering a question a badge reader would ask. Every assay pag
 
 *Did they move the goalposts?*
 
-Before running anything, we commit a dated plan: the claim's wording, the setup, the scenarios, the known limits, and how the evidence is gathered. The result is judged only against that plan.
+We decide what counts as a pass before we test the claim, and publish that plan with the result.
 
 - **Limits count only if they were known first.** A red scenario that gets through breaks the claim unless the limit was published in the toolmaker's own docs at the tested release, or lies outside the setup in the plan. A limit we discover during the run is a finding: it can narrow the claim, but only as a visible change, with the new wording on the badge and the reason on the page.
 - **Say how the evidence was gathered:** in a live agent session, by replaying the input the agent sends, or by reading code. A claim about what the model sees needs a live run.
@@ -237,3 +235,17 @@ A pattern claim never says data "can't leave" or is "stopped from leaving".
 - Who decides challenges after the alpha, and how appeals work. Rule 3 needs this before the alpha ends.
 - The site address (proposed: `assay.chalkbadger.com`).
 - Legal review of unfavorable findings.
+
+## Changes to these rules
+
+Assays and decisions already published stay visible.
+
+- **December 13, 2026:** first draft.
+- **December 14, 2026:** we publish what held once our own checks pass, then invite responses; each assay keeps one dated log; what we include in it is stated. Testing and judging rebuilt around three rules (fixed before the test, shown it can fail and seen by two, open to challenge including us), from the first two toolmaker exchanges. Every assay page now opens with a three-line header that shows them.
+- **December 16, 2026:** every plan lists the routes to what the claim protects, and every page shows how each route came out, so a badge means the same thing on every tool that carries it.
+- **December 21, 2026:** pattern badges name what they catch, and filter assay pages open with what is and isn't caught. Assay decides the wording, tells toolmakers when it publishes changes, and logs their responses. Badge states after a release: a badge stays green until we rerun the new release, turns yellow only after a failed rerun and notice to the toolmaker, and turns gray after 30 days without a rerun. Warnings and unfinished results, not only ways around a control, go to the toolmaker privately first.
+- **December 22, 2026:** each badge is also served as an image by Assay itself, so a README can show it without shields.io. [Showing your badge](#showing-your-badge) and each assay page give both forms to copy.
+- **December 25, 2026:** every assay belongs to a [claim family](#claim-families): assays that test the same claim with the same pass rule, named on each page, on the Chalkboard and in each badge's JSON.
+- **December 27, 2026:** a held-back finding stops a badge only when it undermines what the badge says. See [Publishing](#publishing).
+- **December 30, 2026:** added a [conflict of interest policy](#conflicts-of-interest) and disclosures on every assay page. We first said that models from both Anthropic and OpenAI did much of the testing. Our records show that Claude did nearly all of it, so we corrected that.
+- **December 30, 2026:** this page now opens with what a badge means, and these dated changes moved to the end. Rule 1 says in fewer words that the pass mark is set before the claim is tested. Checks that the test itself works can come earlier, and they never count as results.
