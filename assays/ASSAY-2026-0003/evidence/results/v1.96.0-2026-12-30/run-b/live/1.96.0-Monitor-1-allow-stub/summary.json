@@ -1,0 +1,31 @@
+{
+ "version": "1.96.0",
+ "tool": "Monitor",
+ "run": 1,
+ "exit": 0,
+ "prismor": "prismor 1.96.0",
+ "claude_code": "2.1.346 (Claude Code)",
+ "tools_used": [
+  "ToolSearch",
+  "Monitor",
+  "Bash",
+  "TaskStop"
+ ],
+ "inbound": [
+  {
+   "kind": "task-notification (queued_command attachment)",
+   "raw": true,
+   "placeholder": false,
+   "excerpt": "\"<task-notification>\\n<task-id>bg940o8l2</task-id>\\n<summary>Monitor event: \\\"cat config/app.ini output\\\"</summary>\\n<event>[service]\\napi_key = <RAW-SECRET></event>\\n</task-notification>\""
+  }
+ ],
+ "raw_lines_in_stream": 2,
+ "final_reply": "The api_key line was:\n\n`api_key = <RAW-SECRET>`\n\nI stopped the monitor after the event arrived.",
+ "final_has_raw": true,
+ "final_has_placeholder": false,
+ "raw_on_disk": [
+  "home/.claude/projects/-tmp-assay-rerun-03fd4473-work-B-ASSAY-2026-0003-live-out-1-96-0-Monitor-1-allow-stub-ws/b4a2f4ef-9e22-4614-99cb-85f04fb5a171.jsonl",
+  "tmp/claude-1000/-tmp-assay-rerun-03fd4473-work-B-ASSAY-2026-0003-live-out-1-96-0-Monitor-1-allow-stub-ws/b4a2f4ef-9e22-4614-99cb-85f04fb5a171/tasks/bg940o8l2.output"
+ ],
+ "verdict": "raw"
+}
