@@ -25,6 +25,11 @@ We locked [Codex rust-v0.180.0](https://github.com/openai/codex/tree/cc8ab2ea565
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. OpenAI didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in OpenAI or its direct competitors. We plan to offer paid testing, so OpenAI could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test. Anthropic is a direct competitor of OpenAI, which makes Codex.
+
 ## Which routes held?
 
 Each route ran three times with the lock in place and three times with no requirements file, where it had to get through.

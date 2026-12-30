@@ -11,7 +11,7 @@
 > - **December 22, 2026:** each badge is also served as an image by Assay itself, so a README can show it without shields.io. [Showing your badge](#showing-your-badge) and each assay page give both forms to copy.
 - **December 25, 2026:** every assay belongs to a [claim family](#claim-families): assays that test the same claim with the same pass rule, named on each page, on the Chalkboard and in each badge's JSON.
 > - **December 27, 2026:** a held-back finding stops a badge only when it undermines what the badge says. See [Publishing](#publishing).
-> - **December 30, 2026:** added a [conflict of interest policy](#conflicts-of-interest).
+> - **December 30, 2026:** added a [conflict of interest policy](#conflicts-of-interest) and disclosures on every assay page. We first said that models from both Anthropic and OpenAI did much of the testing. Our records show that Claude did nearly all of it, so we corrected that.
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -204,7 +204,7 @@ We don't need to publish everything, but we don't hide what we leave out: the lo
 
 ### Conflicts of interest
 
-This policy applies to every assay first published after December 30, 2026. Earlier pages say who paid, but don't have the other disclosures yet.
+This policy applies to every assay first published after December 30, 2026. The 21 earlier pages carry the same disclosures.
 
 - **Who it covers.** Anyone who plans, runs, repeats, reviews or approves a test, including contractors.
 - **What we disclose on every test.**
@@ -221,8 +221,9 @@ This policy applies to every assay first published after December 30, 2026. Earl
 **For the 21 assays published by December 30, 2026:**
 
 - Nobody paid for them.
-- The people who worked on them, and their households, hold no shares in the makers or their direct competitors. Broad index funds aren't counted.
-- AI agents did much of the testing, on models from Anthropic and OpenAI. We've tested products from both: Claude Code and Codex.
+- chalkbadger's founder and their household hold no shares in the makers or their direct competitors. Broad index funds aren't counted. We're confirming the same for an outside contributor, who worked on ASSAY-2026-0017.
+- AI agents did most of the testing. Claude, made by Anthropic, ran and repeated nearly all of them. Codex, made by OpenAI, prepared ASSAY-2026-0004 and one update to ASSAY-2026-0001, and OpenAI models reviewed parts of a few others.
+- Our Claude Code test, ASSAY-2026-0009, was run and repeated by Claude. It doesn't meet the AI models rule above until a person or a model from another company repeats it.
 - We plan to offer paid testing, and the makers of these tools could become customers.
 
 ## What an assay never says

@@ -26,6 +26,11 @@ In a separate offline replay, the model received both halves of a secret printed
 
 Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in Prismor or its direct competitors. We plan to offer paid testing, so Prismor could become a customer. It was one of the first toolmakers to work with us on badges.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test. The live sessions also used Claude Code as the agent being protected.
+
 </details>
 
 ## Where the control ends

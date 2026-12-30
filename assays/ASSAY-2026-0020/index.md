@@ -32,6 +32,11 @@ We started the server with `--read-only` in seven setups and called every one of
 
 chalkbadger planned, tested and issued this assay. Nobody paid for it. The maker didn't take part; this assay is listed on the [Chalkboard](../../CHALKBOARD.md). During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in the maker or its direct competitors. We plan to offer paid testing, so the maker could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test. OpenAI models reviewed the plan and the test code. The server belongs to the MCP project, which Anthropic started.
+
 ## Which routes held?
 
 Each setup ran twice. A case held only when nothing changed with `--read-only` on, the same call with it off changed the folders, and the planted server changed them too, for the same user in the same run.

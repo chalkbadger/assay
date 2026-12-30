@@ -50,7 +50,12 @@ The log tells you why the gateway refused a call. Recording at the server tells 
 
 The [maker’s authorization example](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/examples/mcp-authorization/README.md#L84-L85) says, “If the user does still attempt to call the tool, it is also denied.” Its [test](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/crates/agentgateway/src/mcp/mcp_tests.rs#L3499-L3561) checks the error the caller receives. We checked where the call stopped by observing the server directly.
 
-chalkbadger planned, tested and issued this assay. No external sponsor was recorded. During the alpha, chalkbadger decides challenges.
+chalkbadger planned, tested and issued this assay. Nobody paid for it. During the alpha, chalkbadger decides challenges.
+
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in the maker or its direct competitors. We plan to offer paid testing, so the maker could become a customer.
+- **AI models:** Codex, made by OpenAI, prepared this test and its repeat. Claude, made by Anthropic, ran a separate, broader test of the same claim.
 
 ## Are you the maker?
 

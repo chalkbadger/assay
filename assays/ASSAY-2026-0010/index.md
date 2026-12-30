@@ -25,6 +25,11 @@
 
 Nobody paid for this assay. Google didn't take part. During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in Google or its direct competitors. We plan to offer paid testing, so Google could become a customer.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test. Google competes with Anthropic and has invested in it.
+
 </details>
 
 ## Where the check ends

@@ -25,6 +25,11 @@ We tested [Prismor v1.95.1](https://github.com/PrismorSec/prismor/tree/b00772137
 
 Nobody paid for this assay. During the alpha, chalkbadger decides challenges.
 
+**Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
+
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in Prismor or its direct competitors. We plan to offer paid testing, so Prismor could become a customer. It was one of the first toolmakers to work with us on badges.
+- **AI models:** Claude, made by Anthropic, ran and repeated this test.
+
 </details>
 
 ## Where the control ends
