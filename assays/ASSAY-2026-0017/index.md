@@ -36,7 +36,7 @@ chalkbadger planned, tested and issued this assay. Nobody paid for it. The maker
 
 **Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
 
-- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in Maxim, the maker of Bifrost, or its direct competitors. We plan to offer paid testing, so Maxim could become a customer.
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in Maxim, the maker of Bifrost, or its direct competitors. An outside contributor worked on this test. We're confirming their holdings and will add them here. We plan to offer paid testing, so Maxim could become a customer.
 - **AI models:** Claude, made by Anthropic, ran and repeated this test.
 
 ## Which routes held?

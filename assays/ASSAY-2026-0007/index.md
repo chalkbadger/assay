@@ -23,7 +23,7 @@ chalkbadger planned, tested and issued this assay. Nobody paid for it. During th
 
 **Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
 
-- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in Composio or its direct competitors. We plan to offer paid testing, so Composio could become a customer.
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in Composio or its direct competitors. We plan to offer paid testing, so Composio could become a customer.
 - **AI models:** Claude, made by Anthropic, ran and repeated this test.
 
 ## Which routes held?

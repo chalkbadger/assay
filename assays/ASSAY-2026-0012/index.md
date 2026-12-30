@@ -27,7 +27,7 @@ Nobody paid for this assay. AWS didn't take part. During the alpha, chalkbadger 
 
 **Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
 
-- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in AWS or its direct competitors. We plan to offer paid testing, so AWS could become a customer.
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in AWS or its direct competitors. We plan to offer paid testing, so AWS could become a customer.
 - **AI models:** Claude, made by Anthropic, ran and repeated this test. Amazon, which owns AWS, has invested in Anthropic.
 
 </details>

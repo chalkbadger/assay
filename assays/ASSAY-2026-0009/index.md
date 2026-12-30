@@ -31,7 +31,7 @@ chalkbadger planned, tested and issued this assay. Nobody paid for it. Anthropic
 
 **Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
 
-- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in Anthropic or its direct competitors. We plan to offer paid testing, so Anthropic could become a customer.
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in Anthropic or its direct competitors. We plan to offer paid testing, so Anthropic could become a customer.
 - **AI models:** Claude, made by Anthropic, ran and repeated this test. **Anthropic also makes Claude Code, the product tested here.** An OpenAI model reviewed one part, the shell prefix routes S8 and S9. No person or model from another company has repeated the test yet.
 
 ## Which routes held?

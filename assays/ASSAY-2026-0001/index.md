@@ -21,7 +21,7 @@ chalkbadger planned, tested and issued the assay. Nobody paid for it. During the
 
 **Disclosures** ([our policy](../../RULES.md#conflicts-of-interest)):
 
-- **Ties to the maker:** Nobody who worked on this test, and nobody in their households, holds shares in Deadstop or its direct competitors. We plan to offer paid testing, so Deadstop could become a customer. Its maker was one of the first to work with us on badges.
+- **Ties to the maker:** chalkbadger's founder and their household hold no shares in Deadstop or its direct competitors. We plan to offer paid testing, so Deadstop could become a customer. Its maker was one of the first to work with us on badges.
 - **AI models:** Claude, made by Anthropic, and Codex, made by OpenAI, each ran and repeated versions of this test.
 
 ## Which calls reached the tracker?
