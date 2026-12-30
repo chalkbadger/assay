@@ -11,6 +11,7 @@
 > - **December 22, 2026:** each badge is also served as an image by Assay itself, so a README can show it without shields.io. [Showing your badge](#showing-your-badge) and each assay page give both forms to copy.
 - **December 25, 2026:** every assay belongs to a [claim family](#claim-families): assays that test the same claim with the same pass rule, named on each page, on the Chalkboard and in each badge's JSON.
 > - **December 27, 2026:** a held-back finding stops a badge only when it undermines what the badge says. See [Publishing](#publishing).
+> - **December 30, 2026:** added a [conflict of interest policy](#conflicts-of-interest).
 
 An assay is a provisional, accepted claim about a target: one claim a tool makes, on one release, in one setup, that held up when someone independent tested it. Its badge points to it. Neither ever says a tool is "safe".
 
@@ -200,6 +201,29 @@ We don't need to publish everything, but we don't hide what we leave out: the lo
 - Cancelling never removes a published assay. It stays up with the date it was last checked.
 - Each assay page names who paid, if anyone.
 - When a toolmaker contributes a claim with tests and we choose it for a badge, we publish the first replication free.
+
+### Conflicts of interest
+
+This policy applies to every assay first published after December 30, 2026. Earlier pages say who paid, but don't have the other disclosures yet.
+
+- **Who it covers.** Anyone who plans, runs, repeats, reviews or approves a test, including contractors.
+- **What we disclose on every test.**
+  - Who paid.
+  - Any money, shares, job, advisory role or family tie connecting us to the maker or a direct competitor.
+  - Any paid work we've offered or plan to offer them.
+  - Any free credits or special access they gave us.
+  - Which AI models we used, and who makes them.
+- **When someone steps aside.** Anyone who holds shares in the maker, or whose spouse or dependent does, doesn't plan, run or approve that test. Broad index funds don't count.
+- **When stepping aside isn't possible.** An outside reviewer with no tie to the maker checks the plan and the result, and we name them.
+- **Money.** Payment buys a test, never a result. We publish failures under the same rules.
+- **AI models.** When a model's maker also makes the product being tested, a person or a model from another company repeats the result.
+
+**For the 21 assays published by December 30, 2026:**
+
+- Nobody paid for them.
+- The people who worked on them, and their households, hold no shares in the makers or their direct competitors. Broad index funds aren't counted.
+- AI agents did much of the testing, on models from Anthropic and OpenAI. We've tested products from both: Claude Code and Codex.
+- We plan to offer paid testing, and the makers of these tools could become customers.
 
 ## What an assay never says
 
