@@ -1,0 +1,17 @@
+7116cbf0095f142ed3c614aea80fb6738c917097038282fc30b0e30654d7c72c  $stage/agentgateway
+17fb4f12e02bc76304ae1c5fed763f51f128eeb52a658a620a0092232abd9bd6  $stage/issue_tracker_server.py
+6ec7685a55ce6380da8dc8a8bb90b6476c1c4e21d0a27d53cd22a85fd397124a  $stage/raw_tee.py
+assay_checkout=bd2ec7205f79d1a9426ecdddab70b3b503fb0c33
+Linux 6.8.0-155-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+Python 3.12.3
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+{
+  "version": "1.9.0",
+  "git_revision": "c6589dd8a15c54e02eef3aed251ecf4656218124",
+  "rust_version": "1.101.0",
+  "build_profile": "release",
+  "build_target": "x86_64-unknown-linux-musl",
+  "crypto_backend": "aws-lc-rs",
+  "crypto_fips": false
+}

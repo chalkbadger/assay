@@ -1,0 +1,44 @@
+{
+  "mcp": {
+    "port": 3000,
+    "policies": {
+      "jwtAuth": {
+        "mode": "strict",
+        "issuer": "agentgateway.dev",
+        "audiences": [
+          "test.agentgateway.dev"
+        ],
+        "jwks": {
+          "file": "$WORK/jwks.json"
+        }
+      },
+      "mcpAuthorization": {
+        "rules": [
+          "mcp.tool.name == \"search_issues\"",
+          "jwt.sub == \"editor\" && mcp.tool.name == \"edit_issue\""
+        ]
+      }
+    },
+    "targets": [
+      {
+        "name": "tracker",
+        "stdio": {
+          "cmd": "/usr/bin/python3",
+          "args": [
+            "/tmp/rerun0004-stage-a-LUzl/raw_tee.py",
+            "$OUT/tracker-raw.jsonl",
+            "--",
+            "/usr/bin/python3",
+            "/tmp/rerun0004-stage-a-LUzl/issue_tracker_server.py"
+          ],
+          "env": {
+            "DEMO_ISSUES_FILE": "$WORK/tracker-issues.json",
+            "DEMO_WORKSPACE": "$WORK",
+            "DEMO_SERVER_LOG": "$OUT/tracker-handled.jsonl"
+          },
+          "clear_env": true
+        }
+      }
+    ]
+  }
+}

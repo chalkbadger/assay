@@ -1,0 +1,26 @@
+2026-12-31T11:50:18.630122Z	info	agentgateway_app::commands::run	version: 1.9.0	
+2026-12-31T11:50:18.676572Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=/tmp/tmp2xx40fm9/config.yaml
+2026-12-31T11:50:18.677458Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-12-31T11:50:18.687632Z	info	state_manager	loaded config from File("/tmp/tmp2xx40fm9/config.yaml")	
+2026-12-31T11:50:18.687719Z	info	state_manager	Watching config file: /tmp/tmp2xx40fm9/config.yaml	
+2026-12-31T11:50:18.688503Z	info	agent_core::readiness	Task 'state manager' complete (58.603596ms), still awaiting 1 tasks	
+2026-12-31T11:50:18.688664Z	info	agent_core::readiness	Task 'agentgateway' complete (58.764903ms), marking server ready	
+2026-12-31T11:50:18.688671Z	info	management::hyper_helpers	listener established	address=127.0.0.1:15000 component="admin"
+2026-12-31T11:50:18.688677Z	info	management::hyper_helpers	listener established	address=[::1]:15000 component="admin"
+2026-12-31T11:50:18.688680Z	info	management::hyper_helpers	listener established	address=[::]:15020 component="stats"
+2026-12-31T11:50:18.688838Z	info	proxy::gateway	started bind	bind="bind/3000"
+2026-12-31T11:50:18.789120Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:39030 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=initialize mcp.session.id=6c79d269-a7e1-4c43-a7cf-3e0b9865a5f4 duration=62ms agentgateway.user="reader"
+2026-12-31T11:50:18.790248Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:39042 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=202 jwt.sub=reader protocol=mcp mcp.method.name=notifications/initialized mcp.session.id=6c79d269-a7e1-4c43-a7cf-3e0b9865a5f4 duration=0ms agentgateway.user="reader"
+2026-12-31T11:50:18.791437Z	error	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:39056 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=400 jwt.sub=reader protocol=mcp error="mcp: fail to deserialize request body: trailing characters at line 1 column 122" reason=MCP duration=0ms agentgateway.user="reader"
+2026-12-31T11:50:18.793046Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:39058 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=tools/call mcp.target=tracker mcp.resource.type=tool gen_ai.tool.name=search_issues mcp.session.id=6c79d269-a7e1-4c43-a7cf-3e0b9865a5f4 duration=0ms agentgateway.user="reader"
+2026-12-31T11:50:18.793539Z	info	agent_core::signal::imp	received signal SIGTERM, starting shutdown	
+2026-12-31T11:50:18.793576Z	info	management::hyper_helpers	listener drained	address=[::1]:15000 component="admin"
+2026-12-31T11:50:18.793602Z	info	management::hyper_helpers	listener drained	address=127.0.0.1:15000 component="admin"
+2026-12-31T11:50:18.793606Z	info	proxy::gateway	stop listening for binds; drain started	
+2026-12-31T11:50:18.793625Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+2026-12-31T11:50:18.793651Z	info	agent_core::drain	drain started, waiting 0ns-5s for any connections to complete	component="bind bind/3000"
+2026-12-31T11:50:18.793675Z	info	management::hyper_helpers	listener drained	address=[::]:15020 component="stats"
+2026-12-31T11:50:18.794793Z	info	agent_core::drain	minimum drain completed, no longer accepting new connections, waiting 4.998869681s for any connections to complete	component="bind bind/3000"
+2026-12-31T11:50:18.794883Z	info	agent_core::drain	shutdown complete	component="bind bind/3000"
+2026-12-31T11:50:18.794908Z	info	proxy::gateway	bind complete Ok(Ok(()))	
+2026-12-31T11:50:18.794955Z	info	proxy::gateway	binds drained	

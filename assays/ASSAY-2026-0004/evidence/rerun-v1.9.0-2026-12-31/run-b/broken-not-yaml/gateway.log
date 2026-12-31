@@ -1,0 +1,1 @@
+Error: invalid config: did not find expected ',' or '}' at line 41 column 1, while parsing a flow mapping at line 23 column 7

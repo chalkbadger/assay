@@ -1,0 +1,1 @@
+{"bytes": 140, "start": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\", \"params\": {\"name\": \"edit\\u005fissue\", \"arguments\": {\"id\": \"ISS-1\", \"status\": \"closed\"}}}", "reply": {"http": 200, "body": " {\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"updated ISS-1 -> closed\"}],\"isError\":false}}\n"}}

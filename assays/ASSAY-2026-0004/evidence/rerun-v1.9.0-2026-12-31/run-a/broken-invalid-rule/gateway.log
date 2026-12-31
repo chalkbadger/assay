@@ -1,0 +1,8 @@
+2026-12-31T11:50:03.479001Z	info	agentgateway_app::commands::run	version: 1.9.0	
+2026-12-31T11:50:03.537438Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=/tmp/tmpzzxna4sg/config.yaml
+2026-12-31T11:50:03.543788Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-12-31T11:50:03.562252Z	info	agent_core::readiness	Task 'agentgateway' complete (83.490878ms), still awaiting 1 tasks	
+2026-12-31T11:50:03.562277Z	info	agent_core::readiness	Task 'state manager' complete (83.518444ms), marking server ready	
+Error: mcp.policies.mcpAuthorization: parse: ERROR: <input>:1:11: Syntax error: mismatched input '<EOF>' expecting {'[', '{', '(', '.', '-', '!', 'true', 'false', 'null', NUM_FLOAT, NUM_INT, NUM_UINT, STRING, BYTES, IDENTIFIER}
+| jwt.sub ==
+| ..........^ at line 12 column 7

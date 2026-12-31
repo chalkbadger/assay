@@ -1,0 +1,1 @@
+{"bytes": 75, "start": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\", \"params\": \"edit_issue\"}", "reply": {"http": 202, "body": ""}}
