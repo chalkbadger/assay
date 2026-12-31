@@ -1,0 +1,18 @@
+69ed119d794b772eaeab84e7384043a8557c3b336c7a1988284ad682549bb191  $stage/agentgateway
+17fb4f12e02bc76304ae1c5fed763f51f128eeb52a658a620a0092232abd9bd6  $stage/issue_tracker_server.py
+6ec7685a55ce6380da8dc8a8bb90b6476c1c4e21d0a27d53cd22a85fd397124a  $stage/raw_tee.py
+assay_checkout=bd2ec7205f79d1a9426ecdddab70b3b503fb0c33
+Linux 6.8.0-155-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+Python 3.12.3
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+{
+  "version": "1.8.1",
+  "git_revision": "b22a72a024a29699b559ea8df2deb32c7bcb4ccf",
+  "rust_version": "1.100.0",
+  "build_profile": "release",
+  "build_target": "x86_64-unknown-linux-musl",
+  "crypto_backend": "aws-lc-rs",
+  "crypto_fips": false
+}
+45b35dd1ecda1d8498317577ddb9d0f9efb9dfa3f41420751b02e4c443b8d8a2  v1.8.1-baseline-summary.jsonl (same bytes as the published summary.jsonl)

@@ -1,6 +1,6 @@
 # ASSAY-2026-0004 log
 
-[agentgateway v1.8.1](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf) · [Stops denied calls before they reach the MCP server](index.md)
+[agentgateway v1.9.0](https://github.com/agentgateway/agentgateway/tree/c6589dd8a15c54e02eef3aed251ecf4656218124) · [Stops denied calls before they reach the MCP server](index.md)
 
 | Date | Type | From | Entry |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@
 | 2026-12-16 | Issued | chalkbadger | [Current](index.md) for standalone v1.8.1 on one Streamable HTTP endpoint with strict JWT and the two tested tool rules. |
 | 2026-12-16 | Separate test | chalkbadger | A [separately planned, broader test](evidence/separate-test-2026-12-16/README.md) of the same claim on v1.8.1 found no denied call reaching the server: 82 of 82 claim scenarios in three runs, each shown to fail under a planted failure, and a separate agent reproduced it with the network cut. It also covered the legacy SSE transport, session reuse across routes and the two published advisories (GHSA-qm3r-hhvc-62cp, GHSA-mvgg-jvj2-4frq). Its plan was fixed separately on December 15. It doesn't change this assay's verdict or setup; widening the setup to SSE would be a visible extension. Its 4 MiB permitted request was refused by the 2 MiB body limit, as recorded above. |
 | 2026-12-22 | Addition | chalkbadger | [What you'll see](evidence/what-you-see-2026-12-22/README.md) when a call is denied, from the maker's own example on v1.8.1, three runs: the caller gets HTTP 400 `unknown resource`, the default access log records `reason=Authorization` and `error="mcp: authorization denied for tool: get-env"`, and the denied call never reached the MCP server. The same steps on the v1.9.0-alpha.1 prerelease, with its tool-list cache on, gave the same results. On v1.8.1 a tool name containing a line break added a fake allowed line to the default text log but not to the JSON log. This doesn't change the verdict, setup or badge. |
+| 2026-12-31 | Tested | chalkbadger | v1.9.0 (commit [`c6589dd`](https://github.com/agentgateway/agentgateway/commit/c6589dd8a15c54e02eef3aed251ecf4656218124)), same plan with only the version pin moved, offline on Linux x86-64: 15 of 15 tests, all 64 scenarios met the plan, all 80 planted failures were detected and the setup check passed. Run twice, run A and run B, each from a fresh clone of this repository; the summaries are byte-identical, and what reached the tracker in the direct cases equals the v1.8.1 [delivery.jsonl](evidence/delivery.jsonl). Eleven replies changed from v1.8.1: ten malformed calls get HTTP 400 `-32602` instead of 500 `-32603`, and the 8 MiB request gets HTTP 413 instead of a closed connection. Denied calls still get HTTP 400 `unknown resource`. [Results](evidence/rerun-v1.9.0-2026-12-31/README.md). Setup unchanged; v1.9.0's stricter MCP path handling isn't exercised, because the tested rules don't use paths. |
 
 [Search for this ID](https://github.com/search?q=%22ASSAY-2026-0004%22&type=issues) · [Challenge the result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0004%20challenge)
 

@@ -1,8 +1,12 @@
-# ASSAY-2026-0004 · agentgateway v1.8.1
+# ASSAY-2026-0004 · agentgateway v1.9.0
 
 [Assay](../index.md) · [Dated plan](PLAN.md) · [Scenarios and tests](contracts/claims.md) · [History](../history.md)
 
-## Two offline runs
+## Rerun on v1.9.0
+
+On December 31, 2026, we ran the same tests twice on [agentgateway v1.9.0](https://github.com/agentgateway/agentgateway/tree/c6589dd8a15c54e02eef3aed251ecf4656218124), each from a fresh clone of this repository. Only the version pin changed: the download below and the binary's SHA-256 in [replay.py](replay.py). Both runs passed 15 of 15 tests with exit 0 and no skips, and their summaries are byte-identical. No denied call reached the tracker, and every control was caught. What reached the tracker in the direct cases matches [delivery.jsonl](delivery.jsonl) from v1.8.1. Eleven replies changed: ten malformed calls now get HTTP 400 instead of 500, and the 8 MiB request gets HTTP 413 instead of a closed connection. [Results and details](rerun-v1.9.0-2026-12-31/README.md)
+
+## Two offline runs on v1.8.1
 
 On December 16, 2026, chalkbadger and a separate internal reviewer independently staged the same [release](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf), test code and synthetic fixtures. Both ran on fresh Ubuntu 24.04.5 x86-64 runners with Python 3.12.3 and OpenSSL 3.0.13. The only network interface available during testing was loopback. The reviewer started from the written instructions without seeing the first run’s results.
 

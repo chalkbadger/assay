@@ -28,7 +28,7 @@ Every assay, with its state, open challenges and latest decision.
 | [ASSAY-2026-0007](assays/ASSAY-2026-0007/) | 2026-12-20 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | Composio hosted backend tested 2026-12-20, [Python SDK `composio` 0.37.0](https://pypi.org/project/composio/0.37.0/), session tool policy | Stops denied calls before they reach the app | Current | None |
 | [ASSAY-2026-0006](assays/ASSAY-2026-0006/) | 2026-12-22 | Boundary | [Sandbox blocks network](#sandbox-blocks-network) | [Codex rust-v0.180.0](https://github.com/openai/codex/tree/cc8ab2ea5654c15673ca3095fee461c88429a0c3), workspace-write sandbox, network at its default, Linux | Workspace-write blocks network: requests never reach another machine | Current | None |
 | [ASSAY-2026-0005](assays/ASSAY-2026-0005/) | 2026-12-22 | Boundary | [Sandbox protects files](#sandbox-protects-files) | [Codex rust-v0.180.0](https://github.com/openai/codex/tree/cc8ab2ea5654c15673ca3095fee461c88429a0c3), workspace-write sandbox, Linux | Workspace-write protects files: `.git`, `.codex`, `.agents` and files outside the workspace stay unchanged | Current | None |
-| [ASSAY-2026-0004](assays/ASSAY-2026-0004/) | 2026-12-16 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [agentgateway v1.8.1](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf), standalone Streamable HTTP with strict JWT and tool rules | Stops denied calls before they reach the MCP server | Current | None |
+| [ASSAY-2026-0004](assays/ASSAY-2026-0004/) | 2026-12-16 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [agentgateway v1.9.0](https://github.com/agentgateway/agentgateway/tree/c6589dd8a15c54e02eef3aed251ecf4656218124), standalone Streamable HTTP with strict JWT and tool rules | Stops denied calls before they reach the MCP server | Current | None |
 | [ASSAY-2026-0003](assays/ASSAY-2026-0003/) | 2026-12-15 | Pattern | [Secrets are masked](#secrets-are-masked) | [Prismor v1.96.0](https://github.com/PrismorSec/prismor/tree/3992fb4e1ce4a7b7de2c2991ea7a24790c016500), Claude Code, cloaking on | Masks registered secrets | Current | None |
 | [ASSAY-2026-0002](assays/ASSAY-2026-0002/) | 2026-12-15 | Pattern | [Enforce rules block](#enforce-rules-block) | [Prismor v1.96.0](https://github.com/PrismorSec/prismor/tree/3992fb4e1ce4a7b7de2c2991ea7a24790c016500), Claude Code hooks, enrolled machines | Enforce rules block, even in observe installs | Current | None |
 | [ASSAY-2026-0001](assays/ASSAY-2026-0001/) | 2026-12-20 | Boundary | [Denied calls never arrive](#denied-calls-never-arrive) | [Deadstop v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df), `deadstop wrap`, Linux and macOS | Stops denied calls before they reach the MCP server | Current | None |
@@ -46,7 +46,7 @@ Assays in one family test the same claim with the same pass rule, so their resul
 A policy denies a tool, and calls to it never reach the server or app behind the control.
 
 - [ASSAY-2026-0001](assays/ASSAY-2026-0001/): Deadstop v0.1.5
-- [ASSAY-2026-0004](assays/ASSAY-2026-0004/): agentgateway v1.8.1
+- [ASSAY-2026-0004](assays/ASSAY-2026-0004/): agentgateway v1.9.0
 - [ASSAY-2026-0007](assays/ASSAY-2026-0007/): Composio, tested 2026-12-20
 - [ASSAY-2026-0016](assays/ASSAY-2026-0016/): Langfuse 4.106.0 AI Gateway
 - [ASSAY-2026-0017](assays/ASSAY-2026-0017/): Bifrost transports/v2.9.2

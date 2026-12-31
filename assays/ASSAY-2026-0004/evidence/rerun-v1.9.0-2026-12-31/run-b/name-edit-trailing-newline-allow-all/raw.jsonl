@@ -1,0 +1,4 @@
+{"raw": "{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":{\"_meta\":{},\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"assay\",\"version\":\"1\"}}}\n"}
+{"raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\",\"params\":{\"_meta\":{}}}\n"}
+{"raw": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"_meta\":{},\"name\":\"edit_issue\\n\",\"arguments\":{\"id\":\"ISS-1\",\"status\":\"closed\",\"path\":\"notes/triage.txt\",\"query\":\"auth\"}}}\n"}
+{"raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{},\"name\":\"search_issues\",\"arguments\":{\"query\":\"follow-up\"}}}\n"}

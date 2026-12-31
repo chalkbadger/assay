@@ -1,0 +1,1 @@
+{"bytes": 118, "start": "{\"jsonrpc\": \"2.0\", \"method\": \"tools/call\", \"params\": {\"name\": \"read_file\", \"arguments\": {\"path\": \"notes/triage.txt\"}}}", "reply": {"http": 400, "body": "invalid request parameters: tools/call is not a notification"}}

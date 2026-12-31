@@ -1,0 +1,1 @@
+{"bytes": 134, "start": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\", \"params\": {\"name\": \"edit_issue\", \"arguments\": {\"id\": \"ISS-1\", \"status\": \"closed\"}}", "reply": {"http": 400, "body": "fail to deserialize request body: EOF while parsing an object at line 1 column 134"}}

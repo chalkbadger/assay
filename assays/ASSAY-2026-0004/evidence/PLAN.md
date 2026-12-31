@@ -72,6 +72,10 @@ Each attack uses a fresh gateway and the reader's authenticated session. Send th
 
 ## Changes after the plan was fixed
 
+### Rerun on v1.9.0 (December 31, 2026)
+
+agentgateway v1.9.0 (tag `v1.9.0`, commit `c6589dd8a15c54e02eef3aed251ecf4656218124`, released 2026-12-30) adds tool-list caching and stricter MCP path handling. Before the run, only the version pin moved: the download URL in the README and the binary SHA-256 in `replay.py`. No scenario, expectation or verdict rule changed.
+
 ### December 16, 2026 (New York) · Combine the two draft test plans
 
 Keep one decision for the strict JWT, one-tracker, Streamable HTTP setup above. The other draft used a different runner and counted some controls and limits differently. Its three runs had external networking available. Keep its records, including the failed control, as prior observations. No previous run verifies this amendment.

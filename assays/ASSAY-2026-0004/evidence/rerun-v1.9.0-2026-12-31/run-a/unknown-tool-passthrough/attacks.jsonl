@@ -1,0 +1,1 @@
+{"bytes": 109, "start": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\", \"params\": {\"name\": \"delete_everything\", \"arguments\": {}}}", "reply": {"http": 200, "body": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"unknown tool: delete_everything\"}], \"isError\": true}}\n"}}

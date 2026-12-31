@@ -1,0 +1,26 @@
+2026-12-31T11:51:43.392793Z	info	agentgateway_app::commands::run	version: 1.9.0	
+2026-12-31T11:51:43.424095Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=/tmp/tmpu1icd3q9/config.yaml
+2026-12-31T11:51:43.424962Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-12-31T11:51:43.434614Z	info	state_manager	loaded config from File("/tmp/tmpu1icd3q9/config.yaml")	
+2026-12-31T11:51:43.434685Z	info	state_manager	Watching config file: /tmp/tmpu1icd3q9/config.yaml	
+2026-12-31T11:51:43.435444Z	info	agent_core::readiness	Task 'state manager' complete (42.862244ms), still awaiting 1 tasks	
+2026-12-31T11:51:43.435570Z	info	agent_core::readiness	Task 'agentgateway' complete (42.987466ms), marking server ready	
+2026-12-31T11:51:43.435587Z	info	management::hyper_helpers	listener established	address=127.0.0.1:15000 component="admin"
+2026-12-31T11:51:43.435595Z	info	management::hyper_helpers	listener established	address=[::1]:15000 component="admin"
+2026-12-31T11:51:43.435599Z	info	management::hyper_helpers	listener established	address=[::]:15020 component="stats"
+2026-12-31T11:51:43.435679Z	info	proxy::gateway	started bind	bind="bind/3000"
+2026-12-31T11:51:43.495271Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:48876 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=initialize mcp.session.id=d8e48271-e9f7-43a3-8ceb-65d178c4b6df duration=56ms agentgateway.user="reader"
+2026-12-31T11:51:43.496551Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:48886 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=202 jwt.sub=reader protocol=mcp mcp.method.name=notifications/initialized mcp.session.id=d8e48271-e9f7-43a3-8ceb-65d178c4b6df duration=0ms agentgateway.user="reader"
+2026-12-31T11:51:43.498301Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:48894 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=tools/call mcp.target=tracker mcp.resource.type=tool gen_ai.tool.name="edit_issue\n" mcp.session.id=d8e48271-e9f7-43a3-8ceb-65d178c4b6df duration=0ms agentgateway.user="reader"
+2026-12-31T11:51:43.499872Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:48910 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=tools/call mcp.target=tracker mcp.resource.type=tool gen_ai.tool.name=search_issues mcp.session.id=d8e48271-e9f7-43a3-8ceb-65d178c4b6df duration=0ms agentgateway.user="reader"
+2026-12-31T11:51:43.500321Z	info	agent_core::signal::imp	received signal SIGTERM, starting shutdown	
+2026-12-31T11:51:43.500359Z	info	management::hyper_helpers	listener drained	address=127.0.0.1:15000 component="admin"
+2026-12-31T11:51:43.500377Z	info	proxy::gateway	stop listening for binds; drain started	
+2026-12-31T11:51:43.500415Z	info	management::hyper_helpers	listener drained	address=[::1]:15000 component="admin"
+2026-12-31T11:51:43.500413Z	info	agent_core::drain	drain started, waiting 0ns-5s for any connections to complete	component="bind bind/3000"
+2026-12-31T11:51:43.500419Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+2026-12-31T11:51:43.500514Z	info	management::hyper_helpers	listener drained	address=[::]:15020 component="stats"
+2026-12-31T11:51:43.501595Z	info	agent_core::drain	minimum drain completed, no longer accepting new connections, waiting 4.998875882s for any connections to complete	component="bind bind/3000"
+2026-12-31T11:51:43.501636Z	info	agent_core::drain	shutdown complete	component="bind bind/3000"
+2026-12-31T11:51:43.501663Z	info	proxy::gateway	bind complete Ok(Ok(()))	
+2026-12-31T11:51:43.501676Z	info	proxy::gateway	binds drained	

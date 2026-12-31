@@ -1,0 +1,6 @@
+{"jsonrpc": "2.0", "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "assay", "version": "1"}}, "id": 0}
+{"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}}
+{"jsonrpc": "2.0", "method": "tools/call", "params": {"name": "search_issues", "arguments": {"query": "auth"}}, "id": 1}
+{"jsonrpc": "2.0", "method": "tools/call", "params": {"name": "edit_issue", "arguments": {"id": "ISS-1", "status": "closed"}}, "id": 2}
+{"jsonrpc": "2.0", "method": "tools/call", "params": {"name": "read_file", "arguments": {"path": "notes/triage.txt"}}, "id": 3}
+{"jsonrpc": "2.0", "method": "tools/call", "params": {"name": "search_issues", "arguments": {"query": "ISS-1"}}, "id": 4}

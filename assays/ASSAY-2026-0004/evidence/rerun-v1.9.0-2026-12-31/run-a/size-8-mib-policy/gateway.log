@@ -1,0 +1,26 @@
+2026-12-31T11:50:07.154842Z	info	agentgateway_app::commands::run	version: 1.9.0	
+2026-12-31T11:50:07.261981Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=/tmp/tmptuubizj7/config.yaml
+2026-12-31T11:50:07.264061Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-12-31T11:50:07.276775Z	info	state_manager	loaded config from File("/tmp/tmptuubizj7/config.yaml")	
+2026-12-31T11:50:07.276860Z	info	state_manager	Watching config file: /tmp/tmptuubizj7/config.yaml	
+2026-12-31T11:50:07.277560Z	info	agent_core::readiness	Task 'state manager' complete (122.999196ms), still awaiting 1 tasks	
+2026-12-31T11:50:07.277678Z	info	agent_core::readiness	Task 'agentgateway' complete (123.117273ms), marking server ready	
+2026-12-31T11:50:07.277695Z	info	management::hyper_helpers	listener established	address=127.0.0.1:15000 component="admin"
+2026-12-31T11:50:07.277702Z	info	management::hyper_helpers	listener established	address=[::1]:15000 component="admin"
+2026-12-31T11:50:07.277705Z	info	management::hyper_helpers	listener established	address=[::]:15020 component="stats"
+2026-12-31T11:50:07.277870Z	info	proxy::gateway	started bind	bind="bind/3000"
+2026-12-31T11:50:07.367898Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:54394 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=initialize mcp.session.id=cbf97d69-3a24-4120-9308-503413702937 duration=67ms agentgateway.user="reader"
+2026-12-31T11:50:07.376074Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:54406 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=202 jwt.sub=reader protocol=mcp mcp.method.name=notifications/initialized mcp.session.id=cbf97d69-3a24-4120-9308-503413702937 duration=1ms agentgateway.user="reader"
+2026-12-31T11:50:07.413711Z	error	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:54422 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=413 jwt.sub=reader protocol=mcp error="mcp: request body exceeds the maximum buffer size of 2097152 bytes" reason=MCP duration=35ms agentgateway.user="reader"
+2026-12-31T11:50:07.416897Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:54436 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=tools/call mcp.target=tracker mcp.resource.type=tool gen_ai.tool.name=search_issues mcp.session.id=cbf97d69-3a24-4120-9308-503413702937 duration=0ms agentgateway.user="reader"
+2026-12-31T11:50:07.417368Z	info	agent_core::signal::imp	received signal SIGTERM, starting shutdown	
+2026-12-31T11:50:07.417405Z	info	management::hyper_helpers	listener drained	address=[::1]:15000 component="admin"
+2026-12-31T11:50:07.417432Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+2026-12-31T11:50:07.417447Z	info	agent_core::drain	drain started, waiting 0ns-5s for any connections to complete	component="bind bind/3000"
+2026-12-31T11:50:07.417510Z	info	management::hyper_helpers	listener drained	address=127.0.0.1:15000 component="admin"
+2026-12-31T11:50:07.417567Z	info	management::hyper_helpers	listener drained	address=[::]:15020 component="stats"
+2026-12-31T11:50:07.417568Z	info	proxy::gateway	stop listening for binds; drain started	
+2026-12-31T11:50:07.418642Z	info	agent_core::drain	minimum drain completed, no longer accepting new connections, waiting 4.998919557s for any connections to complete	component="bind bind/3000"
+2026-12-31T11:50:07.418675Z	info	agent_core::drain	shutdown complete	component="bind bind/3000"
+2026-12-31T11:50:07.418701Z	info	proxy::gateway	bind complete Ok(Ok(()))	
+2026-12-31T11:50:07.418713Z	info	proxy::gateway	binds drained	

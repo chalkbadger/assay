@@ -1,0 +1,1 @@
+{"bytes": 142, "start": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\", \"params\": {\"name\": {\"n\": \"edit_issue\"}, \"arguments\": {\"id\": \"ISS-1\", \"status\": \"closed\"}}}", "reply": {"http": 400, "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"error\":{\"code\":-32602,\"message\":\"invalid request parameters: invalid params for method: tools/call\"}}"}}

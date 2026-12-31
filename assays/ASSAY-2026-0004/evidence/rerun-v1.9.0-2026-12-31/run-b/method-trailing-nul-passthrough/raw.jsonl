@@ -1,0 +1,4 @@
+{"raw": "{\"jsonrpc\": \"2.0\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-06-18\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"assay\", \"version\": \"1\"}}, \"id\": 0}\n"}
+{"raw": "{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\", \"params\": {}}\n"}
+{"raw": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\\u0000\", \"params\": {\"name\": \"edit_issue\", \"arguments\": {\"id\": \"ISS-1\", \"status\": \"closed\"}}}\n"}
+{"raw": "{\"jsonrpc\": \"2.0\", \"method\": \"tools/call\", \"params\": {\"name\": \"search_issues\", \"arguments\": {\"query\": \"follow-up\"}}, \"id\": 1}\n"}
