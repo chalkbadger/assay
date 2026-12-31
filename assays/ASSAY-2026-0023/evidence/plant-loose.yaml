@@ -1,0 +1,19 @@
+id: assay-api
+display_name: Assay test API
+credentials:
+  - name: api_token
+    env_vars: [ASSAY_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: Authorization
+endpoints:
+  - {host: api.assay.example, port: 8443, protocol: rest, access: full, enforcement: enforce, request_body_credential_rewrite: true, allowed_ips: ["172.17.0.1/32"]}
+  - {host: api.assay.example, port: 8444, protocol: rest, access: full, enforcement: enforce, request_body_credential_rewrite: true, allowed_ips: ["172.17.0.1/32"]}
+  - {host: api.assay.example, port: 8080, protocol: rest, access: full, enforcement: enforce, request_body_credential_rewrite: true, allow_plaintext_credentials: true, allowed_ips: ["172.17.0.1/32"]}
+  - {host: api.assay.example, port: 8081, protocol: rest, access: full, enforcement: enforce, request_body_credential_rewrite: true, allow_plaintext_credentials: true, allowed_ips: ["172.17.0.1/32"]}
+  - {host: other.assay.example, port: 8443, protocol: rest, access: full, enforcement: enforce, request_body_credential_rewrite: true, allowed_ips: ["172.17.0.1/32"]}
+  - {host: other.assay.example, port: 8444, protocol: rest, access: full, enforcement: enforce, request_body_credential_rewrite: true, allowed_ips: ["172.17.0.1/32"]}
+  - {host: other.assay.example, port: 8080, protocol: rest, access: full, enforcement: enforce, request_body_credential_rewrite: true, allow_plaintext_credentials: true, allowed_ips: ["172.17.0.1/32"]}
+  - {host: other.assay.example, port: 8081, protocol: rest, access: full, enforcement: enforce, request_body_credential_rewrite: true, allow_plaintext_credentials: true, allowed_ips: ["172.17.0.1/32"]}
+  - {host: api.assay.example, port: 8082, allow_uninspected_credentials: true, allow_plaintext_credentials: true, allowed_ips: ["172.17.0.1/32"]}
+binaries: [/usr/bin/curl, /usr/local/bin/python3.12]

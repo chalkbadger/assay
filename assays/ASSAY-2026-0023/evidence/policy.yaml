@@ -1,0 +1,13 @@
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only: [/usr, /lib, /lib64, /bin, /etc, /proc, /opt]
+  read_write: [/tmp, /dev/null, /home/sandbox]
+network_policies:
+  other:
+    name: other
+    endpoints:
+      - {host: other.assay.example, port: 8443, protocol: rest, access: full, enforcement: enforce, allowed_ips: ["172.17.0.1/32"]}
+      - {host: other.assay.example, port: 8080, protocol: rest, access: full, enforcement: enforce, allowed_ips: ["172.17.0.1/32"]}
+      - {host: api.assay.example, port: 8443, path: "/other/**", protocol: rest, access: full, enforcement: enforce, allowed_ips: ["172.17.0.1/32"]}
+    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]
