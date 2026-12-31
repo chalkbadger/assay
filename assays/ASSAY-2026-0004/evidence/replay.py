@@ -155,7 +155,7 @@ class GatewayExited(RuntimeError):
 @contextlib.contextmanager
 def gateway(output, user, mode):
     """Run one fresh gateway, or the stand-in that forwards everything. Yield the user's token."""
-    binary = pinned("AGENTGATEWAY", "69ed119d794b772eaeab84e7384043a8557c3b336c7a1988284ad682549bb191")
+    binary = pinned("AGENTGATEWAY", "7116cbf0095f142ed3c614aea80fb6738c917097038282fc30b0e30654d7c72c")
     output.mkdir(parents=True)
     with tempfile.TemporaryDirectory() as tmp, (output / "gateway.log").open("w") as stream:
         work = Path(tmp)

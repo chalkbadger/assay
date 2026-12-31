@@ -34,7 +34,7 @@ stage=$(mktemp -d)
 export AGENTGATEWAY="$stage/agentgateway"
 export TRACKER="$stage/issue_tracker_server.py"
 export TEE="$stage/raw_tee.py"
-curl -fsSL https://github.com/agentgateway/agentgateway/releases/download/v1.8.1/agentgateway-linux-amd64 -o "$AGENTGATEWAY"
+curl -fsSL https://github.com/agentgateway/agentgateway/releases/download/v1.9.0/agentgateway-linux-amd64 -o "$AGENTGATEWAY"
 curl -fsSL https://raw.githubusercontent.com/rahshaun44-byte/deadstop/a958cea9700eb95391d7150c001c4f209fe3e192/demo/issue_tracker_server.py -o "$TRACKER"
 curl -fsSL https://raw.githubusercontent.com/chalkbadger/assay/7da4e81b9fcd241e912344c5188b919731270169/assays/ASSAY-2026-0001/evidence/harness/raw_tee.py -o "$TEE"
 chmod 700 "$AGENTGATEWAY"
