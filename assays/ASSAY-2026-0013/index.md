@@ -168,7 +168,7 @@ Or through shields.io:
 Put this caption under the badge:
 
 ```markdown
-Tested by Assay: v0.2.0 with read_only = true and every toolset, over stdio and HTTP, as a cluster admin and a namespace editor. Over stdio, configuration_view still returns the kubeconfig's key or token; use HTTP or disable that tool.
+Tested by Assay: v0.2.0 with read_only = true and every toolset, over stdio and HTTP, as a cluster admin and a namespace editor. Read-only is off until you turn it on. Over stdio, configuration_view still returns the kubeconfig's key or token; use HTTP or disable that tool.
 ```
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0013%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)

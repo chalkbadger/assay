@@ -45,6 +45,9 @@ We use the toolmaker's own published words, as close to verbatim as we can, pinn
 - **More powerful than it is:** it implies a control that doesn't hold. We narrow it to what held.
 - **More exact than the evidence:** it states a number or guarantee the tests can't show. We drop or qualify it.
 - **Unclear:** a double negative, or "and" where the condition needs "when". We rewrite it plainly.
+- **Silent about a setting:** the protection does nothing until the user turns it on or sets a rule. The badge names that setting or choice, such as "read-only", "denied calls" or "registered secrets". Its caption says what happens without it.
+
+When the safe choice is the tool's default, that is a stronger claim, and a badge can say so once it's tested. A tool that leaves the choice to the user can still earn a badge for what happens after they make it.
 
 The assay page shows the toolmaker's words and ours side by side, with the reason for any change.
 
@@ -135,6 +138,7 @@ The badge is short, so where it sits tells readers what it covers.
 
 - **Put it next to the feature it covers.** If your README has a section for that feature, the badge goes there.
 - **If you put it at the top, add a one-line caption** saying what was tested, in your users' words. For example: "Tested by Assay: Deadstop running in front of an MCP server. Its Claude Code hook isn't covered yet."
+- **If the protection is off until the user turns it on, say so in the caption.** For example: "Read-only is off until you turn it on."
 - **Keep it linked to its assay page,** and keep its text as issued.
 - **Keep it away from parts we didn't test,** such as a feature list where it would read as a seal on everything.
 - **When it turns yellow or gray,** leave it in place. It turns green again when a newer release is rerun and holds.
@@ -248,6 +252,7 @@ Assays and decisions already published stay visible.
 - **December 22, 2026:** each badge is also served as an image by Assay itself, so a README can show it without shields.io. [Showing your badge](#showing-your-badge) and each assay page give both forms to copy.
 - **December 25, 2026:** every assay belongs to a [claim family](#claim-families): assays that test the same claim with the same pass rule, named on each page, on the Chalkboard and in each badge's JSON.
 - **December 27, 2026:** a held-back finding stops a badge only when it undermines what the badge says. See [Publishing](#publishing).
+- **December 30, 2026:** when a protection does nothing until the user sets it up, the badge names the setting and its caption says what happens without it. See [Where the claim's wording comes from](#where-the-claims-wording-comes-from).
 - **December 30, 2026:** added a [conflict of interest policy](#conflicts-of-interest) and disclosures on every assay page. We first said that models from both Anthropic and OpenAI did much of the testing. Our records show that Claude did nearly all of it, so we corrected that.
 - **December 30, 2026:** this page now opens with what a badge means, and these dated changes moved to the end. Rule 1 says in fewer words that the pass mark is set before the claim is tested. Checks that the test itself works can come earlier, and they never count as results.
 - **December 30, 2026:** every toolmaker gets 14 days' notice before we publish a warning. We used to follow the toolmaker's disclosure policy when they had one. Now we try to follow it as a courtesy, and we decide when to publish. Reports we sent before today keep the terms they gave. See [Publishing](#publishing).

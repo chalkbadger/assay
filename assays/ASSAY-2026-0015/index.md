@@ -135,7 +135,7 @@ Or through shields.io:
 Put this caption under the badge:
 
 ```markdown
-Tested by Assay: 0.23.0 over HTTP refuses to start with --read-only and points to ?read_only=true, which offers no write tools. Checked by listing tools, without a live Supabase project.
+Tested by Assay: 0.23.0 over HTTP refuses to start with --read-only and points to ?read_only=true, which offers no write tools. Without read-only, every write tool is offered. Checked by listing tools, without a live Supabase project.
 ```
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0015%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)

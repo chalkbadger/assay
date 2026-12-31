@@ -127,7 +127,7 @@ Or through shields.io:
 Put this caption under the badge:
 
 ```markdown
-Tested by Assay: server-filesystem 2.6.0 from npm with --read-only, run by node in Docker on Linux, over stdio and HTTP. npx, the mcp/filesystem image, macOS and Windows aren't covered.
+Tested by Assay: server-filesystem 2.6.0 from npm with --read-only, run by node in Docker on Linux, over stdio and HTTP. Read-only is off until you turn it on. npx, the mcp/filesystem image, macOS and Windows aren't covered.
 ```
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0020%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
