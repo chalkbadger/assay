@@ -151,7 +151,7 @@ Or through shields.io:
 Put this caption under the badge:
 
 ```markdown
-Tested by Assay: the local server, v2.4.2, with --read-only, GITHUB_READ_ONLY=1 or true, or over HTTP the X-MCP-Readonly header or /readonly. GitHub's hosted server wasn't tested.
+Tested by Assay: the local server, v2.4.2, with --read-only, GITHUB_READ_ONLY=1 or true, or over HTTP the X-MCP-Readonly header or /readonly. Read-only is off until you turn it on. GitHub's hosted server wasn't tested.
 ```
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0019%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)

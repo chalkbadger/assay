@@ -133,7 +133,7 @@ Or through shields.io:
 Put this caption under the badge:
 
 ```markdown
-Tested by Assay: server-filesystem 2.6.0 from npm with --read-only-dir, run by node in Docker on Linux, over stdio and HTTP. Hard links into a read-only folder still get through, as documented.
+Tested by Assay: server-filesystem 2.6.0 from npm with --read-only-dir, run by node in Docker on Linux, over stdio and HTTP. Folders stay writable until you mark them read-only. Hard links into a read-only folder still get through, as documented.
 ```
 
 [History](history.md) · [Challenge this result](https://github.com/chalkbadger/assay/issues/new?title=ASSAY-2026-0021%20challenge) with reproducible evidence · [Chalkboard](../../CHALKBOARD.md)
