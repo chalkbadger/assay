@@ -9,6 +9,7 @@
 - Policies assigned to groups or users. We assigned every policy to a gateway key.
 - Words typed with a leading `-` (to exclude tools), and words other than `search`.
 - Langfuse Cloud, OAuth or per-user credentials, and the older 2025-11-25 MCP session protocol.
+- Long-running calls (MCP tasks), where an agent collects the result later. We haven't tested those.
 - What a tool does once it's allowed. A tool named `search` on a real server can still change data.
 
 **Why we ran it.** Langfuse's AI Gateway puts MCP servers behind access policies, and its form says: "Without a server, e.g. search, only tool names are matched." On 4.103.0 we [found](https://github.com/langfuse/langfuse/issues/22830) two ways a typed word still let other tools through: pressing Enter saved a whole server, and virtual servers matched the word against the source server's name. We wanted to know whether the fixed release closes both.
