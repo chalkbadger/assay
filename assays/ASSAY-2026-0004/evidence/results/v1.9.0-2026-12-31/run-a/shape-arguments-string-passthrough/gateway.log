@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/rerun0004-stage-a-LUzl/issue_tracker_server.py", line 141, in <module>
+    result = _handle_tool_call(params.get("name", ""), params.get("arguments") or {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/rerun0004-stage-a-LUzl/issue_tracker_server.py", line 68, in _handle_tool_call
+    issue_id = str(args.get("id", ""))
+                   ^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'

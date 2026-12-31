@@ -1,0 +1,1 @@
+{"bytes": 141, "start": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\\u0000\", \"params\": {\"name\": \"edit_issue\", \"arguments\": {\"id\": \"ISS-1\", \"status\": \"closed\"}}}", "reply": {"http": 500, "body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"error\":{\"code\":-32603,\"message\":\"failed to send message\"}}"}}

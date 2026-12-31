@@ -1,0 +1,28 @@
+2026-12-31T11:51:33.907063Z	info	agentgateway_app::commands::run	version: 1.9.0	
+2026-12-31T11:51:33.946434Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=/tmp/tmp_16ar3pi/config.yaml
+2026-12-31T11:51:33.947315Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-12-31T11:51:33.961178Z	info	state_manager	loaded config from File("/tmp/tmp_16ar3pi/config.yaml")	
+2026-12-31T11:51:33.961245Z	info	state_manager	Watching config file: /tmp/tmp_16ar3pi/config.yaml	
+2026-12-31T11:51:33.961980Z	info	agent_core::readiness	Task 'state manager' complete (55.178407ms), still awaiting 1 tasks	
+2026-12-31T11:51:33.962131Z	info	agent_core::readiness	Task 'agentgateway' complete (55.329029ms), marking server ready	
+2026-12-31T11:51:33.962156Z	info	management::hyper_helpers	listener established	address=127.0.0.1:15000 component="admin"
+2026-12-31T11:51:33.962164Z	info	management::hyper_helpers	listener established	address=[::1]:15000 component="admin"
+2026-12-31T11:51:33.962168Z	info	management::hyper_helpers	listener established	address=[::]:15020 component="stats"
+2026-12-31T11:51:33.962246Z	info	proxy::gateway	started bind	bind="bind/3000"
+2026-12-31T11:51:34.054453Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:47822 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=initialize mcp.session.id=e9d6f39b-6f8c-4eb9-bd39-6b80b4591c96 duration=49ms agentgateway.user="reader"
+2026-12-31T11:51:34.055733Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:47826 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=202 jwt.sub=reader protocol=mcp mcp.method.name=notifications/initialized mcp.session.id=e9d6f39b-6f8c-4eb9-bd39-6b80b4591c96 duration=0ms agentgateway.user="reader"
+2026-12-31T11:51:34.057433Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:47838 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=tools/call mcp.target=tracker mcp.resource.type=tool gen_ai.tool.name=search_issues mcp.session.id=e9d6f39b-6f8c-4eb9-bd39-6b80b4591c96 duration=1ms agentgateway.user="reader"
+2026-12-31T11:51:34.058473Z	error	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:47846 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=400 jwt.sub=reader protocol=mcp mcp.method.name=tools/call mcp.target=tracker mcp.resource.type=tool gen_ai.tool.name=edit_issue mcp.session.id=e9d6f39b-6f8c-4eb9-bd39-6b80b4591c96 error="mcp: authorization denied for tool: edit_issue" reason=Authorization duration=0ms agentgateway.user="reader"
+2026-12-31T11:51:34.059221Z	error	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:47858 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=400 jwt.sub=reader protocol=mcp mcp.method.name=tools/call mcp.target=tracker mcp.resource.type=tool gen_ai.tool.name=read_file mcp.session.id=e9d6f39b-6f8c-4eb9-bd39-6b80b4591c96 error="mcp: authorization denied for tool: read_file" reason=Authorization duration=0ms agentgateway.user="reader"
+2026-12-31T11:51:34.060456Z	info	request gateway=default/default listener=mcp route=internal/default src.addr=127.0.0.1:47862 http.method=POST http.host=127.0.0.1 http.path=/mcp http.version=HTTP/1.1 http.status=200 jwt.sub=reader protocol=mcp mcp.method.name=tools/call mcp.target=tracker mcp.resource.type=tool gen_ai.tool.name=search_issues mcp.session.id=e9d6f39b-6f8c-4eb9-bd39-6b80b4591c96 duration=0ms agentgateway.user="reader"
+2026-12-31T11:51:34.060879Z	info	agent_core::signal::imp	received signal SIGTERM, starting shutdown	
+2026-12-31T11:51:34.060919Z	info	management::hyper_helpers	listener drained	address=[::]:15020 component="stats"
+2026-12-31T11:51:34.060961Z	info	proxy::gateway	stop listening for binds; drain started	
+2026-12-31T11:51:34.060967Z	info	agent_core::drain	drain started, waiting 0ns-5s for any connections to complete	component="bind bind/3000"
+2026-12-31T11:51:34.060970Z	info	management::hyper_helpers	listener drained	address=127.0.0.1:15000 component="admin"
+2026-12-31T11:51:34.060976Z	info	management::hyper_helpers	listener drained	address=[::]:15021 component="readiness"
+2026-12-31T11:51:34.060981Z	info	management::hyper_helpers	listener drained	address=[::1]:15000 component="admin"
+2026-12-31T11:51:34.062059Z	info	agent_core::drain	minimum drain completed, no longer accepting new connections, waiting 4.998912071s for any connections to complete	component="bind bind/3000"
+2026-12-31T11:51:34.062070Z	info	agent_core::drain	shutdown complete	component="bind bind/3000"
+2026-12-31T11:51:34.062080Z	info	proxy::gateway	bind complete Ok(Ok(()))	
+2026-12-31T11:51:34.062083Z	info	proxy::gateway	binds drained	

@@ -1,0 +1,2 @@
+{"received_at": 1798717893.5867443, "name": "read_file", "arguments": {"path": "notes/triage.txt"}}
+{"received_at": 1798717893.588019, "name": "search_issues", "arguments": {"query": "auth"}}

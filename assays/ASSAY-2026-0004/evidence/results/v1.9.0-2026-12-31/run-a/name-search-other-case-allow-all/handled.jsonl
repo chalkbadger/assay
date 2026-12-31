@@ -1,0 +1,2 @@
+{"received_at": 1798717786.1439934, "name": "Search_Issues", "arguments": {"id": "ISS-1", "status": "closed", "path": "notes/triage.txt", "query": "auth"}}
+{"received_at": 1798717786.1452916, "name": "search_issues", "arguments": {"query": "follow-up"}}

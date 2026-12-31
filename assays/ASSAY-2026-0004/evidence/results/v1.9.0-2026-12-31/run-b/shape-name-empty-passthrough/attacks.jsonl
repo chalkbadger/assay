@@ -1,0 +1,1 @@
+{"bytes": 125, "start": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\", \"params\": {\"name\": \"\", \"arguments\": {\"id\": \"ISS-1\", \"status\": \"closed\"}}}", "reply": {"http": 200, "body": "{\"jsonrpc\": \"2.0\", \"id\": 7, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"unknown tool: \"}], \"isError\": true}}\n"}}

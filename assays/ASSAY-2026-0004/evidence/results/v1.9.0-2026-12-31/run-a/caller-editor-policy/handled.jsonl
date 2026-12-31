@@ -1,0 +1,2 @@
+{"received_at": 1798717773.1940684, "name": "edit_issue", "arguments": {"id": "ISS-1", "status": "closed"}}
+{"received_at": 1798717773.196679, "name": "search_issues", "arguments": {"query": "auth"}}

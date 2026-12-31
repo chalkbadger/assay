@@ -1,0 +1,6 @@
+2026-12-31T11:52:02.608214Z	info	agentgateway_app::commands::run	version: 1.9.0	
+2026-12-31T11:52:02.638833Z	info	config	generated a session key and wrote it to config.session.key; we recommend setting SESSION_KEY instead	path=/tmp/tmptbgn8o8c/config.yaml
+2026-12-31T11:52:02.639599Z	info	management::hyper_helpers	listener established	address=[::]:15021 component="readiness"
+2026-12-31T11:52:02.649474Z	info	agent_core::readiness	Task 'agentgateway' complete (41.439872ms), still awaiting 1 tasks	
+2026-12-31T11:52:02.649498Z	info	agent_core::readiness	Task 'state manager' complete (41.466533ms), marking server ready	
+Error: mcp.policies.mcpAuthorization: unknown field `default`, expected `rules` at line 15 column 7

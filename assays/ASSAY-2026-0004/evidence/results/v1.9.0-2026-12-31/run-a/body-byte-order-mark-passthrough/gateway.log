@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/rerun0004-stage-a-LUzl/issue_tracker_server.py", line 135, in <module>
+    msg = json.loads(line)
+          ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 335, in loads
+    raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)

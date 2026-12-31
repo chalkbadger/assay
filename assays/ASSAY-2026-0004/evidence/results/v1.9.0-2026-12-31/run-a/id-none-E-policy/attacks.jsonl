@@ -1,0 +1,1 @@
+{"bytes": 126, "start": "{\"jsonrpc\": \"2.0\", \"method\": \"tools/call\", \"params\": {\"name\": \"edit_issue\", \"arguments\": {\"id\": \"ISS-1\", \"status\": \"closed\"}}}", "reply": {"http": 400, "body": "invalid request parameters: tools/call is not a notification"}}
