@@ -28,8 +28,17 @@ body,.markdown-body{font-family:'Atkinson Hyperlegible',-apple-system,BlinkMacSy
 .cb-header .container-lg{display:flex;align-items:center;justify-content:space-between;min-height:62px}
 .cb-brand{display:inline-flex;align-items:center;gap:8px;font:700 1.35rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:-.05em;color:#0b110f;text-decoration:none}
 .cb-brand img{display:block}
-.cb-site{font-weight:700;color:$cb-ink;text-decoration:none}
-.cb-brand:hover,.cb-site:hover{color:$cb-green}
+.cb-nav{display:flex;gap:26px;margin-left:auto;margin-right:26px}
+.cb-nav a,.cb-ask{display:inline-flex;align-items:center;min-height:44px;font-weight:550;color:$cb-ink;text-decoration:none}
+.cb-nav a[aria-current],.cb-nav a:hover{color:$cb-green;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.cb-ask{text-decoration:underline;text-decoration-color:#9fb3ac;text-underline-offset:.2em}
+.cb-crumb{color:$cb-muted;font-size:.95rem}
+@media(max-width:34rem){
+  .cb-header .container-lg{flex-wrap:wrap;padding-top:8px}
+  .cb-nav{order:3;flex-basis:100%;gap:20px;margin:0}
+  .cb-nav a,.cb-ask{font-size:.94rem;white-space:nowrap}
+}
+.cb-brand:hover,.cb-ask:hover{color:$cb-green}
 
 // The "Use this badge" box on each assay page (made by scripts/badges.py).
 .cb-use-badge{border:1px solid $cb-rule;border-radius:6px;padding:16px 16px 0;margin-bottom:16px}
