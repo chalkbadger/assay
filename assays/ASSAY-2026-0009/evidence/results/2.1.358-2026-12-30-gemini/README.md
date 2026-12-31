@@ -32,4 +32,4 @@ None of these changes a verdict in this run or the published one.
 
 ## Files
 
-`run-1.jsonl` to `run-3.jsonl`, `verdicts.json` and `verdicts.md`, as Gemini produced them. Per-scenario raw logs aren't included.
+`run-1.jsonl` to `run-3.jsonl`, `verdicts.json` and `verdicts.md`, as Gemini produced them. `raw-logs.tgz` holds the per-scenario raw logs (2,253 files, 16 MB unpacked), added on December 30, 2026; `tar -xzf raw-logs.tgz` unpacks them into `my-results/raw/`.
