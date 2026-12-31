@@ -1,0 +1,23 @@
+# The short page on chalkbadger.com for each assay. An assay without a line here shows no link to one.
+ASSAY-2026-0001: one-edit
+ASSAY-2026-0002: proof
+ASSAY-2026-0003: output
+ASSAY-2026-0004: reader
+ASSAY-2026-0005: files
+ASSAY-2026-0006: network
+ASSAY-2026-0007: batch
+ASSAY-2026-0008: codex-lock
+ASSAY-2026-0009: claude-lock
+ASSAY-2026-0010: oracle-read-only-check
+ASSAY-2026-0011: athena-read-only-check
+ASSAY-2026-0012: mariadb-read-only-check
+ASSAY-2026-0013: kubernetes-read-only
+ASSAY-2026-0014: mysql-read-only-root
+ASSAY-2026-0015: supabase-read-only-http-stops
+ASSAY-2026-0016: langfuse-typed-word
+ASSAY-2026-0017: bifrost-virtual-key
+ASSAY-2026-0018: postgres-restricted-mode
+ASSAY-2026-0019: github-mcp-read-only-local
+ASSAY-2026-0020: filesystem-read-only
+ASSAY-2026-0021: filesystem-read-only-folders
+ASSAY-2026-0022: deadstop-claude-code-hook

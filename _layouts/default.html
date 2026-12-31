@@ -33,11 +33,20 @@
     <header class="cb-header">
       <div class="container-lg px-3">
         <a class="cb-brand" href="https://chalkbadger.com/"><img src="{{ "/assets/chalkbadger.png" | relative_url }}" width="34" height="34" alt="">chalkbadger</a>
-        <a class="cb-site" href="{{ "/" | relative_url }}">{{ site.title | default: "assay" }}</a>
+        <nav class="cb-nav" aria-label="Main">
+          <a href="https://chalkbadger.com/#install">stay-safe</a>
+          <a href="https://chalkbadger.com/research/">Research</a>
+          <a href="https://chalkbadger.com/tests/" aria-current="true">Tests</a>
+          <a href="https://chalkbadger.com/about/">About</a>
+        </nav>
+        <a class="cb-ask" href="https://chalkbadger.com/advice/">Ask for advice</a>
       </div>
     </header>
     <div class="container-lg px-3 my-5 markdown-body">
-      {{ content }}
+{% comment %}The menu, a line back to all tests, and the short version of an assay on chalkbadger.com.{% endcomment %}
+{% assign parts = page.url | split: "/" %}{% assign id = parts[2] %}{% assign finding = site.data.findings[id] %}{% if parts[1] == "assays" and id %}      <p class="cb-crumb"><a href="https://chalkbadger.com/tests/">All tests</a> · {% if finding %}<a href="https://chalkbadger.com/findings/{{ finding }}/">Short version</a> · {% endif %}{{ id }}, our published test of one claim</p>
+{% elsif page.url != "/" %}      <p class="cb-crumb"><a href="https://chalkbadger.com/tests/">All tests</a></p>
+{% endif %}      {{ content }}
     </div>
   </body>
 </html>
