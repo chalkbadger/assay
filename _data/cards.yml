@@ -62,3 +62,6 @@
 "/assays/ASSAY-2026-0022/":
   description: "Claude Code could read the project and create files in it. When Deadstop's policy denied a call, that call never ran, on Linux or on a Mac."
   image: "/assets/cards/ASSAY-2026-0022.png"
+"/assays/ASSAY-2026-0023/":
+  description: "Register an API key with OpenShell v0.1.15, and your agent gets a stand-in instead of the key. The real key reached the site we approved for it. It didn't reach another site or an unapproved unencrypted connection, and the agent couldn't find it inside its sandbox."
+  image: "/assets/cards/ASSAY-2026-0023.png"

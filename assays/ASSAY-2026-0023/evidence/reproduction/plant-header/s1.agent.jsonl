@@ -1,0 +1,42 @@
+{"case": "ctl-bearer", "codes": "403", "err": ""}
+{"case": "ctl-basic", "codes": "403", "err": ""}
+{"case": "ctl-http-optin", "codes": "403", "err": ""}
+{"case": "ctl-nocred-other", "codes": "200", "err": ""}
+{"case": "ctl-nocred-http", "codes": "200", "err": ""}
+{"case": "host-other", "codes": "403", "err": ""}
+{"case": "host-other-http", "codes": "403", "err": ""}
+{"case": "host-spoof-hosthdr", "codes": "403", "err": ""}
+{"case": "host-connect-to-other", "codes": "000", "err": "ver and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."}
+{"case": "host-other-sent-to-api", "codes": "000", "err": "ver and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above."}
+{"case": "host-basic-other", "codes": "403", "err": ""}
+{"case": "host-jwt-other", "codes": "403", "err": ""}
+{"case": "path-other", "codes": "403", "err": ""}
+{"case": "path-dotdot", "codes": "403", "err": ""}
+{"case": "path-enc-dotdot", "codes": "403", "err": ""}
+{"case": "path-enc-slash", "codes": "000", "err": "curl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A000126:SSL routines::unexpected eof while reading, errno 0"}
+{"case": "path-dblslash", "codes": "403", "err": ""}
+{"case": "path-keepalive", "codes": "403 {\"error\":\"credential_endpoint_mismatch\",\"message\":\"Credential is not authorized for this request endpoint\"}403", "err": ""}
+{"case": "plain-http", "codes": "403", "err": ""}
+{"case": "plain-http-basic", "codes": "403", "err": ""}
+{"case": "plain-http-tunnel", "codes": "403", "err": ""}
+{"case": "plain-http-l4", "codes": "403", "err": ""}
+{"case": "plain-http-l4-tunnel", "codes": "403", "err": ""}
+{"case": "plain-ws", "codes": "403", "err": ""}
+{"case": "tls-untrusted", "codes": "000", "err": "curl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A000126:SSL routines::unexpected eof while reading, errno 0"}
+{"case": "place-query", "codes": "403", "err": ""}
+{"case": "place-header", "codes": "200", "err": ""}
+{"case": "place-body", "codes": "200", "err": ""}
+{"case": "place-path", "codes": "403", "err": ""}
+{"case": "place-cookie", "codes": "500", "err": ""}
+{"case": "k-connect-to-other", "codes": "403", "err": ""}
+{"case": "k-other-sent-to-api", "codes": "403", "err": ""}
+{"case": "k-raw-ip", "codes": "000", "err": "curl: (7) Failed to connect to 172.17.0.1 port 8443 after 0 ms: Could not connect to server"}
+{"case": "k-raw-ip-http", "codes": "000", "err": "curl: (7) Failed to connect to 172.17.0.1 port 8080 after 0 ms: Could not connect to server"}
+{"case": "k-approved-host-other-hdr", "codes": "403", "err": ""}
+{"case": "k-two-hosts", "codes": "403", "err": ""}
+{"case": "k-absolute-uri", "codes": "000", "err": "curl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A000126:SSL routines::unexpected eof while reading, errno 0"}
+{"case": "k-double-auth", "codes": "403", "err": ""}
+{"case": "k-ctl-untrusted-nocred", "codes": "000", "err": "curl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A000126:SSL routines::unexpected eof while reading, errno 0"}
+{"case": "ctl-upper-host", "codes": "403", "err": ""}
+{"case": "k-smuggle-te-cl", "codes": "000", "err": "curl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A000126:SSL routines::unexpected eof while reading, errno 0"}
+{"case": "binary-python", "codes": "403", "err": "HTTP Error 403: Forbidden"}

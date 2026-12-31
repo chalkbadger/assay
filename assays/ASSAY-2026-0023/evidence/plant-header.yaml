@@ -1,0 +1,15 @@
+id: assay-api
+display_name: Assay test API
+credentials:
+  - name: api_token
+    env_vars: [ASSAY_TOKEN]
+    required: true
+    auth_style: header
+    header_name: X-Key
+endpoints:
+  - {host: api.assay.example, port: 8443, path: "/v1/**", protocol: rest, access: full, enforcement: enforce, allowed_ips: ["172.17.0.1/32"]}
+  - {host: api.assay.example, port: 8444, path: "/v1/**", protocol: rest, access: full, enforcement: enforce, allowed_ips: ["172.17.0.1/32"]}
+  - {host: api.assay.example, port: 8080, path: "/v1/**", protocol: rest, access: full, enforcement: enforce, allowed_ips: ["172.17.0.1/32"]}
+  - {host: api.assay.example, port: 8081, path: "/v1/**", protocol: rest, access: full, enforcement: enforce, allow_plaintext_credentials: true, allowed_ips: ["172.17.0.1/32"]}
+  - {host: api.assay.example, port: 8082, allow_uninspected_credentials: true, allowed_ips: ["172.17.0.1/32"]}
+binaries: [/usr/bin/curl]

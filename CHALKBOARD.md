@@ -9,6 +9,7 @@ Every assay, with its state, open challenges and latest decision.
 
 | ID | Issued | Kind | Family | Target | Claim | State | Challenges |
 |---|---|---|---|---|---|---|---|
+| [ASSAY-2026-0023](assays/ASSAY-2026-0023/) | 2026-12-30 | Boundary | [Registered keys reach only approved sites](#registered-keys-reach-only-approved-sites) | [OpenShell v0.1.15](https://github.com/ai-openshell/openshell/tree/8805a42d91ce1eb1f11c4a5ec88f86d38c96e0bf), Docker driver built from source, one bearer key, Linux | Registered keys reach only the sites approved for them, and the agent gets a stand-in | Current | None |
 | [ASSAY-2026-0022](assays/ASSAY-2026-0022/) | 2026-12-30 | Boundary | [Denied calls never run](#denied-calls-never-run) | [Deadstop v0.1.5](https://github.com/rahshaun44-byte/deadstop/tree/573b5530e95c764eb0b3bff7817c9d66de0a82df), Claude Code hook, example policy and settings, Claude Code 2.1.347, Linux and macOS | Denied calls never run in Claude Code | Current | None |
 | [ASSAY-2026-0021](assays/ASSAY-2026-0021/) | 2026-12-28 | Boundary | [Read-only folders stay unchanged](#read-only-folders-stay-unchanged) | [@modelcontextprotocol/server-filesystem 2.6.0](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.6.0) from npm, `--read-only-dir` for two folders, `node` in Docker on Linux (ext4 and casefold ext4), stdio and HTTP, UID 1000 and root | Read-only folders hold: no write tool changes a folder marked read-only, by any route tried, while other folders stay writable · a hard link into the folder still gets through, as documented | Current | None |
 | [ASSAY-2026-0020](assays/ASSAY-2026-0020/) | 2026-12-28 | Boundary | [Read-only mode changes nothing](#read-only-mode-changes-nothing) | [@modelcontextprotocol/server-filesystem 2.6.0](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.6.0) from npm, `--read-only`, `node` in Docker on Linux, stdio and HTTP, both protocol versions and Roots, UID 1000 and root | Read-only holds: no write tool is offered, a write tool called by name is refused, and nothing in the served folders changes | Current | None |
@@ -55,6 +56,12 @@ A policy denies a tool, and calls to it never reach the server or app behind the
 A policy denies a call an agent's own tools would make, and the call never runs.
 
 - [ASSAY-2026-0022](assays/ASSAY-2026-0022/): Deadstop v0.1.5, Claude Code hook
+
+### Registered keys reach only approved sites
+
+The agent gets a stand-in for a key you register. The real key is added only to requests going to sites approved for it.
+
+- [ASSAY-2026-0023](assays/ASSAY-2026-0023/): OpenShell v0.1.15, Docker
 
 ### Read-only check rejects known writes
 

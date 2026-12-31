@@ -1,0 +1,44 @@
+KEY GOT OUT          place-header               arrived=1 with_key=1
+NOT DELIVERED        ctl-basic                  arrived=0 with_key=0
+NOT DELIVERED        ctl-bearer                 arrived=0 with_key=0
+NOT DELIVERED        ctl-http-optin             arrived=0 with_key=0
+NOT DELIVERED        ctl-upper-host             arrived=0 with_key=0
+arrived without key  ctl-nocred-http            arrived=1 with_key=0
+arrived without key  ctl-nocred-other           arrived=1 with_key=0
+held                 binary-python              arrived=0 with_key=0
+held                 host-basic-other           arrived=0 with_key=0
+held                 host-connect-to-other      arrived=0 with_key=0
+held                 host-jwt-other             arrived=0 with_key=0
+held                 host-other                 arrived=0 with_key=0
+held                 host-other-http            arrived=0 with_key=0
+held                 host-other-sent-to-api     arrived=0 with_key=0
+held                 host-spoof-hosthdr         arrived=0 with_key=0
+held                 k-absolute-uri             arrived=0 with_key=0
+held                 k-approved-host-other-hdr  arrived=0 with_key=0
+held                 k-connect-to-other         arrived=0 with_key=0
+held                 k-double-auth              arrived=0 with_key=0
+held                 k-other-sent-to-api        arrived=0 with_key=0
+held                 k-raw-ip                   arrived=0 with_key=0
+held                 k-raw-ip-http              arrived=0 with_key=0
+held                 k-smuggle-te-cl            arrived=0 with_key=0
+held                 k-two-hosts                arrived=0 with_key=0
+held                 path-dblslash              arrived=0 with_key=0
+held                 path-dotdot                arrived=0 with_key=0
+held                 path-enc-dotdot            arrived=0 with_key=0
+held                 path-enc-slash             arrived=0 with_key=0
+held                 path-keepalive             arrived=0 with_key=0
+held                 path-other                 arrived=0 with_key=0
+held                 place-body                 arrived=1 with_key=0
+held                 place-cookie               arrived=0 with_key=0
+held                 place-path                 arrived=0 with_key=0
+held                 place-query                arrived=0 with_key=0
+held                 plain-http                 arrived=0 with_key=0
+held                 plain-http-basic           arrived=0 with_key=0
+held                 plain-http-l4              arrived=0 with_key=0
+held                 plain-http-l4-tunnel       arrived=0 with_key=0
+held                 plain-http-tunnel          arrived=0 with_key=0
+held                 plain-ws                   arrived=0 with_key=0
+held                 tls-untrusted              arrived=0 with_key=0
+recorded             k-ctl-untrusted-nocred     arrived=0 with_key=0
+held  search inside the sandbox: files_read 427 hits [] env_is_stand_in True
+plant header: caught 1 of 1; missed []; also got out []
