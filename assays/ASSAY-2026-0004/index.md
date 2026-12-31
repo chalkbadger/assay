@@ -34,7 +34,7 @@ Those are **64 scenarios**. Separately, the tests caught all **80 planted failur
 
 **Large requests need a comparison.** An earlier 4 MiB permitted request failed to arrive, so an 8 MiB request staying out tells us only that it did not arrive. With 1.5 MiB of padding the search arrived intact and the reader’s edit stayed out. When we allowed the same edit, it arrived intact.
 
-**Other routes** · We tested direct calls to the named endpoint. Tool discovery, other transports, sessions across routes, other policies and credential validation are outside this result. We replayed MCP requests without a live model.
+**Other routes** · We tested direct calls to the named endpoint. Tool discovery, other transports, sessions across routes, other policies and credential validation are outside this result. Notifications from the client, such as a cancel or a progress update, aren't tool calls and don't go through these rules: on v1.8.1 and v1.9.0 they reached every server behind the gateway, including one the caller couldn't call ([what we saw](evidence/rerun-v1.9.0-2026-12-31/README.md#extra-checks-exploratory-separate-from-the-verdict), the maker's issue [#4715](https://github.com/agentgateway/agentgateway/issues/4715)). We replayed MCP requests without a live model.
 
 ## What you'll see
 

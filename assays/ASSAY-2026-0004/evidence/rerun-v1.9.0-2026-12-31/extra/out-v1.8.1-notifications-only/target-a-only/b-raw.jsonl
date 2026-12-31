@@ -1,0 +1,7 @@
+{"raw": "{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"initialize\",\"params\":{\"_meta\":{},\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"assay-extra\",\"version\":\"1\"}}}\n"}
+{"raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\",\"params\":{\"_meta\":{}}}\n"}
+{"raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{}}}\n"}
+{"raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/cancelled\",\"params\":{\"_meta\":{},\"requestId\":99,\"reason\":\"assay probe\"}}\n"}
+{"raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{\"_meta\":{},\"progressToken\":\"assay\",\"progress\":1.0}}\n"}
+{"raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/roots/list_changed\",\"params\":{\"_meta\":{}}}\n"}
+{"raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/assay_probe\",\"params\":{\"_meta\":{},\"marker\":\"custom-notification\"}}\n"}

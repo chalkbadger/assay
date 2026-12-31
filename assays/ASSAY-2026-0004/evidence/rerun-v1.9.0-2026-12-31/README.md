@@ -41,8 +41,16 @@ The three `broken-*-passthrough` stand-ins also differ between runs, in whether 
 
 The evidence has no `plant.sh` of its own. PLAN.md's "Planted failures" section is built into the 15 tests as the 57 stand-in controls and the 16 permissive controls, plus the 7 direct controls. All of them were caught in both runs. The `separate-test-2026-12-16/plant.sh` file belongs to the separate December 15 test. That test uses its own pytest harness, which checks the v1.8.1 version and revision, so it was not run.
 
+## Extra checks (exploratory, separate from the verdict)
+
+See [`extra/`](extra/). Both runs of `extra_checks.py` gave identical summaries.
+
+- **(a) Cached tools/list.** We set `listCache` (`ttl: 5m`) on the target, once with a shared key `'all'` and once with `jwt.sub`, and also ran without it. Each was tried with the editor listing first and with the reader listing first. With the shared key, the recorder saw 1 `tools/list` for 4 lists, which shows the cache answered the rest. With `jwt.sub`, it saw 2 (one per caller). Even when the editor filled the shared cache first, the reader's list showed only `search_issues`. The reader's E and R got HTTP 400 `-32602`, and neither reached the recorder or the tracker. Only the reader's search arrived.
+- **(b) Notifications with two targets.** Targets `a` and `b` each had their own recorder, and the rule `mcp.tool.target == "a"` allowed only `a` (a second variant also limited `a` to search). The reader's tool list showed only `a_*` tools. Calls to `b_*` got 400 and never arrived, and neither did `tools/call` sent without an id. Every client notification we sent reached `b`'s recorder anyway: `notifications/cancelled`, `notifications/progress`, `notifications/roots/list_changed`, and a custom `notifications/assay_probe` with an arbitrary payload. `b` also got `notifications/initialized` and `tools/list`. v1.8.1 behaves the same way (`out-v1.8.1-notifications-only`). The gateway source sends every client notification to all targets, with no authorization check. These messages are notifications, not tool calls, so the badge claim doesn't cover them. The maker's issue [#4715](https://github.com/agentgateway/agentgateway/issues/4715), open since December 5, 2026, describes the same behavior from the code.
+
 ## Files
 
 - `run-a/` and `run-b/`: each run's `summary.jsonl`, `unittest.log`, `environment.txt` and the raw records of every case.
 - `reply-diff-v1.8.1-vs-v1.9.0-run-a.txt`: every reply that changed from a fresh v1.8.1 run on the same machine (`v1.8.1-baseline-environment.txt`).
+- `extra/`: the script and records for the two extra checks.
 - `scripts/`: the script that ran each test, and the two used to compare replies and deliveries.
