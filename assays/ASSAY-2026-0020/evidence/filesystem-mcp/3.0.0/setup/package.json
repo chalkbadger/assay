@@ -1,0 +1,1 @@
+{ "name": "assay-fs-server", "private": true, "dependencies": { "@modelcontextprotocol/server-filesystem": "3.0.0" } }
